@@ -110,7 +110,8 @@ export function Tabs({
                 className="text-faint group-hover/tab:text-ink-2 group-data-selected/tab:text-ink hidden transition-colors sm:block"
               />
             )}
-            {item.label}
+            {/* One box for the label, so the tab's gap never splits a label made of parts («Historia clínica»). */}
+            <span>{item.label}</span>
             {item.count !== undefined && item.count !== null && item.count > 0 && (
               <span className="figures text-faint -ml-px text-[13px] leading-none">
                 {new Intl.NumberFormat(locale).format(item.count)}

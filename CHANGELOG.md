@@ -9,6 +9,13 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   refresh, badges, notices, documents, toasts), and JSDoc on feedback/forms hooks that were missing it.
 - Nimbus review baseline recorded for `@cloudflare/nimbus-docs` 0.20.2.
 
+## 0.3.1 (2026-12-10)
+
+- `AccountMenu`: a person's photo or an organization's logo that fails to load shows the initials again. The tile
+  stayed empty, because ui-sdk never started the delay the initials waited for.
+- `Tabs`: a label made of parts («Historia» and a «clínica» that hides on a narrow bar) reads as one, without the
+  tab's gap between its words.
+
 ## 0.3.0 (2026-12-10)
 
 What Folium still drew itself when it moved onto Guadua.
