@@ -1,23 +1,23 @@
 import { useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
-import { SegmentedChoice } from '../segmented-choice/segmented-choice';
 import { Switch } from './switch';
 
 export const docs: ComponentDocs = {
   title: 'Switch',
   category: 'Forms',
   description:
-    'A reversible setting that acts at once. With children it is a label as well; alone it names itself with `label`.',
+    'A reversible setting that acts at once. With children it is a label as well; alone it names itself with `label`. For one-of-few views use SegmentedChoice.',
   examples: [
     {
       title: 'With its words',
+      description: 'The common case on a settings row: the label is visible and clickable.',
       render: () => <WithItsWordsExample />,
     },
     {
-      title: 'Segmented choice',
-      description: 'One of a few views or periods. The white pill slides to the one chosen.',
-      render: () => <SegmentedChoiceExample />,
+      title: 'Alone in a toolbar',
+      description: 'No children: `label` is the accessible name only.',
+      render: () => <AloneExample />,
     },
   ],
 };
@@ -37,18 +37,7 @@ const WithItsWordsExample = () => {
   );
 };
 
-const SegmentedChoiceExample = () => {
-  const [period, setPeriod] = useState<'day' | 'month' | 'year'>('month');
-  return (
-    <SegmentedChoice
-      label="Periodo"
-      value={period}
-      onChange={setPeriod}
-      options={[
-        { value: 'day', label: 'Día' },
-        { value: 'month', label: 'Mes' },
-        { value: 'year', label: 'Año' },
-      ]}
-    />
-  );
+const AloneExample = () => {
+  const [on, setOn] = useState(false);
+  return <Switch checked={on} onChange={setOn} label="Notificaciones de laboratorio" />;
 };

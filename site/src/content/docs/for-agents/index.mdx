@@ -1,0 +1,53 @@
+---
+title: For agents
+description: 'Agent-first entry to Guadua: skill, llms.txt, Markdown, MCP, and how coding agents should build screens without inventing sizes or colours.'
+sidebar:
+  order: 2
+  group:
+    label: For agents
+---
+
+Two kinds of agents meet Guadua: the ones that **use** a screen drawn with it, on a person's behalf, and the coding
+agents that **build** screens with it. This section is the shortest correct path for both.
+
+## Start here
+
+1. Read the [skill](/for-agents/skill/) (or install it with the package).
+2. Prefer [Markdown](/for-agents/reading-docs/) (`Accept: text/markdown`, `/llms.txt`, `/mcp`) over scraping HTML.
+3. Copy patterns from [component pages](/components/) and the [package map](/get-started/package-map/); do not invent
+   props, sizes, colours or durations.
+4. Keep product copy and URLs in the app; Guadua is presentation only.
+
+<CardGrid>
+  <Card title="The skill" href="/for-agents/skill/" icon="ph:book-open">
+    Rules every screen keeps; linked into the project on install.
+  </Card>
+  <Card title="Reading these docs" href="/for-agents/reading-docs/" icon="ph:file-text">
+    llms.txt, Markdown negotiation, MCP tools, WebMCP search.
+  </Card>
+  <Card title="Package map" href="/get-started/package-map/" icon="ph:tree-structure">
+    Type-first index of exports and example pages.
+  </Card>
+  <Card title="Building a screen" href="/guides/building-a-screen/" icon="ph:layout">
+    The order of pieces on a real Folium-shaped page.
+  </Card>
+</CardGrid>
+
+## Agents that use your screens
+
+Every control is a [ui-sdk](https://ui-sdk.dev/docs/agents) part with a name, so an agent connected to the page
+through ui-sdk's bridge reads the components' state and calls their actions directly, instead of reading the page and
+clicking through it.
+
+- **Some things wait for a person.** The button that confirms something irreversible carries
+  `data-agent-confirm="<what it does>"`: `ConfirmDialog` and `useAsk` take `agentConfirm` for theirs.
+- **Names are how an agent finds things.** Give every control a visible label or an `aria-label`, unique where it
+  sits («Acciones de Ana Torres», not «Acciones»).
+
+## Hard rules (do not skip)
+
+- Sizes, colours and durations only from [the system](/system/interface/).
+- Behaviour from ui-sdk; look from Guadua components or recipes.
+- Spanish defaults for words a component says on its own; product copy through props.
+- Ask before irreversible actions (`ConfirmDialog`, `useAsk`); never `window.confirm`.
+- A spinner only for a short wait on content already on screen; pages load as skeletons.

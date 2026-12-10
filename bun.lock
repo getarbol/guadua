@@ -38,6 +38,12 @@
       },
       "peerDependencies": {
         "@tanstack/react-form": "^1.30.0",
+        "@tiptap/core": "^3.35.1",
+        "@tiptap/extensions": "^3.35.1",
+        "@tiptap/markdown": "^3.35.1",
+        "@tiptap/pm": "^3.35.1",
+        "@tiptap/react": "^3.35.1",
+        "@tiptap/starter-kit": "^3.35.1",
         "@ui-sdk/core": "0.1.0-beta.20",
         "@ui-sdk/react": "0.1.0-beta.20",
         "react": "^19.0.0",
@@ -46,6 +52,12 @@
       },
       "optionalPeers": [
         "@tanstack/react-form",
+        "@tiptap/core",
+        "@tiptap/extensions",
+        "@tiptap/markdown",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
       ],
     },
     "site": {

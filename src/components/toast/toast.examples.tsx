@@ -7,22 +7,31 @@ export const docs: ComponentDocs = {
   title: 'Toast',
   category: 'Feedback',
   description:
-    '`say()` says that something was done, at the foot of the screen, for four seconds: for a change whose dialog closed when it was saved. One at a time. A failure is read where it was asked, never here. Mount `Toaster` once, at the root.',
+    '`say()` speaks a short confirmation at the foot of the screen. Mount `<Toaster />` once at the app root. Failures stay where they were asked (a Notice or field error), not in a toast.',
   examples: [
     {
       title: 'Saying it was done',
+      description: 'One short sentence in Spanish, after a successful write.',
       render: () => (
-        <>
+        <div className="flex flex-wrap gap-3">
           <Button
-            className={button()}
+            className={button({ tone: 'ink' })}
             onClick={() => {
               say('Paciente registrado');
             }}
           >
             Registrar
           </Button>
+          <Button
+            className={button()}
+            onClick={() => {
+              say('Cambios guardados');
+            }}
+          >
+            Guardar nota
+          </Button>
           <Toaster />
-        </>
+        </div>
       ),
     },
   ],

@@ -10,6 +10,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/** True when the viewport is at least 1024 px (desktop shell with sidebar). */
 export function useWideScreen(): boolean {
   return useSyncExternalStore(
     subscribe,

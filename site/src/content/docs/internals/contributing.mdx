@@ -1,0 +1,44 @@
+---
+title: Contributing
+description: 'How to change @arbol-ai/guadua: setup, verify, examples files, changelog, and release path.'
+sidebar:
+  order: 1
+---
+
+`@arbol-ai/guadua` is MIT. Code, comments and documentation are English; words a component says on its own are
+Spanish (Colombia) by default, with a prop that changes them. Never commit credentials, customer or patient data,
+internal hostnames, private business rules or licensed faces.
+
+## Setup
+
+```bash
+bun install
+bun run dev        # documentation site
+```
+
+Needs Bun 1.4 and Node.js 22.18+. Toolchain is Vite+ (`vp`).
+
+## Making a change
+
+1. Read `CLAUDE.md`, [design principles](/system/design/) and [the interface system](/system/interface/). A size,
+   colour or duration outside the system is a **new row** in `docs/ui-system.md`, with its reason and proof, in the
+   same pull request.
+2. A component lives in `src/components/<name>/` beside `<name>.examples.tsx` (its docs page). Every export has JSDoc
+   that says why.
+3. Before opening a pull request:
+
+   ```bash
+   bun run verify
+   ```
+
+4. Add a line to `CHANGELOG.md` when users see the change.
+
+## Release
+
+Raise `version` in `package.json` and date its section in `CHANGELOG.md`. When that reaches `main`, the Publish
+workflow verifies, publishes to npm with provenance, and creates the GitHub release `v<version>`. Maintainers deploy
+the site with `bun run deploy` from their machines.
+
+## Reporting problems
+
+Use the issue templates. Security: [SECURITY.md](https://github.com/getarbol/guadua/blob/main/SECURITY.md).

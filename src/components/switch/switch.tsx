@@ -1,6 +1,10 @@
 import { Switch as SwitchPart, SwitchThumb } from '@ui-sdk/react/switch';
 import type { ReactNode } from 'react';
 
+/**
+ * A reversible setting that applies at once (no submit). Pass `children` for a visible label; alone,
+ * `label` is the accessible name. For one-of-few views use {@link SegmentedChoice}.
+ */
 export function Switch({
   checked,
   onChange,
@@ -11,9 +15,12 @@ export function Switch({
 }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /** Accessible name when there are no children; still required with children for consistency. */
   label: string;
+  /** Compact track for dense toolbars. */
   small?: boolean;
   disabled?: boolean;
+  /** Visible label drawn beside the control. */
   children?: ReactNode;
 }) {
   const track = small ? 'h-5 w-[34px]' : 'h-6 w-10';

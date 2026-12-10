@@ -1,3 +1,7 @@
+/**
+ * A placeholder block at the content's final size. Pages load as skeletons; use a spinner only for a
+ * short wait on content already on screen. See docs/waiting.md.
+ */
 export function Skeleton({
   width = '100%',
   height = 12,
@@ -5,6 +9,7 @@ export function Skeleton({
 }: {
   width?: number | string;
   height?: number;
+  /** Round avatar / icon placeholder. */
   circle?: boolean;
 }) {
   return (
@@ -16,6 +21,7 @@ export function Skeleton({
   );
 }
 
+/** Table body rows made of {@link Skeleton} cells while a list loads. */
 export function SkeletonRows({ rows = 6, widths }: { rows?: number; widths: (number | string)[] }) {
   return (
     <>
