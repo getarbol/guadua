@@ -50,7 +50,7 @@ Raíz, Agenda and Account.
 | `src/hooks/` | Small hooks the components share and products use. |
 | `src/theme.css`, `src/brand.css` | The stylesheet for Tailwind v4, and the plain-CSS tokens and `ui-*` classes. |
 | `docs/` | The system and its reference pictures (captured from Folium with invented patients). |
-| `scripts/check-ui-system.ts` | Refuses a text size or duration outside the system. |
+| `scripts/check-ui-system.mjs` | Refuses a text size or duration outside the system. |
 | `skills/guadua/` | The agent skill shipped with the package and linked into a project on install. |
 | `site/` | The documentation site (Nimbus on Astro), at https://guadua.getarbol.com. |
 

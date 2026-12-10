@@ -1,14 +1,16 @@
+#!/usr/bin/env node
 /**
  * Keeps the interface on its system (docs/ui-system.md): a text size outside the scale, a duration outside the four
  * steps, or `tabular-nums` fails `bun run check`, with the place and the rule it breaks. It reads the source as text
  * and runs nothing.
  *
- *   bun scripts/check-ui-system.ts
+ *   node scripts/check-ui-system.mjs                        Guadua's own src/
+ *   guadua-check src                                        a product's folder, from its root (the package's bin)
  *
  * A new size, a new duration or a new exception is a row in that document first, and then a value here.
  */
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 /** The scale: six sizes for text, five for titles. */
 const SIZES = new Set([12, 13, 14, 15, 16, 18, 22, 28, 36, 44, 54]);
@@ -17,12 +19,22 @@ const SIZES = new Set([12, 13, 14, 15, 16, 18, 22, 28, 36, 44, 54]);
 const DURATIONS = new Set([100, 150, 250, 400]);
 
 /** A letter inside a shape smaller than 20px is part of the drawing: the file, and the size the shape allows. */
-const DRAWN_LETTERS = new Set<string>();
+/** @type {Set<string>} */
+const DRAWN_LETTERS = new Set();
 
-const root = join(import.meta.dirname, '..');
-const problems: string[] = [];
+/** Guadua's own source, or the folder a product names (relative to where it runs). */
+const named = process.argv.at(2);
+const own = named === undefined;
+const root = own ? join(import.meta.dirname, '..') : process.cwd();
+const folder = own ? 'src' : named;
+/** @type {string[]} */
+const problems = [];
 
-function check(file: string, text: string): void {
+/**
+ * @param {string} file Where the text came from, as the report names it.
+ * @param {string} text The file's whole text.
+ */
+function check(file, text) {
   const lines = text.split('\n');
   for (const [index, line] of lines.entries()) {
     const at = `${file}:${index + 1}`;
@@ -48,19 +60,21 @@ function check(file: string, text: string): void {
   }
 }
 
-/** What draws nothing: the documentation pages' types. */
-const NOT_THE_APP = ['src/docs/'];
+/**
+ * What the check leaves out: the documentation pages' types, and brand.css, which Folium and the SumiMedical dashboard
+ * share as it is; theme.css brings its few sizes back onto the scale.
+ */
+const NOT_THE_APP = ['src/docs/', 'src/brand.css'];
 
-const sources = readdirSync(join(root, 'src'), { recursive: true, encoding: 'utf-8' })
-  .map((path) => `src/${path.replaceAll('\\', '/')}`)
-  .filter((file) => /\.tsx?$/u.test(file))
+const sources = readdirSync(resolve(root, folder), { recursive: true, encoding: 'utf-8' })
+  .map((path) => `${folder.replace(/\/$/u, '')}/${path.replaceAll('\\', '/')}`)
+  .filter((file) => /\.(?:tsx?|css)$/u.test(file) && !file.includes('node_modules/'))
   .sort((a, b) => a.localeCompare(b));
 for (const file of sources) {
-  if (!NOT_THE_APP.some((folder) => file.startsWith(folder))) {
+  if (!NOT_THE_APP.some((skipped) => file.startsWith(skipped))) {
     check(file, readFileSync(join(root, file), 'utf-8'));
   }
 }
-check('src/theme.css', readFileSync(join(root, 'src/theme.css'), 'utf-8'));
 
 if (problems.length > 0) {
   console.error(`The interface system (docs/ui-system.md) refuses ${problems.length}:\n`);

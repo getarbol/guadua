@@ -57,8 +57,8 @@ import { Button, button, card, cardTitle, ConfirmDialog, Icon } from '@arbol-ai/
   each one and reference pictures.
 - [docs/design.md](docs/design.md): the principles, and how a change to the look is proposed.
 
-`scripts/check-ui-system.ts` refuses a text size or duration outside the system; a product can run it over its own
-source.
+`scripts/check-ui-system.mjs` refuses a text size or duration outside the system. A product runs the same check over
+its own source: `bunx guadua-check src`.
 
 ## For agents
 

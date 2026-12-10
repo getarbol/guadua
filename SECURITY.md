@@ -7,7 +7,7 @@ vulnerabilities in it seriously.
 
 Report it privately through GitHub's private vulnerability reporting: open the repository's
 **Security** tab and choose **Report a vulnerability**
-([direct link](https://github.com/getarbol/project-arbol-guadua/security/advisories/new)).
+([direct link](https://github.com/getarbol/guadua/security/advisories/new)).
 
 Please do not open a public issue, pull request or discussion for a vulnerability.
 

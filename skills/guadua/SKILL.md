@@ -25,7 +25,7 @@ Mount `<Toaster />` once at the root if the app calls `say()`.
   `Choice`, `Switch`, `SegmentedChoice`, `SearchField`, `Tip`, `Hint`, `EmptyState`, `Notice`, `Badge`,
   `Skeleton`, `ListPager`, `DocumentId`, `Icon`) and the form fields from `@arbol-ai/guadua/form`. For an element
   Guadua does not draw (a router link, ui-sdk's `Menu`), take the look from a recipe: `button()`, `iconButton`,
-  `chip`, `card`, `paperCard`, `field`, `menuSurface`, `menuItem`, `tabLink`, `pendingPill`, `criticalPill`.
+  `chip`, `card`, `paperCard`, `field`, `menuSurface`, `menuItem`, `textLink`, `pendingPill`, `criticalPill`.
 - **Text** is one of 12, 13, 14, 15, 16, 18, 22, 28, 36, 44 or 54 px. Titles in the serif (`ui-title`, `title-serif`).
 - **Motion** is one of 100, 150, 250 or 400 ms on `ease-brand`; only what the person did moves.
 - **Icons** beside words say no size; alone they say one of 12, 14, 16, 18, 20, 22 and carry `aria-label`.

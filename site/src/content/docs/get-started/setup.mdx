@@ -1,6 +1,6 @@
 ---
 title: Setup
-description: "The stylesheet, the toaster and a first screen with @arbol-ai/guadua."
+description: 'The stylesheet, the toaster and a first screen with @arbol-ai/guadua.'
 sidebar:
   order: 2
 ---
@@ -19,6 +19,7 @@ sidebar:
     declared first is the lowest, so Guadua's classes and your utilities win over it. `theme.css` brings the faces,
     brand.css, the tokens as Tailwind's theme (`bg-ink`, `text-muted`, `bg-paper`, `shadow-control`, `ease-brand`) and
     an `@source` so Tailwind generates the classes Guadua's components use.
+
   </Step>
   <Step title="Mount the toaster">
     `say('Cambios guardados')` speaks at the foot of the screen for a few seconds. Mount its `Toaster` once, at the
@@ -34,6 +35,7 @@ sidebar:
       </>
     );
     ```
+
   </Step>
   <Step title="Draw a screen">
     ```tsx title="src/routes/patients.tsx"
@@ -59,6 +61,7 @@ sidebar:
       );
     }
     ```
+
   </Step>
 </Steps>
 
@@ -70,12 +73,14 @@ link, a native `<button>`, ui-sdk's `Menu`), it takes the look from a **recipe**
 ```tsx
 import { button, menuItem, menuSurface } from '@arbol-ai/guadua';
 
-<Link to="/consultas/nueva" className={button({ tone: 'ink', size: 'lg' })}>Empezar consulta</Link>
+<Link to="/consultas/nueva" className={button({ tone: 'ink', size: 'lg' })}>
+  Empezar consulta
+</Link>;
 ```
 
 Every size, colour and duration a recipe uses is one of [the system's](/system/interface/). A product that adds its
 own keeps to the same tables, and can run Guadua's check over its own source:
 
 ```bash
-bun node_modules/@arbol-ai/guadua/scripts/check-ui-system.ts
+bunx guadua-check src
 ```

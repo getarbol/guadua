@@ -1,11 +1,13 @@
 /**
  * The library's one Vite+ configuration (`vp`): lint, format, packaging and the commit hook. The documentation site
- * (site/) is an Astro project with its own config and checks (`bun run site:check`).
+ * (site/) is an Astro project with its own config and checks (`bun run site:check`); Vite+ formats it.
  *
  * - `vp check`: Oxfmt, then Oxlint with Ultracite's presets and type-aware rules, then the type check.
  * - `vp pack`: tsdown bundles each public entry into one ESM file with its declarations under dist/, keeps
  *   every dependency and peer as an import, and copies the two stylesheets beside them.
- * - `vp staged`: the pre-commit hook (.vite-hooks/pre-commit) checks and fixes the staged files.
+ * - `vp fmt`: Oxfmt over the library and the documentation site, generated pages aside.
+ * - `vp staged`: the pre-commit hook (.vite-hooks/pre-commit, installed by `vp config` on `bun install`) checks
+ *   and fixes the staged files.
  */
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -14,11 +16,15 @@ import core from 'ultracite/oxlint/core';
 import reactRules from 'ultracite/oxlint/react';
 import { defineConfig } from 'vite-plus';
 
-/** Generated, vendored and prose files, and the documentation site (checked by Astro and Nimbus), that
- * neither lint nor format touch. */
-const IGNORED = [
-  'site/**',
+/** Generated and vendored files that neither lint nor format touch. */
+const GENERATED = [
   '**/dist/**',
+  '**/.astro/**',
+  'site/src/generated/**',
+  'site/src/content/docs/components/**',
+  'site/src/content/docs/system/**',
+  'site/public/**',
+  'site/skills/**',
   '**/coverage/**',
   '**/.wrangler/**',
   '.agents/**',
@@ -26,6 +32,9 @@ const IGNORED = [
   '.codex/**',
   'skills/**',
 ];
+
+/** What lint leaves out besides: the documentation site, which Astro and Nimbus check (`bun run site:check`). */
+const IGNORED = [...GENERATED, 'site/**'];
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -130,7 +139,8 @@ export default defineConfig({
     proseWrap: 'preserve',
     ignorePatterns: [
       ...(ultraciteFormat.ignorePatterns ?? []),
-      ...IGNORED,
+      // The site is formatted too: its TypeScript, styles, JSON and prose pages.
+      ...GENERATED,
       'bun.lock',
       'CHANGELOG.md',
       'CLAUDE.md',

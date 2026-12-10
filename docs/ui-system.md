@@ -8,11 +8,19 @@ Guadua was born in Folium, Árbol's clinical workspace, and this study was made 
 who read them; the examples and the pictures are Folium's. [design.md](design.md) holds the principles a product
 drawn with Guadua keeps. This file holds the rules every screen shares and the study behind them. `bun run check`
 refuses, in Guadua's own source, a text size outside the scale, a duration class outside the four and
-`tabular-nums` (`scripts/check-ui-system.ts`); a product can run the same script over its own `src/`, so the system
+`tabular-nums` (`scripts/check-ui-system.mjs`); a product runs the same check over its own source with `guadua-check src`, so the system
 holds without anyone remembering it.
 
-The pictures are in [`ui-system/`](ui-system/), captured from Folium with invented patients. Draw them again in the
+The pictures are in [`ui-system/`](ui-system/), captured from Folium with invented patients. Each is 1440 px wide at
+scale 2, made so that two captures of the same screen are the same picture: the server answered inside the browser by
+invented patients («Marta Lucía Gómez Restrepo», CC 12.345.678), every request off the machine refused, the clock fixed
+on one day, and reduced motion so nothing is caught half drawn. `type.png`, `colour.png`, `icons.png` and
+`trend-ranges.png` are sheets: parts of the running page beside specimens painted with its own faces and tokens. A
+picture here is never a screenshot of production, so no real person can be in one. Draw them again, the same way, in the
 change that alters what they show.
+
+The rest of the system: [waiting.md](waiting.md) (which signal each wait gets), [forms.md](forms.md),
+[state.md](state.md) (TanStack Router, Query and Form) and [address.md](address.md) (what lives in the URL).
 
 Where this file names a piece of Guadua, it is in this repository: the recipes in `src/components/recipes.ts`, the
 icons in `src/components/icon/`, the stylesheets in `src/theme.css` and `src/brand.css`. Where it names a screen or a

@@ -14,15 +14,16 @@
   ],
   "homepage": "https://guadua.getarbol.com",
   "bugs": {
-    "url": "https://github.com/getarbol/project-arbol-guadua/issues"
+    "url": "https://github.com/getarbol/guadua/issues"
   },
   "license": "MIT",
   "author": "Arbol",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getarbol/project-arbol-guadua.git"
+    "url": "git+https://github.com/getarbol/guadua.git"
   },
   "bin": {
+    "guadua-check": "scripts/check-ui-system.mjs",
     "guadua-skills": "scripts/install-skills.mjs"
   },
   "workspaces": [
@@ -31,11 +32,12 @@
   "files": [
     "dist",
     "skills",
-    "docs",
+    "docs/*.md",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "scripts/install-skills.mjs"
+    "scripts/install-skills.mjs",
+    "scripts/check-ui-system.mjs"
   ],
   "type": "module",
   "sideEffects": [
@@ -54,14 +56,19 @@
     "./brand.css": "./dist/brand.css",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "bun run --cwd site dev",
     "build": "vp pack",
     "site:build": "bun run --cwd site build",
     "site:check": "bun run --cwd site check",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
-    "check": "vp check && bun scripts/check-ui-system.ts",
+    "check": "vp check && node scripts/check-ui-system.mjs",
     "fix": "vp check --fix",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
     "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
     "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css",
     "prepare": "vp config",

@@ -1,6 +1,6 @@
-import { mergeSearchIndexes } from "@cloudflare/nimbus-docs/client";
-import type { SearchProvider, SearchResult } from "@cloudflare/nimbus-docs/types";
-import { config, searchIndex } from "virtual:nimbus/config";
+import { mergeSearchIndexes } from '@cloudflare/nimbus-docs/client';
+import type { SearchProvider, SearchResult } from '@cloudflare/nimbus-docs/types';
+import { config, searchIndex } from 'virtual:nimbus/config';
 
 interface PagefindSubResult {
   title?: string;
@@ -48,7 +48,7 @@ let pagefind: PagefindApi | undefined;
  */
 const defaultFilters: PagefindFilters | undefined =
   config.versions && config.versions.deprecated && config.versions.deprecated.length > 0
-    ? { status: { none: "deprecated" } }
+    ? { status: { none: 'deprecated' } }
     : undefined;
 
 export const provider: SearchProvider = {
@@ -63,7 +63,7 @@ export const provider: SearchProvider = {
     const loaded = (await import(/* @vite-ignore */ pagefindUrl.href)) as PagefindApi;
     // Every index is built from the output root, so result URLs already carry
     // their prefix and need only the base, which Pagefind adds to each one.
-    const baseUrl = `${(import.meta.env.BASE_URL ?? "/").replace(/\/+$/, "")}/`;
+    const baseUrl = `${(import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '')}/`;
     await loaded.options({ baseUrl });
     await loaded.init();
     // A slice that holds several collections writes one bundle; the other
@@ -76,13 +76,10 @@ export const provider: SearchProvider = {
     if (!pagefind) await this.init?.();
     if (!pagefind) return [];
 
-    const search = await pagefind.search(
-      query,
-      defaultFilters ? { filters: defaultFilters } : undefined,
-    );
+    const search = await pagefind.search(query, defaultFilters ? { filters: defaultFilters } : undefined);
     const results = await Promise.all(search.results.slice(0, 10).map((result) => result.data()));
     return results.map((result): SearchResult => ({
-      title: result.meta?.title ?? "Untitled",
+      title: result.meta?.title ?? 'Untitled',
       url: result.url,
       snippet: result.excerpt,
       subResults: result.sub_results

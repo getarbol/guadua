@@ -1,4 +1,5 @@
 <!-- BEGIN:owner-ci-policy -->
+
 ## Owner CI and merge policy
 
 This owner policy takes precedence over older CI and testing guidance in this repository.
@@ -20,6 +21,7 @@ This owner policy takes precedence over older CI and testing guidance in this re
   existing checks and deployment ordering for eligible changes. Never start
   tests, including indirectly through hooks or publishing, without the relevant
   explicit human request. A request to edit CI configuration is not a test run request.
+
 <!-- END:owner-ci-policy -->
 
 # This Nimbus docs site
@@ -121,18 +123,18 @@ Rules:
 
 ## Adding things
 
-| Goal | Action |
-|---|---|
-| New doc page | Create `src/content/docs/<slug>.mdx`. Sidebar picks it up. |
-| New partial | See "Partials" above; then create `src/content/partials/<slug>.mdx` and use it via `<Render file="<slug>" />`. |
-| UI from registry | `npx @cloudflare/nimbus-docs add <slug>`. Register in `src/components.ts` if used in MDX. |
-| Feature recipe | `npx @cloudflare/nimbus-docs add <feature-slug> --print`. Prints the recipe for you to follow; it changes no files itself. |
-| Check it builds | `npx @cloudflare/nimbus-docs check` — build-free preflight (env + structure + authoring + types). `--json` for an agent loop, `--fix` to repair what's safe. |
-| Custom page route | Add a file under `src/pages/`. |
-| Custom OG style | Edit `src/pages/og/_card.ts`. The card draws the logo from `src/components/logo.ts`, the same drawing as the header. |
-| Check for updates | `npx @cloudflare/nimbus-docs outdated` — starter files behind their tag + registry components behind. |
-| Upgrade Nimbus | Update the package, then run `npx @cloudflare/nimbus-docs migrate --dry-run --diff`. Review every change and required manual step before applying. |
-| Upgrade a starter file | `npx @cloudflare/nimbus-docs diff <file>` to review, `diff --apply <file>` to pull a clean upstream change. |
+| Goal                         | Action                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| New doc page                 | Create `src/content/docs/<slug>.mdx`. Sidebar picks it up.                                                                                                                                                                                                                                                                                                                                 |
+| New partial                  | See "Partials" above; then create `src/content/partials/<slug>.mdx` and use it via `<Render file="<slug>" />`.                                                                                                                                                                                                                                                                             |
+| UI from registry             | `npx @cloudflare/nimbus-docs add <slug>`. Register in `src/components.ts` if used in MDX.                                                                                                                                                                                                                                                                                                  |
+| Feature recipe               | `npx @cloudflare/nimbus-docs add <feature-slug> --print`. Prints the recipe for you to follow; it changes no files itself.                                                                                                                                                                                                                                                                 |
+| Check it builds              | `npx @cloudflare/nimbus-docs check` — build-free preflight (env + structure + authoring + types). `--json` for an agent loop, `--fix` to repair what's safe.                                                                                                                                                                                                                               |
+| Custom page route            | Add a file under `src/pages/`.                                                                                                                                                                                                                                                                                                                                                             |
+| Custom OG style              | Edit `src/pages/og/_card.ts`. The card draws the logo from `src/components/logo.ts`, the same drawing as the header.                                                                                                                                                                                                                                                                       |
+| Check for updates            | `npx @cloudflare/nimbus-docs outdated` — starter files behind their tag + registry components behind.                                                                                                                                                                                                                                                                                      |
+| Upgrade Nimbus               | Update the package, then run `npx @cloudflare/nimbus-docs migrate --dry-run --diff`. Review every change and required manual step before applying.                                                                                                                                                                                                                                         |
+| Upgrade a starter file       | `npx @cloudflare/nimbus-docs diff <file>` to review, `diff --apply <file>` to pull a clean upstream change.                                                                                                                                                                                                                                                                                |
 | Upgrade a registry component | `npx @cloudflare/nimbus-docs add <slug> --overwrite`, then review with `git diff`. Components you edited are kept and listed. To compare one with upstream, commit, run the `--overwrite --yes` command it prints, and read `git diff`; unless the user decided to discard their edits, undo the whole run with `git checkout -- . && git clean -fd`, since it also rewrote `nimbus.json`. |
 
 Sätteri is Nimbus's default Markdown and MDX processor. Extend it using `markdown.mdastPlugins` for Markdown AST transformations or `markdown.hastPlugins` for HTML AST transformations.
@@ -185,7 +187,7 @@ Then run `npx @cloudflare/nimbus-docs check --json`. It runs the environment, st
 
 - **`status`** (`passed` | `failed` | `partial`) and **`readiness`** (`buildable` | `blocked` | `unknown`) are the primary signals. `status` is the whole-run verdict; `readiness` answers "does env + structure say it builds?". `ok` (=== zero errors) is kept for back-compat only.
 - **`findings[{scope,code,severity,file,line,message,fixable,fix}]`** are problems we evaluated. Apply each `fix` (or `check --fix`).
-- **`scopes[].notes[{code,reason,requiresBuild?,requiresInput?}]`** are checks we *couldn't* evaluate yet (e.g. types before a build). A note is never a finding and never carries a `fix` — you resolve it by making the missing thing exist (usually a build), not by `--fix`. `summary.notes` counts them.
+- **`scopes[].notes[{code,reason,requiresBuild?,requiresInput?}]`** are checks we _couldn't_ evaluate yet (e.g. types before a build). A note is never a finding and never carries a `fix` — you resolve it by making the missing thing exist (usually a build), not by `--fix`. `summary.notes` counts them.
 
 Loop until `status !== "failed"` and no finding has a `fix` without `fix.requiresInput` — `summary.fixable` also counts fixes that need input (a placeholder `site`), which `--fix` can't apply for you. An error with no `fix` (such as `nimbus/dependencies-missing`) ends the loop too: do what its message says (install dependencies), then run `check` again, or stop and report it. A `partial` run with nothing left to fix is a **stop** (optionally build, then re-check), not a `--fix` retry. Exit is `1` only when `status` is `"failed"`. For full coverage (types + link-checking) run a build first, then `check` again. With server output, `check` stays `partial` with the note `nimbus/request-rendering-build-required` even after a build: it doesn't verify request-rendered pages, so a passing production build is the gate.
 

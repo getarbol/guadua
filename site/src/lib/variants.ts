@@ -1,5 +1,6 @@
-import type { ClassValue } from "clsx";
-import { cn } from "./cn";
+import type { ClassValue } from 'clsx';
+
+import { cn } from './cn';
 
 type VariantMap = Record<string, Record<string, string>>;
 type Selection<V extends VariantMap> = { [K in keyof V]?: keyof V[K] };
@@ -32,7 +33,7 @@ export function variants<V extends VariantMap>(config: Config<V>) {
     });
     const compound = (config.compound ?? [])
       .filter(({ class: _, ...when }) =>
-        Object.entries(when).every(([key, value]) => picked[key as keyof V] === value),
+        Object.entries(when).every(([key, value]) => picked[key as keyof V] === value)
       )
       .map((entry) => entry.class);
     return cn(config.base, classes, compound, className);

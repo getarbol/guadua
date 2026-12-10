@@ -30,19 +30,19 @@ is `duration-100`, `duration-150`, `duration-250` or `duration-400`; `bun run ch
 
 ## What ships
 
-| Animation | How to get it | What it does |
-| --- | --- | --- |
-| A page arriving | `page-frame` on the page area | With view transitions of type `page`, the old page fades out in 100 ms and the new one rises in over 250 ms; otherwise the new page fades in. The sidebar and bars change in place. |
-| A list arriving | `rows-rise` on the list | Its first ten rows rise 6 px into place, 20 ms apart. |
-| Pressing | `button()`, `iconButton`, `chip` | A button sinks while pressed and the ink one lifts under the pointer; `steady-hit` keeps the place that answers the pointer still. |
-| A dialog | `Modal`, `ConfirmDialog`, `useAsk` | Arrives in 250 ms and leaves in 150; on a phone it rises as a sheet in 400 ms. |
-| A field's note | `animate-field-note` | A message under a field drops in over 150 ms. |
-| A form's problem | `animate-form-problem` | What the server refused rises in over 250 ms. |
-| A button's mark | `loader` on `Button` | A custom mark turns in over 400 ms while the button waits. |
-| A page loading | `RefreshBar` (`animate-page-progress`) | A gold line grows at the top while the next page loads. |
-| An empty list | `EmptyState` | Arrives in 400 ms; its icon floats slowly, every 3.6 s. |
-| A skeleton | `Skeleton` | A band of light crosses the shape of what is coming. |
-| A tip | `Tip`, `Hint` | Arrives in 150 ms, leaves in 100, and slides between neighbours that share one. |
+| Animation        | How to get it                          | What it does                                                                                                                                                                        |
+| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A page arriving  | `page-frame` on the page area          | With view transitions of type `page`, the old page fades out in 100 ms and the new one rises in over 250 ms; otherwise the new page fades in. The sidebar and bars change in place. |
+| A list arriving  | `rows-rise` on the list                | Its first ten rows rise 6 px into place, 20 ms apart.                                                                                                                               |
+| Pressing         | `button()`, `iconButton`, `chip`       | A button sinks while pressed and the ink one lifts under the pointer; `steady-hit` keeps the place that answers the pointer still.                                                  |
+| A dialog         | `Modal`, `ConfirmDialog`, `useAsk`     | Arrives in 250 ms and leaves in 150; on a phone it rises as a sheet in 400 ms.                                                                                                      |
+| A field's note   | `animate-field-note`                   | A message under a field drops in over 150 ms.                                                                                                                                       |
+| A form's problem | `animate-form-problem`                 | What the server refused rises in over 250 ms.                                                                                                                                       |
+| A button's mark  | `loader` on `Button`                   | A custom mark turns in over 400 ms while the button waits.                                                                                                                          |
+| A page loading   | `RefreshBar` (`animate-page-progress`) | A gold line grows at the top while the next page loads.                                                                                                                             |
+| An empty list    | `EmptyState`                           | Arrives in 400 ms; its icon floats slowly, every 3.6 s.                                                                                                                             |
+| A skeleton       | `Skeleton`                             | A band of light crosses the shape of what is coming.                                                                                                                                |
+| A tip            | `Tip`, `Hint`                          | Arrives in 150 ms, leaves in 100, and slides between neighbours that share one.                                                                                                     |
 
 ## Scenes
 

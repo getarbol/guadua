@@ -16,4 +16,4 @@ The first version: the interface Folium is drawn with, as its own package.
   `SavedNote` and `FormProblem`.
 - `theme.css` (Tailwind CSS v4) and `brand.css` (plain CSS): Árbol's tokens, the four open faces and the scale.
 - The interface system (`docs/ui-system.md`) and its design principles (`docs/design.md`), with the check that keeps
-  a screen on them (`scripts/check-ui-system.ts`).
+  a screen on them (`scripts/check-ui-system.mjs`).

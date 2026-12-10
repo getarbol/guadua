@@ -9,7 +9,6 @@
  * failing the page.
  */
 import './examples.css';
-
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 

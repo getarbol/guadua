@@ -83,4 +83,4 @@ documentation stay English. Every word a component says on its own has a Spanish
 | `src/components/`                      | The components on ui-sdk, each beside its `*.examples.tsx`.           |
 | `src/form/`                            | TanStack Form's fields (`@arbol-ai/guadua/form`).                     |
 | `docs/ui-system.md`, `docs/ui-system/` | The rules every screen shares, their study and reference pictures.    |
-| `scripts/check-ui-system.ts`           | Refuses a size or a duration outside the system (`bun run check`).    |
+| `scripts/check-ui-system.mjs`          | Refuses a size or a duration outside the system (`bun run check`).    |

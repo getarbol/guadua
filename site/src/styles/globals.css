@@ -1,7 +1,7 @@
 /* ui-sdk adds the little CSS its behaviors need (a closed popup stays hidden) in this layer: declared
    first, it is the one every other style wins over, as in an app (the live examples are ui-sdk's). */
 @layer ui-sdk;
-@import "tailwindcss";
+@import 'tailwindcss';
 /* The generated component pages quote the library's code; its class names
    belong to the examples' own stylesheet (src/components/examples/). */
 @source not "../content/docs/components";
@@ -33,226 +33,222 @@
  * and one accent, gold, used little — a dot, a stroke, a highlighter mark.
  * Never a fill, never a button. */
 :root {
-	color-scheme: light;
+  color-scheme: light;
 
-	/* Arbol palette — the brand colours the functional tokens below use */
-	--nb-ink: #121210;
-	--nb-ink-2: #3b3a36;
-	--nb-paper: #f6f5f1;
-	--nb-paper-2: #f3f2ee;
-	--nb-bloom: #f4b938;
-	--nb-bloom-pale: #fce6ae;
+  /* Arbol palette — the brand colours the functional tokens below use */
+  --nb-ink: #121210;
+  --nb-ink-2: #3b3a36;
+  --nb-paper: #f6f5f1;
+  --nb-paper-2: #f3f2ee;
+  --nb-bloom: #f4b938;
+  --nb-bloom-pale: #fce6ae;
 
-	/* Surfaces (paired with foregrounds for contrast) */
-	--nb-background: #ffffff;
-	--nb-foreground: var(--nb-ink);
-	/* Reading text: paragraphs and lists. Headings stay in ink. */
-	--nb-reading: var(--nb-ink-2);
+  /* Surfaces (paired with foregrounds for contrast) */
+  --nb-background: #ffffff;
+  --nb-foreground: var(--nb-ink);
+  /* Reading text: paragraphs and lists. Headings stay in ink. */
+  --nb-reading: var(--nb-ink-2);
 
-	--nb-card: #ffffff;
-	--nb-card-foreground: var(--nb-foreground);
+  --nb-card: #ffffff;
+  --nb-card-foreground: var(--nb-foreground);
 
-	--nb-muted: var(--nb-paper);
-	/* 4.5:1 or better on every light surface, inline code included. */
-	--nb-muted-foreground: #5f5e59;
+  --nb-muted: var(--nb-paper);
+  /* 4.5:1 or better on every light surface, inline code included. */
+  --nb-muted-foreground: #5f5e59;
 
-	--nb-accent: #f1f0ec;
-	--nb-accent-foreground: var(--nb-foreground);
+  --nb-accent: #f1f0ec;
+  --nb-accent-foreground: var(--nb-foreground);
 
-	/* Primary action: the brand's black pill */
-	--nb-primary: var(--nb-ink);
-	--nb-primary-foreground: #ffffff;
-	--nb-primary-hover: #34332f;
+  /* Primary action: the brand's black pill */
+  --nb-primary: var(--nb-ink);
+  --nb-primary-foreground: #ffffff;
+  --nb-primary-hover: #34332f;
 
-	/* Brand — used only for wayfinding: where you are (current page, section,
+  /* Brand — used only for wayfinding: where you are (current page, section,
 	   tab) and what you can act on (focus, link hover). Arbol keeps it in ink
 	   and lets gold mark the spot: a dot beside the current page, the stroke
 	   on the contents rail. */
-	--nb-brand: var(--nb-ink);
-	/* The current page's fill: the ghost of the brand's pills. */
-	--nb-brand-wash: #f1f0ec;
+  --nb-brand: var(--nb-ink);
+  /* The current page's fill: the ghost of the brand's pills. */
+  --nb-brand-wash: #f1f0ec;
 
-	/* Borders / focus — rules are always 1px */
-	--nb-border: #e8e6e0;
-	--nb-border-strong: rgba(18, 18, 16, 0.16);
-	--nb-selected: #e3dfd4;
-	/* Inline code's tint. */
-	--nb-code-tint: var(--nb-paper-2);
-	--nb-ring: rgba(18, 18, 16, 0.35);
+  /* Borders / focus — rules are always 1px */
+  --nb-border: #e8e6e0;
+  --nb-border-strong: rgba(18, 18, 16, 0.16);
+  --nb-selected: #e3dfd4;
+  /* Inline code's tint. */
+  --nb-code-tint: var(--nb-paper-2);
+  --nb-ring: rgba(18, 18, 16, 0.35);
 
-	/* The highlighter mark behind a word, a line, a selection */
-	--nb-highlight: var(--nb-bloom-pale);
+  /* The highlighter mark behind a word, a line, a selection */
+  --nb-highlight: var(--nb-bloom-pale);
 
-	/* Status colors — paired (saturated for text/border + muted for bg).
+  /* Status colors — paired (saturated for text/border + muted for bg).
 	   Gold marks what is done, amber what is pending, coral what is
 	   critical; notes stay in ink on paper. No second accent colour. */
-	--nb-info: var(--nb-ink-2);
-	--nb-info-foreground: var(--nb-ink-2);
-	--nb-info-muted: var(--nb-paper-2);
+  --nb-info: var(--nb-ink-2);
+  --nb-info-foreground: var(--nb-ink-2);
+  --nb-info-muted: var(--nb-paper-2);
 
-	--nb-success: var(--nb-ink);
-	--nb-success-foreground: var(--nb-ink);
-	--nb-success-muted: var(--nb-bloom-pale);
+  --nb-success: var(--nb-ink);
+  --nb-success-foreground: var(--nb-ink);
+  --nb-success-muted: var(--nb-bloom-pale);
 
-	--nb-warning: #8a5d06;
-	--nb-warning-foreground: #8a5d06;
-	--nb-warning-muted: #fcf1d6;
+  --nb-warning: #8a5d06;
+  --nb-warning-foreground: #8a5d06;
+  --nb-warning-muted: #fcf1d6;
 
-	--nb-danger: #c8391b;
-	--nb-danger-foreground: #c8391b;
-	--nb-danger-muted: #fdebe5;
+  --nb-danger: #c8391b;
+  --nb-danger-foreground: #c8391b;
+  --nb-danger-muted: #fdebe5;
 
-	/* API method palette — shared source of truth for the method chip across the
+  /* API method palette — shared source of truth for the method chip across the
 	   sidebar, endpoint card, and code rail (api-sidebar / api-layout /
 	   api-code-rail). Reads stay neutral; a create is marked in gold like what
 	   Arbol did, an update in amber as pending, a delete in coral. */
-	--nb-m-get: var(--nb-ink-2);
-	--nb-m-get-tint: var(--nb-paper-2);
-	--nb-m-get-line: rgba(18, 18, 16, 0.16);
-	--nb-m-post: var(--nb-ink);
-	--nb-m-post-tint: var(--nb-bloom-pale);
-	--nb-m-post-line: rgba(244, 185, 56, 0.6);
-	--nb-m-put: var(--nb-warning);
-	--nb-m-put-tint: var(--nb-warning-muted);
-	--nb-m-put-line: rgba(224, 162, 26, 0.4);
-	--nb-m-delete: var(--nb-danger);
-	--nb-m-delete-tint: var(--nb-danger-muted);
-	--nb-m-delete-line: rgba(240, 81, 43, 0.35);
-	--nb-m-other: var(--nb-muted-foreground);
-	--nb-m-other-tint: var(--nb-accent);
-	--nb-m-other-line: var(--nb-border);
+  --nb-m-get: var(--nb-ink-2);
+  --nb-m-get-tint: var(--nb-paper-2);
+  --nb-m-get-line: rgba(18, 18, 16, 0.16);
+  --nb-m-post: var(--nb-ink);
+  --nb-m-post-tint: var(--nb-bloom-pale);
+  --nb-m-post-line: rgba(244, 185, 56, 0.6);
+  --nb-m-put: var(--nb-warning);
+  --nb-m-put-tint: var(--nb-warning-muted);
+  --nb-m-put-line: rgba(224, 162, 26, 0.4);
+  --nb-m-delete: var(--nb-danger);
+  --nb-m-delete-tint: var(--nb-danger-muted);
+  --nb-m-delete-line: rgba(240, 81, 43, 0.35);
+  --nb-m-other: var(--nb-muted-foreground);
+  --nb-m-other-tint: var(--nb-accent);
+  --nb-m-other-line: var(--nb-border);
 
-	/* Layout — reading text keeps a measure near 70 characters */
-	--nb-sidebar-width: 18.75rem;
-	--nb-toc-width: 18rem;
-	--nb-content-max: 40rem;
-	/* The sticky header's height: taller on phones when the section tabs take
+  /* Layout — reading text keeps a measure near 70 characters */
+  --nb-sidebar-width: 18.75rem;
+  --nb-toc-width: 18rem;
+  --nb-content-max: 40rem;
+  /* The sticky header's height: taller on phones when the section tabs take
 	   a row of their own (set below). Sticky bars and scroll margins read it. */
-	--nb-header-height: 3.5rem;
-	/* Used only by the API reference (registry: api-layout); harmless elsewhere. */
-	--nb-code-rail-width: 34rem;
+  --nb-header-height: 3.5rem;
+  /* Used only by the API reference (registry: api-layout); harmless elsewhere. */
+  --nb-code-rail-width: 34rem;
 
-	/* Typography — Arbol Sans (Schibsted Grotesk) and Arbol Mono (Martian
+  /* Typography — Arbol Sans (Schibsted Grotesk) and Arbol Mono (Martian
 	   Mono) are self-hosted via @fontsource-variable in BaseLayout.astro.
 	   Arbol Serif (Faire Octave Light) is licensed for the website and not
 	   distributed, so headlines fall back to Georgia, the brand's named
 	   fallback, wherever it isn't installed. */
-	--nb-font-sans:
-		"Schibsted Grotesk Variable", "Schibsted Grotesk", Arial, Helvetica,
-		sans-serif;
-	--nb-font-serif: "Faire Octave Light", Georgia, "Times New Roman", serif;
-	--nb-font-mono:
-		"Martian Mono Variable", "Martian Mono", ui-monospace, "Courier New",
-		monospace;
-	/* Headlines — page titles and h2 — in Arbol Serif: weight 300, tight
+  --nb-font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, Helvetica, sans-serif;
+  --nb-font-serif: 'Faire Octave Light', Georgia, 'Times New Roman', serif;
+  --nb-font-mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, 'Courier New', monospace;
+  /* Headlines — page titles and h2 — in Arbol Serif: weight 300, tight
 	   negative tracking, line height near 1, never bold. Smaller headings stay
 	   in Arbol Sans so reference pages scan fast. */
-	--nb-heading-font: var(--nb-font-serif);
-	--nb-h1-size: 2.5rem;
-	--nb-h1-leading: 2.75rem;
-	--nb-h1-weight: 300;
-	--nb-h1-tracking: -0.032em;
-	--nb-h2-size: 1.75rem;
-	--nb-h2-leading: 2.125rem;
-	--nb-h2-weight: 300;
-	--nb-h2-tracking: -0.024em;
-	--nb-h3-size: 1.1875rem;
-	--nb-h3-leading: 1.625rem;
-	--nb-h3-weight: 500;
-	--nb-h3-tracking: -0.01em;
-	--nb-h4-weight: 500;
+  --nb-heading-font: var(--nb-font-serif);
+  --nb-h1-size: 2.5rem;
+  --nb-h1-leading: 2.75rem;
+  --nb-h1-weight: 300;
+  --nb-h1-tracking: -0.032em;
+  --nb-h2-size: 1.75rem;
+  --nb-h2-leading: 2.125rem;
+  --nb-h2-weight: 300;
+  --nb-h2-tracking: -0.024em;
+  --nb-h3-size: 1.1875rem;
+  --nb-h3-leading: 1.625rem;
+  --nb-h3-weight: 500;
+  --nb-h3-tracking: -0.01em;
+  --nb-h4-weight: 500;
 
-	/* Corners: surfaces (cards, callouts, code blocks, sidebar rows) share one
+  /* Corners: surfaces (cards, callouts, code blocks, sidebar rows) share one
 	   radius, small marks inside them (inline code, badges) the smaller one.
 	   Buttons, chips and search are pills: they round fully. */
-	--nb-radius: 0.75rem;
-	--nb-radius-sm: 0.375rem;
+  --nb-radius: 0.75rem;
+  --nb-radius-sm: 0.375rem;
 
-	/* Shadows — flat by default. What must lift casts an ink shadow, never a
+  /* Shadows — flat by default. What must lift casts an ink shadow, never a
 	   coloured one: a contact shadow plus a long, soft, low drop. */
-	--nb-shadow-sm: 0 1px 2px rgba(18, 18, 16, 0.06);
-	--nb-shadow: 0 1px 2px rgba(18, 18, 16, 0.06), 0 24px 48px -30px rgba(18, 18, 16, 0.22);
-	--nb-shadow-lg: 0 1px 2px rgba(18, 18, 16, 0.08), 0 40px 80px -36px rgba(18, 18, 16, 0.32);
+  --nb-shadow-sm: 0 1px 2px rgba(18, 18, 16, 0.06);
+  --nb-shadow: 0 1px 2px rgba(18, 18, 16, 0.06), 0 24px 48px -30px rgba(18, 18, 16, 0.22);
+  --nb-shadow-lg: 0 1px 2px rgba(18, 18, 16, 0.08), 0 40px 80px -36px rgba(18, 18, 16, 0.32);
 }
 
 /* Phones: a smaller title so it fits two or three words a line. */
 @media (max-width: 47.999rem) {
-	:root {
-		--nb-h1-size: 2.125rem;
-		--nb-h1-leading: 2.375rem;
-	}
+  :root {
+    --nb-h1-size: 2.125rem;
+    --nb-h1-leading: 2.375rem;
+  }
 }
 
 /* Wider content area on large displays (e.g. MacBook Pro 16″) */
 @media (min-width: 1536px) {
-	:root {
-		--nb-content-max: 46rem;
-	}
+  :root {
+    --nb-content-max: 46rem;
+  }
 }
 
 /* ---- Dark mode ----
  * Ink is the night: text goes white, secondary text 76% white, and gold
  * stays the only accent. */
-[data-mode="dark"] {
-	color-scheme: dark;
+[data-mode='dark'] {
+  color-scheme: dark;
 
-	--nb-background: var(--nb-ink);
-	--nb-foreground: #ffffff;
-	--nb-reading: rgba(255, 255, 255, 0.86);
+  --nb-background: var(--nb-ink);
+  --nb-foreground: #ffffff;
+  --nb-reading: rgba(255, 255, 255, 0.86);
 
-	--nb-card: #171714;
-	--nb-card-foreground: var(--nb-foreground);
+  --nb-card: #171714;
+  --nb-card-foreground: var(--nb-foreground);
 
-	--nb-muted: #1d1c19;
-	--nb-muted-foreground: rgba(255, 255, 255, 0.76);
+  --nb-muted: #1d1c19;
+  --nb-muted-foreground: rgba(255, 255, 255, 0.76);
 
-	--nb-accent: #262521;
-	--nb-accent-foreground: var(--nb-foreground);
+  --nb-accent: #262521;
+  --nb-accent-foreground: var(--nb-foreground);
 
-	--nb-primary: #ffffff;
-	--nb-primary-foreground: var(--nb-ink);
-	--nb-primary-hover: #e7e5e0;
+  --nb-primary: #ffffff;
+  --nb-primary-foreground: var(--nb-ink);
+  --nb-primary-hover: #e7e5e0;
 
-	--nb-brand: #ffffff;
-	--nb-brand-wash: rgba(255, 255, 255, 0.08);
+  --nb-brand: #ffffff;
+  --nb-brand-wash: rgba(255, 255, 255, 0.08);
 
-	--nb-border: rgba(255, 255, 255, 0.1);
-	--nb-border-strong: rgba(255, 255, 255, 0.2);
-	--nb-selected: rgba(255, 255, 255, 0.16);
-	--nb-code-tint: rgba(255, 255, 255, 0.07);
-	--nb-ring: rgba(255, 255, 255, 0.45);
+  --nb-border: rgba(255, 255, 255, 0.1);
+  --nb-border-strong: rgba(255, 255, 255, 0.2);
+  --nb-selected: rgba(255, 255, 255, 0.16);
+  --nb-code-tint: rgba(255, 255, 255, 0.07);
+  --nb-ring: rgba(255, 255, 255, 0.45);
 
-	--nb-highlight: rgba(244, 185, 56, 0.3);
+  --nb-highlight: rgba(244, 185, 56, 0.3);
 
-	--nb-info: rgba(255, 255, 255, 0.76);
-	--nb-info-foreground: rgba(255, 255, 255, 0.76);
-	--nb-info-muted: rgba(255, 255, 255, 0.06);
+  --nb-info: rgba(255, 255, 255, 0.76);
+  --nb-info-foreground: rgba(255, 255, 255, 0.76);
+  --nb-info-muted: rgba(255, 255, 255, 0.06);
 
-	--nb-success: #ffffff;
-	--nb-success-foreground: #ffffff;
-	--nb-success-muted: rgba(244, 185, 56, 0.2);
+  --nb-success: #ffffff;
+  --nb-success-foreground: #ffffff;
+  --nb-success-muted: rgba(244, 185, 56, 0.2);
 
-	--nb-warning: #e0a21a;
-	--nb-warning-foreground: #e0a21a;
-	--nb-warning-muted: rgba(224, 162, 26, 0.14);
+  --nb-warning: #e0a21a;
+  --nb-warning-foreground: #e0a21a;
+  --nb-warning-muted: rgba(224, 162, 26, 0.14);
 
-	--nb-danger: #f0512b;
-	--nb-danger-foreground: #f0512b;
-	--nb-danger-muted: rgba(240, 81, 43, 0.14);
+  --nb-danger: #f0512b;
+  --nb-danger-foreground: #f0512b;
+  --nb-danger-muted: rgba(240, 81, 43, 0.14);
 
-	/* API method palette at night; PUT and DELETE follow the status tokens. */
-	--nb-m-get: rgba(255, 255, 255, 0.8);
-	--nb-m-get-tint: rgba(255, 255, 255, 0.07);
-	--nb-m-get-line: rgba(255, 255, 255, 0.18);
-	--nb-m-post: #f7cf6c;
-	--nb-m-post-tint: rgba(244, 185, 56, 0.16);
-	--nb-m-post-line: rgba(244, 185, 56, 0.4);
-	--nb-m-put-line: rgba(224, 162, 26, 0.35);
-	--nb-m-delete-line: rgba(240, 81, 43, 0.35);
+  /* API method palette at night; PUT and DELETE follow the status tokens. */
+  --nb-m-get: rgba(255, 255, 255, 0.8);
+  --nb-m-get-tint: rgba(255, 255, 255, 0.07);
+  --nb-m-get-line: rgba(255, 255, 255, 0.18);
+  --nb-m-post: #f7cf6c;
+  --nb-m-post-tint: rgba(244, 185, 56, 0.16);
+  --nb-m-post-line: rgba(244, 185, 56, 0.4);
+  --nb-m-put-line: rgba(224, 162, 26, 0.35);
+  --nb-m-delete-line: rgba(240, 81, 43, 0.35);
 
-	--nb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-	--nb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 24px 48px -30px rgba(0, 0, 0, 0.6);
-	--nb-shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.4), 0 40px 80px -36px rgba(0, 0, 0, 0.7);
+  --nb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --nb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 24px 48px -30px rgba(0, 0, 0, 0.6);
+  --nb-shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.4), 0 40px 80px -36px rgba(0, 0, 0, 0.7);
 }
 
 /* ---- Tailwind theme mapping ----
@@ -260,237 +256,237 @@
  *   bg-card, text-foreground, border-border, ring-ring, etc.
  */
 @theme {
-	--color-background: var(--nb-background);
-	--color-foreground: var(--nb-foreground);
+  --color-background: var(--nb-background);
+  --color-foreground: var(--nb-foreground);
 
-	--color-card: var(--nb-card);
-	--color-card-foreground: var(--nb-card-foreground);
+  --color-card: var(--nb-card);
+  --color-card-foreground: var(--nb-card-foreground);
 
-	--color-muted: var(--nb-muted);
-	--color-muted-foreground: var(--nb-muted-foreground);
+  --color-muted: var(--nb-muted);
+  --color-muted-foreground: var(--nb-muted-foreground);
 
-	--color-accent: var(--nb-accent);
-	--color-accent-foreground: var(--nb-accent-foreground);
+  --color-accent: var(--nb-accent);
+  --color-accent-foreground: var(--nb-accent-foreground);
 
-	--color-brand: var(--nb-brand);
-	--color-reading: var(--nb-reading);
+  --color-brand: var(--nb-brand);
+  --color-reading: var(--nb-reading);
 
-	/* Gold, the one accent: `bg-bloom` for a dot, `stroke-bloom` for a line,
+  /* Gold, the one accent: `bg-bloom` for a dot, `stroke-bloom` for a line,
 	   `bg-highlight` for the highlighter mark. */
-	--color-bloom: var(--nb-bloom);
-	--color-highlight: var(--nb-highlight);
+  --color-bloom: var(--nb-bloom);
+  --color-highlight: var(--nb-highlight);
 
-	--color-primary: var(--nb-primary);
-	--color-primary-foreground: var(--nb-primary-foreground);
-	--color-primary-hover: var(--nb-primary-hover);
+  --color-primary: var(--nb-primary);
+  --color-primary-foreground: var(--nb-primary-foreground);
+  --color-primary-hover: var(--nb-primary-hover);
 
-	--color-border: var(--nb-border);
-	--color-border-strong: var(--nb-border-strong);
-	--color-selected: var(--nb-selected);
-	--color-ring: var(--nb-ring);
+  --color-border: var(--nb-border);
+  --color-border-strong: var(--nb-border-strong);
+  --color-selected: var(--nb-selected);
+  --color-ring: var(--nb-ring);
 
-	--color-info: var(--nb-info);
-	--color-info-foreground: var(--nb-info-foreground);
-	--color-info-muted: var(--nb-info-muted);
+  --color-info: var(--nb-info);
+  --color-info-foreground: var(--nb-info-foreground);
+  --color-info-muted: var(--nb-info-muted);
 
-	--color-success: var(--nb-success);
-	--color-success-foreground: var(--nb-success-foreground);
-	--color-success-muted: var(--nb-success-muted);
+  --color-success: var(--nb-success);
+  --color-success-foreground: var(--nb-success-foreground);
+  --color-success-muted: var(--nb-success-muted);
 
-	--color-warning: var(--nb-warning);
-	--color-warning-foreground: var(--nb-warning-foreground);
-	--color-warning-muted: var(--nb-warning-muted);
+  --color-warning: var(--nb-warning);
+  --color-warning-foreground: var(--nb-warning-foreground);
+  --color-warning-muted: var(--nb-warning-muted);
 
-	--color-danger: var(--nb-danger);
-	--color-danger-foreground: var(--nb-danger-foreground);
-	--color-danger-muted: var(--nb-danger-muted);
+  --color-danger: var(--nb-danger);
+  --color-danger-foreground: var(--nb-danger-foreground);
+  --color-danger-muted: var(--nb-danger-muted);
 
-	--font-sans: var(--nb-font-sans);
-	--font-serif: var(--nb-font-serif);
-	--font-mono: var(--nb-font-mono);
+  --font-sans: var(--nb-font-sans);
+  --font-serif: var(--nb-font-serif);
+  --font-mono: var(--nb-font-mono);
 
-	--radius-lg: var(--nb-radius);
-	--radius-sm: var(--nb-radius-sm);
+  --radius-lg: var(--nb-radius);
+  --radius-sm: var(--nb-radius-sm);
 
-	--shadow-sm: var(--nb-shadow-sm);
-	--shadow-default: var(--nb-shadow);
-	--shadow-lg: var(--nb-shadow-lg);
+  --shadow-sm: var(--nb-shadow-sm);
+  --shadow-default: var(--nb-shadow);
+  --shadow-lg: var(--nb-shadow-lg);
 }
 
 /* ---- Minimal overrides the plugin doesn't cover ---- */
 html {
-	font-family: var(--nb-font-sans);
-	/* The page's own colour past its edges too: scrolling beyond the top or
+  font-family: var(--nb-font-sans);
+  /* The page's own colour past its edges too: scrolling beyond the top or
 	   the bottom (the bounce on a trackpad or a phone) shows the page, not
 	   the browser's white. */
-	background-color: var(--nb-background);
+  background-color: var(--nb-background);
 }
 
 /* Page titles — docs, API reference and the 404 — in Arbol Serif. */
 main h1:where(:not(.ui-scope *)) {
-	font-family: var(--nb-heading-font);
+  font-family: var(--nb-heading-font);
 }
 
 body {
-	opacity: 1;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html:focus-within {
-		scroll-behavior: smooth;
-	}
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
 }
 
 ::selection {
-	background: var(--nb-highlight);
-	color: var(--nb-foreground);
+  background: var(--nb-highlight);
+  color: var(--nb-foreground);
 }
 
 /* ---- Focus indicators ---- */
 @layer base {
-	/* Default the outline to the focus ring's resting values so turning the
+  /* Default the outline to the focus ring's resting values so turning the
 	   ring on (outline-style: none → solid) changes nothing a transition can
 	   animate — no color/width/offset flash under transition-colors/-all. */
-	*,
-	::before,
-	::after {
-		outline-color: var(--nb-ring);
-		outline-width: 2px;
-		outline-offset: 2px;
-	}
-	:focus-visible {
-		outline: 2px solid var(--nb-ring);
-		outline-offset: 2px;
-	}
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--nb-ring);
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--nb-ring);
+    outline-offset: 2px;
+  }
 }
 
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ---- Scroll lock (used by native <dialog> overlays) ---- */
 [data-scroll-locked] {
-	overflow: hidden;
+  overflow: hidden;
 }
 
 /* ---- Scrollbar ----
    Thin and quiet everywhere, coloured from the theme. Chrome and Firefox use
    the standard properties; Safari uses the WebKit pseudo-elements below. */
 * {
-	scrollbar-width: thin;
-	scrollbar-color: color-mix(in oklch, var(--nb-foreground) 20%, transparent) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--nb-foreground) 20%, transparent) transparent;
 }
 ::-webkit-scrollbar {
-	width: 6px;
-	height: 6px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-	background: transparent;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-	background: color-mix(in oklch, var(--nb-foreground) 20%, transparent);
-	border-radius: 3px;
+  background: color-mix(in oklch, var(--nb-foreground) 20%, transparent);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-	background: var(--nb-muted-foreground);
+  background: var(--nb-muted-foreground);
 }
 
 /* ---- Shiki code-block styling + copy button ---- */
 
 pre.astro-code {
-	position: relative;
-	margin: 1rem 0;
-	padding: 0.75rem 1rem;
-	border-radius: var(--nb-radius);
-	border: 1px solid var(--nb-border);
-	background-color: var(--nb-muted);
-	overflow-x: auto;
-	font-family: var(--nb-font-mono);
-	/* Arbol Mono runs wide: a step smaller than the body. */
-	font-size: 0.8125rem;
-	/* 14/24: a whole-pixel line, so a block of n lines is always 24n + 24px. */
-	line-height: 1.5rem;
+  position: relative;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--nb-radius);
+  border: 1px solid var(--nb-border);
+  background-color: var(--nb-muted);
+  overflow-x: auto;
+  font-family: var(--nb-font-mono);
+  /* Arbol Mono runs wide: a step smaller than the body. */
+  font-size: 0.8125rem;
+  /* 14/24: a whole-pixel line, so a block of n lines is always 24n + 24px. */
+  line-height: 1.5rem;
 }
 pre.astro-code > code {
-	background: transparent;
+  background: transparent;
 }
 
 /* Classed Shiki tokens set --shiki-light/--shiki-dark once in _nimbus/shiki.css. */
 pre.astro-code span {
-	color: var(--shiki-light, inherit);
+  color: var(--shiki-light, inherit);
 }
-[data-mode="dark"] pre.astro-code span {
-	color: var(--shiki-dark, inherit);
+[data-mode='dark'] pre.astro-code span {
+  color: var(--shiki-dark, inherit);
 }
 
 /* Copy button injected by initCodeCopy. */
 .nb-code-copy {
-	position: absolute;
-	top: 0.5rem;
-	right: 0.5rem;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.75rem;
-	height: 1.75rem;
-	margin: 0;
-	padding: 0;
-	border: 1px solid var(--nb-border);
-	border-radius: 999px;
-	background: var(--nb-card);
-	color: var(--nb-muted-foreground);
-	cursor: pointer;
-	opacity: 0;
-	transition:
-		opacity 0.15s ease,
-		color 0.15s ease,
-		background 0.15s ease;
-	z-index: 2;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nb-border);
+  border-radius: 999px;
+  background: var(--nb-card);
+  color: var(--nb-muted-foreground);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+  z-index: 2;
 }
 .nb-code-figure:hover .nb-code-copy,
 .nb-code-copy:focus-visible {
-	opacity: 1;
+  opacity: 1;
 }
 .nb-code-copy:hover {
-	color: var(--nb-foreground);
-	background: var(--nb-muted);
+  color: var(--nb-foreground);
+  background: var(--nb-muted);
 }
 .nb-code-copy svg {
-	width: 0.875rem;
-	height: 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
 }
-.nb-code-copy[data-state="copied"] {
-	color: var(--nb-success);
+.nb-code-copy[data-state='copied'] {
+  color: var(--nb-success);
 }
 /* In a titled block the copy button lives in the title bar, centred in its
    36px, and is always there. */
 .nb-code-figure-titled .nb-code-copy {
-	top: 0.25rem;
-	right: 0.375rem;
-	border-color: transparent;
-	background: transparent;
-	opacity: 1;
+  top: 0.25rem;
+  right: 0.375rem;
+  border-color: transparent;
+  background: transparent;
+  opacity: 1;
 }
 .nb-code-figure-titled .nb-code-copy:hover {
-	background: var(--nb-accent);
+  background: var(--nb-accent);
 }
 /* No hover on touch screens: show the button, and let the language badge
    give way to it. */
 @media (hover: none) {
-	.nb-code-copy {
-		opacity: 1;
-	}
-	.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before {
-		display: none;
-	}
+  .nb-code-copy {
+    opacity: 1;
+  }
+  .nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before {
+    display: none;
+  }
 }
 
 /* ---- Premium code chrome ---- */
@@ -499,11 +495,11 @@ pre.astro-code span {
    title bar, copy button, badge and tabs in LTR order on an RTL page. A
    diagram's flow is drawn left to right too. */
 .nb-code-figure,
-[data-slot="code-group"],
-[data-slot="package-managers"],
+[data-slot='code-group'],
+[data-slot='package-managers'],
 [data-nb-api-coderail],
 .diagram-stage {
-	direction: ltr;
+  direction: ltr;
 }
 
 /* Every Shiki block is wrapped in a .nb-code-figure (titled or not).
@@ -511,179 +507,184 @@ pre.astro-code span {
    on a non-scrolling ancestor — iOS Safari slides absolutely-positioned
    children of overflow:auto containers. Code sits on a paper panel. */
 .nb-code-figure {
-	position: relative;
-	margin: 1rem 0;
-	border: 1px solid var(--nb-border);
-	border-radius: var(--nb-radius);
-	background-color: var(--nb-muted);
-	overflow: hidden;
+  position: relative;
+  margin: 1rem 0;
+  border: 1px solid var(--nb-border);
+  border-radius: var(--nb-radius);
+  background-color: var(--nb-muted);
+  overflow: hidden;
 }
 .nb-code-figure > pre.astro-code {
-	margin: 0;
-	border: 0;
-	border-radius: 0;
-	background-color: transparent;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
 }
 /* Title bar: the filename, and the copy button at the right end (positioned
    below). The filename's extension already names the language, so the
    language chip stays hidden here. 8 + 20 + 8 + 1px rule = 37px. */
 .nb-code-title {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.5rem 2.75rem 0.5rem 0.75rem;
-	border-bottom: 1px solid var(--nb-border);
-	background: color-mix(in oklch, var(--nb-card) 60%, transparent);
-	font-family: var(--nb-font-mono);
-	font-size: 0.75rem;
-	line-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 2.75rem 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--nb-border);
+  background: color-mix(in oklch, var(--nb-card) 60%, transparent);
+  font-family: var(--nb-font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
 }
 .nb-code-title-name {
-	flex: 1;
-	min-width: 0;
-	color: var(--nb-foreground);
-	font-weight: 500;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  color: var(--nb-foreground);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .nb-code-title-lang {
-	display: none;
-	flex-shrink: 0;
-	padding: 0.0625rem 0.375rem;
-	border-radius: var(--nb-radius-sm);
-	background: var(--nb-muted);
-	color: var(--nb-muted-foreground);
-	font-size: 0.6875rem;
-	line-height: 1rem;
-	letter-spacing: 0.02em;
-	text-transform: uppercase;
+  display: none;
+  flex-shrink: 0;
+  padding: 0.0625rem 0.375rem;
+  border-radius: var(--nb-radius-sm);
+  background: var(--nb-muted);
+  color: var(--nb-muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 /* Language badge — pinned to the figure (which doesn't scroll), so it
    stays at top-right even when the pre overflows horizontally. Hidden
    when a figcaption is already showing the language (titled blocks). */
 .nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before {
-	content: attr(data-nb-lang);
-	position: absolute;
-	top: 0.5rem;
-	right: 0.625rem;
-	padding: 0.0625rem 0.5rem;
-	border-radius: 999px;
-	background: var(--nb-card);
-	color: var(--nb-muted-foreground);
-	font-family: var(--nb-font-mono);
-	font-size: 0.6875rem;
-	letter-spacing: 0.02em;
-	text-transform: uppercase;
-	pointer-events: none;
-	opacity: 0.75;
-	transition: opacity 0.15s ease;
-	z-index: 1;
+  content: attr(data-nb-lang);
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: var(--nb-card);
+  color: var(--nb-muted-foreground);
+  font-family: var(--nb-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+  z-index: 1;
 }
 /* The badge clears for the copy button: on hover, and when the button has
    keyboard focus. Same selector chain as the badge, so it wins. */
-.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled):is(:hover, :has(.nb-code-copy:focus-visible))::before {
-	opacity: 0;
+.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled):is(
+    :hover,
+    :has(.nb-code-copy:focus-visible)
+  )::before {
+  opacity: 0;
 }
 /* Keep a short line clear of the badge. On a phone a long line scrolls under
    it whatever the padding, so the badge steps aside there. */
 .nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled) > pre.astro-code {
-	padding-right: 3.5rem;
+  padding-right: 3.5rem;
 }
 @media (max-width: 639px) {
-	.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before {
-		display: none;
-	}
-	.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled) > pre.astro-code {
-		padding-right: 1rem;
-	}
+  .nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before {
+    display: none;
+  }
+  .nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled) > pre.astro-code {
+    padding-right: 1rem;
+  }
 }
 /* Hide plaintext/text "language" — it's noise. */
-.nb-code-figure[data-nb-lang="text"]::before,
-.nb-code-figure[data-nb-lang="plaintext"]::before,
-.nb-code-figure[data-nb-lang="plain"]::before,
-.nb-code-figure[data-nb-lang="txt"]::before {
-	display: none;
+.nb-code-figure[data-nb-lang='text']::before,
+.nb-code-figure[data-nb-lang='plaintext']::before,
+.nb-code-figure[data-nb-lang='plain']::before,
+.nb-code-figure[data-nb-lang='txt']::before {
+  display: none;
 }
 
 /* Block-level lines so tints + gutters paint across the full row. */
 pre.astro-code code {
-	display: block;
-	width: max-content;
-	min-width: 100%;
+  display: block;
+  width: max-content;
+  min-width: 100%;
 }
 pre.astro-code .line {
-	display: inline-block;
-	width: 100%;
-	padding-inline: 1rem;
-	margin-inline: -1rem;
-	box-sizing: content-box;
+  display: inline-block;
+  width: 100%;
+  padding-inline: 1rem;
+  margin-inline: -1rem;
+  box-sizing: content-box;
 }
 
 /* Highlighted lines (`{1,3-5}` meta or `// [!code highlight]`): the
    highlighter mark, drawn in by a gold stroke. */
 pre.astro-code .line.highlighted {
-	background: color-mix(in oklch, var(--nb-highlight) 70%, transparent);
-	box-shadow: inset 2px 0 0 var(--nb-bloom);
+  background: color-mix(in oklch, var(--nb-highlight) 70%, transparent);
+  box-shadow: inset 2px 0 0 var(--nb-bloom);
 }
 
 /* Diff lines (`// [!code ++]` / `// [!code --]`): gold for what was added,
    coral for what was taken out — no second accent colour. */
 pre.astro-code .line.diff {
-	position: relative;
+  position: relative;
 }
 pre.astro-code .line.diff.add {
-	background: color-mix(in oklch, var(--nb-bloom) 14%, transparent);
-	box-shadow: inset 2px 0 0 var(--nb-bloom);
+  background: color-mix(in oklch, var(--nb-bloom) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--nb-bloom);
 }
 pre.astro-code .line.diff.remove {
-	background: color-mix(in oklch, var(--nb-danger) 10%, transparent);
-	box-shadow: inset 2px 0 0 var(--nb-danger);
+  background: color-mix(in oklch, var(--nb-danger) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--nb-danger);
 }
 pre.astro-code .line.diff.add::before,
 pre.astro-code .line.diff.remove::before {
-	position: absolute;
-	left: 0.25rem;
-	color: var(--nb-muted-foreground);
-	font-weight: 600;
+  position: absolute;
+  left: 0.25rem;
+  color: var(--nb-muted-foreground);
+  font-weight: 600;
 }
 pre.astro-code .line.diff.add::before {
-	content: "+";
-	color: var(--nb-success);
+  content: '+';
+  color: var(--nb-success);
 }
 pre.astro-code .line.diff.remove::before {
-	content: "−";
-	color: var(--nb-danger);
+  content: '−';
+  color: var(--nb-danger);
 }
 
 /* Focus mode — dim non-focused lines; clears on hover. */
 pre.astro-code.has-focused .line:not(.focused) {
-	opacity: 0.45;
-	filter: blur(0.25px);
-	transition: opacity 0.2s ease, filter 0.2s ease;
+  opacity: 0.45;
+  filter: blur(0.25px);
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease;
 }
 pre.astro-code.has-focused:hover .line:not(.focused) {
-	opacity: 1;
-	filter: none;
+  opacity: 1;
+  filter: none;
 }
 
 /* Error / warning lines — use muted tokens for theme-tuned tints. */
 pre.astro-code .line.highlighted.error {
-	background: var(--nb-danger-muted);
-	box-shadow: inset 2px 0 0 var(--nb-danger);
+  background: var(--nb-danger-muted);
+  box-shadow: inset 2px 0 0 var(--nb-danger);
 }
 pre.astro-code .line.highlighted.warning {
-	background: var(--nb-warning-muted);
-	box-shadow: inset 2px 0 0 var(--nb-warning);
+  background: var(--nb-warning-muted);
+  box-shadow: inset 2px 0 0 var(--nb-warning);
 }
 
 /* Word highlight (`// [!code word:foo]` and meta `/foo/`). */
 pre.astro-code .highlighted-word {
-	padding: 0.0625rem 0.25rem;
-	margin: -0.0625rem -0.125rem;
-	border-radius: var(--nb-radius-sm);
-	background: var(--nb-highlight);
+  padding: 0.0625rem 0.25rem;
+  margin: -0.0625rem -0.125rem;
+  border-radius: var(--nb-radius-sm);
+  background: var(--nb-highlight);
 }
 
 /* ---- Sidebar rows ---- */
@@ -695,123 +696,132 @@ pre.astro-code .highlighted-word {
    a row placed elsewhere. In the components layer so Tailwind utilities on a
    row (a `line-through`) still win. */
 @layer components {
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a),
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary) {
-		display: flex;
-		min-height: 2rem;
-		align-items: center;
-		gap: 0.5rem;
-		border-radius: var(--nb-radius);
-		padding: 0.25rem 0.75rem;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--nb-muted-foreground);
-		overflow-wrap: break-word;
-	}
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a) {
-		text-decoration: none;
-	}
-	/* Operation rows: the method chip sits closer to the edge. */
-	:is([data-nb-api-nav], [data-nb-nav-results]) li > a:has(> i[data-m]) {
-		padding-inline: 0.25rem;
-	}
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary) {
-		cursor: pointer;
-		user-select: none;
-		list-style: none;
-	}
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)::-webkit-details-marker {
-		display: none;
-	}
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a):hover,
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):hover {
-		background-color: var(--nb-accent);
-		color: var(--nb-foreground);
-	}
-	/* You are here: the one place the sidebar uses the brand, and the gold
+  :is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a),
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary) {
+    display: flex;
+    min-height: 2rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--nb-radius);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--nb-muted-foreground);
+    overflow-wrap: break-word;
+  }
+  :is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a) {
+    text-decoration: none;
+  }
+  /* Operation rows: the method chip sits closer to the edge. */
+  :is([data-nb-api-nav], [data-nb-nav-results]) li > a:has(> i[data-m]) {
+    padding-inline: 0.25rem;
+  }
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary) {
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a):hover,
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):hover {
+    background-color: var(--nb-accent);
+    color: var(--nb-foreground);
+  }
+  /* You are here: the one place the sidebar uses the brand, and the gold
 	   dot at the row's end, as the rail of the brand's guides marks the
 	   question being read. */
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a)[aria-current="page"] {
-		background-color: var(--nb-brand-wash);
-		color: var(--nb-brand);
-	}
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a)[aria-current="page"]::after {
-		content: "";
-		flex-shrink: 0;
-		width: 0.375rem;
-		height: 0.375rem;
-		margin-inline-start: auto;
-		border-radius: 999px;
-		background-color: var(--nb-bloom);
-	}
-	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a):focus-visible,
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):focus-visible {
-		outline-offset: -2px;
-	}
-	/* The group holds the current page. */
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)[data-nb-active] {
-		color: var(--nb-foreground);
-	}
-	/* The caret, drawn once as a mask instead of an inline SVG per group. */
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)::after {
-		content: "";
-		flex-shrink: 0;
-		width: 1rem;
-		height: 1rem;
-		margin-inline: auto -1px;
-		background-color: currentColor;
-		opacity: 0.4;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M96 48l80 80-80 80' fill='none' stroke='black' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-			no-repeat center / contain;
-	}
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):hover::after {
-		opacity: 1;
-	}
-	details[open] > :is(.nb-sidebar-row, summary)::after {
-		rotate: 90deg;
-	}
-	/* Right to left, the closed caret points the other way and opens downward. */
-	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):dir(rtl)::after {
-		rotate: 180deg;
-	}
-	details[open] > :is(.nb-sidebar-row, summary):dir(rtl)::after {
-		rotate: 90deg;
-	}
-	:is(.nb-sidebar-list, :is([data-nb-sidebar], [data-nb-api-nav]) details > ul) {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-		margin: 0.125rem 0 0;
-		margin-inline-start: 0.75rem;
-		border-inline-start: 1px solid var(--nb-border);
-		padding: 0;
-		padding-inline-start: 0.5rem;
-		list-style: none;
-	}
-	/* Safari still lays out closed <details> content in large trees. */
-	:is([data-nb-sidebar], [data-nb-api-nav]) details:not([open]) > ul {
-		display: none;
-	}
-	/* 14px rows to sit with the 16px body, in the docs and API sidebars alike,
+  :is(
+    .nb-sidebar-link,
+    :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a
+  )[aria-current='page'] {
+    background-color: var(--nb-brand-wash);
+    color: var(--nb-brand);
+  }
+  :is(
+      .nb-sidebar-link,
+      :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a
+    )[aria-current='page']::after {
+    content: '';
+    flex-shrink: 0;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-inline-start: auto;
+    border-radius: 999px;
+    background-color: var(--nb-bloom);
+  }
+  :is(
+    .nb-sidebar-link,
+    :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a
+  ):focus-visible,
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):focus-visible {
+    outline-offset: -2px;
+  }
+  /* The group holds the current page. */
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)[data-nb-active] {
+    color: var(--nb-foreground);
+  }
+  /* The caret, drawn once as a mask instead of an inline SVG per group. */
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary)::after {
+    content: '';
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-inline: auto -1px;
+    background-color: currentColor;
+    opacity: 0.4;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M96 48l80 80-80 80' fill='none' stroke='black' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+  }
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):hover::after {
+    opacity: 1;
+  }
+  details[open] > :is(.nb-sidebar-row, summary)::after {
+    rotate: 90deg;
+  }
+  /* Right to left, the closed caret points the other way and opens downward. */
+  :is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):dir(rtl)::after {
+    rotate: 180deg;
+  }
+  details[open] > :is(.nb-sidebar-row, summary):dir(rtl)::after {
+    rotate: 90deg;
+  }
+  :is(.nb-sidebar-list, :is([data-nb-sidebar], [data-nb-api-nav]) details > ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0.125rem 0 0;
+    margin-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--nb-border);
+    padding: 0;
+    padding-inline-start: 0.5rem;
+    list-style: none;
+  }
+  /* Safari still lays out closed <details> content in large trees. */
+  :is([data-nb-sidebar], [data-nb-api-nav]) details:not([open]) > ul {
+    display: none;
+  }
+  /* 14px rows to sit with the 16px body, in the docs and API sidebars alike,
 	   so rows land on the same pixels on both. An on-demand API sidebar and its
 	   filter results have no data-nb-sidebar wrapper, so they're named too. */
-	:is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) :is(li > a, details > summary) {
-		font-size: 0.875rem;
-		line-height: 1.25rem;
-		font-weight: 450;
-	}
-	:is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a[aria-current="page"] {
-		font-weight: 500;
-	}
-	/* A top-level group reads as a section heading, set apart from the loose
+  :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) :is(li > a, details > summary) {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 450;
+  }
+  :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a[aria-current='page'] {
+    font-weight: 500;
+  }
+  /* A top-level group reads as a section heading, set apart from the loose
 	   pages above it; consecutive groups keep the row spacing. */
-	[data-nb-sidebar] .top-level > li:not(:has(> details)) + li:has(> details) {
-		margin-top: 0.75rem;
-	}
-	[data-nb-sidebar] .top-level > li > details > summary {
-		color: var(--nb-foreground);
-		font-weight: 500;
-	}
+  [data-nb-sidebar] .top-level > li:not(:has(> details)) + li:has(> details) {
+    margin-top: 0.75rem;
+  }
+  [data-nb-sidebar] .top-level > li > details > summary {
+    color: var(--nb-foreground);
+    font-weight: 500;
+  }
 }
 
 /* ---- Search ---- */
@@ -819,22 +829,22 @@ pre.astro-code .highlighted-word {
 /* Search excerpts mark the query with the brand's highlighter, not the
    browser's yellow. */
 [data-search-results] mark {
-	background: var(--nb-highlight);
-	color: var(--nb-foreground);
-	border-radius: 2px;
-	padding: 0 1px;
+  background: var(--nb-highlight);
+  color: var(--nb-foreground);
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
 /* ---- Mobile sidebar toggle ---- */
 
 /* Hide hamburger on pages without a sidebar dialog. */
 body:not(:has([data-mobile-sidebar])) [data-menu-btn] {
-	display: none;
+  display: none;
 }
 
 /* Phones: the section tabs sit on a second header row. */
 @media (max-width: 47.999rem) {
-	:root:has([data-nb-header-tabs]) {
-		--nb-header-height: 6rem;
-	}
+  :root:has([data-nb-header-tabs]) {
+    --nb-header-height: 6rem;
+  }
 }

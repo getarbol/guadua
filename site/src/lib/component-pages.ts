@@ -25,7 +25,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const SITE = join(REPO, 'site');
 const PAGES = join(SITE, 'src/content/docs/components');
 const ISLANDS = join(SITE, 'src/generated/examples');
-const GITHUB = 'https://github.com/getarbol/project-arbol-guadua/blob/main';
+const GITHUB = 'https://github.com/getarbol/guadua/blob/main';
 
 /** The package entries, in the order an import is looked up (the root entry first). */
 const ENTRIES = [
@@ -241,7 +241,12 @@ const readPage = (file: string, entries: Map<string, string>): Page => {
 };
 
 /** The imports a snippet needs, the library's own rewritten to the published entry that exports them. */
-const importLines = (file: string, imports: Import[], mentioned: Set<string>, entries: Map<string, string>) => {
+const importLines = (
+  file: string,
+  imports: Import[],
+  mentioned: Set<string>,
+  entries: Map<string, string>
+) => {
   const groups = new Map<string, { values: string[]; types: string[] }>();
   for (const item of imports) {
     if (!mentioned.has(item.local) || item.from.endsWith('/docs/component-docs')) continue;
@@ -262,7 +267,8 @@ const importLines = (file: string, imports: Import[], mentioned: Set<string>, en
   });
   for (const from of order) {
     const group = groups.get(from) as { values: string[]; types: string[] };
-    if (group.values.length > 0) lines.push(`import { ${group.values.toSorted().join(', ')} } from '${from}';`);
+    if (group.values.length > 0)
+      lines.push(`import { ${group.values.toSorted().join(', ')} } from '${from}';`);
     if (group.types.length > 0) {
       lines.push(`import type { ${group.types.toSorted().join(', ')} } from '${from}';`);
     }
@@ -423,10 +429,44 @@ const SYSTEM_PAGES = [
       'What premium and soft means on a screen drawn with Guadua, how a question before an irreversible action is asked, and how a change to the look is proposed.',
     order: 2,
   },
+  {
+    source: 'docs/waiting.md',
+    slug: 'waiting',
+    title: 'Waiting',
+    description:
+      'Which signal each wait gets and when: nothing under 150 ms, dimmed content and a gold line, a skeleton for a page, a spinner inside its own button that never changes its size.',
+    order: 3,
+  },
+  {
+    source: 'docs/forms.md',
+    slug: 'forms',
+    title: 'Forms',
+    description:
+      'When a field says what is wrong, why nothing moves when it does, the keyboard, the button that sends, and asking before what cannot be undone.',
+    order: 4,
+  },
+  {
+    source: 'docs/state.md',
+    slug: 'state',
+    title: 'Where state lives',
+    description:
+      'One owner for every piece of state: the address with TanStack Router, reads and writes with TanStack Query, typing with TanStack Form, and the component for the rest.',
+    order: 5,
+  },
+  {
+    source: 'docs/address.md',
+    slug: 'address',
+    title: 'The address',
+    description:
+      'What a reload, Back or a shared link keeps: searches, filters, views and dialogs in typed search params, and what never goes in a URL.',
+    order: 6,
+  },
 ] as const;
 
 /** The pages the documents link to, by the file name they use between themselves. */
-const SYSTEM_LINKS = new Map<string, string>(SYSTEM_PAGES.map((page) => [basename(page.source), `/system/${page.slug}/`]));
+const SYSTEM_LINKS = new Map<string, string>(
+  SYSTEM_PAGES.map((page) => [basename(page.source), `/system/${page.slug}/`])
+);
 
 /**
  * Writes the system's documents as Markdown pages, with their pictures served from the site

@@ -93,7 +93,8 @@ export const scopeExamplesCss = (fileSuffix: string) => ({
     for (let parent = rule.parent; parent !== undefined; parent = parent.parent) {
       if (parent.type === 'rule') return;
       if (parent.type === 'atrule' && parent.name?.endsWith('keyframes') === true) return;
-      if (parent.type === 'atrule' && parent.name === 'layer' && parent.params === 'theme') isThemeLayer = true;
+      if (parent.type === 'atrule' && parent.name === 'layer' && parent.params === 'theme')
+        isThemeLayer = true;
     }
     if (rule.selector.includes(SCOPE)) return;
     const declarations = (rule.nodes ?? []).filter((node) => node.type === 'decl');

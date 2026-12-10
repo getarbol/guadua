@@ -1,3 +1,3 @@
-import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
+import { markdownRoute } from '@cloudflare/nimbus-docs/agent-endpoints';
 
 export const { GET } = markdownRoute();
