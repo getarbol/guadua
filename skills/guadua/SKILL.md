@@ -7,7 +7,9 @@ description: Draw or change a screen with @arbol-ai/guadua, Árbol's calm, legib
 
 Read `node_modules/@arbol-ai/guadua/docs/design.md` first, then `docs/ui-system.md` beside it: every size, colour,
 face and duration comes from its tables, with the reasons and the reference pictures (`docs/ui-system/`). The same
-pages are at https://guadua.getarbol.com/system/.
+pages are at https://guadua.getarbol.com/system/. Agent entry points:
+https://guadua.getarbol.com/for-agents/ (skill, Markdown, MCP) and
+https://guadua.getarbol.com/get-started/package-map/ (type-first exports).
 
 ## Setup
 

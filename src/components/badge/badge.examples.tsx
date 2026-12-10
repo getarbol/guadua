@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   examples: [
     {
       title: 'Tones',
+      description:
+        '`neutral` for drafts, `active` for work in progress, `done` when signed, `pending` (amber) when someone must act, `critical` (coral) for allergies or blocks, `ink` for quiet emphasis.',
       render: () => (
         <div className="flex flex-wrap items-center gap-2">
           <Badge>Borrador</Badge>
@@ -17,6 +19,19 @@ export const docs: ComponentDocs = {
           <Badge tone="pending">Por revisar</Badge>
           <Badge tone="critical">Alergia</Badge>
           <Badge tone="ink">Nuevo</Badge>
+        </div>
+      ),
+    },
+    {
+      title: 'Beside a patient row',
+      description: 'Keep the word short; put the explanation in the row or a Notice, not in the badge.',
+      render: () => (
+        <div className="border-hairline text-ink flex max-w-[420px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[15px]">
+          <div>
+            <div className="font-medium">Marta Lucía Gómez</div>
+            <div className="text-muted text-[13px]">CC 52.314.889 · Control hipertensión</div>
+          </div>
+          <Badge tone="pending">Por firmar</Badge>
         </div>
       ),
     },

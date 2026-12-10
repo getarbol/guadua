@@ -1,0 +1,37 @@
+---
+title: The skill
+description: 'The guadua agent skill: what it teaches, where it is published, and how to install it in a product.'
+sidebar:
+  order: 1
+---
+
+`guadua` teaches an agent the rules every screen keeps: the scale, the faces, what each colour means, the four
+durations, the recipes and the components, and how a change to the look is proposed.
+
+## Install with the package
+
+Installing `@arbol-ai/guadua` links the skill into the project (`.agents/skills/guadua` and `.claude/skills/guadua`,
+pointing into `node_modules`, so it always matches the installed version). Bun runs a dependency's install script
+only when the app trusts it: list `@arbol-ai/guadua` in `trustedDependencies`, or link it by hand:
+
+```bash
+bunx guadua-skills
+```
+
+The link is never made in CI, and never replaces a folder a person made. Details:
+[Installation](/get-started/installation/#the-agent-skill).
+
+## Published on this site
+
+This site also publishes the skill at
+[`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json), for agents that install skills from a
+site. The source of truth is `skills/guadua/SKILL.md` in the repository (copied into the site at build time).
+
+## What it tells an agent to do
+
+1. Read `docs/design.md` then `docs/ui-system.md` (or [/system/](/system/) on this site).
+2. Use the shell, components and recipes; do not invent a size, colour, icon size or duration.
+3. Keep Spanish sentence-case defaults; put product copy in props.
+4. Propose look changes as a new row in `docs/ui-system.md` with reason and proof.
+
+Full prose of the skill is short on purpose: load the system docs next, then the component page you need.

@@ -13,6 +13,8 @@ export const docs: ComponentDocs = {
   examples: [
     {
       title: 'Leaving with unsaved changes',
+      description:
+        'Lists the dirty fields, offers «Guardar y salir» plus a third way out, and runs `work` before closing. The returned answer is `yes` | `no` | `other`.',
       render: () => <LeavingWithUnsavedChangesExample />,
     },
   ],

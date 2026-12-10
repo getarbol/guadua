@@ -1,0 +1,44 @@
+---
+title: Docs site
+description: 'How the Nimbus site generates component pages, system pages and the agent skill, and what to edit instead of the generated files.'
+sidebar:
+  order: 2
+---
+
+The site is a Bun workspace under `site/`: Nimbus on Astro, Cloudflare Workers adapter, Worker name
+`project-arbol-guadua`, domain `guadua.getarbol.com`.
+
+## Generated (gitignored — never edit)
+
+`site/src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes:
+
+| Output                           | Source                                                         |
+| -------------------------------- | -------------------------------------------------------------- |
+| `src/content/docs/components/**` | Each `src/**/*.examples.tsx` (`docs` export).                  |
+| `src/generated/examples/*.tsx`   | One island per examples file (`client:visible`).               |
+| `src/content/docs/system/**`     | `docs/*.md` at the repository root.                            |
+| `public/ui-system/`              | Pictures from `docs/ui-system/`.                               |
+| `skills/`                        | Copy of repository `skills/` for `/.well-known/agent-skills/`. |
+
+Change the examples file, the document in `docs/`, or the generator. Categories and order live in
+`src/docs/component-docs.ts` (`DOCS_CATEGORIES`).
+
+## Hand-written prose
+
+`index.mdx`, `get-started/`, `for-agents/`, `guides/` and `internals/` are authored. Keep every named export true to
+the code.
+
+## Agent surfaces
+
+- `rendering: { default: 'request' }` — Markdown negotiation on every page.
+- `agents: { mcp: true }` — `/mcp` with `list_pages` and `get_page`.
+- `src/pages/llms.txt.ts` wraps the generated index with package links.
+
+## Checks
+
+```bash
+bun run --cwd site build
+bun run --cwd site check
+```
+
+Or from the root: `bun run verify`. No automated tests without an explicit human request.

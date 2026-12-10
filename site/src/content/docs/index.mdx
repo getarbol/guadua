@@ -19,24 +19,26 @@ It is two things, kept together:
 - **[The system](/system/)**: the rules every screen keeps, the eleven sizes, the four faces, the four durations,
   what each colour means, and the study behind each one.
 
+## Pick a path
+
 <CardGrid>
-  <Card title="The idea" href="/guides/the-idea/" icon="ph:leaf">
-    Who the screen is for, and the five promises it keeps.
+  <Card title="Install and draw" href="/get-started/" icon="ph:rocket-launch">
+    Package, peers, stylesheet, toaster, first screen.
   </Card>
-  <Card title="Motion" href="/guides/motion/" icon="ph:wave-sine">
-    Four durations, what moves and what never does.
+  <Card title="For agents" href="/for-agents/" icon="ph:robot">
+    Skill, llms.txt, Markdown pages, MCP, how to read these docs.
   </Card>
-  <Card title="Installation" href="/get-started/installation/" icon="ph:package">
-    The package, its peers and the agent skill.
-  </Card>
-  <Card title="Setup" href="/get-started/setup/" icon="ph:wrench">
-    The stylesheet, the toaster and a first screen.
+  <Card title="Build a screen" href="/guides/building-a-screen/" icon="ph:layout">
+    Page, title, cards, lists, forms, questions, empty and loading.
   </Card>
   <Card title="Components" href="/components/" icon="ph:squares-four">
-    Every component, live, with the code to paste.
+    Every component, live, with pasteable TypeScript.
   </Card>
   <Card title="The system" href="/system/interface/" icon="ph:ruler">
-    Who reads the screen, and every rule that follows.
+    Sizes, faces, colour, motion, and the study behind each rule.
+  </Card>
+  <Card title="Internals" href="/internals/" icon="ph:wrench">
+    Contributing, releasing, and how the docs site is generated.
   </Card>
 </CardGrid>
 
@@ -50,8 +52,11 @@ and keeps its state, its data and its URLs.
 | ---------------------------- | ------------------------------------------------------------------------------------------------- |
 | `@arbol-ai/guadua`           | Every component, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
 | `@arbol-ai/guadua/form`      | TanStack Form with Guadua's fields (optional peer `@tanstack/react-form`).                        |
+| `@arbol-ai/guadua/markdown`  | `MarkdownEditor` (optional Tiptap peers).                                                         |
 | `@arbol-ai/guadua/theme.css` | The faces, the tokens as Tailwind's theme, brand.css and the motion, for Tailwind CSS v4.         |
 | `@arbol-ai/guadua/brand.css` | Árbol's tokens and `ui-*` classes as plain CSS, for a page without Tailwind.                      |
+
+See the [package map](/get-started/package-map/) for a type-first index of exports.
 
 Guadua replaces Epidermis for new screens. [Arbol UI](https://epidermis.getarbol.com) remains the component library
 of Raíz, Agenda and Account.

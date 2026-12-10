@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Documentation site: clearer sidebar (Get started → For agents → Guides → Components → System → Internals),
+  package map, agent reading guide, internals for maintainers, richer live examples (`SegmentedChoice`, `Spinner` /
+  refresh, badges, notices, documents, toasts), and JSDoc on feedback/forms hooks that were missing it.
+- Nimbus review baseline recorded for `@cloudflare/nimbus-docs` 0.20.2.
+
 ## 0.3.1 (2026-12-10)
 
 - `AccountMenu`: a person's photo or an organization's logo that fails to load shows the initials again. The tile

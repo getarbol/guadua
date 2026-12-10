@@ -29,8 +29,18 @@ const nimbusConfig = defineNimbusConfig({
   // /mcp: a read-only MCP server with list_pages and get_page over the
   // published Markdown, and its card at /mcp/server-card.
   agents: { mcp: true },
+  // Explicit top-level order: start → agents → guides → components → system →
+  // internals. Folder `sidebar.group.label` still names each group.
   sidebar: {
-    items: ['index', { autogenerate: { collection: 'docs' } }],
+    items: [
+      'index',
+      { label: 'Get started', autogenerate: { directory: 'get-started' } },
+      { label: 'For agents', autogenerate: { directory: 'for-agents' } },
+      { label: 'Guides', autogenerate: { directory: 'guides' } },
+      { label: 'Components', autogenerate: { directory: 'components' } },
+      { label: 'System', autogenerate: { directory: 'system' } },
+      { label: 'Internals', autogenerate: { directory: 'internals' } },
+    ],
   },
 });
 

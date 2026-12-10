@@ -6,6 +6,10 @@ import {
 
 import { hitBridge, segmentPill } from '../recipes';
 
+/**
+ * One choice among a few (views, periods, sort). The white pill slides to the selected option.
+ * Prefer this over a select when every option should stay visible; use {@link Switch} for on/off.
+ */
 export function SegmentedChoice<T extends string>({
   label,
   options,
@@ -15,11 +19,13 @@ export function SegmentedChoice<T extends string>({
   wide = false,
   className = '',
 }: {
+  /** Accessible name of the control group. */
   label: string;
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
   disabled?: boolean;
+  /** Stretch to the container width (filters on a toolbar). */
   wide?: boolean;
   className?: string;
 }) {

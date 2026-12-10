@@ -60,7 +60,9 @@ Navigation is the browser's own (no client router, no Astro prefetch): the getar
 
 ### Prose pages
 
-`index.mdx`, `get-started/` and `guides/` are written by hand, from the README and the skill. Keep them true to the code: every component, prop and entry named must exist.
+`index.mdx`, `get-started/`, `for-agents/`, `guides/` and `internals/` are written by hand, from the README and the
+skill. Keep them true to the code: every component, prop and entry named must exist. The sidebar order is set in
+`astro.config.ts` (`Get started` → `For agents` → `Guides` → `Components` → `System` → `Internals`).
 
 ### Checks and deploys
 

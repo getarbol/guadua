@@ -65,8 +65,10 @@ its own source: `bunx guadua-check src`, with what it skips and its drawn letter
 ## For agents
 
 Installing the package links its `guadua` skill into the project (`.agents/skills/guadua`, `.claude/skills/guadua`).
-The site serves [llms.txt](https://guadua.getarbol.com/llms.txt), Markdown for every page and a read-only MCP server
-at `https://guadua.getarbol.com/mcp`.
+Start at [For agents](https://guadua.getarbol.com/for-agents/) and the
+[package map](https://guadua.getarbol.com/get-started/package-map/). The site serves
+[llms.txt](https://guadua.getarbol.com/llms.txt), Markdown for every page and a read-only MCP server at
+`https://guadua.getarbol.com/mcp`.
 
 ## Contributing
 

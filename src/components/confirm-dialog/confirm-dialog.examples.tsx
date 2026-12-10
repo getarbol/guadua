@@ -13,6 +13,8 @@ export const docs: ComponentDocs = {
   examples: [
     {
       title: 'Before something that cannot be undone',
+      description:
+        'Open with a `danger` button; answer with coral (`danger` on the dialog). `busy` blocks dismiss while the delete runs; `agentConfirm` names the irreversible step for ui-sdk agents.',
       render: () => <BeforeSomethingThatCannotBeUndoneExample />,
     },
   ],

@@ -10,6 +10,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/** True when the viewport is at most 760 px (phone / compact shell). */
 export function useNarrowScreen(): boolean {
   return useSyncExternalStore(
     subscribe,
