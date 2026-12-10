@@ -10,10 +10,16 @@ The first version: the interface Folium is drawn with, as its own package.
   `Spinner`, `Modal`, `ConfirmDialog`, `useAsk`, `Choice`, `Switch`, `SegmentedChoice`, `SearchField` with
   `useSearchText`, `ListPager`, `Tip`, `Hint`, `Explain`, `useTipGroup`, `say` and `Toaster`, `RefreshBar`,
   `DocumentId` and `Icon` with Lucide's drawings.
+- The shell of a signed-in product: `AppShell`, `Sidebar` (folds to a rail, links through the product's router),
+  `AccountMenu`, `CommandPalette` (⌘K), `PhoneHeader`, `PageHeading`, and the page outlines `ListSkeleton`,
+  `DetailSkeleton` and `DocumentSkeleton`.
+- `Table` (a block per row on a phone), `Tabs` (line and pill), `ActionMenu`, `TextArea` and `FilePicker`.
+- `@arbol-ai/guadua/markdown`: the Markdown editor (Tiptap, an optional peer), loaded when the page is quiet.
 - Recipes for any element: `button()`, `iconButton`, `chip`, `card`, `paperCard`, `field`, the menu, tab and pill
   classes.
-- `@arbol-ai/guadua/form`: TanStack Form with `TextField`, `SelectField`, `CheckboxField`, `SubmitButton`,
+- `@arbol-ai/guadua/form`: TanStack Form with `TextField`, `SelectField`, `CheckboxField`, `TextAreaField`, `SubmitButton`,
   `SavedNote` and `FormProblem`.
 - `theme.css` (Tailwind CSS v4) and `brand.css` (plain CSS): Árbol's tokens, the four open faces and the scale.
-- The interface system (`docs/ui-system.md`) and its design principles (`docs/design.md`), with the check that keeps
-  a screen on them (`scripts/check-ui-system.mjs`).
+- The interface system (`docs/ui-system.md`), its design principles (`docs/design.md`), and the rules for waiting,
+  forms, state with TanStack Router, Query and Form, and the address, with the check that keeps a screen on them
+  (`guadua-check`).

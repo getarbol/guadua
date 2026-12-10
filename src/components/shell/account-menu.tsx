@@ -1,0 +1,237 @@
+import { Avatar, AvatarFallback, AvatarImage } from '@ui-sdk/react/avatar';
+import {
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuItemIndicator,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@ui-sdk/react/menu';
+import type { ReactNode } from 'react';
+
+import { Icon } from '../icon/icon';
+import type { IconName } from '../icon/icons';
+import { MenuLink } from '../menu-link';
+import { menuItem, menuSeparator, menuSurface } from '../recipes';
+import { Spinner } from '../spinner/spinner';
+import { Tip } from '../tip/tip';
+
+const NO_ORGANIZATIONS: AccountOrganization[] = [];
+
+/** Words a name's initials skip: «Clínica del Río» is CR. */
+const LINKING_WORDS: ReadonlySet<string> = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e']);
+
+/** Two letters for a name: the first of its first two words that are not linking words. */
+export function initialsOf(name: string): string {
+  const words = name
+    .trim()
+    .split(/\s+/u)
+    .filter((word) => word !== '' && !LINKING_WORDS.has(word.toLowerCase()));
+  return words
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join('')
+    .toUpperCase();
+}
+
+export interface AccountPerson {
+  name: string;
+  email?: string;
+  picture?: string | null;
+}
+
+export interface AccountOrganization {
+  id: string;
+  name: string;
+  logo?: string | null;
+}
+
+/** One action of the menu: a link (a new tab when `external`) or something to do. */
+export interface AccountAction {
+  value: string;
+  label: string;
+  icon: IconName;
+  href?: string;
+  external?: boolean;
+  onSelect?: () => void;
+}
+
+/** The person's photo, or their initials: the same in the chip, the rail and the menu. */
+function PersonAvatar({ person }: { person: AccountPerson }) {
+  const picture = person.picture ?? undefined;
+  return (
+    <Avatar className="grid size-[34px] shrink-0 place-items-center overflow-hidden rounded-full bg-white/12 text-[13px] font-medium text-white">
+      {picture !== undefined && <AvatarImage src={picture} alt="" className="size-full object-cover" />}
+      <AvatarFallback delay={picture === undefined ? undefined : 400} aria-hidden="true">
+        {initialsOf(person.name)}
+      </AvatarFallback>
+    </Avatar>
+  );
+}
+
+/**
+ * An organization's logo, or its initials on a tile. A logo is drawn whole on white, as its owner made it: few are
+ * square, and covering the tile cuts a wide wordmark to its first letters. On ink the tile is small, so it carries one
+ * letter, at the smallest size of the scale.
+ */
+function OrganizationMark({ organization, on }: { organization: AccountOrganization; on: 'ink' | 'paper' }) {
+  const logo = organization.logo ?? undefined;
+  const shape = on === 'ink' ? 'size-5 rounded-[5px] text-[12px]' : 'size-7 rounded-[8px] text-[12px]';
+  const inset = on === 'ink' ? 'p-px' : 'p-0.5';
+  let tone = 'bg-paper text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]';
+  if (logo !== undefined) {
+    tone = 'bg-white text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]';
+  } else if (on === 'ink') {
+    tone = 'bg-white/16 text-white';
+  }
+  return (
+    <Avatar className={`${shape} ${tone} grid shrink-0 place-items-center overflow-hidden font-medium`}>
+      {logo !== undefined && (
+        <AvatarImage src={logo} alt="" className={`size-full object-contain ${inset}`} />
+      )}
+      <AvatarFallback delay={logo === undefined ? undefined : 400} aria-hidden="true">
+        {on === 'ink' ? initialsOf(organization.name).charAt(0) : initialsOf(organization.name)}
+      </AvatarFallback>
+    </Avatar>
+  );
+}
+
+/**
+ * Who is signed in and where, at the foot of the sidebar: their photo or initials, their name, and their organization
+ * with its logo. Pressed, it opens a menu as wide as it, above it (beside the rail when folded): the email, the
+ * organizations to enter when there are several (the one being entered spins), then the product's actions, such as the
+ * account's page and signing out. The product owns all of it; the menu only draws it.
+ */
+export function AccountMenu({
+  person,
+  organization,
+  organizations = NO_ORGANIZATIONS,
+  entering = null,
+  onEnter,
+  actions,
+  rail = false,
+  extra,
+}: {
+  person: AccountPerson;
+  organization?: AccountOrganization;
+  /** Organizations the person can enter; listed only when there are two or more. */
+  organizations?: AccountOrganization[];
+  /** The organization being entered, which spins while the others wait. */
+  entering?: string | null;
+  onEnter?: (organizationId: string) => void;
+  actions: AccountAction[];
+  rail?: boolean;
+  /** Rows between the organizations and the actions («Ver todas»). */
+  extra?: ReactNode;
+}) {
+  const trigger = (
+    <MenuTrigger
+      className={
+        rail
+          ? 'grid size-11 place-items-center rounded-full transition-colors hover:bg-white/8 data-open:bg-white/8'
+          : 'flex w-full items-center gap-2.5 rounded-[14px] py-2 pr-2.5 pl-2 text-left text-white transition-colors hover:bg-white/8 data-open:bg-white/8'
+      }
+      aria-label={rail ? [person.name, organization?.name].filter(Boolean).join(', ') : undefined}
+    >
+      <PersonAvatar person={person} />
+      {!rail && (
+        <>
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <b className="truncate text-[14px] leading-[1.25] font-medium">{person.name}</b>
+            {organization !== undefined && (
+              <span className="flex min-w-0 items-center gap-1.5 text-[13px] leading-[1.3] text-white/62">
+                <OrganizationMark organization={organization} on="ink" />
+                <span className="truncate">{organization.name}</span>
+              </span>
+            )}
+          </span>
+          <Icon name="chevrons-up-down" className="shrink-0 text-white/56" />
+        </>
+      )}
+    </MenuTrigger>
+  );
+
+  return (
+    <Menu>
+      {rail ? (
+        <Tip label={person.name} sideOffset={30}>
+          {trigger}
+        </Tip>
+      ) : (
+        trigger
+      )}
+      <MenuContent
+        side={rail ? 'right' : 'top'}
+        align={rail ? 'end' : 'start'}
+        sideOffset={rail ? 14 : 8}
+        className={`${menuSurface} ${rail ? 'w-[280px]' : 'w-(--anchor-width)'}`}
+      >
+        {person.email !== undefined && (
+          <p className="text-ink-2 truncate px-3 pt-1.5 pb-1 text-[13px]">{person.email}</p>
+        )}
+
+        {organizations.length > 1 && organization !== undefined && (
+          <>
+            <MenuSeparator className={menuSeparator} />
+            <MenuGroup>
+              <MenuRadioGroup
+                value={organization.id}
+                onValueChange={(id: string) => {
+                  if (id !== organization.id && entering === null) {
+                    onEnter?.(id);
+                  }
+                }}
+              >
+                {organizations.map((item) => (
+                  <MenuRadioItem
+                    key={item.id}
+                    value={item.id}
+                    closeOnSelect={false}
+                    disabled={entering !== null && entering !== item.id}
+                    className={menuItem}
+                  >
+                    <OrganizationMark organization={item} on="paper" />
+                    {/* Two lines before an ellipsis: «… sede Norte» and «… sede Sur» differ at their end. */}
+                    <span className="my-1.5 line-clamp-2 min-w-0 flex-1 break-words">{item.name}</span>
+                    {entering === item.id ? (
+                      <span className="grid size-4 shrink-0 place-items-center">
+                        <Spinner />
+                      </span>
+                    ) : (
+                      <MenuItemIndicator className="shrink-0">
+                        <Icon name="check" />
+                      </MenuItemIndicator>
+                    )}
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuGroup>
+          </>
+        )}
+        {extra}
+
+        <MenuSeparator className={menuSeparator} />
+        {actions.map((action) => (
+          <MenuItem
+            key={action.value}
+            value={action.value}
+            onSelect={action.onSelect}
+            className={menuItem}
+            render={
+              action.href === undefined ? undefined : (
+                <MenuLink href={action.href} external={action.external === true} />
+              )
+            }
+          >
+            <Icon name={action.icon} />
+            <span className="min-w-0 flex-1 truncate">{action.label}</span>
+            {action.external === true && <Icon name="arrow-up-right" className="text-faint" />}
+          </MenuItem>
+        ))}
+      </MenuContent>
+    </Menu>
+  );
+}

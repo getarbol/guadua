@@ -16,7 +16,15 @@ export interface ComponentDocs {
 }
 
 /** The sidebar groups of the documentation site, in display order. */
-export const DOCS_CATEGORIES = ['Foundations', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Data'] as const;
+export const DOCS_CATEGORIES = [
+  'Foundations',
+  'Shell',
+  'Actions',
+  'Forms',
+  'Overlays',
+  'Feedback',
+  'Data',
+] as const;
 
 /** A sidebar group of the documentation site. */
 export type DocsCategory = (typeof DOCS_CATEGORIES)[number];

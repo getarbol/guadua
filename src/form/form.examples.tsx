@@ -20,7 +20,7 @@ export const docs: ComponentDocs = {
 
 const AFormExample = () => {
   const form = useAppForm({
-    defaultValues: { name: '', document: '', insurer: '', consent: false },
+    defaultValues: { name: '', document: '', insurer: '', reason: '', consent: false },
     onSubmit: async () => {
       await new Promise((resolve) => {
         window.setTimeout(resolve, 900);
@@ -53,6 +53,16 @@ const AFormExample = () => {
                 { value: 'sura', label: 'EPS Sura' },
                 { value: 'sanitas', label: 'EPS Sanitas' },
               ]}
+            />
+          )}
+        </form.AppField>
+        <form.AppField name="reason">
+          {(field) => (
+            <field.TextAreaField
+              label="Motivo de consulta"
+              aside="opcional"
+              placeholder="Control de presión arterial"
+              className="is-wide"
             />
           )}
         </form.AppField>

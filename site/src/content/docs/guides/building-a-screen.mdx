@@ -10,7 +10,9 @@ inventing anything ([Design principles](/system/design/#before-you-change-how-it
 
 ## The page
 
-White paper, with a product's sidebar in ink at its left. The page area carries `page-frame`, so moving between pages
+White paper, inside the product's frame ([The shell](/guides/the-shell/)): the ink `Sidebar` at its left and, on a
+phone, a white bar above. A page opens with its `PageHeading`, and while it loads shows its outline (`ListSkeleton`,
+`DetailSkeleton`). The page area carries `page-frame`, so moving between pages
 fades through it ([Motion](/guides/motion/)).
 
 ```tsx
@@ -29,6 +31,12 @@ fades through it ([Motion](/guides/motion/)).
 - **One title** in the serif (`ui-title`), in sentence case.
 - **At most one ink button** per area: the main action. The rest are `line` (the default), `soft` or `ghost`.
 
+## Sections
+
+A page with sections puts them on a line of [`Tabs`](/components/actions/tabs/), each its own address when a person
+would send it to a colleague. A row's actions go in an [`ActionMenu`](/components/actions/action-menu/), what takes
+something away last, in coral.
+
 ## Cards
 
 A card is a hairline inside its edge (`card`), its title in the serif at 22 px (`cardTitle`). A card the product
@@ -37,7 +45,8 @@ wrote itself (a summary, a draft) is `paperCard`: paper, no hairline. Never a ca
 ## Lists and tables
 
 Rows divided by hairlines; under the pointer the whole row turns to paper (`rowHover`). A row's first line is 15 px
-medium, its second 13 or 14 px muted. A table is `ui-table` inside `ui-table-wrap`, numbers at the right. A list that
+medium, its second 13 or 14 px muted. A table is [`Table`](/components/data/table/), which turns each row into a block on a phone; numbers go in a
+`figures` cell. A list that
 pages ends with [`ListPager`](/components/data/list-pager/); a list that is searched starts with
 [`SearchField`](/components/forms/search-field/), and stays in place while it refreshes.
 

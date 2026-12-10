@@ -21,7 +21,11 @@ Mount `<Toaster />` once at the root if the app calls `say()`.
 
 ## Pick, do not invent
 
-- **Behaviour from ui-sdk, look from Guadua.** Use the components (`Button`, `Modal`, `ConfirmDialog`, `useAsk`,
+- **The frame is the shell.** `AppShell` with `Sidebar`, `AccountMenu` and `CommandPalette`; links through the
+  product's router with `renderLink`; a page opens with `PageHeading` and loads with `ListSkeleton` or
+  `DetailSkeleton`. State lives where `docs/state.md` says (TanStack Router, Query, Form).
+- **Behaviour from ui-sdk, look from Guadua.** Use the components (`Button`, `Table`, `Tabs`, `ActionMenu`,
+  `TextArea`, `FilePicker`, `MarkdownEditor` from `@arbol-ai/guadua/markdown`, `Modal`, `ConfirmDialog`, `useAsk`,
   `Choice`, `Switch`, `SegmentedChoice`, `SearchField`, `Tip`, `Hint`, `EmptyState`, `Notice`, `Badge`,
   `Skeleton`, `ListPager`, `DocumentId`, `Icon`) and the form fields from `@arbol-ai/guadua/form`. For an element
   Guadua does not draw (a router link, ui-sdk's `Menu`), take the look from a recipe: `button()`, `iconButton`,

@@ -42,6 +42,7 @@ export default defineConfig({
     entry: {
       index: 'src/index.ts',
       form: 'src/form.ts',
+      markdown: 'src/markdown.ts',
     },
     format: 'esm',
     platform: 'browser',

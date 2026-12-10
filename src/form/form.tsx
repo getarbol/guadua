@@ -2,6 +2,7 @@ import { createFormHook, createFormHookContexts, useSelector } from '@tanstack/r
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
+import { Textarea } from '@ui-sdk/react/textarea';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, SyntheticEvent, ReactElement, ReactNode } from 'react';
 
@@ -175,6 +176,56 @@ function TextField({
         max={max}
         onBlur={onBlur}
         onValueChange={(value) => {
+          field.handleChange(value);
+        }}
+      />
+      <FieldNote hint={hint} error={error} />
+    </Field>
+  );
+}
+
+/**
+ * A field for a few lines: it takes the height of what is written, from `rows` up to `maxRows`, and only then
+ * scrolls (docs/ui-system.md, "Forms"). Enter makes a new line here; ⌘ or Ctrl with Enter sends the form.
+ */
+function TextAreaField({
+  label,
+  aside,
+  hint,
+  placeholder,
+  maxLength,
+  rows = 3,
+  maxRows = 10,
+  className,
+}: {
+  label: string;
+  aside?: string;
+  hint?: ReactNode;
+  placeholder?: string;
+  maxLength?: number;
+  rows?: number;
+  maxRows?: number;
+  className?: string;
+}) {
+  const field = useFieldContext<string>();
+  const { error, onBlur } = useShownError();
+  return (
+    <Field
+      className={`ui-field ${className ?? ''}`}
+      name={field.name}
+      invalid={error ? true : undefined}
+      data-field={field.name}
+    >
+      <Label label={label} aside={aside} />
+      <Textarea
+        className="ui-input ui-textarea"
+        style={{ minHeight: `calc(${rows}lh + 22px)`, maxHeight: `calc(${maxRows}lh + 22px)` }}
+        value={field.state.value}
+        {...NO_AUTOFILL}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        onBlur={onBlur}
+        onValueChange={(value: string) => {
           field.handleChange(value);
         }}
       />
@@ -381,6 +432,6 @@ export function useFormFocus(field?: string): string | undefined {
 export const { useAppForm } = createFormHook({
   fieldContext,
   formContext,
-  fieldComponents: { CheckboxField, SelectField, TextField },
+  fieldComponents: { CheckboxField, SelectField, TextAreaField, TextField },
   formComponents: { Form, SavedNote, SubmitButton },
 });

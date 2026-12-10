@@ -56,6 +56,8 @@ import { Button, button, card, cardTitle, ConfirmDialog, Icon } from '@arbol-ai/
 - [docs/ui-system.md](docs/ui-system.md): who reads the screen and every rule that follows, with the study behind
   each one and reference pictures.
 - [docs/design.md](docs/design.md): the principles, and how a change to the look is proposed.
+- [docs/waiting.md](docs/waiting.md), [docs/forms.md](docs/forms.md), [docs/state.md](docs/state.md) and
+  [docs/address.md](docs/address.md): waiting, forms, and state with TanStack Router, Query and Form.
 
 `scripts/check-ui-system.mjs` refuses a text size or duration outside the system. A product runs the same check over
 its own source: `bunx guadua-check src`.

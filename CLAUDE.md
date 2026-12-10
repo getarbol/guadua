@@ -45,11 +45,13 @@ Raíz, Agenda and Account.
 | Path | What |
 | --- | --- |
 | `src/components/<name>/` | A component and its `<name>.examples.tsx` (its documentation page). |
+| `src/components/shell/` | The frame of a signed-in product: `AppShell`, `Sidebar`, `AccountMenu`, `CommandPalette`. |
+| `src/markdown.ts` | `@arbol-ai/guadua/markdown`: the Markdown editor (Tiptap, optional peers). |
 | `src/components/recipes.ts` | The class recipes (`button()`, `card`, `field`, menus, tabs, pills). |
 | `src/form/` | `@arbol-ai/guadua/form`: TanStack Form and its fields. |
 | `src/hooks/` | Small hooks the components share and products use. |
 | `src/theme.css`, `src/brand.css` | The stylesheet for Tailwind v4, and the plain-CSS tokens and `ui-*` classes. |
-| `docs/` | The system and its reference pictures (captured from Folium with invented patients). |
+| `docs/` | The system (ui-system, design, waiting, forms, state, address) and its reference pictures, captured from Folium with invented patients. |
 | `scripts/check-ui-system.mjs` | Refuses a text size or duration outside the system. |
 | `skills/guadua/` | The agent skill shipped with the package and linked into a project on install. |
 | `site/` | The documentation site (Nimbus on Astro), at https://guadua.getarbol.com. |

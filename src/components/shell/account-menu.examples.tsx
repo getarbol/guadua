@@ -1,0 +1,50 @@
+import { useState } from 'react';
+
+import type { ComponentDocs } from '../../docs/component-docs';
+import { AccountMenu } from './account-menu';
+
+const ORGANIZATIONS = [
+  { id: 'org_1', name: 'Consultorio del Parque' },
+  { id: 'org_2', name: 'Clínica del Río, sede Norte' },
+  { id: 'org_3', name: 'Clínica del Río, sede Sur' },
+];
+
+export const docs: ComponentDocs = {
+  title: 'AccountMenu',
+  category: 'Shell',
+  description:
+    "Who is signed in and where, at the foot of the sidebar. It opens a menu as wide as itself: the email, the organizations to enter when there are several (the one being entered spins), then the product's actions. The product owns all of it; the menu only draws it.",
+  examples: [
+    {
+      title: 'With several organizations',
+      render: () => <AccountExample />,
+    },
+  ],
+};
+
+const AccountExample = () => {
+  const [current, setCurrent] = useState('org_1');
+  const [entering, setEntering] = useState<string | null>(null);
+  const organization = ORGANIZATIONS.find((item) => item.id === current) ?? ORGANIZATIONS[0];
+  return (
+    <div className="bg-ink w-[252px] rounded-[18px] p-3">
+      <AccountMenu
+        person={{ name: 'Laura Restrepo', email: 'laura@consultorio.example' }}
+        organization={organization}
+        organizations={ORGANIZATIONS}
+        entering={entering}
+        onEnter={(id) => {
+          setEntering(id);
+          window.setTimeout(() => {
+            setCurrent(id);
+            setEntering(null);
+          }, 1200);
+        }}
+        actions={[
+          { value: 'account', label: 'Cuenta', icon: 'user', href: '#', external: true },
+          { value: 'sign-out', label: 'Cerrar sesión', icon: 'log-out' },
+        ]}
+      />
+    </div>
+  );
+};

@@ -71,6 +71,7 @@
   --animate-form-problem: form-problem-in 250ms var(--ease) both;
   --animate-button-mark: button-mark-in 400ms var(--ease) both;
   --animate-page-progress: page-progress 2.4s var(--ease) both;
+  --animate-nav-dot: nav-dot-in 250ms var(--ease-brand) both;
   --shadow-control: inset 0 0 0 1px var(--line-2);
   --shadow-control-focus: inset 0 0 0 1.5px var(--ink);
   --shadow-hairline: inset 0 0 0 1px var(--hairline);
@@ -130,6 +131,33 @@
 @keyframes page-in {
   from {
     opacity: 0;
+  }
+}
+
+/* The gold dot of the place you are on, arriving with the pill: it grows a little past its size and settles. */
+@keyframes nav-dot-in {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+}
+
+/*
+ * The shell's column (`AppShell`): 252 px open, 76 px folded to its rail. The page behind it is painted ink up to the
+ * column's edge on a computer, so the column's own width change never shows white under it.
+ */
+[data-guadua-rail] {
+  --side: 252px;
+}
+[data-guadua-rail='collapsed'] {
+  --side: 76px;
+}
+@media (min-width: 1024px) {
+  [data-guadua-rail] {
+    background: linear-gradient(90deg, var(--ink) var(--side), var(--white) var(--side));
   }
 }
 
@@ -450,6 +478,265 @@
     from {
       opacity: 0;
       translate: 0 6px;
+    }
+  }
+}
+
+/* The Markdown editor and .md-doc: @arbol-ai/guadua/markdown. */
+/*
+ * Markdown as Guadua draws it (src/components/markdown-editor/): the same rules while it is written and wherever it
+ * is read, so what a person writes is what the page shows. A reading view gives its text `.md-doc` too. Sizes are in
+ * em of the text around it, which each field sets. Titles take the brand's light serif; lists and quotes draw with
+ * hairlines, never boxes inside boxes.
+ */
+@layer components {
+  .md-doc {
+    overflow-wrap: anywhere;
+    caret-color: var(--ink);
+  }
+  .md-doc > :first-child {
+    margin-top: 0;
+  }
+  .md-doc > :last-child {
+    margin-bottom: 0;
+  }
+  .md-doc p {
+    margin: 0.55em 0;
+  }
+  .md-doc h1,
+  .md-doc h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .md-doc h1 {
+    font-size: 1.6em;
+    margin: 1.1em 0 0.35em;
+  }
+  .md-doc h2 {
+    font-size: 1.3em;
+    margin: 1em 0 0.3em;
+  }
+  .md-doc h3 {
+    font-size: 1em;
+    font-weight: 600;
+    margin: 1em 0 0.25em;
+    color: var(--ink);
+  }
+  .md-doc strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  /* The brand's sans has no italic of its own and brand.css turns synthesis off; a note's italics still have to show. */
+  .md-doc em {
+    font-synthesis: style;
+  }
+  .md-doc a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms;
+  }
+  .md-doc a:hover {
+    text-decoration-color: var(--ink);
+  }
+  .md-doc ul,
+  .md-doc ol {
+    margin: 0.5em 0;
+    padding-inline-start: 1.35em;
+  }
+  .md-doc ul {
+    list-style: disc;
+  }
+  .md-doc ol {
+    list-style: decimal;
+  }
+  .md-doc li {
+    margin: 0.2em 0;
+    padding-inline-start: 0.15em;
+  }
+  .md-doc li p {
+    margin: 0;
+  }
+  .md-doc li::marker {
+    color: var(--muted);
+  }
+  .md-doc ol > li::marker {
+    font-family: var(--figures);
+  }
+  .md-doc blockquote {
+    margin: 0.7em 0;
+    padding: 0.05em 0 0.05em 1em;
+    border-inline-start: 2px solid var(--bloom);
+    color: var(--ink-2);
+  }
+  .md-doc hr {
+    margin: 1.4em 0;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  /* What an empty field asks for, in place of its first line. */
+  .md-doc p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: inline-start;
+    height: 0;
+    pointer-events: none;
+    color: var(--faint);
+  }
+  .md-doc.ProseMirror-focused .ProseMirror-selectednode {
+    outline: 2px solid var(--bloom);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* A Markdown field: quiet at rest, a white page with a soft gold halo while it is written in. Never a hard ring. */
+  .md-field {
+    transition:
+      background-color 250ms var(--ease),
+      box-shadow 250ms var(--ease);
+  }
+  .md-field:focus-within {
+    background: #fff;
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      0 0 0 3px color-mix(in srgb, var(--bloom-pale) 60%, transparent);
+  }
+  .md-field-card {
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .md-field-card:hover:not(:focus-within) {
+    box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  /* A card that names itself, drawn as a page's other cards: the same corner and edge. */
+  .md-field-inline {
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  .md-field-inline .md-caption {
+    padding: 9px 14px 3px;
+  }
+
+  /* The name a field shows of itself inside its card, and how full it is. */
+  .md-caption {
+    display: flex;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: text;
+    user-select: none;
+  }
+  .md-count {
+    font-family: var(--figures);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--faint);
+    transition: color 150ms var(--ease);
+  }
+  .md-count.is-near {
+    color: var(--coral-ink);
+  }
+
+  /*
+   * The docked bar: closed it takes no room and no Tab; it opens with the field in use. Visibility is visible all
+   * through a transition, so the bar shows at once when it opens and hides only once it has closed.
+   */
+  .md-dock {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 250ms var(--ease),
+      opacity 150ms var(--ease),
+      visibility 250ms;
+  }
+  .md-dock > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .md-dock-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 6px;
+    padding: 5px 2px 6px;
+    border-top: 1px solid var(--hairline);
+  }
+  .md-dock-bar .md-count {
+    padding-inline-end: 8px;
+  }
+  .md-docked:focus-within .md-dock {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+  /* With no card around it, the bar sits on the page under the text. */
+  .md-docked-bare .md-dock-bar {
+    margin: 6px 0 0;
+    padding-inline: 0;
+  }
+  @media (pointer: coarse) {
+    /* A finger needs 40px, not a pointer's 32px. */
+    .md-dock .md-tool {
+      width: 40px;
+      height: 40px;
+    }
+    .md-dock .md-tool-wide {
+      height: 40px;
+    }
+  }
+
+  /*
+   * Each line written while something is recorded keeps the second it was first written (written-at.ts), shown in a
+   * gutter at its start when the field has `showTimes` (`.md-timed`). Lines that were there before have none.
+   */
+  .md-doc {
+    transition: padding-inline-start 250ms var(--ease);
+  }
+  .md-timed .md-doc {
+    padding-inline-start: 3.6rem;
+  }
+  .md-doc [data-written-at] {
+    position: relative;
+  }
+  .md-doc [data-written-at]::before {
+    content: attr(data-written-at);
+    position: absolute;
+    inset-inline-start: -3.6rem;
+    width: 2.9rem;
+    top: 0.42em;
+    text-align: end;
+    font-family: var(--figures);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--faint);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 250ms var(--ease),
+      color 150ms var(--ease);
+  }
+  .md-timed .md-doc [data-written-at]::before {
+    opacity: 1;
+  }
+  .md-doc li [data-written-at]::before {
+    inset-inline-start: calc(-3.6rem - 1.5em);
+  }
+  .md-timed .md-doc [data-written-at]:hover::before {
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .md-doc,
+    .md-field,
+    .md-dock {
+      transition: none;
     }
   }
 }

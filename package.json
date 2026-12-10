@@ -52,6 +52,10 @@
       "types": "./dist/form.d.ts",
       "import": "./dist/form.js"
     },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",
     "./package.json": "./package.json"
@@ -86,6 +90,12 @@
     "@arethetypeswrong/cli": "0.18.5",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-form": "1.33.6",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/markdown": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -104,6 +114,12 @@
   },
   "peerDependencies": {
     "@tanstack/react-form": "^1.30.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "react": "^19.0.0",
@@ -112,6 +128,24 @@
   },
   "peerDependenciesMeta": {
     "@tanstack/react-form": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/markdown": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
       "optional": true
     }
   },

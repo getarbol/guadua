@@ -31,6 +31,7 @@ const GITHUB = 'https://github.com/getarbol/guadua/blob/main';
 const ENTRIES = [
   ['src/index.ts', '@arbol-ai/guadua'],
   ['src/form.ts', '@arbol-ai/guadua/form'],
+  ['src/markdown.ts', '@arbol-ai/guadua/markdown'],
 ] as const;
 
 // Babel's AST, read structurally: the generator only needs node types, ranges and a few fields.
