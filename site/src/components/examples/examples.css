@@ -1,0 +1,11 @@
+/*
+ * The library's own stylesheet, exactly as an app builds it (ui-sdk's layer first, Tailwind CSS v4, then
+ * @arbol-ai/guadua/theme.css), for the live examples only. astro.config.ts scopes every rule of this file
+ * under `.ui-scope` (src/lib/scope-examples-css.ts), so the library and the site's own theme never
+ * restyle each other. Tailwind's preflight comes from the site's stylesheet; the library's classes come
+ * from the `@source` in theme.css, which scans the library's src/.
+ */
+@layer ui-sdk, theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../../../../src/theme.css';

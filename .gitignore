@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/dist/
+coverage/
+.wrangler/
+*.tgz
+.DS_Store
+.env
+.dev.vars
+__screenshots__/
+.vitest/

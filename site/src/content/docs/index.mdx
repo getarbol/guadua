@@ -1,0 +1,57 @@
+---
+title: Guadua
+description: "@arbol-ai/guadua: Árbol's calm, legible interface. The React components and CSS Folium is drawn with, on ui-sdk and Tailwind CSS v4, with the rules and reasons behind every size, colour and duration."
+sidebar:
+  label: Overview
+---
+
+Guadua is the interface [Árbol](https://www.getarbol.com) draws its products with. It was born in Folium, the
+clinical workspace a doctor keeps open through a consultation, and it carries what was learned there: a doctor reads
+the screen in glances, for eight or ten hours, often past forty-five. So the letters are larger and fewer, a number
+looks the same everywhere and always carries its unit, colour always travels with a word, and nothing moves unless the
+person did something.
+
+It is two things, kept together:
+
+- **`@arbol-ai/guadua`**, the package: React components on [ui-sdk](https://ui-sdk.dev) for behaviour (keyboard,
+  focus, screen readers, touch), Árbol's classes on [Tailwind CSS v4](https://tailwindcss.com) for look, and recipes
+  that put the same look on any element. Open source under the MIT license.
+- **[The system](/system/)**: the rules every screen keeps, the eleven sizes, the four faces, the four durations,
+  what each colour means, and the study behind each one.
+
+<CardGrid>
+  <Card title="The idea" href="/guides/the-idea/" icon="ph:leaf">
+    Who the screen is for, and the five promises it keeps.
+  </Card>
+  <Card title="Motion" href="/guides/motion/" icon="ph:wave-sine">
+    Four durations, what moves and what never does.
+  </Card>
+  <Card title="Installation" href="/get-started/installation/" icon="ph:package">
+    The package, its peers and the agent skill.
+  </Card>
+  <Card title="Setup" href="/get-started/setup/" icon="ph:wrench">
+    The stylesheet, the toaster and a first screen.
+  </Card>
+  <Card title="Components" href="/components/" icon="ph:squares-four">
+    Every component, live, with the code to paste.
+  </Card>
+  <Card title="The system" href="/system/interface/" icon="ph:ruler">
+    Who reads the screen, and every rule that follows.
+  </Card>
+</CardGrid>
+
+## What it holds
+
+Presentation only: components, recipes, the tokens and the few words components say by themselves, in Spanish by
+default. No API calls, routes, permissions or product copy. A product passes its own text through props and children,
+and keeps its state, its data and its URLs.
+
+| Entry | What |
+| --- | --- |
+| `@arbol-ai/guadua` | Every component, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
+| `@arbol-ai/guadua/form` | TanStack Form with Guadua's fields (optional peer `@tanstack/react-form`). |
+| `@arbol-ai/guadua/theme.css` | The faces, the tokens as Tailwind's theme, brand.css and the motion, for Tailwind CSS v4. |
+| `@arbol-ai/guadua/brand.css` | Árbol's tokens and `ui-*` classes as plain CSS, for a page without Tailwind. |
+
+Guadua replaces Epidermis for new screens. [Arbol UI](https://epidermis.getarbol.com) remains the component library
+of Raíz, Agenda and Account.

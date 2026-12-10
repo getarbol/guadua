@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // Tool configuration and scripts, which run on Node.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    // The install script ships as plain JavaScript (Node never strips types inside node_modules); check it too.
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["node"]
+  },
+  "include": ["*.config.ts", "scripts/**/*.mjs", "scripts/**/*.ts"]
+}

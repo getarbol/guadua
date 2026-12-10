@@ -1,0 +1,34 @@
+---
+title: Text and languages
+description: "Product copy, the few words Guadua's components say on their own, and how numbers, dates and documents are written."
+sidebar:
+  order: 4
+---
+
+There are two kinds of text on a screen drawn with Guadua.
+
+- **The product's copy**: titles, labels, buttons, messages. The product writes it and passes it through props and
+  children, from its own messages (Paraglide, i18next). Guadua never translates it.
+- **What a component says on its own**: a busy button's «Un momento…», a dialog's «Cerrar», a pager's «Anterior» and
+  «Siguiente», `useAsk`'s «Cancelar». Each has a Spanish (Colombia) default and a prop that changes it
+  (`workingLabel`, `closeLabel`, `labels`), so a product in another language passes its own.
+
+Copy is in sentence case, says what is rather than what to do, and never leaves colour to carry a meaning alone.
+
+## Numbers, dates and documents
+
+How a number is written is part of the system, because a wrong digit is not noticed the way a wrong word is
+([The interface system](/system/interface/), "How a number is written"):
+
+| What | Written |
+| --- | --- |
+| A decimal | «7,4»: comma for decimals, point for thousands. |
+| A value and its unit | «148/92 mmHg», «7,4 %»: never a number without its unit. |
+| A date | «4 dic», «4 dic 2025»: the month in letters. |
+| An hour | «09:58»: twenty-four hours. |
+| A change | «+7», «−0,5»: always its sign, with a true minus. |
+| A document | `<DocumentId type="CC" number="12345678" />` draws «CC 12.345.678». |
+| A code | `I10X` in mono, so «I» and «1» are never confused. |
+
+Every digit is Funnel Display without asking (`theme.css` puts it first in the sans), and its digits are one width:
+never add `tabular-nums`.

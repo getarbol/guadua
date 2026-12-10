@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The documentation site at https://guadua.getarbol.com: a Worker with static assets. Astro's
+  // Cloudflare adapter writes the deployed configuration to dist/server/wrangler.json from this file;
+  // `wrangler deploy` in site/ reads that one. The Worker renders the docs on request (Markdown at every
+  // page's URL) and serves the MCP server at /mcp.
+  "name": "project-arbol-guadua",
+  "compatibility_date": "2026-11-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "guadua.getarbol.com", "custom_domain": true }],
+  "assets": {
+    "not_found_handling": "none",
+  },
+  "observability": { "enabled": true },
+}

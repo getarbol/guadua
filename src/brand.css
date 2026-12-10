@@ -1,0 +1,2313 @@
+/* Árbol's design system as plain CSS: the tokens, the base type and the `ui-*` classes every product shares. It
+   began as the file Folium and the SumiMedical dashboard drew from, and Guadua is now its home.
+   Source of truth for the brand: https://www.getarbol.com/design.md (ink on white paper, one gold accent, hairline
+   rules, a light serif for titles and a plain grotesk for everything else). Guadua's own rules, sizes and reasons
+   are in docs/ui-system.md; theme.css puts this file in Tailwind's `components` layer and adds Guadua's scale. */
+
+:root {
+  color-scheme: light;
+  --ink: #121210;
+  --ink-2: #3b3a36;
+  --muted: #5f5e59;
+  --faint: #75746e;
+  --hover-ink: #34332f;
+  --white: #ffffff;
+  --paper: #f6f5f1;
+  --paper-2: #f3f2ee;
+  --hairline: #e8e6e0;
+  --line: rgba(18, 18, 16, 0.09);
+  --line-2: rgba(18, 18, 16, 0.16);
+  --ghost: #f1f0ec;
+  --ghost-hover: #e7e5e0;
+  --stone-50: #f7f6f2;
+  --stone-100: #efede6;
+  --stone-200: #e3dfd4;
+  --stone-300: #c9c3b2;
+  /* Gold marks where you are and what is done. Amber is pending; coral is critical. Always with words. */
+  --bloom: #f4b938;
+  --bloom-pale: #fce6ae;
+  --bloom-deep: #d58f0b;
+  --amber: #e0a21a;
+  --amber-ink: #8a5d06;
+  --amber-soft: #fcf1d6;
+  --coral: #f0512b;
+  --coral-ink: #c8391b;
+  --coral-soft: #fdebe5;
+  /* Newsreader stands in for Arbol Serif (Faire Octave Light), which is licensed for getarbol.com only. */
+  --serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, Helvetica, sans-serif;
+  --figures: 'Funnel Display Variable', 'Funnel Display', Arial, sans-serif;
+  --mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, 'Courier New', monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --lift: 0 1px 2px rgba(18, 18, 16, 0.05), 0 24px 48px -30px rgba(18, 18, 16, 0.22);
+  --lift-dialog: 0 2px 6px rgba(18, 18, 16, 0.06), 0 60px 120px -50px rgba(18, 18, 16, 0.5);
+  --side: 252px;
+  --bar: 0px;
+  --dock: 0px;
+  --control: 40px;
+}
+
+/* Base. The page never shows a gap: on desktop the canvas behind the page repeats the ink column,
+   and fine pointers lose the rubber-band bounce that used to reveal white above and below. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--ink);
+  background: var(--white);
+  scroll-padding-top: calc(var(--bar) + 24px);
+  scrollbar-gutter: stable;
+}
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a,
+button,
+summary,
+label,
+input,
+select {
+  touch-action: manipulation;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+b,
+strong {
+  font-weight: 600;
+}
+img {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--bloom-pale);
+  color: var(--ink);
+}
+
+.ui-skip {
+  position: fixed;
+  z-index: 300;
+  top: -64px;
+  left: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 500;
+}
+.ui-skip:focus {
+  top: 12px;
+}
+.ui-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.ui-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* Type */
+.ui-title {
+  font: 300 clamp(34px, 3.3vw, 48px)/1.04 var(--serif);
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ui-h2 {
+  font: 300 clamp(24px, 2vw, 30px)/1.12 var(--serif);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ui-h3 {
+  font: 600 16px/1.35 var(--sans);
+  color: var(--ink);
+}
+.ui-lead {
+  max-width: 62ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.ui-literal {
+  max-width: 52ch;
+  font: 500 clamp(17px, 1.4vw, 19.5px)/1.45 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.ui-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.ui-small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ui-muted {
+  color: var(--muted);
+}
+.ui-num {
+  font-variant-numeric: tabular-nums;
+}
+.ui-code {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+mark.ui-hl {
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--bloom-pale) 58%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.ui-link:hover {
+  text-decoration-color: currentColor;
+}
+.ui-link .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+.ui-rowlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.ui-rowlink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Buttons: pills. One primary action per area; a busy button keeps its size and shows a spinner. */
+.ui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 14.5px/1 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.35s var(--ease),
+    opacity 0.2s;
+}
+.ui-btn .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+.ui-btn .ui-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s var(--ease);
+}
+.ui-btn:hover .ui-arrow {
+  transform: translateX(3px);
+}
+.ui-btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(0.98);
+}
+.ui-btn--primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.ui-btn--primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--hover-ink);
+}
+.ui-btn--ghost {
+  background: var(--ghost);
+  color: var(--ink);
+}
+.ui-btn--ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--ghost-hover);
+}
+.ui-btn--quiet {
+  background: transparent;
+  color: var(--ink);
+}
+.ui-btn--quiet:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--ghost);
+}
+.ui-btn--outline {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.ui-btn--outline:hover:not(:disabled):not([aria-disabled='true']) {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.ui-btn--sm {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.ui-btn--lg {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 400;
+}
+.ui-btn--block {
+  width: 100%;
+}
+.ui-btn:disabled,
+.ui-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.ui-btn[aria-busy='true'] {
+  opacity: 1;
+  cursor: progress;
+}
+.ui-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s var(--ease);
+}
+.ui-iconbtn:hover {
+  background: var(--ghost);
+  color: var(--ink);
+}
+.ui-iconbtn:active {
+  transform: scale(0.94);
+}
+.ui-iconbtn--sm {
+  width: 30px;
+  height: 30px;
+}
+.ui-iconbtn--sm .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Spinner: an action or a short wait on content that is already on screen. Never a page placeholder. */
+.ui-spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.6px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -3px;
+}
+.ui-spinner--lg {
+  width: 22px;
+  height: 22px;
+  border-width: 2px;
+}
+.ui-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Skeleton: the shape of content that is coming, at its final size so nothing jumps. One synchronized sweep. */
+.ui-skel {
+  display: block;
+  max-width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(100deg, var(--stone-100) 42%, #f9f8f4 50%, var(--stone-100) 58%)
+    var(--stone-100);
+  background-size: 200% 100%;
+  background-attachment: fixed;
+}
+.ui-skel--circle {
+  border-radius: 50%;
+}
+
+/* Progress: long work with a real measure (downloads, the board's years). Indeterminate only when it cannot be measured. */
+.ui-progress {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--stone-100);
+}
+.ui-progress > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: scaleX(var(--value, 0));
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.ui-progress--indeterminate > span {
+  right: auto;
+  width: 40%;
+  transform: translateX(-100%);
+}
+.ui-loading-line {
+  position: relative;
+  height: 2px;
+  margin-bottom: -2px;
+  overflow: hidden;
+}
+.ui-loading-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: var(--ink);
+  transform: translateX(-100%);
+}
+
+/* Badges carry a dot and a word; colour never stands alone. */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font: 500 12.5px/1.25 var(--sans);
+  white-space: nowrap;
+}
+.ui-badge::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stone-300);
+}
+.ui-badge--active::before {
+  background: var(--ink);
+}
+.ui-badge--done::before {
+  background: var(--bloom);
+}
+.ui-badge--pending {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+.ui-badge--pending::before {
+  background: var(--amber);
+}
+.ui-badge--critical {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+}
+.ui-badge--critical::before {
+  background: var(--coral);
+}
+.ui-badge--ink {
+  background: var(--ink);
+  color: var(--white);
+}
+.ui-badge--ink::before {
+  background: var(--bloom);
+}
+.ui-badge--example {
+  color: var(--muted);
+  font-weight: 400;
+}
+.ui-badge--example::before {
+  display: none;
+}
+
+/* Fields: pills, like the search on getarbol.com. 16px text on touch screens so iOS does not zoom. */
+.ui-input,
+.ui-select {
+  height: var(--control);
+  max-width: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-size: 14.5px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.ui-input::placeholder {
+  color: var(--faint);
+}
+.ui-input:hover,
+.ui-select:hover {
+  border-color: rgba(18, 18, 16, 0.3);
+}
+.ui-input:focus-visible,
+.ui-select:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.ui-input[aria-invalid='true'] {
+  border-color: var(--coral);
+}
+.ui-select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5e59' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+}
+.ui-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ui-search > .ui-icon {
+  position: absolute;
+  left: 15px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.ui-search .ui-input {
+  width: 100%;
+  padding-right: 40px;
+  padding-left: 40px;
+}
+.ui-search .ui-input::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+}
+.ui-search__end {
+  position: absolute;
+  right: 6px;
+}
+.ui-search > .ui-spinner.ui-search__end {
+  right: 14px;
+  color: var(--muted);
+}
+.ui-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ui-field__hint {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.ui-field__error {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--coral-ink);
+}
+
+/* Segmented filter: the pressed side is an ink pill. */
+.ui-seg {
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: var(--ghost);
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.ui-seg::-webkit-scrollbar {
+  display: none;
+}
+.ui-seg button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.ui-seg button:hover {
+  background: var(--ghost-hover);
+  color: var(--ink);
+}
+.ui-seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
+.ui-seg__count {
+  margin-left: 6px;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards hold one record or one question. Hairline, no shadow; a whole card is a link only when it has one destination. */
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+.ui-card--paper {
+  border-color: transparent;
+  background: var(--paper);
+}
+.ui-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ui-card__title {
+  font: 300 22px/1.15 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ui-card__meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ui-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.ui-card--link {
+  transition: border-color 0.2s;
+}
+.ui-card--link:hover {
+  border-color: var(--ink);
+}
+.ui-card--link:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.ui-card__cover {
+  color: inherit;
+  outline: none;
+}
+.ui-card__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ui-card a:not(.ui-card__cover),
+.ui-card button {
+  position: relative;
+  z-index: 1;
+}
+.ui-card--link .ui-arrow {
+  transition: transform 0.35s var(--ease);
+}
+.ui-card--link:hover .ui-arrow {
+  transform: translateX(3px);
+}
+
+/* Tables read like a printed ledger: an ink rule under the header, hairlines between rows, no stripes. */
+.ui-table-wrap {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.ui-table th {
+  padding: 0 18px 10px 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.ui-table td {
+  padding: 14px 18px 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-2);
+  vertical-align: top;
+  transition: background-color 0.15s;
+}
+.ui-table th:last-child,
+.ui-table td:last-child {
+  padding-right: 0;
+}
+.ui-table .is-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.ui-table .is-strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ui-table td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ui-table tr.is-selected td {
+  background: var(--stone-50);
+}
+.ui-table tfoot td,
+.ui-table tfoot th {
+  padding-top: 12px;
+  border-top: 3px double var(--ink);
+  border-bottom: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+.ui-table tbody {
+  transition: opacity 0.2s;
+}
+[aria-busy='true'] > .ui-table tbody,
+[aria-busy='true'] > .ui-cells {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ui-table-wrap--scroll {
+  max-height: min(560px, 70svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ui-table-wrap--scroll th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-top: 10px;
+  border-bottom: 0;
+  background: var(--white);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+
+/* Surfaces. Flat by default; only what floats is lifted. */
+.ui-surface {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+.ui-sheet {
+  padding: 24px 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--lift);
+}
+.ui-section {
+  margin-top: 56px;
+}
+.ui-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+}
+.ui-section-head p {
+  max-width: 62ch;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Figures: a number, what it means and where it comes from. A figure can lead to its page. */
+.ui-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 32px;
+  border-top: 1px solid var(--ink);
+}
+.ui-stats--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ui-stats--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ui-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+.ui-stat__value {
+  display: block;
+  min-height: 44px;
+  color: var(--ink);
+  font: 300 clamp(32px, 3vw, 44px)/1 var(--figures);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ui-stat__value.is-pending {
+  padding-top: 8px;
+  color: var(--faint);
+  font: 300 23px/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+.ui-stat__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.ui-stat__note {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ui-stat__link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.ui-stat__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ui-stat__link .ui-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition:
+    transform 0.35s var(--ease),
+    color 0.2s;
+}
+.ui-stat--link:hover .ui-stat__link {
+  text-decoration-color: currentColor;
+}
+.ui-stat--link:hover .ui-stat__link .ui-icon {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+.ui-meter {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ink) calc(var(--v, 0) * 100%), transparent 0), var(--hairline);
+}
+
+/* Breakdown: a count per category with its bar. A row that leads to its records is a target as a whole; the arrow answers the pointer. */
+.ui-breakdown {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.ui-breakdown li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.ui-breakdown .ui-meter,
+.ui-breakdown li > .ui-skel:last-child {
+  grid-column: 1 / -1;
+}
+.ui-breakdown__count {
+  color: var(--ink);
+  font: 300 24px/1 var(--figures);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ui-breakdown__target {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ui-breakdown__target::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ui-breakdown__target .ui-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--stone-300);
+  transition:
+    transform 0.35s var(--ease),
+    color 0.2s;
+}
+.ui-breakdown li:hover .ui-breakdown__target .ui-icon,
+.ui-breakdown__target:focus-visible .ui-icon {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+.ui-breakdown li:hover button.ui-breakdown__target .ui-icon,
+.ui-breakdown button.ui-breakdown__target:focus-visible .ui-icon {
+  transform: translateY(2px);
+}
+.ui-breakdown__target:focus-visible {
+  outline: none;
+}
+.ui-breakdown__target:focus-visible::after {
+  border-radius: 8px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* The filter in use: its bar stays ink, the others step back. */
+.ui-breakdown:has(.is-current) li:not(.is-current) .ui-meter {
+  opacity: 0.35;
+}
+.ui-breakdown li.is-current .ui-breakdown__target .ui-icon {
+  color: var(--ink);
+}
+.ui-breakdown__note {
+  margin-top: 10px;
+}
+
+/* Notices: a paper panel led by a dot. Gold is an Árbol note, amber pending, coral critical. */
+.ui-notice {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.ui-notice::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-top: 0.45em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.ui-notice--arbol::before {
+  background: var(--bloom);
+  box-shadow: none;
+}
+.ui-notice--pending {
+  background: var(--amber-soft);
+  color: #5c4207;
+}
+.ui-notice--pending::before {
+  background: var(--amber);
+  box-shadow: none;
+}
+.ui-notice--critical {
+  background: var(--coral-soft);
+  color: #7a2412;
+}
+.ui-notice--critical::before {
+  background: var(--coral);
+  box-shadow: none;
+}
+.ui-notice strong {
+  color: var(--ink);
+}
+.ui-notice p + p {
+  margin-top: 6px;
+}
+
+/* Empty and error states explain the scope and offer the next step. */
+.ui-state {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 30px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+.ui-state--compact {
+  gap: 6px;
+  padding: 18px 20px;
+}
+.ui-state__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+}
+.ui-state--compact .ui-state__icon {
+  display: none;
+}
+.ui-state--error .ui-state__icon {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+}
+.ui-state h3 {
+  margin-top: 6px;
+  font: 300 24px/1.15 var(--serif);
+  letter-spacing: -0.015em;
+}
+.ui-state--compact h3 {
+  margin-top: 0;
+  font-size: 19px;
+}
+.ui-state__text {
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.ui-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Facts: label and value on ruled rows. */
+.ui-facts {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+.ui-facts > div {
+  display: grid;
+  grid-template-columns: minmax(118px, 36%) minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.ui-facts dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ui-facts dd {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Items sit in 1px-ruled cells, not floating cards. */
+.ui-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  margin: 0 1px 1px 0;
+  transition: opacity 0.2s;
+}
+.ui-cell {
+  min-width: 0;
+  padding: 22px 22px 20px;
+  box-shadow:
+    1px 0 0 0 var(--hairline),
+    0 1px 0 0 var(--hairline),
+    1px 1px 0 0 var(--hairline),
+    inset 1px 0 0 0 var(--hairline),
+    inset 0 1px 0 0 var(--hairline);
+}
+
+/* Pagination by cursor: where you are, how many records, previous and next. */
+.ui-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+}
+.ui-pager__info {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.ui-pager__info strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ui-pager__buttons {
+  display: flex;
+  gap: 6px;
+}
+.ui-pager__page {
+  color: var(--muted);
+}
+
+/* Copyable values, such as a cédula: the value stays visible, the button copies it exactly. */
+.ui-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.ui-copy .ui-code {
+  color: var(--ink);
+}
+.ui-copy[data-copied] .ui-iconbtn {
+  color: var(--ink);
+  background: var(--bloom-pale);
+}
+
+/* Toasts confirm what just happened, near the bottom, above any open panel. */
+.ui-toasts {
+  position: fixed;
+  inset: auto 0 calc(var(--dock) + 24px + env(safe-area-inset-bottom)) 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  pointer-events: none;
+}
+@supports selector(:popover-open) {
+  .ui-toasts:not(:popover-open) {
+    display: none;
+  }
+}
+.ui-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: var(--lift);
+  font-size: 14px;
+  pointer-events: auto;
+}
+.ui-toast::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bloom);
+}
+.ui-toast--error::before {
+  background: var(--coral);
+}
+.ui-toast--info::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+/* Downloads still running while their button is on another page. Toasts move up to leave them room. */
+.ui-tray {
+  position: fixed;
+  z-index: 60;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(var(--dock) + 24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100% - 32px));
+}
+.ui-tray__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--lift);
+}
+.ui-tray__item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ui-tray__item small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ui-tray ~ .ui-toasts {
+  bottom: calc(var(--dock) + 96px + env(safe-area-inset-bottom));
+}
+
+/* Subpages and tabs share the underline of Árbol's navigation. */
+.ui-subnav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 36px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--hairline);
+  scrollbar-width: none;
+}
+.ui-subnav::-webkit-scrollbar {
+  display: none;
+}
+.ui-subnav > a,
+.ui-subnav > button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 12px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: 500 15px/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.ui-subnav > :first-child {
+  padding-left: 0;
+}
+.ui-subnav > a::after,
+.ui-subnav > button::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 1.5px;
+  background: var(--line-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.ui-subnav > :first-child::after {
+  left: 0;
+}
+.ui-subnav > a:hover,
+.ui-subnav > button:hover {
+  color: var(--ink);
+}
+.ui-subnav > a:hover::after,
+.ui-subnav > button:hover::after {
+  transform: scaleX(1);
+}
+.ui-subnav > button[aria-selected='true'] {
+  color: var(--ink);
+}
+.ui-subnav > button[aria-selected='true']::after {
+  background: var(--ink);
+  transform: scaleX(1);
+}
+.ui-subnav > a[aria-current='page'] {
+  color: var(--ink);
+}
+/* The current subpage draws its underline with a real element so it can glide between subpages. */
+.ui-subnav > a[aria-current='page']::after {
+  transform: scaleX(0);
+}
+.ui-subnav__mark {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 1.5px;
+  background: var(--ink);
+  view-transition-name: subnav-mark;
+}
+.ui-subnav > :first-child .ui-subnav__mark {
+  left: 0;
+}
+.ui-subnav__count {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page header: where you are, what this is, and its actions. */
+.ui-crumbs {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.ui-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ui-crumbs a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.ui-crumbs a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.ui-crumbs .ui-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--stone-300);
+}
+.ui-crumbs [aria-current='page'] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ui-crumbs__back {
+  display: none;
+}
+.ui-page-head {
+  padding-bottom: 32px;
+}
+.ui-page-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+.ui-page-head__copy {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.ui-eyebrow {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ui-page-head .ui-lead {
+  margin-top: 14px;
+}
+.ui-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ui-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.ui-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 72px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 13px;
+}
+.ui-foot > p:first-child {
+  flex: 1 1 420px;
+  max-width: 96ch;
+}
+.ui-foot__time {
+  white-space: nowrap;
+}
+
+/* Dialogs on the native <dialog>: centred modals, drawers from the right, the menu from the left.
+   On phones, modals and drawers become sheets that rise from the bottom. */
+.ui-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(88dvh, 860px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--lift-dialog);
+  overflow: hidden;
+}
+.ui-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ui-dialog::backdrop {
+  background: rgba(18, 18, 16, 0.36);
+}
+.ui-dialog__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 24px 22px 18px 26px;
+  border-bottom: 1px solid var(--hairline);
+}
+.ui-dialog__title {
+  font: 300 26px/1.12 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ui-dialog__close {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  margin: -6px -6px 0 0;
+}
+.ui-dialog__desc {
+  grid-column: 1;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ui-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 26px;
+}
+.ui-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
+}
+.ui-dialog--drawer {
+  width: min(540px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: 22px 0 0 22px;
+}
+.ui-dialog--nav {
+  width: min(300px, 86vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto 0 0;
+  border-radius: 0 22px 22px 0;
+  background: var(--ink);
+  color: var(--white);
+}
+.ui-dialog--nav .ui-dialog__head {
+  position: absolute;
+  z-index: 2;
+  top: calc(22px + env(safe-area-inset-top));
+  right: 14px;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.ui-dialog--nav .ui-dialog__close {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+}
+.ui-dialog--nav .ui-dialog__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+.ui-dialog--nav .ui-dialog__body {
+  padding: 0;
+}
+
+/* Shell: an ink sidebar fixed to the left, Árbol's night; the page stays white paper.
+   On desktop the canvas repeats the ink column, so nothing white shows above or below it. */
+.shell {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.shell > .shell-side {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--side);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+  color: var(--white);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  view-transition-name: shell-side;
+}
+@media (min-width: 1001px) {
+  html {
+    background: linear-gradient(90deg, var(--ink) var(--side), var(--white) var(--side));
+  }
+}
+.shell-side-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: calc(26px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+}
+.shell-side-inner :focus-visible {
+  outline-color: var(--white);
+}
+.shell-brand {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.shell-brand img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.shell-org {
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+.shell-org img {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+.shell-nav {
+  display: grid;
+  gap: 22px;
+  margin-top: 28px;
+}
+.shell-group ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shell-group-label {
+  padding: 0 12px 8px;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.shell-link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.shell-link .ui-icon {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s;
+}
+.shell-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+}
+.shell-link:hover .ui-icon,
+.shell-link[aria-current='page'] .ui-icon {
+  color: var(--white);
+}
+.shell-link[aria-current='page'] {
+  color: var(--white);
+}
+.shell-link[aria-current='page']:hover {
+  background: transparent;
+}
+.shell-link__ext {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  opacity: 0.7;
+}
+/* The current page carries a pill with a gold dot; during navigation it glides to the next item. */
+.shell-link__mark {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.shell-link__mark::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--bloom);
+}
+.shell > .shell-side .shell-link__mark {
+  view-transition-name: nav-mark;
+}
+.shell-foot {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 2px 0 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.shell-user small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+.shell-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font: 300 19px/1 var(--serif);
+}
+.shell-user .ui-iconbtn {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.7);
+}
+.shell-user .ui-iconbtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+.shell-main {
+  min-width: 0;
+  margin-left: var(--side);
+}
+.shell-bar,
+.shell-dock {
+  display: none;
+}
+/* Dashboards use the whole width; long text keeps its own measure (leads, notices, explanations in ch). */
+.shell-content {
+  width: 100%;
+  padding: 44px clamp(32px, 3.4vw, 64px) 72px;
+}
+.shell-content:focus {
+  outline: none;
+}
+.shell-progress {
+  position: fixed;
+  z-index: 250;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.shell-progress.is-active {
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+.shell-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: var(--bloom);
+}
+
+/* Motion answers what the person did: navigating, opening, closing, waiting. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.3s;
+    animation-timing-function: var(--ease);
+  }
+  /* Page changes: the shell holds still and the old page stays fully drawn while the new one dissolves over it,
+     so there is never a blank frame between pages. Normal blending avoids the default «plus-lighter» wash. */
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: ui-fade 0.16s ease both;
+    mix-blend-mode: normal;
+  }
+  .ui-spinner {
+    animation: ui-spin 0.7s linear infinite;
+  }
+  .ui-skel {
+    animation: ui-shimmer 1.6s linear infinite;
+  }
+  .ui-progress--indeterminate > span,
+  .ui-loading-line::before,
+  .shell-progress.is-active::before {
+    animation: ui-progress 1.1s var(--ease) infinite;
+  }
+  .ui-toast,
+  .ui-tray__item {
+    animation: ui-toast-in 0.32s var(--ease);
+  }
+  .ui-dialog[open] {
+    animation: ui-dialog-in 0.26s var(--ease);
+  }
+  .ui-dialog--drawer[open] {
+    animation: ui-drawer-in 0.34s var(--ease);
+  }
+  .ui-dialog--nav[open] {
+    animation: ui-nav-in 0.32s var(--ease);
+  }
+  .ui-dialog[open]::backdrop {
+    animation: ui-fade 0.26s ease;
+  }
+  .ui-dialog[data-closing] {
+    animation: ui-dialog-out 0.2s var(--ease) forwards;
+  }
+  .ui-dialog--drawer[data-closing] {
+    animation: ui-drawer-out 0.22s var(--ease) forwards;
+  }
+  .ui-dialog--nav[data-closing] {
+    animation: ui-nav-out 0.22s var(--ease) forwards;
+  }
+  .ui-dialog[data-closing]::backdrop {
+    animation: ui-fade-out 0.22s ease forwards;
+  }
+}
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ui-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes ui-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes ui-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@keyframes ui-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes ui-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes ui-drawer-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes ui-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ui-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes ui-nav-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes ui-nav-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  /* The spinner still turns, slowly: without it nothing says that work is in progress. */
+  .ui-spinner {
+    animation: ui-spin 1.6s linear infinite !important;
+  }
+}
+
+/* Touch screens: 44px targets and 16px field text. */
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+  .ui-btn--sm {
+    min-height: 44px;
+  }
+  .ui-iconbtn {
+    width: 44px;
+    height: 44px;
+  }
+  .ui-iconbtn--sm {
+    width: 40px;
+    height: 40px;
+  }
+  .ui-input,
+  .ui-select {
+    font-size: 16px;
+  }
+  .ui-seg button {
+    min-height: 40px;
+  }
+  .shell-link {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --side: 232px;
+  }
+  .shell-content {
+    padding: 36px 32px 64px;
+  }
+}
+/* Tablets and phones: the sidebar becomes a bottom dock with a «Más» menu, and the page uses the full width. */
+@media (max-width: 1000px) {
+  :root {
+    --side: 0px;
+    --dock: 64px;
+  }
+  .shell > .shell-side {
+    display: none;
+  }
+  .shell-main {
+    margin-left: 0;
+  }
+  .shell-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: calc(60px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(20px, env(safe-area-inset-right)) 0
+      max(14px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--hairline);
+    background: var(--white);
+  }
+  .shell-bar-brand {
+    display: inline-flex;
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .shell-bar-brand img {
+    display: block;
+    width: auto;
+    height: 30px;
+  }
+  .shell-bar-org {
+    display: block;
+    width: auto;
+    height: 28px;
+  }
+  .shell-dock {
+    position: fixed;
+    z-index: 45;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(var(--dock) + env(safe-area-inset-bottom));
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    view-transition-name: shell-dock;
+  }
+  .shell-dock > a,
+  .shell-dock > button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 500 11.5px/1.1 var(--sans);
+  }
+  .shell-dock .ui-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .shell-dock > [aria-current='page'],
+  .shell-dock > .is-current {
+    color: var(--ink);
+  }
+  .shell-dock > [aria-current='page']::before,
+  .shell-dock > .is-current::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bloom);
+  }
+  .shell-dock > :active {
+    background: var(--stone-50);
+  }
+  .shell-dock span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Phones in landscape put the notch on a side: content keeps clear of it. */
+  .shell-content {
+    padding: 32px max(28px, env(safe-area-inset-right)) calc(var(--dock) + 48px + env(safe-area-inset-bottom))
+      max(28px, env(safe-area-inset-left));
+  }
+  .ui-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shell-content {
+    padding-top: 24px;
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+  .ui-title {
+    font-size: clamp(30px, 8.4vw, 36px);
+  }
+  .ui-lead {
+    font-size: 15.5px;
+  }
+  .ui-page-head {
+    padding-bottom: 26px;
+  }
+  .ui-page-actions {
+    width: 100%;
+  }
+  .ui-page-actions > .ui-btn--primary {
+    flex: 1 1 auto;
+  }
+  .ui-crumbs ol {
+    display: none;
+  }
+  .ui-crumbs__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    margin-left: -6px;
+    padding: 0 8px 0 2px;
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .ui-section {
+    margin-top: 44px;
+  }
+  .ui-stats,
+  .ui-stats--3 {
+    column-gap: 20px;
+  }
+  .ui-stats--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .ui-notice {
+    padding: 14px 16px;
+  }
+  .ui-subnav {
+    margin-right: -20px;
+    margin-bottom: 28px;
+    padding-right: 20px;
+  }
+  .ui-pager {
+    gap: 10px;
+  }
+  .ui-tray {
+    right: max(16px, env(safe-area-inset-right));
+    left: max(16px, env(safe-area-inset-left));
+    width: auto;
+  }
+  .ui-pager__buttons {
+    flex: 1 1 100%;
+  }
+  .ui-pager__buttons .ui-btn {
+    flex: 1 1 0;
+  }
+  .ui-pager__buttons .ui-btn--quiet {
+    flex: 0 0 auto;
+    padding: 0 12px;
+  }
+  .ui-pager__first {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Sheets: modals and drawers rise from the bottom edge, with a handle and room for the home indicator. */
+  .ui-dialog--modal,
+  .ui-dialog--drawer {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+  .ui-dialog--modal::before,
+  .ui-dialog--drawer::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--stone-200);
+  }
+  .ui-dialog__head {
+    padding: 26px 14px 16px 20px;
+  }
+  .ui-dialog__body {
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+  .ui-dialog__foot {
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+  .ui-dialog__foot .ui-btn {
+    flex: 1 1 0;
+  }
+  .ui-dialog:has(.ui-dialog__foot) .ui-dialog__body {
+    padding-bottom: 24px;
+  }
+  /* Tables become one card per row: the header goes to screen readers, each cell shows its label. */
+  .ui-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ui-table--stack,
+  .ui-table--stack tbody,
+  .ui-table--stack tfoot,
+  .ui-table--stack tr,
+  .ui-table--stack td {
+    display: block;
+    width: 100%;
+  }
+  .ui-table--stack tbody tr {
+    position: relative;
+    padding: 14px 0 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ui-table--stack tbody tr:first-child {
+    border-top: 1px solid var(--ink);
+  }
+  .ui-table--stack td {
+    display: grid;
+    grid-template-columns: minmax(92px, 36%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    text-align: left;
+  }
+  .ui-table--stack td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  /* Cells without a label (skeleton rows, notes) span the card. */
+  .ui-table--stack td:not([data-label]) {
+    display: block;
+  }
+  .ui-table--stack td:not([data-label])::before {
+    display: none;
+  }
+  /* Values keep their own width (a badge is not stretched) and a second line stays under its value. */
+  .ui-table--stack td[data-label] > * {
+    justify-self: start;
+  }
+  .ui-table--stack td[data-label] > small {
+    grid-column: 2;
+    margin-top: -8px;
+  }
+  .ui-table--stack td.is-num {
+    text-align: left;
+    white-space: normal;
+  }
+  .ui-table--stack td.is-primary {
+    display: block;
+    padding: 0 64px 6px 0;
+    color: var(--ink);
+    font-size: 15.5px;
+  }
+  .ui-table--stack td.is-primary::before,
+  .ui-table--stack td.is-action::before,
+  .ui-table--stack td:empty {
+    display: none;
+  }
+  .ui-table--stack td.is-action {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+  .ui-table--stack tfoot td {
+    display: block;
+    padding-top: 12px;
+  }
+  .ui-table--stack tfoot td::before {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ui-dialog--modal[open],
+  .ui-dialog--drawer[open] {
+    animation: ui-sheet-in 0.34s var(--ease);
+  }
+  .ui-dialog--modal[data-closing],
+  .ui-dialog--drawer[data-closing] {
+    animation: ui-sheet-out 0.22s var(--ease) forwards;
+  }
+}
+@media (max-width: 480px) {
+  .shell-bar-org {
+    height: 24px;
+  }
+  .ui-stat__value {
+    font-size: 30px;
+  }
+  .ui-btn {
+    padding: 0 16px;
+  }
+}
+@media print {
+  html {
+    background: var(--white);
+  }
+  .shell > .shell-side,
+  .shell-bar,
+  .shell-dock,
+  .shell-progress,
+  .ui-toasts,
+  .ui-tray {
+    display: none !important;
+  }
+  .shell-main {
+    margin-left: 0;
+  }
+}

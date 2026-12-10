@@ -1,0 +1,74 @@
+/* The frame around each live example on a component page (ExampleFrame.astro). The example itself is
+   drawn by the library inside it (`.ui-scope`, examples.css). */
+.ui-example {
+  margin-block: 1rem 0;
+  border: 1px solid var(--nb-border);
+  border-radius: var(--nb-radius);
+  overflow: hidden;
+}
+
+.ui-example > astro-island,
+.ui-example-root {
+  display: block;
+}
+
+.ui-example-root {
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+/* An example the server could not render, until the browser renders it. */
+.ui-example-pending {
+  min-height: 6rem;
+}
+
+/* The language and appearance switches above a component page's examples. */
+.ui-example-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--nb-muted-foreground);
+}
+
+.ui-example-settings fieldset {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ui-example-settings legend {
+  float: left;
+  margin-inline-end: 0.375rem;
+}
+
+.ui-example-settings button {
+  border: 1px solid var(--nb-border);
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  color: var(--nb-foreground);
+  background: var(--nb-background);
+  cursor: pointer;
+}
+
+.ui-example-settings button[aria-pressed='true'] {
+  background: var(--nb-primary);
+  border-color: var(--nb-primary);
+  color: var(--nb-primary-foreground);
+}
+
+.ui-example-settings button:focus-visible {
+  outline: 2px solid var(--nb-ring);
+  outline-offset: 2px;
+}
+
+/* Guadua draws on white paper in light only: the example's whole frame is its page, in the site's dark mode too. */
+.ui-example-root {
+  background: #fff;
+  color: #121210;
+  color-scheme: light;
+}

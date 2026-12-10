@@ -1,0 +1,455 @@
+/**
+ * @arbol-ai/guadua theme: Árbol's tokens, faces and base, the `ui-*` classes and Guadua's scale, as Tailwind CSS v4
+ * reads them. Import it once, right after Tailwind, in the application's entry stylesheet, under ui-sdk's layer:
+ *
+ *   @layer ui-sdk;
+ *   @import 'tailwindcss';
+ *   @import '@arbol-ai/guadua/theme.css';
+ *
+ * `@layer ui-sdk;` comes first: ui-sdk adds the little CSS its behaviors need (a closed popup stays hidden, the page
+ * dims behind a sheet) in a layer of that name, and a layer declared first is the lowest, so everything Guadua and the
+ * application write wins over it.
+ *
+ * What it brings (docs/ui-system.md says why each one is what it is):
+ * - Árbol's four open faces, served from the application's own origin: Newsreader for titles, Schibsted Grotesk for
+ *   text, Funnel Display for every digit and Martian Mono for codes.
+ * - brand.css, in the `components` layer: it wins over Tailwind's reset, and every utility wins over it.
+ * - The tokens as Tailwind's theme: `bg-ink`, `text-muted`, `bg-paper`, `shadow-control`, `ease-brand`…
+ * - `@source`: Tailwind scans Guadua's own files, so the classes its components use are generated.
+ */
+
+/* Árbol's open typefaces (getarbol.com/design.md), bundled by the application and served from its origin. */
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/funnel-display';
+@import '@fontsource-variable/martian-mono';
+
+@import './brand.css' layer(components);
+
+@source './';
+
+/*
+ * Árbol's tokens as Tailwind's theme (getarbol.com/design.md): ink on white paper, one gold accent, amber for what is
+ * pending and coral for what is critical, always with a word. The values are brand.css's.
+ */
+@theme static inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-hover-ink: var(--hover-ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-hairline: var(--hairline);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ghost: var(--ghost);
+  --color-ghost-hover: var(--ghost-hover);
+  --color-sand: var(--stone-200);
+  --color-bloom: var(--bloom);
+  --color-bloom-pale: var(--bloom-pale);
+  --color-bloom-deep: var(--bloom-deep);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
+  --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-coral-soft: var(--coral-soft);
+
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-figures: var(--figures);
+  --font-mono: var(--mono);
+
+  --ease-brand: var(--ease);
+  --shadow-lift: var(--lift);
+  --shadow-float: 0 12px 26px -14px rgba(18, 18, 16, 0.55);
+  --shadow-dialog: var(--lift-dialog);
+}
+
+@theme {
+  --animate-field-note: field-note-in 150ms var(--ease) both;
+  --animate-form-problem: form-problem-in 250ms var(--ease) both;
+  --animate-button-mark: button-mark-in 400ms var(--ease) both;
+  --animate-page-progress: page-progress 2.4s var(--ease) both;
+  --shadow-control: inset 0 0 0 1px var(--line-2);
+  --shadow-control-focus: inset 0 0 0 1.5px var(--ink);
+  --shadow-hairline: inset 0 0 0 1px var(--hairline);
+}
+
+/*
+ * A number in one face (docs/ui-system.md, "One face for a number"). `Arbol Digits` is Funnel Display limited to the
+ * ten digits, placed first in the sans: the browser takes digits from it and every other sign from the face behind
+ * it, so a number looks the same in a row, a field, a table or a paragraph with nothing to ask for. It is sized to
+ * the sans (a Funnel digit is 0.695 em tall, a Schibsted one 0.727) and carries its line metrics, so a line with a
+ * number is as tall as one without.
+ */
+@font-face {
+  font-family: 'Arbol Digits';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+30-39;
+  size-adjust: 104.6%;
+  ascent-override: 97.66%;
+  descent-override: 25.78%;
+  line-gap-override: 0%;
+}
+/* The serif keeps its own digits: beside its light strokes Funnel's read as bold ("One face for a number"). */
+:root {
+  --sans: 'Arbol Digits', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, Helvetica, sans-serif;
+}
+
+/* A title in the brand's light serif, tight as the design system sets it. */
+@utility title-serif {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+
+/*
+ * A number shown as a figure: its slash, comma and sign in Funnel Display too, not only its digits. Regular weight;
+ * a figure of 28px or more adds `font-light`. Funnel's digits are already one width, so nothing asks for
+ * `tabular-nums`, which on the sans also widens the comma and the percent sign.
+ */
+@utility figures {
+  font-family: var(--font-figures);
+  font-weight: 400;
+}
+
+/* A row of scrolling tabs that hides its bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A page arriving: a short fade. Opacity alone: a transform would make the page the frame of its fixed bars. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* While the next page loads: a thin line that grows (`RefreshBar`), after a moment so a fast change shows nothing. */
+@keyframes page-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}
+
+@layer components {
+  /*
+   * An icon's size (docs/ui-system.md, "Icons"). Beside words it is their size and two pixels more, so it follows a
+   * button, a row or a label without being told; alone in a control it says one (`size` on `Icon`, which sets
+   * `--icon-size`). brand.css paints every icon at 18 px, whatever it asks for: this rule comes after it.
+   */
+  .ui-icon {
+    width: var(--icon-size, calc(1em + 2px));
+    height: var(--icon-size, calc(1em + 2px));
+  }
+  .ui-field .ui-input {
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  @keyframes field-note-in {
+    from {
+      opacity: 0;
+      translate: 0 -3px;
+    }
+  }
+  @keyframes form-problem-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes button-mark-in {
+    from {
+      opacity: 0;
+      scale: 0.6;
+      rotate: -14deg;
+    }
+  }
+
+  /*
+   * A form in a dialog: fields in two columns where they fit, the actions in the dialog's foot. Each field keeps a line
+   * for its hint or message under it, which is most of the space between two rows.
+   */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px 16px;
+  }
+  .form-grid .is-wide {
+    grid-column: 1 / -1;
+  }
+  /* A select is as wide as its longest option, which is wider than a column: keep it to its own. */
+  .form-grid .ui-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-grid .ui-select {
+    width: 100%;
+  }
+  @media (max-width: 560px) {
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /*
+   * brand.css's classes on Guadua's scale (docs/ui-system.md, "The scale"). A field stays at 16px on a touch screen,
+   * where a smaller one makes the browser zoom into it.
+   */
+  .ui-title {
+    font-size: 28px;
+    @variant lg {
+      font-size: 44px;
+    }
+  }
+  .ui-lead {
+    font-size: 16px;
+  }
+  .ui-dialog__title {
+    font-size: 28px;
+  }
+  .ui-btn,
+  .ui-state__text,
+  .ui-notice {
+    font-size: 15px;
+  }
+  .ui-badge,
+  .ui-field__hint,
+  .ui-field__error {
+    font-size: 13px;
+  }
+  /* A field's label as `fieldLabel` writes it: one look for a label, in a form or out of one. */
+  .ui-field {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  @media not (pointer: coarse) {
+    .ui-input,
+    .ui-select {
+      font-size: 15px;
+    }
+  }
+
+  /*
+   * Dialogs on ui-sdk (`Modal`). brand.css draws `.ui-dialog` for a native <dialog>, whose `[open]` and
+   * `[data-closing]` these parts do not carry: ui-sdk shows them in the top layer as popovers and says where they are
+   * with `data-open`, `data-starting-style` and `data-ending-style`. What follows lays them out and moves them as
+   * brand.css does, with its keyframes.
+   */
+  .ui-dialog[data-slot] {
+    display: flex;
+    flex-direction: column;
+  }
+  /* A centred dialog: ui-sdk leaves the popover where the page puts it, so give it the whole screen to centre in. */
+  .ui-dialog[data-slot='dialog-content'],
+  .ui-dialog[data-slot='alert-dialog-content'] {
+    inset: 0;
+    height: fit-content;
+    margin: auto;
+  }
+  /* The page dims under ui-sdk's backdrop part, which fades with the dialog; the popover's own would dim it twice. */
+  .ui-dialog[data-slot]::backdrop {
+    background: none;
+  }
+  .ui-dialog-backdrop {
+    inset: 0;
+    background: rgba(18, 18, 16, 0.36);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-dialog[data-slot$='dialog-content'][data-open] {
+      animation: ui-dialog-in 250ms var(--ease);
+    }
+    /* Leaving, a dialog only fades and settles a little: shrinking it read as the dialog coming apart. */
+    .ui-dialog[data-slot$='dialog-content'][data-ending-style] {
+      animation: dialog-leave 150ms ease-out forwards;
+    }
+    .ui-dialog-backdrop[data-slot$='dialog-backdrop'][data-open] {
+      animation: ui-fade 250ms ease;
+    }
+    .ui-dialog-backdrop[data-slot$='dialog-backdrop'][data-ending-style] {
+      animation: ui-fade-out 150ms ease forwards;
+    }
+  }
+  @media (max-width: 760px) {
+    /* A sheet is as tall as what it holds, at the bottom edge; a question rises there too, though no swipe closes it. */
+    .ui-dialog--modal[data-slot='drawer-content'],
+    .ui-dialog--drawer[data-slot='drawer-content'],
+    .ui-dialog[data-slot='alert-dialog-content'] {
+      height: fit-content;
+      margin: auto 0 0;
+    }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .ui-dialog[data-slot='alert-dialog-content'][data-open] {
+      animation: ui-sheet-in 400ms var(--ease);
+    }
+    .ui-dialog[data-slot='alert-dialog-content'][data-ending-style] {
+      animation: ui-sheet-out 250ms var(--ease) forwards;
+    }
+  }
+  @keyframes dialog-leave {
+    to {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /*
+   * The hand over everything a press acts on. Tailwind's reset gives a button the arrow, so a row's action could not
+   * be told from its text; `:where` keeps this rule the weakest, so a part that says otherwise (a disabled one, the
+   * waiting cursor of a busy button, a text field's caret, a drag handle) still wins.
+   */
+  :where(
+    button,
+    a[href],
+    summary,
+    select,
+    [role='button'],
+    [role='link'],
+    [role='tab'],
+    [role='radio'],
+    [role='checkbox'],
+    [role='switch'],
+    [role='option'],
+    [role='menuitem'],
+    [data-slot='select-trigger'],
+    [data-slot='file-input-trigger'],
+    label:has(> input:not(:disabled))
+  ):not(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: pointer;
+  }
+
+  /*
+   * A control that lifts under the pointer (the ink button) or sinks when pressed moves its picture, never the place
+   * that answers the pointer: an invisible edge 2px wider than the control stays where the pointer is. Without it the
+   * lifted button left the pointer on its bottom edge, lost the hover, came back down under it and lifted again, so
+   * the hand and the arrow alternated for as long as the pointer rested there. `:where` lets a control placed `fixed`
+   * or `absolute` keep its own position. A busy button is positioned too: its spinner turns over its words.
+   */
+  :where(.steady-hit, .ui-iconbtn, button[aria-busy='true']) {
+    position: relative;
+  }
+  .steady-hit::after,
+  .ui-btn::after,
+  .ui-iconbtn::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+  }
+
+  /*
+   * A list arriving: its first rows rise into place one after another, a few hundredths apart, so a page of records
+   * reads as one movement from the top. Only the first ten wait; the rest come with the tenth.
+   */
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rows-rise > * {
+      animation: row-in 250ms var(--ease) both;
+      animation-delay: 180ms;
+    }
+    .rows-rise > :nth-child(1) {
+      animation-delay: 0ms;
+    }
+    .rows-rise > :nth-child(2) {
+      animation-delay: 20ms;
+    }
+    .rows-rise > :nth-child(3) {
+      animation-delay: 40ms;
+    }
+    .rows-rise > :nth-child(4) {
+      animation-delay: 60ms;
+    }
+    .rows-rise > :nth-child(5) {
+      animation-delay: 80ms;
+    }
+    .rows-rise > :nth-child(6) {
+      animation-delay: 100ms;
+    }
+    .rows-rise > :nth-child(7) {
+      animation-delay: 120ms;
+    }
+    .rows-rise > :nth-child(8) {
+      animation-delay: 140ms;
+    }
+    .rows-rise > :nth-child(9) {
+      animation-delay: 160ms;
+    }
+  }
+
+  /* An empty or failed list: its icon floats, slowly, so the page reads as waiting for you rather than broken. */
+  @keyframes state-float {
+    50% {
+      translate: 0 -3px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-state__icon {
+      animation: state-float 3.6s ease-in-out infinite;
+    }
+    .ui-state {
+      animation: page-in 400ms var(--ease) both;
+    }
+  }
+
+  /*
+   * Moving to another page. A router that asks the browser for a view transition of type `page` when the path changes
+   * gets the page area (`.page-frame`) fading through: the old page is gone in 100 ms before the new one rises in over
+   * 250 ms, so two pages never show at once, while the menu, the bar and everything else change in place. A browser
+   * without view transition types gets the same arrival as a fade of the new page alone, and reduced motion neither.
+   */
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports selector(:active-view-transition-type(page)) {
+      html:active-view-transition-type(page) .page-frame {
+        view-transition-name: page;
+      }
+      ::view-transition-group(page) {
+        animation: none;
+      }
+      ::view-transition-old(page) {
+        animation: page-leave 100ms ease-in both;
+      }
+      ::view-transition-new(page) {
+        animation: page-arrive 250ms var(--ease-brand) 100ms both;
+      }
+    }
+    @supports not selector(:active-view-transition-type(page)) {
+      .page-frame {
+        animation: page-in 250ms var(--ease-brand) both;
+      }
+    }
+  }
+  @keyframes page-leave {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-arrive {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}

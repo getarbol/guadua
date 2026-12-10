@@ -1,0 +1,64 @@
+---
+title: Building a screen
+description: "A screen drawn with Guadua, from top to bottom: the page, its title and one main action, cards, lists, forms, questions and the empty and loading states."
+sidebar:
+  order: 2
+---
+
+Every screen is built from the same few pieces, in the same order. Pick the nearest one that exists before
+inventing anything ([Design principles](/system/design/#before-you-change-how-it-looks)).
+
+## The page
+
+White paper, with a product's sidebar in ink at its left. The page area carries `page-frame`, so moving between pages
+fades through it ([Motion](/guides/motion/)).
+
+```tsx
+<main className="page-frame px-6 py-10 lg:px-12">
+  <header className="mb-8 flex items-center justify-between gap-4">
+    <h1 className="ui-title">Pacientes</h1>
+    <Button className={button({ tone: 'ink' })}>
+      <Icon name="plus" />
+      Nuevo paciente
+    </Button>
+  </header>
+  …
+</main>
+```
+
+- **One title** in the serif (`ui-title`), in sentence case.
+- **At most one ink button** per area: the main action. The rest are `line` (the default), `soft` or `ghost`.
+
+## Cards
+
+A card is a hairline inside its edge (`card`), its title in the serif at 22 px (`cardTitle`). A card the product
+wrote itself (a summary, a draft) is `paperCard`: paper, no hairline. Never a card inside a card.
+
+## Lists and tables
+
+Rows divided by hairlines; under the pointer the whole row turns to paper (`rowHover`). A row's first line is 15 px
+medium, its second 13 or 14 px muted. A table is `ui-table` inside `ui-table-wrap`, numbers at the right. A list that
+pages ends with [`ListPager`](/components/data/list-pager/); a list that is searched starts with
+[`SearchField`](/components/forms/search-field/), and stays in place while it refreshes.
+
+## Forms
+
+TanStack Form through `@arbol-ai/guadua/form`. Labels above their fields, a field's problem under it on a line it
+always keeps, and what the server refused once, above the buttons ([`Form`](/components/forms/form/)). A form that
+creates or edits opens in a `Modal variant="drawer"`, so the page it came from stays in view.
+
+## Questions
+
+What cannot be undone is asked first, with [`ConfirmDialog`](/components/overlays/confirm-dialog/) or
+[`useAsk`](/components/overlays/ask/): the control that opens it is `danger`, the one that answers it is
+`destructive`. A change whose dialog closed when it was saved is said with `say()`; a failure is said where it was
+asked.
+
+## Empty, loading and refreshing
+
+- A list with nothing in it says why and offers the next step: [`EmptyState`](/components/feedback/empty-state/).
+- A page that loads shows its shape at its final size: [`Skeleton`](/components/feedback/skeleton/). A spinner is
+  only for a short wait on content already on screen.
+- Moving to another page shows `RefreshBar` after a moment, so a fast change shows nothing.
+- Something the page must say before its content is a [`Notice`](/components/feedback/notice/); a state in a word
+  is a [`Badge`](/components/feedback/badge/).

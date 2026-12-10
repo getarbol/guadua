@@ -1,0 +1,119 @@
+{
+  "name": "@arbol-ai/guadua",
+  "version": "0.1.0",
+  "description": "Guadua, Árbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
+  "keywords": [
+    "accessibility",
+    "components",
+    "design-system",
+    "healthcare",
+    "react",
+    "tailwindcss",
+    "ui",
+    "ui-sdk"
+  ],
+  "homepage": "https://guadua.getarbol.com",
+  "bugs": {
+    "url": "https://github.com/getarbol/project-arbol-guadua/issues"
+  },
+  "license": "MIT",
+  "author": "Arbol",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getarbol/project-arbol-guadua.git"
+  },
+  "bin": {
+    "guadua-skills": "scripts/install-skills.mjs"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "files": [
+    "dist",
+    "skills",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "scripts/install-skills.mjs"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "import": "./dist/form.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./brand.css": "./dist/brand.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun run --cwd site dev",
+    "build": "vp pack",
+    "site:build": "bun run --cwd site build",
+    "site:check": "bun run --cwd site check",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "check": "vp check && bun scripts/check-ui-system.ts",
+    "fix": "vp check --fix",
+    "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
+    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css",
+    "prepare": "vp config",
+    "postinstall": "node scripts/install-skills.mjs",
+    "deploy": "vp run site:build && bun run --cwd site deploy",
+    "release": "vp run verify && npm publish --access public"
+  },
+  "dependencies": {
+    "@fontsource-variable/funnel-display": "^5.3.0",
+    "@fontsource-variable/martian-mono": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/react-form": "1.33.6",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "@vitejs/plugin-react": "6.3.0",
+    "publint": "0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "ultracite": "8.3.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0",
+    "wrangler": "4.169.1"
+  },
+  "peerDependencies": {
+    "@tanstack/react-form": "^1.30.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-form": {
+      "optional": true
+    }
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "bun@1.4.5"
+}

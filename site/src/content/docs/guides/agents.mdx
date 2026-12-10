@@ -1,0 +1,49 @@
+---
+title: For agents
+description: "Agents that use screens drawn with @arbol-ai/guadua through ui-sdk's agent bridge, and coding agents that build them: the guadua skill, llms.txt, Markdown pages and the MCP server."
+sidebar:
+  order: 5
+---
+
+Two kinds of agents meet Guadua: the ones that **use** a screen drawn with it, on a person's behalf, and the coding
+agents that **build** screens with it.
+
+## Agents that use your screens
+
+Every control is a [ui-sdk](https://ui-sdk.dev/docs/agents) part with a name, so an agent connected to the page
+through ui-sdk's bridge reads the components' state and calls their actions directly, instead of reading the page and
+clicking through it.
+
+- **Some things wait for a person.** The button that confirms something irreversible carries
+  `data-agent-confirm="<what it does>"`: `ConfirmDialog` and `useAsk` take `agentConfirm` for theirs.
+- **Names are how an agent finds things.** Give every control a visible label or an `aria-label`, unique where it
+  sits («Acciones de Ana Torres», not «Acciones»).
+
+## The skill
+
+`guadua` teaches an agent the rules every screen keeps: the scale, the faces, what each colour means, the four
+durations, the recipes and the components, and how a change to the look is proposed. Installing the package links it into the project
+([Installation](/get-started/installation/#the-agent-skill)). This site also publishes it at
+[`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json), for agents that install
+skills from a site.
+
+## Markdown and llms.txt
+
+- [`/llms.txt`](/llms.txt) indexes the docs; each section has its own, such as
+  `/components/llms.txt`.
+- [`/llms-full.txt`](/llms-full.txt) is every page in one document.
+- Every page has a Markdown version at `<page>/index.md`. A component page's Markdown carries each example's
+  title, description and code, importing from the published entries.
+- A request to any page's own URL with `Accept: text/markdown` gets that Markdown.
+
+## MCP
+
+`https://guadua.getarbol.com/mcp` is a read-only MCP server (Streamable HTTP, no key) with two tools:
+`list_pages` and `get_page`. Its card is at `/mcp/server-card`. Agents running in the reader's browser can
+also search the docs through WebMCP (`search_documentation`).
+
+## In this repository
+
+Guadua's own agent guide is `CLAUDE.md` at the repository root; the site's is `site/AGENT.md`.
+ui-sdk's documentation for agents ships with the installed package (`node_modules/@ui-sdk/react/docs/`,
+starting at `llms.txt`) and is at https://ui-sdk.dev/llms.txt.

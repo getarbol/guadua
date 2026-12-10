@@ -1,0 +1,54 @@
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from '@ui-sdk/react/segmented-control';
+
+import { hitBridge, segmentPill } from '../recipes';
+
+export function SegmentedChoice<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  disabled = false,
+  wide = false,
+  className = '',
+}: {
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+  disabled?: boolean;
+  wide?: boolean;
+  className?: string;
+}) {
+  const track = wide ? 'flex w-full' : 'inline-flex max-w-full';
+  const size = wide ? 'h-[38px] flex-1 text-[15px]' : 'h-8 px-[13px] text-[14px]';
+  const onValueChange = (next: string | null) => {
+    const option = options.find((item) => item.value === next);
+    if (option) {
+      onChange(option.value);
+    }
+  };
+  return (
+    <SegmentedControl
+      aria-label={label}
+      value={value}
+      onValueChange={onValueChange}
+      disabled={disabled}
+      className={`${track} bg-ghost relative gap-0.5 rounded-full p-[3px] ${className}`}
+    >
+      <SegmentedControlIndicator className={segmentPill} />
+      {options.map((option) => (
+        <SegmentedControlItem
+          key={option.value}
+          value={option.value}
+          className={`${size} ${hitBridge} text-ink-2 hover:text-ink focus-visible:outline-ink data-checked:text-ink relative z-[1] rounded-full whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:font-medium data-disabled:cursor-default`}
+        >
+          {option.label}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  );
+}

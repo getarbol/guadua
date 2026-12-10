@@ -1,0 +1,81 @@
+<!-- BEGIN:owner-ci-policy -->
+## Owner CI and merge policy
+
+This owner policy takes precedence over older CI and testing guidance in this repository.
+
+- Successful CI is not a prerequisite for merging a pull request into `main`.
+  Do not add required status checks or required workflows as a merge restriction.
+- Pull requests in Draft mode or marked WIP must not run tests, including tests
+  started indirectly by install, build, verification, preview, or reusable workflows.
+  WIP means a title beginning with `WIP` or `[WIP]` (case-insensitive), or a
+  `wip`, `work-in-progress`, or `status: wip` label. Draft/WIP controls take priority
+  over requests for a full suite. Becoming ready for review, changing the title,
+  or removing the label must re-evaluate eligibility.
+- Documentation and instruction-only changes (Markdown/MDX, reStructuredText,
+  plain text, license/notice files, issue/PR templates, and CODEOWNERS) must not
+  trigger automatic CI/CD. This includes `AGENTS.md`, `CLAUDE.md`, and skill prose.
+  Mixed changes still run the existing pipelines when executable source,
+  deployment/build configuration, lockfiles, or test inputs change.
+- Keep these controls in every entry workflow and shared runner. Preserve the
+  existing checks and deployment ordering for eligible changes. Never start
+  tests, including indirectly through hooks or publishing, without the relevant
+  explicit human request. A request to edit CI configuration is not a test run request.
+<!-- END:owner-ci-policy -->
+
+# @arbol-ai/guadua agent guide
+
+`AGENTS.md` is a symlink to this file; edit this one only. Code, comments and documentation are English; the
+words a component says on its own are Spanish (Colombia) by default. This repository is public (MIT): never commit
+credentials, customer or patient data, internal hostnames, private business rules or licensed assets. The faces it
+ships are open (SIL OFL, from Fontsource); Arbol's licensed faces never enter it.
+
+## What this is
+
+Guadua is the interface Árbol draws its products with, published to npm as `@arbol-ai/guadua`. It was born in Folium
+(`getarbol/project-arbol-folium`), and Folium's `src/ui/` and `src/styles/brand.css` are where its pieces came from.
+It is ui-sdk's behaviour (`@ui-sdk/react`, `@ui-sdk/core`, pinned to the exact beta) with Árbol's look on Tailwind
+CSS v4, plus the system that decides every size, colour, face and duration: [docs/ui-system.md](docs/ui-system.md)
+and [docs/design.md](docs/design.md). It holds presentation only: no API calls, routes, permissions or product copy.
+
+It replaces Arbol UI and its Epidermis site for new screens; `@arbol-ai/ui` (`getarbol/project-arbol-ui`) stays the library of
+Raíz, Agenda and Account.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `src/components/<name>/` | A component and its `<name>.examples.tsx` (its documentation page). |
+| `src/components/recipes.ts` | The class recipes (`button()`, `card`, `field`, menus, tabs, pills). |
+| `src/form/` | `@arbol-ai/guadua/form`: TanStack Form and its fields. |
+| `src/hooks/` | Small hooks the components share and products use. |
+| `src/theme.css`, `src/brand.css` | The stylesheet for Tailwind v4, and the plain-CSS tokens and `ui-*` classes. |
+| `docs/` | The system and its reference pictures (captured from Folium with invented patients). |
+| `scripts/check-ui-system.ts` | Refuses a text size or duration outside the system. |
+| `skills/guadua/` | The agent skill shipped with the package and linked into a project on install. |
+| `site/` | The documentation site (Nimbus on Astro), at https://guadua.getarbol.com. |
+
+## Rules
+
+- Every size, colour and duration comes from `docs/ui-system.md`. A new one is a new row there with its reason and
+  proof, in the same change.
+- Behaviour from ui-sdk, never re-implemented: a listbox, dialog or tab list is ui-sdk's.
+- Every word a component says on its own has a Spanish default and a prop that changes it.
+- Every export has JSDoc that says why, and every component has its examples file.
+- A change users see adds a line to `CHANGELOG.md`, under the version it ships in.
+
+## Commands
+
+```bash
+bun install
+bun run dev          # the documentation site
+bun run typecheck
+bun run check        # vp check (Oxlint, Oxfmt, types) and the system's check
+bun run fix
+bun run verify       # everything above, vp pack, the site build and the package checks
+bun run release      # verify, then npm publish (the version in package.json, with its dated CHANGELOG section)
+bun run deploy       # build the site and deploy it to Cloudflare (Worker project-arbol-guadua)
+```
+
+The toolchain is Vite+ (`vp`): Oxlint and Oxfmt through Ultracite, tsdown for the package. The site is Nimbus on
+Astro's Cloudflare adapter. There is no CI/CD: a person publishes and deploys from their machine with the two
+commands above. There are no automated tests yet. Never run tests unless a person asks for that run.

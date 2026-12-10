@@ -1,0 +1,101 @@
+import { useState } from 'react';
+
+import type { ComponentDocs } from '../../docs/component-docs';
+import { Button } from '../button/button';
+import { button } from '../recipes';
+import { Modal } from './modal';
+
+export const docs: ComponentDocs = {
+  title: 'Modal',
+  category: 'Overlays',
+  description:
+    'A dialog on ui-sdk: focus moves inside, Escape and the backdrop close it, focus returns to what opened it. `drawer` is a panel from the right edge for a form that creates or edits; on a phone both rise from the bottom as a sheet.',
+  examples: [
+    {
+      title: 'Dialog',
+      render: () => <DialogExample />,
+    },
+    {
+      title: 'Drawer',
+      description: 'The page it came from stays in view beside it.',
+      render: () => <DrawerExample />,
+    },
+  ],
+};
+
+const DialogExample = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        className={button()}
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        Ver antecedentes
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => {
+          setOpen(false);
+        }}
+        title="Antecedentes"
+        description="Lo que el paciente contó en consultas anteriores."
+        footer={
+          <Button
+            className={button({ tone: 'ink' })}
+            onClick={() => {
+              setOpen(false);
+            }}
+          >
+            Listo
+          </Button>
+        }
+      >
+        <p className="text-ink-2 text-[15px]">
+          HTA desde 2015, losartán 50 mg cada 12 h. Alergia a penicilina.
+        </p>
+      </Modal>
+    </>
+  );
+};
+
+const DrawerExample = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        className={button({ tone: 'ink' })}
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        Nuevo paciente
+      </Button>
+      <Modal
+        variant="drawer"
+        open={open}
+        onClose={() => {
+          setOpen(false);
+        }}
+        title="Nuevo paciente"
+        footer={
+          <>
+            <Button
+              className={button()}
+              onClick={() => {
+                setOpen(false);
+              }}
+            >
+              Cancelar
+            </Button>
+            <Button className={button({ tone: 'ink' })}>Registrar</Button>
+          </>
+        }
+      >
+        <p className="text-ink-2 text-[15px]">Los campos del registro van aquí.</p>
+      </Modal>
+    </>
+  );
+};
