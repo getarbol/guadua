@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.2.0 (2026-12-10)
 
 - `ReorderList`, `ReorderItem` and `ReorderHandle`: a list a person puts in order by dragging, or from the keyboard on
   a handle (Space, the arrows, Space; Escape puts it back), on ui-sdk's `createReorder`. The new order arrives once an
