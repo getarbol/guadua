@@ -2,6 +2,14 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ReorderList`, `ReorderItem` and `ReorderHandle`: a list a person puts in order by dragging, or from the keyboard on
+  a handle (Space, the arrows, Space; Escape puts it back), on ui-sdk's `createReorder`. The new order arrives once an
+  item is dropped, the others make room while it moves, a screen reader hears each step in Spanish
+  (`reorderMessageEs`), and it runs down a column, along a line or in a grid. An item without a handle is dragged by
+  its face, and a press that does not move still reaches its button.
+
 ## 0.1.0 (2026-12-09)
 
 The first version: the interface Folium is drawn with, as its own package.

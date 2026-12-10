@@ -35,6 +35,15 @@ export type { SearchText } from './components/search-field/use-search-text';
 export { TextArea } from './components/text-area/text-area';
 export { FilePicker } from './components/file-picker/file-picker';
 
+// Order
+export {
+  ReorderHandle,
+  ReorderItem,
+  ReorderList,
+  reorderMessageEs,
+} from './components/reorder-list/reorder-list';
+export type { ReorderListLabels, ReorderListOptions } from './components/reorder-list/reorder-list';
+
 // Navigation within a page
 export { Tabs } from './components/tabs/tabs';
 export type { TabItem } from './components/tabs/tabs';
