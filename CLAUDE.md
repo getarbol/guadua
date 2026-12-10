@@ -74,10 +74,13 @@ bun run typecheck
 bun run check        # vp check (Oxlint, Oxfmt, types) and the system's check
 bun run fix
 bun run verify       # everything above, vp pack, the site build and the package checks
-bun run release      # verify, then npm publish (the version in package.json, with its dated CHANGELOG section)
+bun run release      # verify, then npm publish from this machine: only when the workflow cannot (it asks for 2FA)
 bun run deploy       # build the site and deploy it to Cloudflare (Worker project-arbol-guadua)
 ```
 
 The toolchain is Vite+ (`vp`): Oxlint and Oxfmt through Ultracite, tsdown for the package. The site is Nimbus on
-Astro's Cloudflare adapter. There is no CI/CD: a person publishes and deploys from their machine with the two
-commands above. There are no automated tests yet. Never run tests unless a person asks for that run.
+Astro's Cloudflare adapter. A release is a change to main that raises `version` in `package.json`, with its dated
+section in `CHANGELOG.md`: `.github/workflows/publish.yml` then verifies it, publishes it to npm through trusted
+publishing (npm trusts that workflow; there is no token) with provenance, and releases it on GitHub as `v<version>`.
+The site still deploys from a person's machine (`bun run deploy`). There are no automated tests yet. Never run tests
+unless a person asks for that run.

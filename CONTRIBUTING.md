@@ -27,8 +27,9 @@ You need [Bun](https://bun.sh) 1.4 and Node.js 22.18 or later. The toolchain is 
 
 4. Add a line to `CHANGELOG.md` when users see the change.
 
-There is no CI: the maintainers run `bun run verify` before merging, then publish (`bun run release`) and deploy
-the site (`bun run deploy`) from their machines.
+The maintainers run `bun run verify` before merging. A release raises `version` in `package.json` and dates its
+section in `CHANGELOG.md`; once that reaches `main`, the Publish workflow verifies it, publishes it to npm with
+provenance and releases it on GitHub. The maintainers deploy the site (`bun run deploy`) from their machines.
 
 ## Reporting problems
 
