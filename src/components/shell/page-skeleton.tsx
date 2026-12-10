@@ -2,21 +2,23 @@ import type { ReactNode } from 'react';
 
 import { card } from '../recipes';
 import { Skeleton } from '../skeleton/skeleton';
+import { useShellSettings } from './shell-settings';
 
 const FRAME = 'px-4 pb-14 lg:px-8 motion-safe:animate-[page-in_250ms_var(--ease-brand)_both]';
 
-/** A page on its way: its outline, said to a screen reader as loading. */
+/** A page on its way: its outline, said to a screen reader in the shell's loading words unless `label` says otherwise. */
 function Loading({
   label,
   className = FRAME,
   children,
 }: {
-  label: string;
+  label: string | undefined;
   className?: string;
   children: ReactNode;
 }) {
+  const settings = useShellSettings();
   return (
-    <div className={className} role="status" aria-busy="true" aria-label={label}>
+    <div className={className} role="status" aria-busy="true" aria-label={label ?? settings.loading}>
       {children}
     </div>
   );
@@ -35,7 +37,7 @@ function Heading() {
  * The outline of a list page: its heading, its toolbar and eight rows of different lengths. A page names the outline
  * of its own layout, so nothing jumps when it arrives (docs/waiting.md).
  */
-export function ListSkeleton({ label = 'Abriendo la página…' }: { label?: string }) {
+export function ListSkeleton({ label }: { label?: string }) {
   return (
     <Loading label={label}>
       <Heading />
@@ -66,7 +68,7 @@ export function ListSkeleton({ label = 'Abriendo la página…' }: { label?: str
 }
 
 /** The outline of a record's page: who it is, its tabs and four cards. */
-export function DetailSkeleton({ label = 'Abriendo la página…' }: { label?: string }) {
+export function DetailSkeleton({ label }: { label?: string }) {
   return (
     <Loading label={label}>
       <header className="flex items-center gap-4 pt-4 pb-5 lg:pt-7">
@@ -96,7 +98,7 @@ export function DetailSkeleton({ label = 'Abriendo la página…' }: { label?: s
 }
 
 /** The outline of a document being written: its bar, then a column with its head and its first sections. */
-export function DocumentSkeleton({ label = 'Abriendo la página…' }: { label?: string }) {
+export function DocumentSkeleton({ label }: { label?: string }) {
   return (
     <Loading label={label} className="motion-safe:animate-[page-in_250ms_var(--ease-brand)_both]">
       <div className="flex h-[60px] items-center gap-2 px-4 lg:h-[68px] lg:px-8">

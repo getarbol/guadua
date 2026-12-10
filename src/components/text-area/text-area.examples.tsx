@@ -13,6 +13,10 @@ export const docs: ComponentDocs = {
       title: 'Grows with what is written',
       render: () => <AreaExample />,
     },
+    {
+      title: 'Plain, inside a cell',
+      render: () => <PlainExample />,
+    },
   ],
 };
 
@@ -21,6 +25,21 @@ const AreaExample = () => {
   return (
     <div className="max-w-[520px]">
       <TextArea label="Nota rápida" value={text} onValueChange={setText} placeholder="Escribe una nota" />
+    </div>
+  );
+};
+
+const PlainExample = () => {
+  const [text, setText] = useState('');
+  return (
+    <div className="border-hairline max-w-[320px] rounded-xl border p-3">
+      <TextArea
+        variant="plain"
+        label="Ejemplo 1"
+        value={text}
+        onValueChange={setText}
+        placeholder="Un ejemplo de lo que se escribe aquí"
+      />
     </div>
   );
 };

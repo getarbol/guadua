@@ -1,10 +1,11 @@
 import { Drawer, DrawerBackdrop, DrawerContent } from '@ui-sdk/react/drawer';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { useRefreshing } from '../../hooks/use-refreshing';
 import { Toaster } from '../toast/toast';
 import { PhoneHeader } from './phone-header';
+import { ShellSettingsContext } from './shell-settings';
 
 /** What the shell asks of the product's sidebar, in each of the two places it draws it. */
 export interface SidebarSlot {
@@ -57,7 +58,8 @@ function writeRail(key: string, rail: boolean): void {
  * A signed-in product's frame: the ink sidebar at the left on a computer, which a person folds to a rail and the
  * browser remembers; on a phone a white bar with the menu, the page's title and search, and the sidebar in a drawer.
  * The page sits in `page-frame`, so moving between pages fades through (docs/ui-system.md, "Motion"), and a gold line
- * at the top says a page is on its way after 150 ms. It holds the skip link and the toaster.
+ * at the top says a page is on its way after 150 ms. It holds the skip link and the toaster, and tells the parts inside
+ * it the product's `locale` and its loading words (`PageHeading`'s count, the skeletons).
  *
  *   <AppShell title="Pacientes" sidebar={(slot) => <Sidebar {...slot} logo={…} items={…} />}>…</AppShell>
  */
@@ -67,6 +69,7 @@ export function AppShell({
   phoneAction,
   focused = false,
   loading = false,
+  locale = 'es-CO',
   frameKey,
   onSearch,
   railKey = 'guadua.menu.rail',
@@ -78,10 +81,15 @@ export function AppShell({
   title: ReactNode;
   /** An action at the right of the phone's bar (the page's main button, as an icon). */
   phoneAction?: ReactNode;
-  /** A page that wants the whole screen: the phone's bar hides and the desktop menu folds to its rail. */
-  focused?: boolean;
+  /**
+   * A page that wants the whole screen. `true` hides the phone's bar and folds the desktop menu to its rail; `'menu'`
+   * hides the phone's bar and leaves the menu as the person set it.
+   */
+  focused?: boolean | 'menu';
   /** The next page is loading. */
   loading?: boolean;
+  /** The BCP 47 locale numbers are written in inside the shell. */
+  locale?: string;
   /** Names the screen shown, so the page frame fades through only when it changes (the path, not its search). */
   frameKey?: string;
   onSearch?: () => void;
@@ -94,14 +102,16 @@ export function AppShell({
   const [rail, setRail] = useState(() => readRail(railKey));
   // A focused page folds the menu; a person may open it for that screen alone, so the choice is kept with the screen
   // it was made on and lapses when the screen changes.
+  const folds = focused === true;
   const screen = `${String(focused)}:${frameKey ?? ''}`;
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const openWhileFocused = openedOn === screen;
-  const folded = focused ? !openWhileFocused : rail;
+  const folded = folds ? !openWhileFocused : rail;
   const progress = useRefreshing(loading);
+  const settings = useMemo(() => ({ locale, loading: labels.loading }), [locale, labels.loading]);
 
   const toggleRail = () => {
-    if (focused) {
+    if (folds) {
       setOpenedOn(openWhileFocused ? null : screen);
       return;
     }
@@ -140,7 +150,7 @@ export function AppShell({
 
       <div className="ease-brand transition-[padding] duration-250 motion-reduce:transition-none lg:pl-(--side)">
         <PhoneHeader
-          hidden={focused}
+          hidden={focused !== false}
           menuOpen={menu}
           onMenu={() => {
             setMenu(true);
@@ -152,7 +162,7 @@ export function AppShell({
         />
         <main id="contenido" tabIndex={-1} className="outline-none">
           <div key={frameKey} className="page-frame">
-            {children}
+            <ShellSettingsContext.Provider value={settings}>{children}</ShellSettingsContext.Provider>
           </div>
         </main>
       </div>

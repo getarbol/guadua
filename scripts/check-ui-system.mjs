@@ -7,6 +7,14 @@
  *   node scripts/check-ui-system.mjs                        Guadua's own src/
  *   guadua-check src                                        a product's folder, from its root (the package's bin)
  *
+ * A product names what the check skips and its drawn letters in its package.json, each with its reason in its own
+ * documentation:
+ *
+ *   "guaduaCheck": {
+ *     "ignore": ["src/modules/", "src/lib/paraglide/"],   folders or files it does not draw
+ *     "drawnLetters": ["src/features/arbi/answer-text.tsx:9"]   a letter inside a shape under 20px: the file and size
+ *   }
+ *
  * A new size, a new duration or a new exception is a row in that document first, and then a value here.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -18,15 +26,45 @@ const SIZES = new Set([12, 13, 14, 15, 16, 18, 22, 28, 36, 44, 54]);
 /** The four durations a class may name, in milliseconds. */
 const DURATIONS = new Set([100, 150, 250, 400]);
 
-/** A letter inside a shape smaller than 20px is part of the drawing: the file, and the size the shape allows. */
-/** @type {Set<string>} */
-const DRAWN_LETTERS = new Set();
-
 /** Guadua's own source, or the folder a product names (relative to where it runs). */
 const named = process.argv.at(2);
 const own = named === undefined;
 const root = own ? join(import.meta.dirname, '..') : process.cwd();
 const folder = own ? 'src' : named;
+
+/**
+ * The strings of a list a product wrote, or none.
+ *
+ * @param {unknown} list What package.json holds there.
+ * @returns {string[]} Its strings.
+ */
+function strings(list) {
+  return Array.isArray(list) ? list.filter((item) => typeof item === 'string') : [];
+}
+
+/**
+ * The product's own exceptions, from its package.json. Guadua's own check has none.
+ *
+ * @returns {{ ignore: string[], drawnLetters: string[] }} The folders it skips and its drawn letters.
+ */
+function readExceptions() {
+  if (own) {
+    return { ignore: [], drawnLetters: [] };
+  }
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'));
+  } catch {
+    return { ignore: [], drawnLetters: [] };
+  }
+  const config = manifest?.guaduaCheck ?? {};
+  return { ignore: strings(config.ignore), drawnLetters: strings(config.drawnLetters) };
+}
+
+const exceptions = readExceptions();
+
+/** A letter inside a shape smaller than 20px is part of the drawing: the file, and the size the shape allows. */
+const DRAWN_LETTERS = new Set(exceptions.drawnLetters);
 /** @type {string[]} */
 const problems = [];
 
@@ -61,10 +99,10 @@ function check(file, text) {
 }
 
 /**
- * What the check leaves out: the documentation pages' types, and brand.css, which Folium and the SumiMedical dashboard
- * share as it is; theme.css brings its few sizes back onto the scale.
+ * What the check leaves out. In Guadua: the documentation pages' types, and brand.css, which Folium and the SumiMedical
+ * dashboard share as it is; theme.css brings its few sizes back onto the scale. In a product: its `ignore`.
  */
-const NOT_THE_APP = ['src/docs/', 'src/brand.css'];
+const NOT_THE_APP = own ? ['src/docs/', 'src/brand.css'] : exceptions.ignore;
 
 const sources = readdirSync(resolve(root, folder), { recursive: true, encoding: 'utf-8' })
   .map((path) => `${folder.replace(/\/$/u, '')}/${path.replaceAll('\\', '/')}`)

@@ -14,6 +14,10 @@ export const docs: ComponentDocs = {
       render: () => <LineExample />,
     },
     {
+      title: 'Counts, at 16 px',
+      render: () => <CountExample />,
+    },
+    {
       title: 'Views inside a card',
       render: () => <PillExample />,
     },
@@ -50,6 +54,23 @@ const PillExample = () => {
       items={[
         { value: 'note', label: 'Consulta' },
         { value: 'transcript', label: 'Transcripción' },
+      ]}
+    />
+  );
+};
+
+const CountExample = () => {
+  const [tab, setTab] = useState('note');
+  return (
+    <Tabs
+      size="lg"
+      label="La consulta"
+      value={tab}
+      onValueChange={setTab}
+      items={[
+        { value: 'note', label: 'Nota' },
+        { value: 'history', label: 'Historia clínica' },
+        { value: 'files', label: 'Documentos', count: 3 },
       ]}
     />
   );

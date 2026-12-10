@@ -50,7 +50,9 @@ export function PhoneHeader({
           <Icon name="search" size={18} />
         </Button>
       )}
-      {action !== undefined && <div className="flex shrink-0 items-center gap-2 pr-1">{action}</div>}
+      {action !== undefined && (
+        <div className="flex shrink-0 items-center gap-2 pr-1 empty:hidden">{action}</div>
+      )}
     </header>
   );
 }

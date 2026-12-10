@@ -2,6 +2,30 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.3.0 (2026-12-10)
+
+What Folium still drew itself when it moved onto Guadua.
+
+- `AppShell` `focused="menu"`: a page wants the screen and the phone's bar hides, but the menu stays as the person set
+  it. The phone bar's action leaves no gap when the product gives an empty one.
+- `AppShell` `locale` (default `es-CO`), which `PageHeading`'s count, `Tabs`' counts and `SectionMenu` write numbers
+  in; `labels.loading` is now what `ListSkeleton`, `DetailSkeleton` and `DocumentSkeleton` say unless given a
+  `label`. `useShellSettings` reads both.
+- `@arbol-ai/guadua/form` exports `fieldContext`, `formContext`, `useFieldContext`, `useFormContext`, `guaduaFields`,
+  `guaduaFormParts`, `FieldTitle`, `FieldNote` and `useFieldError`, so a product adds a field of its own to the same
+  form (docs/forms.md, "A field of the product's own").
+- `theme.css` draws `Modal variant="alert"` and `ConfirmDialog`: one quiet block, 440 px wide, with no rule and no X.
+- `AccountMenu` `organizationsLabel` names the list of organizations for a screen reader.
+- `Tabs`: `size="lg"` (16 px), a `count` per tab, a `label` that can be an element, `stickyTop` for a line held under
+  a header of the page's own, `listClassName` and `panelClassName` to place it, and `tone="ghost"` for pills inside a
+  paper card.
+- `MenuAction.icon` takes an element (a product's own mark). `SectionMenu`: the way through a long document, its
+  sections numbered, a gold dot on each that waits for the person and their count on the button.
+- `TextArea` `variant="plain"`: no box, one line that grows, for text written inside a cell; `lang` and `spellCheck`.
+- `FilePicker` reports a pick it refuses whole (it was lost before), `layout="bare"` drops the zone so the product
+  places `FilePickerTrigger` itself, and the trigger takes the product's own element.
+- `guadua-check` reads `guaduaCheck.ignore` and `guaduaCheck.drawnLetters` from the product's package.json.
+
 ## 0.2.0 (2026-12-10)
 
 - `ReorderList`, `ReorderItem` and `ReorderHandle`: a list a person puts in order by dragging, or from the keyboard on
