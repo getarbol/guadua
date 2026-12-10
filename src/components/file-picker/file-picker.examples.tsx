@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
 import { Icon } from '../icon/icon';
-import { FilePicker } from './file-picker';
+import { FilePicker, FilePickerTrigger } from './file-picker';
 
 export const docs: ComponentDocs = {
   title: 'FilePicker',
@@ -13,6 +13,10 @@ export const docs: ComponentDocs = {
     {
       title: 'Documents of a consultation',
       render: () => <PickerExample />,
+    },
+    {
+      title: 'Bare, beside a heading',
+      render: () => <BareExample />,
     },
   ],
 };
@@ -39,5 +43,22 @@ const PickerExample = () => {
         )}
       </FilePicker>
     </div>
+  );
+};
+
+const BareExample = () => {
+  const [count, setCount] = useState(0);
+  return (
+    <FilePicker
+      layout="bare"
+      className="flex max-w-[560px] items-center gap-3"
+      accept="application/pdf,image/*"
+      onFiles={(picked) => {
+        setCount(count + picked.length);
+      }}
+    >
+      <h3 className="text-ink text-[15px] font-medium">Documentos ({count})</h3>
+      <FilePickerTrigger className="ml-auto" />
+    </FilePicker>
   );
 };

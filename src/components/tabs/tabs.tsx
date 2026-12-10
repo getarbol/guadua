@@ -1,25 +1,47 @@
 import { Tabs as TabsRoot, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';
 import { hitBridge, tabLineInset, tabPill, tabPillTab } from '../recipes';
+import { useShellSettings } from '../shell/shell-settings';
 
-/** One tab: its value, its word, an optional icon, and the router's link when the tab is a page (`render`). */
+/** One tab: its value, its words, an optional icon and count, and the router's link when the tab is a page. */
 export interface TabItem {
   value: string;
-  label: string;
+  /** Its words; an element when part of them hides on a narrow screen («Historia<span> clínica</span>»). */
+  label: ReactNode;
   icon?: IconName;
+  /** How many the section holds, quiet beside the words; `null` or `0` shows none. */
+  count?: number | null;
   /** The element the tab is: a router link for a section that is its own address (`<Link to="…" />`). */
   render?: ReactElement;
 }
 
+/** The two sizes of a line of tabs: 15 px, or 16 px where the tabs head a reading surface. */
+type TabSize = 'md' | 'lg';
+
+const LINE_TAB = `text-muted hover:text-ink data-selected:text-ink group/tab relative inline-flex h-12 shrink-0 items-center gap-2 px-2.5 whitespace-nowrap transition-colors duration-150 data-selected:font-medium ${hitBridge}`;
+
+const TEXT: Record<TabSize, string> = { md: 'text-[15px]', lg: 'text-[16px]' };
+
+/** The `--tabs-top` a sticky line holds at on a computer: React's style type knows no custom property. */
+function tabsTop(top: number): CSSProperties {
+  const property = '--tabs-top' as string;
+  return { [property]: `${top}px` };
+}
+
 /**
- * The sections of a page, on a line: 48 px tabs of 15 px, the one shown in medium ink with an ink line under it that
- * slides to the next in 250 ms. A section that is its own address gives its link in `render`, so a new tab, a copy and
- * a reload open it (docs/address.md). `sticky` keeps the line under the phone's bar while the page scrolls.
+ * The sections of a page, on a line: 48 px tabs of 15 px (`size="lg"`: 16 px), the one shown in medium ink with an
+ * ink line under it that slides to the next in 250 ms. A section that is its own address gives its link in `render`,
+ * so a new tab, a copy and a reload open it (docs/address.md). `sticky` keeps the line under the phone's bar while the
+ * page scrolls, and `stickyTop` is how far from the top it holds on a computer, under a header of the page's own.
  *
- * `variant="pill"` is the quieter set for a few views inside a card: a white pill slides to the one shown.
+ * `variant="pill"` is the quieter set for a few views inside a card: a white pill slides to the one shown, on paper
+ * or, inside a paper card, on `tone="ghost"`.
+ *
+ * `listClassName` places the line in the page (its bleed to the edges, the room above it) and `panelClassName` the
+ * section under it; neither changes how a tab looks.
  */
 export function Tabs({
   value,
@@ -27,7 +49,12 @@ export function Tabs({
   items,
   label,
   variant = 'line',
+  size = 'md',
+  tone = 'paper',
   sticky = false,
+  stickyTop = 0,
+  listClassName = '',
+  panelClassName,
   children,
 }: {
   value: string;
@@ -36,11 +63,22 @@ export function Tabs({
   /** Names the set for a screen reader: «Secciones del paciente». */
   label: string;
   variant?: 'line' | 'pill';
+  size?: TabSize;
+  /** The pill set's ground: paper, or ghost inside a paper card. */
+  tone?: 'paper' | 'ghost';
   sticky?: boolean;
+  /** Where a sticky line holds on a computer, in px from the top. */
+  stickyTop?: number;
+  listClassName?: string;
+  panelClassName?: string;
   /** The shown section's content. */
   children?: ReactNode;
 }) {
+  const { locale } = useShellSettings();
   const pill = variant === 'pill';
+  const pillGround = tone === 'ghost' ? 'bg-ghost' : 'bg-paper-2';
+  const held = sticky ? 'sticky top-[60px] z-[5] lg:top-(--tabs-top)' : '';
+  const listStyle = sticky ? tabsTop(stickyTop) : undefined;
   return (
     <TabsRoot
       value={value}
@@ -52,12 +90,11 @@ export function Tabs({
     >
       <TabsList
         aria-label={label}
+        style={listStyle}
         className={
           pill
-            ? 'bg-paper-2 relative inline-flex gap-0.5 rounded-full p-[3px]'
-            : `no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)] ${
-                sticky ? 'sticky top-[60px] z-[5] lg:top-0' : ''
-              }`
+            ? `${pillGround} relative inline-flex gap-0.5 rounded-full p-[3px] ${listClassName}`
+            : `no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)] ${held} ${listClassName}`
         }
       >
         {items.map((item) => (
@@ -65,11 +102,7 @@ export function Tabs({
             key={item.value}
             value={item.value}
             render={item.render}
-            className={
-              pill
-                ? tabPillTab
-                : `text-muted hover:text-ink data-selected:text-ink group/tab relative inline-flex h-12 shrink-0 items-center gap-2 px-2.5 text-[15px] whitespace-nowrap transition-colors duration-150 data-selected:font-medium ${hitBridge}`
-            }
+            className={pill ? tabPillTab : `${LINE_TAB} ${TEXT[size]}`}
           >
             {item.icon !== undefined && !pill && (
               <Icon
@@ -78,12 +111,17 @@ export function Tabs({
               />
             )}
             {item.label}
+            {item.count !== undefined && item.count !== null && item.count > 0 && (
+              <span className="figures text-faint -ml-px text-[13px] leading-none">
+                {new Intl.NumberFormat(locale).format(item.count)}
+              </span>
+            )}
           </TabsTab>
         ))}
         <TabsIndicator className={pill ? tabPill : tabLineInset} />
       </TabsList>
       {children !== undefined && (
-        <TabsPanel value={value} className={pill ? 'mt-4' : 'mt-6'}>
+        <TabsPanel value={value} className={panelClassName ?? (pill ? 'mt-4' : 'mt-6')}>
           {children}
         </TabsPanel>
       )}

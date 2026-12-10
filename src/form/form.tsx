@@ -14,7 +14,11 @@ import { Choice } from '../components/select/select';
 import type { Option } from '../components/select/select';
 import { useNarrowScreen } from '../hooks/use-narrow-screen';
 
-const { fieldContext, formContext, useFieldContext, useFormContext } = createFormHookContexts();
+/**
+ * The contexts Guadua's fields read. A product that adds a field of its own builds its hook with them, so its field
+ * and Guadua's share one form: `createFormHook({ fieldContext, formContext, fieldComponents: { ...guaduaFields, … } })`.
+ */
+export const { fieldContext, formContext, useFieldContext, useFormContext } = createFormHookContexts();
 
 const LEAVE_MS = 160;
 
@@ -39,7 +43,11 @@ function hasContent(value: unknown): boolean {
   return value !== null && value !== undefined && value !== false;
 }
 
-function useShownError() {
+/**
+ * The field's message as Guadua's fields show it: after the person leaves a field they wrote in, or once the form was
+ * sent; it goes as soon as the value is right. Give `onBlur` to the control. For a field inside `form.AppField`.
+ */
+export function useFieldError(): { error: string | null; onBlur: () => void } {
   const field = useFieldContext<unknown>();
   const reveal = useContext(RevealContext);
   const attempts = useSelector(field.form.store, (state) => state.submissionAttempts);
@@ -86,7 +94,8 @@ function useLeaving(error: string | null): { text: string | null; leaving: boole
   return { text: error ?? last, leaving: !error && last !== null };
 }
 
-function FieldNote({ hint, error }: { hint?: ReactNode; error: string | null }) {
+/** Under a control: its hint, which the message covers while there is one, and the message, which fades out once fixed. */
+export function FieldNote({ hint, error }: { hint?: ReactNode; error: string | null }) {
   const { text, leaving } = useLeaving(error);
   return (
     <div className="grid min-h-lh text-[13px] leading-[1.4] [&>*]:col-start-1 [&>*]:row-start-1">
@@ -111,7 +120,8 @@ function FieldNote({ hint, error }: { hint?: ReactNode; error: string | null }) 
   );
 }
 
-function Label({ label, aside, hidden }: { label: string; aside?: string; hidden?: boolean }) {
+/** A field's label, with a quieter word beside it («opcional») and `hidden` for one that is only read aloud. */
+export function FieldTitle({ label, aside, hidden }: { label: string; aside?: string; hidden?: boolean }) {
   return (
     <FieldLabel className={hidden ? 'ui-sr' : undefined}>
       {label}
@@ -153,7 +163,7 @@ function TextField({
   className?: string;
 }) {
   const field = useFieldContext<string>();
-  const { error, onBlur } = useShownError();
+  const { error, onBlur } = useFieldError();
   const autofill = autoComplete === 'off' ? NO_AUTOFILL : { autoComplete };
   return (
     <Field
@@ -162,7 +172,7 @@ function TextField({
       invalid={error ? true : undefined}
       data-field={field.name}
     >
-      <Label label={label} aside={aside} hidden={hideLabel} />
+      <FieldTitle label={label} aside={aside} hidden={hideLabel} />
       <Input
         className="ui-input"
         type={type}
@@ -208,7 +218,7 @@ function TextAreaField({
   className?: string;
 }) {
   const field = useFieldContext<string>();
-  const { error, onBlur } = useShownError();
+  const { error, onBlur } = useFieldError();
   return (
     <Field
       className={`ui-field ${className ?? ''}`}
@@ -216,7 +226,7 @@ function TextAreaField({
       invalid={error ? true : undefined}
       data-field={field.name}
     >
-      <Label label={label} aside={aside} />
+      <FieldTitle label={label} aside={aside} />
       <Textarea
         className="ui-input ui-textarea"
         style={{ minHeight: `calc(${rows}lh + 22px)`, maxHeight: `calc(${maxRows}lh + 22px)` }}
@@ -246,7 +256,7 @@ function SelectField({
   className?: string;
 }) {
   const field = useFieldContext<string>();
-  const { error, onBlur } = useShownError();
+  const { error, onBlur } = useFieldError();
   return (
     <Field
       className={`ui-field ${className ?? ''}`}
@@ -254,7 +264,7 @@ function SelectField({
       invalid={error ? true : undefined}
       data-field={field.name}
     >
-      <Label label={label} />
+      <FieldTitle label={label} />
       <Choice
         value={field.state.value}
         options={options}
@@ -429,9 +439,15 @@ export function useFormFocus(field?: string): string | undefined {
   return '[data-field] :is(input, textarea, button)';
 }
 
+/** Guadua's fields, to spread into a product's own `createFormHook`. */
+export const guaduaFields = { CheckboxField, SelectField, TextAreaField, TextField };
+
+/** Guadua's form parts, to spread into a product's own `createFormHook`. */
+export const guaduaFormParts = { Form, SavedNote, SubmitButton };
+
 export const { useAppForm } = createFormHook({
   fieldContext,
   formContext,
-  fieldComponents: { CheckboxField, SelectField, TextAreaField, TextField },
-  formComponents: { Form, SavedNote, SubmitButton },
+  fieldComponents: guaduaFields,
+  formComponents: guaduaFormParts,
 });

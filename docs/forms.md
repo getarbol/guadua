@@ -81,6 +81,27 @@ the confirming button, «Cancelar» and an `other` such as «Salir sin guardar»
 saving before leaving, removing the document) runs inside it, so the button spins, nothing else answers, and a refusal
 is said in the dialog instead of after it closed.
 
+## A field of the product's own
+
+A field Guadua does not have (a search in a clinical catalog, a picker of the product's) joins the same form instead of
+a second one. The product builds its hook from Guadua's contexts and parts, and draws the field with `FieldTitle`,
+`FieldNote` and `useFieldError`, so its label, its message and when the message shows are Guadua's:
+
+```tsx
+import { fieldContext, formContext, guaduaFields, guaduaFormParts } from '@arbol-ai/guadua/form';
+import { createFormHook } from '@tanstack/react-form';
+
+export const { useAppForm } = createFormHook({
+  fieldContext,
+  formContext,
+  fieldComponents: { ...guaduaFields, ConceptField },
+  formComponents: guaduaFormParts,
+});
+```
+
+Inside `ConceptField`, `useFieldContext()` is the field and `useFieldError()` gives the message to show and the
+`onBlur` that decides it.
+
 ## Copy
 
 A label names the field; an example goes in the placeholder; «opcional» sits beside the label (`aside`). No description

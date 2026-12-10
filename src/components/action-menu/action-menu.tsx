@@ -1,4 +1,5 @@
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@ui-sdk/react/menu';
+import { isValidElement } from 'react';
 import type { ReactElement } from 'react';
 
 import { Icon } from '../icon/icon';
@@ -10,7 +11,8 @@ import { iconButton, menuItem, menuSeparator, menuSurface } from '../recipes';
 export interface MenuAction {
   value: string;
   label: string;
-  icon: IconName;
+  /** A Guadua icon, or an element drawn at 18 px in its place (a product's own mark). */
+  icon: IconName | ReactElement;
   onSelect?: () => void;
   /** A link instead of an action; `external` opens it in a new tab and marks it with an arrow. */
   href?: string;
@@ -75,7 +77,7 @@ function ActionRow({ action }: { action: MenuAction }) {
           )
         }
       >
-        <Icon name={action.icon} />
+        {isValidElement(action.icon) ? action.icon : <Icon name={action.icon} />}
         <span className="min-w-0 flex-1 truncate">{action.label}</span>
         {action.external === true && <Icon name="arrow-up-right" className="text-faint" />}
       </MenuItem>

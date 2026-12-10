@@ -60,7 +60,7 @@ import { Button, button, card, cardTitle, ConfirmDialog, Icon } from '@arbol-ai/
   [docs/address.md](docs/address.md): waiting, forms, and state with TanStack Router, Query and Form.
 
 `scripts/check-ui-system.mjs` refuses a text size or duration outside the system. A product runs the same check over
-its own source: `bunx guadua-check src`.
+its own source: `bunx guadua-check src`, with what it skips and its drawn letters in its package.json (`guaduaCheck`).
 
 ## For agents
 

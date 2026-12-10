@@ -7,6 +7,8 @@
 // The shell: the frame of a signed-in product.
 export { AppShell } from './components/shell/app-shell';
 export type { AppShellLabels, SidebarSlot } from './components/shell/app-shell';
+export { useShellSettings } from './components/shell/shell-settings';
+export type { ShellSettings } from './components/shell/shell-settings';
 export { Sidebar } from './components/shell/sidebar';
 export type { SidebarLabels } from './components/shell/sidebar';
 export { plainLink } from './components/shell/nav-link';
@@ -22,6 +24,8 @@ export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/she
 // Actions
 export { ActionMenu } from './components/action-menu/action-menu';
 export type { MenuAction } from './components/action-menu/action-menu';
+export { SectionMenu } from './components/section-menu/section-menu';
+export type { SectionMenuItem, SectionMenuLabels } from './components/section-menu/section-menu';
 export { Button } from './components/button/button';
 export type { ButtonProps } from './components/button/button';
 export { SegmentedChoice } from './components/segmented-choice/segmented-choice';
@@ -33,7 +37,7 @@ export { useSearchText } from './components/search-field/use-search-text';
 export type { SearchText } from './components/search-field/use-search-text';
 
 export { TextArea } from './components/text-area/text-area';
-export { FilePicker } from './components/file-picker/file-picker';
+export { FilePicker, FilePickerTrigger } from './components/file-picker/file-picker';
 
 // Order
 export {

@@ -114,6 +114,7 @@ export function AccountMenu({
   actions,
   rail = false,
   extra,
+  organizationsLabel = 'Organizaciones',
 }: {
   person: AccountPerson;
   organization?: AccountOrganization;
@@ -126,6 +127,8 @@ export function AccountMenu({
   rail?: boolean;
   /** Rows between the organizations and the actions («Ver todas»). */
   extra?: ReactNode;
+  /** Names the list of organizations for a screen reader. */
+  organizationsLabel?: string;
 }) {
   const trigger = (
     <MenuTrigger
@@ -176,7 +179,7 @@ export function AccountMenu({
         {organizations.length > 1 && organization !== undefined && (
           <>
             <MenuSeparator className={menuSeparator} />
-            <MenuGroup>
+            <MenuGroup aria-label={organizationsLabel}>
               <MenuRadioGroup
                 value={organization.id}
                 onValueChange={(id: string) => {

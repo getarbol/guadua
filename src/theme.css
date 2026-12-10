@@ -335,6 +335,44 @@
   }
 
   /*
+   * A question before an action (`Modal variant="alert"`, `ConfirmDialog`): one quiet block, the title and the fact it
+   * needs, then the answers under them. No rule divides it and no X: «Cancelar» is the way out.
+   */
+  .ui-dialog--alert {
+    width: min(440px, calc(100% - 32px));
+  }
+  .ui-dialog--alert .ui-dialog__head {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 28px 0;
+    border-bottom: 0;
+  }
+  .ui-dialog--alert .ui-dialog__desc {
+    margin-top: 8px;
+  }
+  .ui-dialog--alert .ui-dialog__body {
+    padding: 20px 28px 0;
+  }
+  .ui-dialog--alert .ui-dialog__body:empty {
+    display: none;
+  }
+  /* Answers written in the body, with no foot: the same room above and below them as in a foot. */
+  .ui-dialog--alert .ui-dialog__body:last-child {
+    padding: 28px 28px calc(24px + env(safe-area-inset-bottom));
+  }
+  .ui-dialog--alert .ui-dialog__foot {
+    padding: 28px 28px calc(24px + env(safe-area-inset-bottom));
+    border-top: 0;
+  }
+  @media (max-width: 760px) {
+    .ui-dialog--alert {
+      width: 100%;
+    }
+    .ui-dialog--alert .ui-dialog__foot > * {
+      flex: 1;
+    }
+  }
+
+  /*
    * The hand over everything a press acts on. Tailwind's reset gives a button the arrow, so a row's action could not
    * be told from its text; `:where` keeps this rule the weakest, so a part that says otherwise (a disabled one, the
    * waiting cursor of a busy button, a text field's caret, a drag handle) still wins.
