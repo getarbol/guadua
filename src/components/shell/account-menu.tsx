@@ -65,9 +65,10 @@ function PersonAvatar({ person }: { person: AccountPerson }) {
   return (
     <Avatar className="grid size-[34px] shrink-0 place-items-center overflow-hidden rounded-full bg-white/12 text-[13px] font-medium text-white">
       {picture !== undefined && <AvatarImage src={picture} alt="" className="size-full object-cover" />}
-      <AvatarFallback delay={picture === undefined ? undefined : 400} aria-hidden="true">
-        {initialsOf(person.name)}
-      </AvatarFallback>
+      {/* No `delay` on the initials: ui-sdk (0.1.0-beta.20) reads the delay from a fallback it has not rendered yet, so
+          its timer never starts, and an image that fails (a missing logo, an expired photo link) leaves the tile
+          empty for good. Initials that show while a photo loads are the smaller cost. */}
+      <AvatarFallback aria-hidden="true">{initialsOf(person.name)}</AvatarFallback>
     </Avatar>
   );
 }
@@ -92,7 +93,7 @@ function OrganizationMark({ organization, on }: { organization: AccountOrganizat
       {logo !== undefined && (
         <AvatarImage src={logo} alt="" className={`size-full object-contain ${inset}`} />
       )}
-      <AvatarFallback delay={logo === undefined ? undefined : 400} aria-hidden="true">
+      <AvatarFallback aria-hidden="true">
         {on === 'ink' ? initialsOf(organization.name).charAt(0) : initialsOf(organization.name)}
       </AvatarFallback>
     </Avatar>
