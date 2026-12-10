@@ -371,7 +371,6 @@ ${categories
   .join('\n\n')}
 `;
 
-
 const findExamples = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
