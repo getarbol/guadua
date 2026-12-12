@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## 0.5.0 (unreleased)
+## 0.5.0 (2026-12-12)
 
 - Arbi's chat in `@arbol-ai/guadua/chat`, so every product draws the same assistant: `ChatThread`, `ChatQuestion`,
   `ChatAnswer` with `VersionSwitch`, `ChatComposer`, `ChatWelcome`, `ChatLiveBar`, `ChatWorking`/`ChatSkeleton`,
