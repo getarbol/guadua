@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.5.0 (unreleased)
+
+- The folded sidebar's places light up as a 52 px pill centred in the rail on hover, as the current one does: a
+  place no longer keeps its open width and spills its ground past the rail's edge.
+
 ## 0.4.0 (2026-12-12)
 
 Everything Folium still drew itself, now in Guadua, and Guadua as a true wrapper of ui-sdk.
