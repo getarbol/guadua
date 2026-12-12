@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'A reversible setting that acts at once. With children it is a label as well; alone it names itself with `label`. For one-of-few views use SegmentedChoice.',
+  accessibility:
+    'A switch named by its label: Space toggles it, and a screen reader hears «on» or «off». It acts at once, so what it changed is said with `say()`, a polite status.',
   examples: [
     {
       title: 'With its words',

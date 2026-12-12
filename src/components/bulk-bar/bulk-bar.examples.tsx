@@ -68,5 +68,7 @@ export const docs: ComponentDocs = {
   category: 'Data',
   description:
     'The bar that rises from the foot of a list while rows are selected: how many, the actions for all of them, and the way out.',
+  accessibility:
+    "How many are chosen is a polite live region; the bar's actions are buttons in the Tab order, and an irreversible one carries `data-agent-confirm`.",
   examples: [{ title: 'Selecting rows', render: () => <Selecting /> }],
 };

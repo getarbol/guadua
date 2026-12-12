@@ -24,6 +24,8 @@ export const docs: ComponentDocs = {
   category: 'Shell',
   description:
     "The product's menu, in ink: its logo, search, the places, settings and the account. 252 px open, 76 px folded to a rail by the person, never by a page. The place you are on is a white pill that slides in 250 ms, with the gold dot. Links are the product's router's, through renderLink.",
+  accessibility:
+    'The places are a `nav` named by `labels.navigation`, the current one marked `aria-current="page"` as well as by its pill and gold dot. Folded to its rail, each place keeps its name for a screen reader and shows it in a tip on hover and focus. The search row names its keys (⌘K) and opens the `CommandPalette`. `AppShell` puts a skip link («Ir al contenido») before it.',
   examples: [
     {
       title: 'Open and folded',

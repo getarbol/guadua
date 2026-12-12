@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Data',
   description:
     'The foot of a list that pages: which page, and the way to the previous and the next. A list that fits on one page says only how many it holds.',
+  accessibility:
+    'A `nav` named «Paginación» (`labels.navigation`); the count and the page are a polite live region, so a screen reader hears the new page once it arrives. The buttons are disabled at the ends rather than hidden, and keep their place while the next page loads (`busy`).',
   examples: [
     {
       title: 'Pages',

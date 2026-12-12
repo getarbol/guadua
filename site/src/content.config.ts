@@ -14,6 +14,8 @@ export const collections = {
         // A component page's category (generated from its examples file); the
         // components index groups by it.
         category: z.string().optional(),
+        // Where the page's subject is written, on GitHub: the header's "View source" link.
+        source: z.string().url().optional(),
       },
     })
   ),

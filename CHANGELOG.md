@@ -2,6 +2,53 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.5.0 (2026-12-12)
+
+- Arbi's chat in `@arbol-ai/guadua/chat`, so every product draws the same assistant: `ChatThread`, `ChatQuestion`,
+  `ChatAnswer` with `VersionSwitch`, `ChatComposer`, `ChatWelcome`, `ChatLiveBar`, `ChatWorking`/`ChatSkeleton`,
+  `ChatFollowUps`, `ChatChart`, `StepsPanel`, `ConversationList`, `ChatReminders`, `DocumentsDialog`,
+  `ChatFileViewer`, `ChatLayout`, and `ChatDrawer` with `ChatButton`. Words in Spanish (`CHAT_SPANISH`) and English
+  (`CHAT_ENGLISH`); settings shared through `ChatProvider`. `describeApprovals` turns an agent's pending tool calls
+  into approval cards with the product's names and values.
+- `@arbol-ai/guadua/chat/eve`: `useEveChat`, `eveTurnOf` and `createChatResources` (presets `amatePaths`, `arbiPaths` and
+  `evePaths(channel)` for any product's channel) connect the chat to an eve agent and its conversations, branches, reminders and documents. `eve` and
+  `recharts` are optional peers; `ChatChart` loads recharts the first time an answer has a chart.
+- `Page`: the frame every page sits in, with the standard gutter and a `list`, `read`, `form` or `full` width;
+  `pageBleed` and `pageGutter` let a sticky bar reach the screen's edges.
+- `PageHeading` takes `description`, secondary `actions`, a `back` link through the product's router (`renderLink`),
+  `countLabel` and `countCap` («1.000+»); its `phoneAction` goes into the shell's phone bar with no portal of the
+  product's own. New parts: `PageTitle`, `PageCount`, `PageActions`, `PageDescription`; and `PhoneAction`, the shell's
+  phone-bar slot.
+- `ListPage`, `ListToolbar`, `ListStates` and `useCursorPager`: a list page whole, with its 68 px sticky toolbar and gold
+  refresh line, one rule for problem, no match, empty or rows, and cursor paging turned into `ListPager` props.
+- `GroupedRows`: a list cut into named groups inside one card, such as a day's consultations.
+- `ProblemState` and `problemKindOf`: why a page or list could not be shown (not found, no access, offline, session
+  ended, server), with the one step that helps, as a block or the whole page.
+- `PhoneActionBar`: the main action fixed at the foot of a phone's screen, with its fade and safe-area inset, keeping
+  its own room at the end of the page.
+- `Section` writes its count in the shell's locale.
+- `RecordHeader` and `RecordPage`: a record's page from data. The head gives the name with its state, a quiet line
+  under it and its facts (an empty one is a quiet «+ Agregar»), one main action and the product's others;
+  `compactOnScroll` keeps the way back, the actions and the name in a sticky bar. `RecordPage` holds the sections on a
+  sticky tab line and an aside beside them from 1280 px. Parts: `Facts`, `Fact`, `AddFact`, `StickyRecordBar`.
+- `SettingRow`, `SettingToggle`, `SettingsPage` and `SaveBar` (`FormSaveBar` in `/form`): settings as rows in a
+  `settingsPanel`, sections as links on a sticky tab line, and a foot that floats while something is unsaved, saving or
+  refused.
+- `FormDialog` and `FormSheet` (in `/form`) and `DialogActions`: a `useAppForm` form in a dialog or a sheet from the
+  right, with the refusal once, «Cancelar» and the send button at its foot, and an optional `secondary` action at the
+  far side; nothing closes it while the write runs.
+- `PropertyList` and `Property`: a record's labels and values as one `<dl>`, `stacked`, `inline` or `row`; an empty
+  value says «Sin definir», never a dash.
+- `Stat`, `StatGrid` and `BreakdownList`: figures with their unit, a `Sparkline` trend and a change written with its
+  sign, never coloured; a whole split into parts as meters in one ink.
+- Documentation site: Blocks and Chat are sections of their own beside Components, each block and piece of the chat
+  with a generated page; whole screens (app shell, list, record, settings, form in a dialog, problem states, document,
+  chat) are under Blocks → Screens, assembled from the real blocks; `/chat/eve/` documents the eve glue. Every page
+  follows Kumo's order (Installation, Usage, Examples, API reference with item-type tables, Accessibility) with
+  "View source" and "Copy page" in its header; `ComponentDocs` takes `accessibility`. Old addresses redirect.
+- The folded sidebar's places light up as a 52 px pill centred in the rail on hover, as the current one does: a
+  place no longer keeps its open width and spills its ground past the rail's edge.
+
 ## 0.4.0 (2026-12-12)
 
 Everything Folium still drew itself, now in Guadua, and Guadua as a true wrapper of ui-sdk.

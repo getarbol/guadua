@@ -1,0 +1,278 @@
+import type { ReactElement, ReactNode } from 'react';
+
+import { Button } from '../../components/button/button';
+import { EmptyState } from '../../components/empty-state/empty-state';
+import { Icon } from '../../components/icon/icon';
+import type { IconName } from '../../components/icon/icons';
+import { button } from '../../components/recipes';
+import { plainLink } from '../../components/shell/nav-link';
+import type { RenderLink } from '../../components/shell/nav-link';
+import type { PageBack } from '../../components/shell/page-heading';
+import { pageGutter } from '../page/page';
+
+/**
+ * Why a page or a list could not be shown, which decides what the person reads and can do:
+ * - `notFound`: it does not exist here, a 404 (go back);
+ * - `forbidden`: the person's role does not open it, a 403 (go back, ask for access);
+ * - `offline`: the device has no connection (try again once it is back);
+ * - `session`: the sign-in ended or was refused, a 401 (sign in again);
+ * - `server`: anything else, a 5xx or an unknown failure (try again).
+ */
+export type ProblemKind = 'notFound' | 'forbidden' | 'offline' | 'session' | 'server';
+
+/** The OAuth and OpenID Connect error codes that mean the person has to sign in again. */
+const SIGN_IN_REQUIRED: ReadonlySet<string> = new Set([
+  'consent_required',
+  'interaction_required',
+  'invalid_grant',
+  'login_required',
+  'missing_refresh_token',
+]);
+
+/** How far into `cause` and `response` a failure's status and code are looked for. */
+const MAX_DEPTH = 3;
+
+function statusOf(error: unknown, depth: number): number | undefined {
+  if (typeof error !== 'object' || error === null || depth > MAX_DEPTH) {
+    return undefined;
+  }
+  if ('status' in error && typeof error.status === 'number') {
+    return error.status;
+  }
+  if ('statusCode' in error && typeof error.statusCode === 'number') {
+    return error.statusCode;
+  }
+  const fromResponse = 'response' in error ? statusOf(error.response, depth + 1) : undefined;
+  if (fromResponse !== undefined) {
+    return fromResponse;
+  }
+  return 'cause' in error ? statusOf(error.cause, depth + 1) : undefined;
+}
+
+function codeOf(error: unknown, depth: number): string | undefined {
+  if (typeof error !== 'object' || error === null || depth > MAX_DEPTH) {
+    return undefined;
+  }
+  if ('code' in error && typeof error.code === 'string') {
+    return error.code;
+  }
+  if ('error' in error && typeof error.error === 'string') {
+    return error.error;
+  }
+  return 'cause' in error ? codeOf(error.cause, depth + 1) : undefined;
+}
+
+/** TanStack Router's `notFound()`, recognised without importing the router. */
+function isRouterNotFound(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'isNotFound' in error && error.isNotFound === true;
+}
+
+/** A `fetch` that never reached the server rejects with a `TypeError`, whatever the browser words it. */
+function isFetchFailure(error: unknown): boolean {
+  return error instanceof TypeError && /fetch|network|load failed/iu.test(error.message);
+}
+
+/**
+ * The kind of a failure, read wherever an API client or an SDK puts it: an HTTP `status` (or `statusCode`) on the
+ * error, its `response` or its `cause`; a stable `code` (`UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, any `…_NOT_FOUND`
+ * such as `PATIENT_NOT_FOUND`, `NETWORK_ERROR`); an OAuth `error` that asks to sign in again (`login_required`);
+ * TanStack Router's `notFound()`; a `fetch` that never left. While the browser says it has no connection, any failure
+ * is `offline`. Everything else is `server`. It takes a thrown error or an answer's problem (`{ status, code }`) alike.
+ *
+ * @example
+ * problemKindOf({ status: 404, code: 'PATIENT_NOT_FOUND' }); // 'notFound'
+ * problemKindOf(new Error('Request failed', { cause: { status: 403 } })); // 'forbidden'
+ */
+export function problemKindOf(error: unknown): ProblemKind {
+  const status = statusOf(error, 0);
+  const code = codeOf(error, 0);
+  // Only a browser that says so is offline: a server, or a runtime without `navigator.onLine`, is not.
+  const browserOffline = !globalThis.navigator?.onLine;
+  if (browserOffline || code === 'NETWORK_ERROR' || isFetchFailure(error)) {
+    return 'offline';
+  }
+  if (status === 401 || code === 'UNAUTHORIZED' || (code !== undefined && SIGN_IN_REQUIRED.has(code))) {
+    return 'session';
+  }
+  if (status === 403 || code === 'FORBIDDEN') {
+    return 'forbidden';
+  }
+  const notFoundCode = code !== undefined && (code === 'NOT_FOUND' || code.endsWith('_NOT_FOUND'));
+  if (status === 404 || notFoundCode || isRouterNotFound(error)) {
+    return 'notFound';
+  }
+  return 'server';
+}
+
+/** What a problem says of each kind, and the words of its actions. Spanish (Colombia) by default. */
+export interface ProblemStateLabels {
+  titles: Record<ProblemKind, string>;
+  descriptions: Record<ProblemKind, string>;
+  /** The button that tries again. */
+  retry: string;
+  /** The button that signs in again. */
+  signIn: string;
+  /** What comes before `reference`: «Referencia». */
+  reference: string;
+}
+
+const SPANISH: ProblemStateLabels = {
+  titles: {
+    notFound: 'No lo encontramos',
+    forbidden: 'No tienes acceso',
+    offline: 'Sin conexión',
+    session: 'Tu sesión terminó',
+    server: 'No se pudo cargar',
+  },
+  descriptions: {
+    notFound: 'No existe o ya no está en tu organización.',
+    forbidden: 'Tu rol no abre esta página. Un administrador de tu organización puede darte acceso.',
+    offline: 'Este dispositivo no tiene internet. Cuando vuelva, inténtalo de nuevo.',
+    session: 'Inicia sesión otra vez para seguir donde ibas.',
+    server: 'Algo falló de nuestro lado. Inténtalo de nuevo en un momento.',
+  },
+  retry: 'Intentar de nuevo',
+  signIn: 'Iniciar sesión',
+  reference: 'Referencia',
+};
+
+const ICONS: Record<ProblemKind, IconName> = {
+  notFound: 'search',
+  forbidden: 'lock',
+  offline: 'globe',
+  session: 'user',
+  server: 'circle-alert',
+};
+
+/** The steps a problem offers, the one that helps in `ink`; `undefined` when it offers none. */
+function problemActions({
+  kind,
+  back,
+  renderLink,
+  onRetry,
+  onSignIn,
+  action,
+  labels,
+}: {
+  kind: ProblemKind;
+  back: PageBack | undefined;
+  renderLink: RenderLink;
+  onRetry: (() => void) | undefined;
+  onSignIn: (() => void) | undefined;
+  action: ReactNode;
+  labels: ProblemStateLabels;
+}): ReactElement | undefined {
+  const retries = onRetry !== undefined && (kind === 'offline' || kind === 'server');
+  const signsIn = onSignIn !== undefined && kind === 'session';
+  const hasActions = back !== undefined || retries || signsIn || action !== undefined;
+  if (!hasActions) {
+    return undefined;
+  }
+  // Only the step that helps is `ink`: try again or sign in when they are offered, else the way back.
+  const backTone = retries || signsIn ? 'line' : 'ink';
+  return (
+    <>
+      {retries && (
+        <Button className={button({ tone: 'ink' })} onClick={onRetry}>
+          <Icon name="refresh-cw" />
+          {labels.retry}
+        </Button>
+      )}
+      {signsIn && (
+        <Button className={button({ tone: 'ink' })} onClick={onSignIn}>
+          {labels.signIn}
+        </Button>
+      )}
+      {back !== undefined &&
+        renderLink({
+          href: back.href,
+          className: button({ tone: backTone }),
+          children: (
+            <>
+              <Icon name="chevron-left" />
+              {back.label}
+            </>
+          ),
+        })}
+      {action}
+    </>
+  );
+}
+
+/**
+ * Why a page or a list could not be shown, in words that fit the kind, with the one step that helps: back to where the
+ * person came from (`back`), try again (`onRetry`, for `offline` and `server`), sign in again (`onSignIn`, for
+ * `session`). A missing record reads as empty, not as an error; every other kind is announced as an alert.
+ * `reference` is the code a person reads to support (a request's id), in mono. `full` draws it as the whole page, in
+ * the page's gutter, for a record that could not be opened; without it, it sits where a list's rows would be.
+ *
+ * Read the kind from what was thrown or answered with {@link problemKindOf}.
+ *
+ * @example
+ * <ProblemState
+ *   full
+ *   kind={problemKindOf(problem)}
+ *   back={{ href: '/patients', label: 'Volver a pacientes' }}
+ *   renderLink={routerLink}
+ *   onRetry={() => void answer.refetch()}
+ * />
+ */
+export function ProblemState({
+  kind,
+  full = false,
+  title,
+  description,
+  back,
+  renderLink = plainLink,
+  onRetry,
+  onSignIn,
+  reference,
+  action,
+  labels = SPANISH,
+}: {
+  /** What went wrong; see {@link problemKindOf}. */
+  kind: ProblemKind;
+  /** The whole page, in the page's gutter, instead of a block in a list. `false` by default. */
+  full?: boolean;
+  /** Says it more precisely than the kind («No encontramos a este paciente»). The kind's words by default. */
+  title?: ReactNode;
+  /** One or two lines on what happened or what to do. The kind's words by default. */
+  description?: ReactNode;
+  /** A link back to where the person came from, drawn with `renderLink`. None by default. */
+  back?: PageBack;
+  /** Draws `back` with the product's router. A plain anchor by default. */
+  renderLink?: RenderLink;
+  /** Tries again; its button shows for `offline` and `server`. None by default. */
+  onRetry?: () => void;
+  /** Signs in again; its button shows for `session`. None by default. */
+  onSignIn?: () => void;
+  /** A code the person can read to support (a request's id), in mono. None by default. */
+  reference?: string;
+  /** Another action, after the others. None by default. */
+  action?: ReactNode;
+  /** The words, for another language. Spanish (Colombia) by default. */
+  labels?: ProblemStateLabels;
+}) {
+  const actions = problemActions({ kind, back, renderLink, onRetry, onSignIn, action, labels });
+
+  const state = (
+    <EmptyState
+      tone={kind === 'notFound' ? 'empty' : 'error'}
+      icon={ICONS[kind]}
+      title={title ?? labels.titles[kind]}
+      actions={actions}
+    >
+      {description ?? labels.descriptions[kind]}
+      {reference !== undefined && (
+        <span className="text-muted mt-2 block text-[13px]">
+          {labels.reference}: <code className="font-mono text-[13px] select-all">{reference}</code>
+        </span>
+      )}
+    </EmptyState>
+  );
+
+  if (!full) {
+    return state;
+  }
+  return <div className={`${pageGutter} pt-6 pb-12 lg:pt-10`}>{state}</div>;
+}

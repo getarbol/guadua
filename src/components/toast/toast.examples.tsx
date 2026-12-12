@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Feedback',
   description:
     '`say()` speaks a short confirmation at the foot of the screen. Mount `<Toaster />` once at the app root. Failures stay where they were asked (a Notice or field error), not in a toast.',
+  accessibility:
+    '`say()` speaks through a polite status region, so a screen reader hears it without losing its place; a toast with an action («Deshacer») keeps it reachable by keyboard while its time runs.',
   examples: [
     {
       title: 'Saying it was done',

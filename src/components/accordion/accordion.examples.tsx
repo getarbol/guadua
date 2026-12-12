@@ -16,6 +16,8 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     'Sections that open one at a time, on ui-sdk: rows divided by hairlines, each opening to its own height. `Accordion` takes its sections as data; `AccordionRoot` and its parts take every prop ui-sdk documents.',
+  accessibility:
+    'Each header is a button that says whether its panel is open; Enter or Space opens and closes it.',
   examples: [
     {
       title: 'Sections of a template',

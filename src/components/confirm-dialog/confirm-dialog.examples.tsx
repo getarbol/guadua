@@ -10,6 +10,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'Asks before an action, in one quiet block: the serif title, the fact it needs, the answers. While `busy` nothing closes it, so a half-done deletion is never walked away from. What cannot be undone is answered in coral.',
+  accessibility:
+    'An alert dialog: focus moves into it, stays in it and returns to the control that opened it; Escape answers «no». The button that does what cannot be undone carries `data-agent-confirm` with what it does (`agentConfirm`), so an agent waits for a person before pressing it.',
   examples: [
     {
       title: 'Before something that cannot be undone',

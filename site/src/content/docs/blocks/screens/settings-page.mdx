@@ -1,0 +1,101 @@
+---
+title: Settings page
+description: 'Settings: SettingsPage with its sections as links on a sticky tab line, rows of SettingRow and SettingToggle in a settingsPanel, switches that act at once, and a form that saves on its FormSaveBar.'
+sidebar:
+  order: 4
+---
+
+A product's settings are one page with its sections as addresses. [`SettingsPage`](/blocks/settings-page/) draws the
+title, the sections on a sticky line of tabs, and the shown section in a column of 820 px. Inside, each subject is a
+[`Section`](/components/section/) holding a `settingsPanel` of rows: a [`SettingToggle`](/blocks/setting-row/) for
+what is on or off and acts at once, a [`SettingRow`](/blocks/setting-row/) for any other control, and for what is
+typed a form of `useAppForm` whose [`FormSaveBar`](/blocks/save-bar/) floats at the foot while something is unsaved.
+
+```tsx title="src/routes/settings/notifications.tsx"
+import {
+  Button,
+  button,
+  say,
+  Section,
+  SettingRow,
+  SettingsPage,
+  settingsPanel,
+  SettingToggle,
+} from '@arbol-ai/guadua';
+import type { RenderLink } from '@arbol-ai/guadua';
+import { FormSaveBar, useAppForm } from '@arbol-ai/guadua/form';
+import { Link } from '@tanstack/react-router';
+
+const SECTIONS = [
+  { value: 'profile', label: 'Perfil', icon: 'user', href: '/settings/profile' },
+  { value: 'sites', label: 'Sedes', icon: 'building-2', href: '/settings/sites' },
+  { value: 'notifications', label: 'Avisos', icon: 'mail', href: '/settings/notifications' },
+];
+
+const routerLink: RenderLink = ({ href, children, ...rest }) => (
+  <Link to={href} {...rest}>
+    {children}
+  </Link>
+);
+
+function NotificationSettings({ settings, save, closeSessions }: NotificationSettingsProps) {
+  const form = useAppForm({
+    defaultValues: { replyTo: settings.replyTo },
+    onSubmit: async ({ value }) => {
+      await save(value);
+    },
+  });
+  return (
+    <SettingsPage
+      title="Ajustes"
+      label="Secciones de ajustes"
+      value="notifications"
+      sections={SECTIONS}
+      renderLink={routerLink}
+    >
+      <Section title="Avisos">
+        <div className={settingsPanel}>
+          <SettingToggle
+            label="Resumen diario por correo"
+            description="Llega a las 07:00"
+            checked={settings.digest}
+            onCheckedChange={async (digest) => {
+              await save({ digest });
+              say('Ajuste guardado');
+            }}
+          />
+          <SettingRow
+            label="Sesiones abiertas"
+            description="2 dispositivos"
+            control={
+              <Button className={button({ size: 'sm' })} onClick={closeSessions}>
+                Cerrar sesiones
+              </Button>
+            }
+          />
+        </div>
+      </Section>
+      <Section title="Correo de respuesta">
+        <form.AppForm>
+          <form.Form className={`${settingsPanel} grid gap-4 py-[18px]`}>
+            <form.AppField name="replyTo">
+              {(field) => <field.TextField label="Correo" type="email" placeholder="recepcion@ejemplo.co" />}
+            </form.AppField>
+            <FormSaveBar />
+          </form.Form>
+        </form.AppForm>
+      </Section>
+    </SettingsPage>
+  );
+}
+```
+
+## What it keeps
+
+- **Each section is an address**: its tab is the router's link (`renderLink`), so a person can send it and Back
+  returns to it ([The address](/patterns/address/)).
+- **A switch acts at once** and says so with `say()`; it never waits for a save button.
+- **A typed setting** is a form that saves on its own bar: `FormSaveBar` floats while the form is unsaved, saving or
+  refused, with «Descartar» and «Guardar cambios», and the server's refusal said once ([Forms](/patterns/forms/)).
+- **The content runs 820 px**, the `read` width of [`Page`](/blocks/page/), starting at the left under the title.
+- **Leaving with unsaved changes** asks first: see [`UnsavedChangesDialog`](/components/unsaved-changes-dialog/).

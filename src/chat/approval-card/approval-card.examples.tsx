@@ -84,6 +84,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'A change an assistant asks to make, waiting for the person’s answer: what it does, the values it saves in words, and the two answers. `ApprovalDock` docks several above the message field.',
+  accessibility:
+    "Each change waits in a region named for it; its approving button carries `data-agent-confirm` with the change's title, so another agent waits for a person. A refused answer is an alert.",
   examples: [
     {
       title: 'One change',

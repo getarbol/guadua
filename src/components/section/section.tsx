@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 
+import { useShellSettings } from '../shell/shell-settings';
+
 /**
  * A titled part of a page (a settings page's «Miembros», «Claves»): a serif title, how many things it holds in a pill
  * beside it, and its one action at the right, over its content. A count of zero is not shown: the empty state says it.
- * The list under it is usually a `settingsPanel` of `settingsRow`s.
+ * The count is written in the shell's `locale`. The list under it is usually a `settingsPanel` of `settingsRow`s.
  *
  * @example
  * <Section title="Miembros" count={members.length} action={<Button className={button()}>Invitar</Button>}>
@@ -26,6 +28,7 @@ export function Section({
   children: ReactNode;
   className?: string;
 }) {
+  const { locale } = useShellSettings();
   return (
     <section className={`grid gap-3.5 ${className}`}>
       {title !== undefined && (
@@ -34,7 +37,7 @@ export function Section({
             <span className="truncate">{title}</span>
             {count !== undefined && count > 0 && (
               <span className="bg-paper-2 text-ink inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-2 text-[13px] leading-none tracking-normal">
-                {count.toLocaleString('es-CO')}
+                {new Intl.NumberFormat(locale).format(count)}
               </span>
             )}
           </h2>

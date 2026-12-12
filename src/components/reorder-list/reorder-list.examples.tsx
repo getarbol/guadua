@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   category: 'Data',
   description:
     'A list a person puts in order: by dragging, or from the keyboard on its handle (Space, the arrows, Space). The new order arrives once an item is dropped; while it moves, the others make room for it.',
+  accessibility:
+    "Every row can move without a pointer: its handle takes focus, Space lifts it, the arrows move it and Space drops it. Each move is announced with the row's new place (`reorderMessageEs`).",
   examples: [
     {
       title: 'Sections with a handle',

@@ -20,6 +20,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     "One option among many, found by typing, on ui-sdk. The list narrows accents and case aside, and the value is the option, never the text. `ChipCombobox` draws the same choice as a chip in a bar; `ComboboxRoot` and its parts take every prop ui-sdk documents (several values, groups, a server's pages).",
+  accessibility:
+    'A combobox named by its label: typing filters the options (without accents mattering), the arrows move through them while focus stays in the field, Enter chooses and Escape closes the list.',
   examples: [
     {
       title: 'A specialty',

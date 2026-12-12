@@ -1,0 +1,106 @@
+---
+title: eve
+description: '@arbol-ai/guadua/chat/eve: useEveChat streams a conversation with an eve agent into what ChatThread draws, eveTurnOf reads an answer into steps, sources and a chart, and createChatResources reaches the conversations, branches, reminders and documents beside it.'
+source: 'https://github.com/getarbol/guadua/blob/main/src/chat-eve.ts'
+sidebar:
+  order: 1
+---
+
+The chat's pieces draw what they are given: messages, steps, approvals, a history. When the assistant is an
+[eve](https://www.npmjs.com/package/eve) agent, this entry turns its session into exactly that, so a product writes
+no glue of its own. It is its own entry because it needs the `eve` peer, which a product that draws a chat from its
+own data never loads.
+
+## Installation
+
+```tsx
+import { createChatResources, evePaths, eveTurnOf, useEveChat } from '@arbol-ai/guadua/chat/eve';
+```
+
+Its entry needs the optional peer `eve` (^1.9), beside `react-markdown` and `remark-gfm` for the chat itself
+([Installation](/start/installation/#peers)).
+
+## Usage
+
+`useEveChat` holds one conversation: the eve session whose id is the conversation's. Its result goes straight into
+[`ChatThread`](/chat/chat-thread/):
+
+```tsx
+import { ChatThread } from '@arbol-ai/guadua/chat';
+import { useEveChat } from '@arbol-ai/guadua/chat/eve';
+
+function Conversation({ conversationId }: { conversationId: string }) {
+  const chat = useEveChat({
+    baseUrl: 'https://agent.example.com',
+    // The person's tokens, read afresh before each request and each reconnection.
+    headers: async () => ({ authorization: `Bearer ${await accessToken()}` }),
+    conversationId,
+    // What the agent is told about where the person is, read when each question is sent.
+    clientContext: () => ({ page: 'patients', patientId: currentPatientId() }),
+  });
+  return (
+    <ChatThread
+      messages={chat.messages}
+      busy={chat.busy}
+      loading={chat.loading}
+      reconnecting={chat.reconnecting}
+      failed={chat.failed}
+      onAsk={chat.ask}
+      onStop={chat.stop}
+      onEdit={chat.edit}
+      onRegenerate={chat.regenerate}
+      interactions={chat.interactions}
+      onInteraction={chat.answer}
+    />
+  );
+}
+```
+
+## What it gives
+
+| Name                                | What it is                                                                                                                                                                                                                                                                                          |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useEveChat(options)`               | One conversation: `messages`, `busy`, `loading`, `reconnecting`, `failed`, `approvals`, `interactions`, `transcript`, and `ask`, `stop`, `edit`, `regenerate`, `respond`, `answer`. `agent` is eve's own session, for what the chat does not cover.                                                 |
+| `eveTurnOf(parts)`                  | One answer's work from its eve message parts (subagents' calls included): its steps, the sources and chart its presentation names, and the questions it expects next. `useEveChat` calls it for every answer.                                                                                       |
+| `eveStepKind(part)`                 | What kind of step a call is, guessed from its name: the web, an expert, a read or a write through a connection, or the assistant's own bookkeeping (left out).                                                                                                                                      |
+| `withVersions`, `RETRY_MARK`        | The conversation as it reads: a retry's question left out and its answer kept with the earlier ones as versions.                                                                                                                                                                                    |
+| `createChatResources`               | What the agent's server keeps beside its sessions: `listConversations`, `createConversation`, `titleConversation`, `renameConversation`, `placeConversation`, `deleteConversation`, `bulkConversations`, `branches`, `reminders`, `dismissReminder`, `documents`, `readDocument`, `deleteDocument`. |
+| `evePaths(channel)`                 | The routes of a product's own eve channel, `/eve/v1/<channel>`. `amatePaths` is Amate's (`evePaths('amate')`); `arbiPaths` is Arbi's own, under `/v1`.                                                                                                                                              |
+| `ChatRequestError`, `chatErrorText` | A refused request with its status and stable `code`, and the words a person reads for it (`CHAT_ERRORS_SPANISH` by default).                                                                                                                                                                        |
+
+### useEveChat options
+
+| Option                                       | Type                                  | Description                                                                                              |
+| -------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `baseUrl`                                    | `string`                              | The agent's origin.                                                                                      |
+| `headers`                                    | `EveHeaders`                          | The person's headers, or a function that reads them before each request.                                 |
+| `conversationId`                             | `string`                              | The conversation: its eve session.                                                                       |
+| `firstQuestion`                              | `ChatQuestionDraft`                   | The question that started it on a new conversation's page, sent once the session is ready.               |
+| `clientContext`                              | `() => EveClientContext`              | What the agent is told about where the person is, read when each question is sent.                       |
+| `beforeSend`                                 | `() => Promise<void>`                 | Runs before a question is sent, such as saving what the page has not saved.                              |
+| `onSent`                                     | `(text: string) => void`              | A question reached the agent.                                                                            |
+| `documentUrl`, `documentIdOf`                | functions                             | Where the agent reads a document, and a document's id back from a message's address.                     |
+| `branches`, `onOpenBranch`, `onFork`         | from `createChatResources().branches` | The versions of each changed question, how one opens, and how a changed question forks the conversation. |
+| `kindOf`, `shows`, `linksOf`, `presentation` | `EveTurnOptions`                      | How `eveTurnOf` reads each answer's calls.                                                               |
+| `labels`                                     | `Partial<ChatLabels>`                 | The words of a note sent with an answer to a change. Spanish by default.                                 |
+
+## The history and the rest
+
+A conversation's history, its versions, the reminders the agent set and the documents it keeps live beside the eve
+session on the agent's server. `createChatResources` reaches them with the person's headers and answers in the
+chat's own types, so they go straight into [`ConversationList`](/chat/conversation-list/),
+[`ChatReminders`](/chat/chat-reminders/) and [`DocumentsDialog`](/chat/documents-dialog/):
+
+```tsx
+import { createChatResources, evePaths } from '@arbol-ai/guadua/chat/eve';
+
+const resources = createChatResources({
+  origin: 'https://agent.example.com',
+  paths: evePaths('clinic'),
+  headers: async () => ({ authorization: `Bearer ${await accessToken()}` }),
+});
+
+const conversations = await resources.listConversations();
+```
+
+A whole page put together from it: [Chat screen](/blocks/screens/chat/).

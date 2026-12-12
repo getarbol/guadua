@@ -23,6 +23,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'A dialog on ui-sdk: focus moves inside, Escape and the backdrop close it, focus returns to what opened it. `drawer` is a panel from the right edge for a form that creates or edits; on a phone both rise from the bottom as a sheet.',
+  accessibility:
+    'A dialog named by its title: focus moves into it (to `initialFocus` when given), Tab stays inside, and Escape or the close button returns focus to the control that opened it. While a write runs, nothing closes it.',
   examples: [
     {
       title: 'Dialog',

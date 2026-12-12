@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'A yes or no sent with a form or chosen among several, on ui-sdk. The words beside it are its label. For a setting that applies at once use `Switch`; inside a TanStack form, `CheckboxField`.',
+  accessibility:
+    'A checkbox named by its label; Space toggles it. While `indeterminate` it shows a minus and is announced as mixed.',
   examples: [
     {
       title: 'With its words',

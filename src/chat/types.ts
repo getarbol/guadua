@@ -1,0 +1,251 @@
+/**
+ * The data a conversation with an assistant is drawn from. These are view types only: what a screen shows, with no
+ * transport in them. A product fills them from its own backend, or from eve with `@arbol-ai/guadua/chat/eve`.
+ */
+import type { ReactNode } from 'react';
+
+import type { IconName } from '../components/icon/icon';
+import type { AnswerSource } from './answer-text/answer-text';
+
+/** Who wrote a message: the person (`user`) or the assistant (`assistant`). */
+export type ChatRole = 'user' | 'assistant';
+
+/** A document a question carried, or one the assistant made: its name, its kind, and where it can be read. */
+export interface ChatFile {
+  /** The file's name, as the person sees it. */
+  name: string;
+  /** Its media type: `application/pdf`, `image/png`… */
+  mediaType: string;
+  /** The product's id for it, once it is kept. */
+  id?: string | undefined;
+  /** Where it opens in a tab of its own, when it has a page. */
+  href?: string | undefined;
+}
+
+/** A page the assistant read for an answer: its title, its address and, when known, its date. */
+export type ChatSource = AnswerSource;
+
+/** What a step does, in words a person uses: never a tool's name. */
+export type ChatStepKind = 'web' | 'read' | 'write' | 'expert' | 'other';
+
+/**
+ * One thing the assistant did for an answer: a call, as it went and came. `name` is the tool's name, which the product
+ * reads into words with `readStep`; Guadua never shows it.
+ */
+export interface ChatStep {
+  /** The call's id. */
+  id: string;
+  /** The tool's name (`web_search`, `folium__getConsultation`). */
+  name: string;
+  /** What kind of step it is, when the source already knows; otherwise `readStep` decides. */
+  kind?: ChatStepKind | undefined;
+  /** It is still running. */
+  live: boolean;
+  /** It ended without doing what it was asked. */
+  failed: boolean;
+  /** What it was asked, as it went. */
+  input: unknown;
+  /** What it answered, as it came back. */
+  output: unknown;
+}
+
+/** A step as a person reads it: what kind it is, its line, and what tells it from the others on that line. */
+export interface StepReading {
+  kind: ChatStepKind;
+  /** What it did or is doing: «Revisó la consulta», «Buscando en internet». */
+  title: string;
+  /** The record it read or the words it searched with: «Marta Gómez · 7 dic.». */
+  detail?: string | undefined;
+}
+
+/** A chart an answer draws from numbers it was given: a bar for each label, or a line through them. */
+export interface ChatChartData {
+  kind: 'bar' | 'line';
+  /** What it shows, as its caption. */
+  title: string;
+  /** The values' unit: «mmHg». */
+  unit?: string | undefined;
+  /** The points, oldest or first to the left. */
+  points: readonly { label: string; value: number }[];
+}
+
+/** A place an answer offers to open: «Abrir la consulta». */
+export interface ChatLink {
+  label: string;
+  href: string;
+}
+
+/** What the assistant did for one answer and where its facts come from. */
+export interface ChatTurn {
+  /** Each step, in the order it ran. */
+  steps: readonly ChatStep[];
+  /** The pages it read. */
+  sources: readonly ChatSource[];
+  /** The documents the question carried. */
+  documents?: readonly ChatFile[] | undefined;
+  /** Questions the assistant suggests next; the first waits in the empty field, Tab takes it. */
+  followUps?: readonly string[] | undefined;
+  /** A chart it drew. */
+  chart?: ChatChartData | undefined;
+  /** Places it offers to open. */
+  links?: readonly ChatLink[] | undefined;
+}
+
+/** «‹ 2 de 3 ›»: which version of a question or an answer shows, and the way to the others. */
+export interface ChatBranch {
+  /** The version shown, counted from 0. */
+  index: number;
+  total: number;
+  onChoose: (index: number) => void;
+}
+
+/** One message of a conversation, as the thread draws it. */
+export interface ChatMessage {
+  /** The message's id; a question without one cannot be edited. */
+  id?: string | undefined;
+  role: ChatRole;
+  /** What it says, in Markdown for an answer and plain text for a question. */
+  text: string;
+  /** When the question was sent, or the answer finished, in milliseconds. */
+  at?: number | undefined;
+  /** The documents a question carried. */
+  files?: readonly ChatFile[] | undefined;
+  /** What the assistant did for this answer. */
+  turn?: ChatTurn | undefined;
+  /** How long the assistant worked on this answer, in seconds. */
+  thought?: number | undefined;
+  /** Every attempt at this answer, the last one included, when it was asked for again. */
+  versions?: readonly ChatMessage[] | undefined;
+  /** A changed question: which version shows, and the way to the others. */
+  branch?: ChatBranch | undefined;
+  /** Anything the product shows under an answer, after Guadua's own. */
+  details?: ReactNode;
+}
+
+/** Where a conversation's answer stands. */
+export type ChatStatus = 'idle' | 'resuming' | 'busy';
+
+/**
+ * A change the assistant waits for the person to approve, as the source gives it: the tool it would call and what it
+ * would send. A product names it in words (`describeApprovals`) before the dock shows it.
+ */
+export interface ChatApproval {
+  /** The interaction's id, which the answer names. */
+  id: string;
+  /** The tool it would call. */
+  name: string;
+  /** What it would send. */
+  input: unknown;
+}
+
+/**
+ * Something the assistant asks of the person that is not an approval: to connect an account (`sign-in`), or to answer
+ * a question with options.
+ */
+export interface ChatInteraction {
+  id: string;
+  kind: 'sign-in' | 'question' | 'other';
+  /** What it asks, when the source names it. */
+  title?: string | undefined;
+  /** The account's name, for a sign-in. */
+  service?: string | undefined;
+  /** Where the person goes to answer it; only an `https:` address opens. */
+  url?: string | undefined;
+  /** The answers it offers. */
+  options?: readonly { id: string; label: string }[] | undefined;
+}
+
+/** One of the person's conversations, as the history lists it. */
+export interface ChatConversation {
+  id: string;
+  /** Its name; `null` until the first question or the person names it. */
+  title: string | null;
+  createdAt: string;
+  /** Its latest activity, as an ISO instant: the history groups by it. */
+  updatedAt: string;
+  /** Every conversation of its family when a question in it was changed: the history lists the family once. */
+  family?: readonly string[] | undefined;
+  /** When it was pinned: pinned conversations sit on top, the last pinned first. */
+  pinnedAt?: string | null | undefined;
+  /** When it was archived: it leaves the list until taken back. */
+  archivedAt?: string | null | undefined;
+}
+
+/** A reminder the person asked the assistant for that came due. */
+export interface ChatReminder {
+  id: string;
+  /** What to do. */
+  text: string;
+  /** When it came due, as an ISO instant. */
+  dueAt: string;
+  /** Where to go for it: a patient, a consultation, the conversation it was asked in. */
+  links?: readonly ChatLink[] | undefined;
+}
+
+/** A document the assistant made for the person, in their library. */
+export interface ChatDocument {
+  id: string;
+  name: string;
+  mediaType: string;
+  sizeBytes: number;
+  /** When it was saved, as an ISO instant. */
+  createdAt: string;
+  /** What it holds, in a sentence. */
+  summary?: string | undefined;
+  /** The person's alone, or shared with their organization. */
+  scope: 'personal' | 'organization';
+}
+
+/** A record the composer's `@` menu offers, and the mention it leaves in a question. */
+export interface ChatMention {
+  id: string;
+  /** What kind of record: `patient`, `agent`… The product's own words. */
+  kind: string;
+  /** Its name, as the mention reads. */
+  label: string;
+  /** A second line saying what it is. */
+  detail?: string | undefined;
+}
+
+/** A shortcut a question that starts with «/» offers: its key and the words it writes. */
+export interface ChatShortcut {
+  key: string;
+  text: string;
+}
+
+/** A way in from the welcome: a question sent as it is, or, without one, the field to write one in. */
+export interface ChatSuggestion {
+  label: string;
+  /** One of Guadua's icons. */
+  icon?: IconName | undefined;
+  question?: string | undefined;
+}
+
+/**
+ * Live help beside something happening now (a consultation being recorded): whether it is on, and what the last look
+ * found: questions a tap asks, their topic, and reminders of what has not been covered yet.
+ */
+export interface ChatLive {
+  on: boolean;
+  onChange: (on: boolean) => void;
+  topic: string;
+  questions: readonly string[];
+  tips: readonly string[];
+  /** What the tips are about: a new key brings back tips the person closed. Default: the tips' own words. */
+  tipsKey?: string | undefined;
+  /** The switch's name. */
+  switchLabel?: string | undefined;
+  /** Whether the room is being heard: off, nothing pulses as if listening. Default true. */
+  listening?: boolean | undefined;
+  /** The part of the page the person pointed at, shown in the field until taken off. */
+  context?: { label: string; onClear: () => void } | null | undefined;
+}
+
+/** One question of the conversation in the side panel: what the assistant did for its answer. */
+export interface ChatPanelGroup {
+  /** The answer's id. */
+  id: string;
+  question: string;
+  at?: number | undefined;
+  turn: ChatTurn;
+}

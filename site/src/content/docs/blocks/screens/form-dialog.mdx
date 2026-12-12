@@ -1,0 +1,72 @@
+---
+title: Form in a dialog
+description: 'A short task in a FormDialog, a record created or edited in a FormSheet from the right: fields of useAppForm, the refusal said once, «Cancelar» and the send button, and nothing that closes it while the write runs.'
+sidebar:
+  order: 5
+---
+
+A form that is not a page of its own opens over the page it came from. A short task (rename, move, add a note) is a
+[`FormDialog`](/blocks/form-dialog/) in the middle of the screen; creating or editing a record, with more fields, is a
+`FormSheet` from the right edge, so the list it came from stays in view. Both take a form of `useAppForm`
+([Form](/components/form/)) and draw its fields on `.form-grid` and, at the foot, [`DialogActions`](/blocks/dialog-actions/):
+what the server refused, once, then «Cancelar» and the send button.
+
+```tsx title="src/features/patients/new-patient-dialog.tsx"
+import { FormSheet, useAppForm } from '@arbol-ai/guadua/form';
+import { useMutation } from '@tanstack/react-query';
+
+const required =
+  (message: string) =>
+  ({ value }: { value: string }) =>
+    value.trim() ? undefined : message;
+
+export function NewPatientDialog({ open, onClose, onCreated }: NewPatientDialogProps) {
+  const create = useMutation(createPatientMutation());
+  const form = useAppForm({
+    defaultValues: { givenName: '', familyName: '', phone: '' },
+    onSubmit: async ({ value }) => {
+      const patient = await create.mutateAsync(value);
+      onCreated(patient);
+    },
+  });
+  return (
+    <FormSheet
+      open={open}
+      onClose={onClose}
+      title="Nuevo paciente"
+      form={form}
+      submitLabel="Agregar paciente"
+      pending={create.isPending}
+      error={create.error && 'No se pudo agregar el paciente. Intenta de nuevo.'}
+    >
+      <form.AppField name="givenName" validators={{ onChange: required('Faltan los nombres') }}>
+        {(field) => <field.TextField label="Nombres" />}
+      </form.AppField>
+      <form.AppField name="familyName" validators={{ onChange: required('Faltan los apellidos') }}>
+        {(field) => <field.TextField label="Apellidos" />}
+      </form.AppField>
+      <form.AppField name="phone">
+        {(field) => (
+          <field.TextField label="Celular" aside="opcional" type="tel" placeholder="300 123 4567" />
+        )}
+      </form.AppField>
+    </FormSheet>
+  );
+}
+```
+
+A list page opens it from its main action and keeps it in `overlays`, so an empty list can still add the first
+record ([List page](/blocks/screens/list-page/)). When the dialog lives in the address, Back closes it
+([The address](/patterns/address/)).
+
+## What it keeps
+
+- **Nothing closes it while the write runs**: not Escape, not the backdrop, not «Cancelar». The send button keeps its
+  size and shows its spinner inside ([Waiting](/patterns/waiting/)).
+- **A field says what is wrong** under it, on a line it always keeps, once the person leaves it or sends; the
+  server's refusal is said once, above the buttons, in coral ([Forms](/patterns/forms/)).
+- **The main action is last** and says what it does («Agregar paciente», never «Aceptar»). A dialog that takes
+  something away uses `tone="destructive"`, and its question comes first ([`ConfirmDialog`](/components/confirm-dialog/)).
+- **An optional `secondary` action** («Eliminar sede») sits at the far side of the foot, away from the send.
+- **After it closes**, what changed is said with `say()` or seen in the list; a screen reader hears it from a status
+  line in the page's `overlays`.

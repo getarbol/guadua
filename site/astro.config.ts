@@ -24,7 +24,12 @@ const redirects: Record<string, string> = {
   '/guides/': '/blocks/',
   '/guides/the-idea/': '/',
   '/guides/building-a-screen/': '/start/first-screen/',
-  '/guides/the-shell/': '/blocks/app-shell/',
+  '/guides/the-shell/': '/blocks/screens/app-shell/',
+  // The whole screens moved under /blocks/screens/ when the blocks became exports (0.5.0); /blocks/list-page/,
+  // /blocks/record-page/ and /blocks/settings-page/ are now the pages of those blocks, and link to their screens.
+  '/blocks/app-shell/': '/blocks/screens/app-shell/',
+  '/blocks/document-page/': '/blocks/screens/document-page/',
+  '/blocks/chat/': '/blocks/screens/chat/',
   '/guides/motion/': '/patterns/animations/',
   '/guides/tanstack/': '/patterns/tanstack/',
   '/guides/text-and-languages/': '/patterns/text-and-languages/',
@@ -50,19 +55,23 @@ const nimbusConfig = defineNimbusConfig({
   // /mcp: a read-only MCP server with list_pages and get_page over the
   // published Markdown, and its card at /mcp/server-card.
   agents: { mcp: true },
-  // The top-level order is this list. Inside a group, `sidebar.order` sorts
+  // The top-level order is this list, as Kumo's: the guides (Start,
+  // Foundations), then Components, Blocks and Chat, each A to Z, then
+  // Patterns and the pages for agents. Inside a group, `sidebar.order` sorts
   // its pages (a folder's index page leads with order 0 and a label of its
-  // own, so a group's name never repeats as its first child); the components
-  // carry no order, so they list A to Z. Components fold unless the page is
-  // one of them (sixty names would push every later group off the screen).
-  // Internals is for maintainers: it comes last, folded.
+  // own, so a group's name never repeats as its first child); generated pages
+  // carry no order, so they list A to Z after the hand-written ones (Blocks:
+  // its overview, then Screens, then the blocks). Components, Blocks and
+  // Chat fold unless the page is one of them (sixty names would push every
+  // later group off the screen). Internals is for maintainers: it comes last, folded.
   sidebar: {
     items: [
       'index',
       { label: 'Start', autogenerate: { directory: 'start' } },
       { label: 'Foundations', autogenerate: { directory: 'foundations' } },
       { label: 'Components', autogenerate: { directory: 'components' }, collapsed: true },
-      { label: 'Blocks', autogenerate: { directory: 'blocks' } },
+      { label: 'Blocks', autogenerate: { directory: 'blocks' }, collapsed: true },
+      { label: 'Chat', autogenerate: { directory: 'chat' }, collapsed: true },
       { label: 'Patterns', autogenerate: { directory: 'patterns' } },
       { label: 'For agents', autogenerate: { directory: 'for-agents' } },
       { label: 'Internals', autogenerate: { directory: 'internals' }, collapsed: true },

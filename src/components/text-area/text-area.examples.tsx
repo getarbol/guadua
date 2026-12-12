@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'A few lines outside a form. It takes the height of what is written, from rows to maxRows, and only then scrolls. In a form, field.TextAreaField does the same with a label and its message.',
+  accessibility:
+    'A text area named by its label (a placeholder is an example, never its name). `InlineTextArea` and `TextAreaRoot` leave the keyboard to the screen that uses them.',
   examples: [
     {
       title: 'Grows with what is written',

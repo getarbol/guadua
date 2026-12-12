@@ -12,32 +12,50 @@ The site is a Bun workspace under `site/`: Nimbus on Astro, Cloudflare Workers a
 
 `site/src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes:
 
-| Output                                                       | Source                                                                  |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `src/content/docs/components/*.mdx`                          | Each `src/**/*.examples.tsx` (`docs` export), and its module's props.   |
-| `src/generated/examples/*.tsx`                               | One island per examples file (`client:visible`).                        |
-| `src/content/docs/foundations/*.md`                          | `docs/ui-system.md`, split by its `## ` headings, and `docs/design.md`. |
-| `src/content/docs/patterns/{forms,waiting,state,address}.md` | `docs/forms.md`, `waiting.md`, `state.md`, `address.md`.                |
-| `public/ui-system/`                                          | Pictures from `docs/ui-system/`.                                        |
-| `skills/`                                                    | Copy of repository `skills/` for `/.well-known/agent-skills/`.          |
+| Output                                                        | Source                                                                  |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `src/content/docs/components/*.mdx`                           | Each `src/components/**/*.examples.tsx` (and the other entries' hooks). |
+| `src/content/docs/blocks/*.mdx` (not `index.mdx`, `screens/`) | Each `src/blocks/**/*.examples.tsx`.                                    |
+| `src/content/docs/chat/*.mdx` (not `eve.mdx`)                 | Each `src/chat/**/*.examples.tsx`, and the chat's index.                |
+| `src/generated/examples/*.tsx`                                | One island per examples file (`client:visible`).                        |
+| `src/content/docs/foundations/*.md`                           | `docs/ui-system.md`, split by its `## ` headings, and `docs/design.md`. |
+| `src/content/docs/patterns/{forms,waiting,state,address}.md`  | `docs/forms.md`, `waiting.md`, `state.md`, `address.md`.                |
+| `public/ui-system/`                                           | Pictures from `docs/ui-system/`.                                        |
+| `skills/`                                                     | Copy of repository `skills/` for `/.well-known/agent-skills/`.          |
 
-Change the examples file, the document in `docs/`, or the generator. The components are one flat folder, so the
-sidebar lists them A to Z; their categories (`DOCS_CATEGORIES` in `src/docs/component-docs.ts`) group the
-[components index](/components/) and each page's frontmatter `category`. Which `## ` of `docs/ui-system.md` goes on
+Change the examples file, the document in `docs/`, or the generator. Where an examples file sits decides its section:
+`src/blocks/` is a [block](/blocks/), `src/chat/` the [chat](/chat/), anything else a [component](/components/). Each
+section is one flat folder, so the sidebar lists its pages A to Z after the hand-written ones; the categories
+(`DOCS_CATEGORIES` in `src/docs/component-docs.ts`) group the [components index](/components/) and each page's
+frontmatter `category`. The Blocks overview is written by hand, and the build fails while it links no page for a
+block. Which `## ` of `docs/ui-system.md` goes on
 which Foundations page is `FOUNDATION_PAGES` in the generator: a new heading fails the build until it is placed.
 
-Each component page ends with an **API** section read from the component's source with Babel: the ui-sdk parts it
-imports (linked to ui-sdk's docs), and for each component its examples import from beside them, a table of the props
-its source writes out, with their types, defaults and JSDoc. Props it inherits from a ui-sdk part are named in one
-line, not listed.
+Every generated page follows Kumo's order:
+
+1. **Installation**: the import line of what the page documents, from the entry that publishes it, and the optional
+   peers that entry needs.
+2. **Usage**: the first example, live, with its code.
+3. **Examples**: every other example by its title, live, with its code. Imports are rewritten to the published
+   entries; the examples' own sample data stays a local module.
+4. **API reference**, read from the source with Babel: for each name the examples import from beside them, a table
+   of the props its source writes out (types, defaults, JSDoc), then a table for each of the library's own object
+   types those props name (`NavItem`, `RecordFact`, a `…Labels`). Props it inherits from a ui-sdk part are named in
+   one line, not listed.
+5. **Accessibility**, when there is something to say: the examples file's `docs.accessibility` (the keys it answers,
+   where focus goes, what is announced, what an agent waits for), and the ui-sdk parts it is built on.
+
+The page's header holds **View source** (the documented module on GitHub, from the frontmatter's `source`, which a
+hand-written page may set too), **Copy page** (its Markdown, for an agent) and **View as Markdown**.
 
 The generator also returns redirects from the addresses pages had before (`/components/<category>/<slug>/`,
-`/system/…`); `astro.config.ts` adds those of the hand-written pages that moved.
+`/components/<slug>/` for a block or a piece of the chat, `/system/…`); `astro.config.ts` adds those of the
+hand-written pages that moved.
 
 ## Hand-written prose
 
-`index.mdx`, `start/`, `blocks/`, `for-agents/`, `internals/` and the rest of `patterns/` (`tanstack`, `animations`,
-`text-and-languages`) are authored. Keep every named export true to
+`index.mdx`, `start/`, `blocks/index.mdx`, `blocks/screens/` (whole screens), `chat/eve.mdx`, `for-agents/`,
+`internals/` and the rest of `patterns/` (`tanstack`, `animations`, `text-and-languages`) are authored. Keep every named export true to
 the code.
 
 ## Agent surfaces
@@ -48,10 +66,11 @@ the code.
 
 ## Sidebar
 
-The top-level order is `sidebar.items` in `astro.config.ts`: Overview, Start, Foundations, Components, Blocks,
-Patterns, For agents, Internals (folded). A folder's `index` page leads its group with `sidebar.order: 0` and a
-`sidebar.label` of its own («All components», «Start here»), so a group's name never repeats as a child; a folder
-without an index redirects to its first page.
+The top-level order is `sidebar.items` in `astro.config.ts`, as Kumo's: the search in the header, Overview, the
+guides (Start, Foundations), Components, Blocks and Chat (each A to Z, folded unless the page is in them), Patterns,
+For agents, Internals (folded). A folder's `index` page leads its group with `sidebar.order: 0` and a `sidebar.label`
+of its own («Overview»), so a group's name never repeats as a child; Blocks' `screens/` is a group inside it, after
+its overview. A folder without an index redirects to its first page.
 
 ## Checks
 

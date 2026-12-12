@@ -31,3 +31,86 @@ export type { DocumentThumbLabels } from './chat/attachments/attachment-cards';
 
 export { LiveCaptions } from './chat/live-captions/live-captions';
 export type { LiveCaptionsLabels } from './chat/live-captions/live-captions';
+
+export { CHAT_ENGLISH, CHAT_SPANISH } from './chat/labels';
+export type { ChatLabels } from './chat/labels';
+export { ChatFace, ChatProvider, useChatSettings } from './chat/chat-context';
+export type { ChatSettings, ResolvedChatSettings } from './chat/chat-context';
+export type {
+  ChatApproval,
+  ChatBranch,
+  ChatChartData,
+  ChatConversation,
+  ChatDocument,
+  ChatFile,
+  ChatInteraction,
+  ChatLink,
+  ChatLive,
+  ChatMention,
+  ChatMessage,
+  ChatPanelGroup,
+  ChatReminder,
+  ChatRole,
+  ChatShortcut,
+  ChatSource,
+  ChatStatus,
+  ChatStep,
+  ChatStepKind,
+  ChatSuggestion,
+  ChatTurn,
+  StepReading,
+} from './chat/types';
+
+export { ChatThread, ChatInteractions } from './chat/thread/chat-thread';
+export type { ChatPlace, ChatWelcomeContent } from './chat/thread/chat-thread';
+export { ChatQuestion, ClockTime, QUESTION_LIMIT } from './chat/question/chat-question';
+export { ChatAnswer } from './chat/answer/chat-answer';
+export { VersionSwitch } from './chat/answer/version-switch';
+export { ChatComposer, NO, YES, shortcutsFor } from './chat/composer/chat-composer';
+export type {
+  ChatAttachOptions,
+  ChatComposerHandle,
+  ChatMentionOptions,
+} from './chat/composer/chat-composer';
+export { ChatWelcome } from './chat/welcome/chat-welcome';
+export { ChatLiveBar } from './chat/live-bar/chat-live-bar';
+export {
+  ChatClock,
+  ChatHistorySkeleton,
+  ChatSkeleton,
+  ChatWorking,
+  ChatWorkingFace,
+  WritingDots,
+} from './chat/working/chat-working';
+export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-ups';
+export { ChatChart } from './chat/chart/chat-chart';
+export {
+  StepsPanel,
+  chatPanelGroups,
+  defaultStepReading,
+  stepTitleOf,
+  useStepTitle,
+} from './chat/steps/steps-panel';
+export type { ReadStep, ReadSteps } from './chat/steps/steps-panel';
+export { ChatFileViewer } from './chat/file-viewer/chat-file-viewer';
+export { describeApprovals } from './chat/approval-card/describe-approvals';
+export type { ApprovalRequest, DescribeApprovalsOptions } from './chat/approval-card/describe-approvals';
+export { ConversationList } from './chat/conversation-list/conversation-list';
+export type { ConversationDeletion } from './chat/conversation-list/conversation-list';
+export { ChatReminders } from './chat/reminders/chat-reminders';
+export { DocumentsDialog } from './chat/documents/documents-dialog';
+export { ChatLayout, downloadTranscript, transcriptOf } from './chat/layout/chat-layout';
+export { ALL_ANSWERS, ChatSideContext } from './chat/layout/chat-side';
+export type { ChatSide } from './chat/layout/chat-side';
+export { ChatButton, ChatDrawer } from './chat/drawer/chat-drawer';
+export {
+  MENTION_SCHEME,
+  draftPieces,
+  mentionAt,
+  mentionLink,
+  mentionsIn,
+  messagePieces,
+  plainMentions,
+  serializeMentions,
+} from './chat/mentions/mentions';
+export type { MentionPiece } from './chat/mentions/mentions';
