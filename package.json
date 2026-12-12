@@ -68,6 +68,10 @@
       "types": "./dist/chat.d.ts",
       "import": "./dist/chat.js"
     },
+    "./chat/eve": {
+      "types": "./dist/chat-eve.d.ts",
+      "import": "./dist/chat-eve.js"
+    },
     "./audio": {
       "types": "./dist/audio.d.ts",
       "import": "./dist/audio.js"
@@ -123,11 +127,13 @@
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "@vitejs/plugin-react": "6.3.0",
+    "eve": "1.9.0",
     "pdfjs-dist": "6.5.438",
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
+    "recharts": "3.11.3",
     "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
@@ -146,10 +152,12 @@
     "@tiptap/starter-kit": "^3.35.1",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
+    "eve": "^1.9.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.1.0"
   },
@@ -182,6 +190,12 @@
       "optional": true
     },
     "pdfjs-dist": {
+      "optional": true
+    },
+    "eve": {
+      "optional": true
+    },
+    "recharts": {
       "optional": true
     }
   },

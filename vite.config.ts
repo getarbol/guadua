@@ -46,6 +46,7 @@ export default defineConfig({
       format: 'src/format.ts',
       pdf: 'src/pdf.ts',
       chat: 'src/chat.ts',
+      'chat-eve': 'src/chat-eve.ts',
       audio: 'src/audio.ts',
       agent: 'src/agent.ts',
       // The worklet is loaded by address (`new URL(…, import.meta.url)`), never imported, so it is an entry of its
