@@ -486,3 +486,23 @@ export { useNarrowScreen } from './hooks/use-narrow-screen';
 export { useRefreshing } from './hooks/use-refreshing';
 export { useScrolledPast } from './hooks/use-scrolled-past';
 export { useWideScreen } from './hooks/use-wide-screen';
+
+// Blocks: records, settings, figures
+export { Property, PropertyList } from './blocks/property-list/property-list';
+export type { PropertyListLabels, PropertyListLayout } from './blocks/property-list/property-list';
+export { AddFact, Fact, Facts, RecordHeader, StickyRecordBar } from './blocks/record-header/record-header';
+export type { RecordFact, RecordHeaderLabels } from './blocks/record-header/record-header';
+export { RecordPage } from './blocks/record-page/record-page';
+export type { RecordPageTabs } from './blocks/record-page/record-page';
+export { SettingRow, SettingToggle } from './blocks/setting-row/setting-row';
+export type { SettingRowElement } from './blocks/setting-row/setting-row';
+export { SettingsPage } from './blocks/settings-page/settings-page';
+export type { SettingsSection } from './blocks/settings-page/settings-page';
+export { SaveBar } from './blocks/save-bar/save-bar';
+export type { SaveBarLabels } from './blocks/save-bar/save-bar';
+export { DialogActions } from './blocks/dialog-actions/dialog-actions';
+export type { DialogActionsLabels } from './blocks/dialog-actions/dialog-actions';
+export { Stat, StatGrid } from './blocks/stat/stat';
+export type { StatSize } from './blocks/stat/stat';
+export { BreakdownList } from './blocks/breakdown-list/breakdown-list';
+export type { BreakdownItem, BreakdownListLabels } from './blocks/breakdown-list/breakdown-list';

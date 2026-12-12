@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { joinClasses } from '../../components/parts';
 import { Tabs } from '../../components/tabs/tabs';
 import type { TabItem } from '../../components/tabs/tabs';
+import { pageBleed, pageGutter } from '../page/page';
 
 /** The sections of a {@link RecordPage}, as `Tabs` takes them. */
 export interface RecordPageTabs {
@@ -25,7 +26,7 @@ export interface RecordPageTabs {
  * A record's page: its head, the line of its sections that stays in view under the head's sticky bar while the page
  * scrolls, the shown section, and an aside beside it on a wide screen (a record's properties, a preview) that holds in
  * view too. On a narrower screen the aside follows the section. The page carries the workspace's padding (16 px on a
- * phone, 40 px on a computer), which `RecordHeader`'s bar and the tabs' hairline reach across to the edges.
+ * phone, 32 px on a computer: `pageGutter`), which `RecordHeader`'s bar and the tabs' hairline reach across to the edges.
  *
  * Sections that are addresses (a router's nested routes) give their links in `tabs.items[].render` and render the
  * route's outlet as `children`; sections that are panels give `onValueChange` and render the shown one.
@@ -81,7 +82,7 @@ export function RecordPage({
       </div>
     );
   return (
-    <div className={joinClasses('min-w-0 px-4 pb-14 lg:px-10', className)}>
+    <div className={joinClasses('min-w-0 pb-14', pageGutter, className)}>
       {header}
       {tabs === undefined ? (
         <div className="mt-6 lg:mt-8">{body}</div>
@@ -93,7 +94,7 @@ export function RecordPage({
           items={tabs.items}
           sticky
           stickyTop={top}
-          listClassName="-mx-4 mt-6 px-2.5 lg:-mx-10 lg:mt-8 lg:px-[30px]"
+          listClassName={`${pageBleed} mt-6 px-2.5 lg:mt-8 lg:px-[22px]`}
           panelClassName="@container mt-4 lg:mt-[22px]"
         >
           {body}

@@ -18,6 +18,19 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - `PhoneActionBar`: the main action fixed at the foot of a phone's screen, with its fade and safe-area inset, keeping
   its own room at the end of the page.
 - `Section` writes its count in the shell's locale.
+- `RecordHeader` and `RecordPage`: a record's page from data. The head gives the name with its state, a quiet line
+  under it and its facts (an empty one is a quiet «+ Agregar»), one main action and the product's others;
+  `compactOnScroll` keeps the way back, the actions and the name in a sticky bar. `RecordPage` holds the sections on a
+  sticky tab line and an aside beside them from 1280 px. Parts: `Facts`, `Fact`, `AddFact`, `StickyRecordBar`.
+- `SettingRow`, `SettingToggle`, `SettingsPage` and `SaveBar` (`FormSaveBar` in `/form`): settings as rows in a
+  `settingsPanel`, sections as links on a sticky tab line, and a foot that floats while something is unsaved, saving or
+  refused.
+- `FormDialog` and `FormSheet` (in `/form`) and `DialogActions`: a `useAppForm` form in a dialog or a sheet from the
+  right, with the refusal once, «Cancelar» and the send button at its foot; nothing closes it while the write runs.
+- `PropertyList` and `Property`: a record's labels and values as one `<dl>`, `stacked`, `inline` or `row`; an empty
+  value says «Sin definir», never a dash.
+- `Stat`, `StatGrid` and `BreakdownList`: figures with their unit, a `Sparkline` trend and a change written with its
+  sign, never coloured; a whole split into parts as meters in one ink.
 - The folded sidebar's places light up as a 52 px pill centred in the rail on hover, as the current one does: a
   place no longer keeps its open width and spills its ground past the rail's edge.
 

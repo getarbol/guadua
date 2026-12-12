@@ -6,6 +6,10 @@ import type { MenuAction } from '../../components/action-menu/action-menu';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { joinClasses } from '../../components/parts';
+import { button } from '../../components/recipes';
+import { plainLink } from '../../components/shell/nav-link';
+import type { RenderLink } from '../../components/shell/nav-link';
+import type { PageBack } from '../../components/shell/page-heading';
 import { useScrolledPast } from '../../hooks/use-scrolled-past';
 import { Property, PropertyList } from '../property-list/property-list';
 
@@ -144,7 +148,7 @@ export function StickyRecordBar({
   meta,
   back,
   actions,
-  bleed = 40,
+  bleed = 32,
   className,
 }: {
   /** The record's own head is out of view: the name shows here and the hairline under the bar. */
@@ -157,7 +161,7 @@ export function StickyRecordBar({
   back?: ReactNode;
   /** The record's actions, at the bar's right: the main one last, in ink. */
   actions?: ReactNode;
-  /** The page's own side padding on a computer, in px, which the bar reaches across. Default 40 (`lg:px-10`). */
+  /** The page's own side padding on a computer, in px, which the bar reaches across. Default 32 (`pageGutter`). */
   bleed?: number;
   /** Classes for the bar, after Guadua's. */
   className?: string;
@@ -188,6 +192,20 @@ export function StickyRecordBar({
   );
 }
 
+/** The way back to the list: a soft pill with a chevron, through the product's router. */
+function BackLink({ back, renderLink }: { back: PageBack; renderLink: RenderLink }) {
+  return renderLink({
+    href: back.href,
+    className: button({ tone: 'soft' }),
+    children: (
+      <>
+        <Icon name="chevron-left" />
+        {back.label}
+      </>
+    ),
+  });
+}
+
 /** Whether a piece of meta has anything to show. */
 function isShown(item: ReactNode): boolean {
   return item !== undefined && item !== null && item !== false && item !== '';
@@ -206,7 +224,7 @@ function shownFacts(facts: readonly RecordFact[]): RecordFact[] {
  *
  * With `compactOnScroll` it also draws a {@link StickyRecordBar} above itself: on a computer the way back and the
  * actions wait there, and the name follows the person down the page once the head has scrolled away; the head keeps
- * its actions for a phone only. It expects the page's padding of `RecordPage` (`lg:px-10`).
+ * its actions for a phone only. It expects the page's gutter (`pageGutter`), as `RecordPage` draws it.
  *
  * Every fact nobody recorded with an `onAdd` becomes a quiet «+ Agregar» that opens the record's edit on that field.
  * Anything more (the allergies that hold, a line of tags) goes in `children`, under the facts.
@@ -214,7 +232,8 @@ function shownFacts(facts: readonly RecordFact[]): RecordFact[] {
  * @example
  * <RecordHeader
  *   compactOnScroll
- *   back={<Link to="/patients" className={button({ tone: 'soft' })}><Icon name="chevron-left" />Pacientes</Link>}
+ *   back={{ href: '/patients', label: 'Pacientes' }}
+ *   renderLink={(props) => <Link to={props.href} {...props} />}
  *   title={fullName(patient)}
  *   compactMeta={<DocumentId type={patient.documentType} number={patient.documentNumber} />}
  *   meta={[sexLabel(patient.sex), `${age} años`]}
@@ -240,6 +259,7 @@ export function RecordHeader({
   menu,
   menuLabel,
   back,
+  renderLink = plainLink,
   compactOnScroll = false,
   compactTitle,
   compactMeta,
@@ -265,8 +285,13 @@ export function RecordHeader({
   menu?: MenuAction[];
   /** Names the «…» for a screen reader, unique on the page: «Más acciones de Marta Gómez». Default `labels.menu`. */
   menuLabel?: string;
-  /** The way back to the list: above the name, or in the sticky bar on a computer with `compactOnScroll`. */
-  back?: ReactNode;
+  /**
+   * The list the record came from, as `PageHeading` takes it: a quiet «‹ Pacientes» above the name on a computer, or
+   * at the sticky bar's left with `compactOnScroll`. On a phone the shell's bar is the way back. None by default.
+   */
+  back?: PageBack;
+  /** Draws the way back with the product's router, as the `Sidebar` takes it. A plain anchor by default. */
+  renderLink?: RenderLink;
   /** Draws the sticky bar that keeps the way back, the actions and the name in view on a computer. Default `false`. */
   compactOnScroll?: boolean;
   /** The name in the sticky bar, when shorter than `title`. Default `title`. */
@@ -295,6 +320,7 @@ export function RecordHeader({
   ) : undefined;
   // With the bar, a computer finds the way back and the actions there; the head keeps them for a phone.
   const phoneOnly = compactOnScroll ? 'lg:hidden' : '';
+  const backLink = back === undefined ? undefined : <BackLink back={back} renderLink={renderLink} />;
   return (
     <>
       {compactOnScroll && (
@@ -302,12 +328,12 @@ export function RecordHeader({
           scrolled={scrolled}
           title={compactTitle ?? title}
           meta={compactMeta}
-          back={back}
+          back={backLink}
           actions={cluster}
         />
       )}
       <header ref={head} className={joinClasses('pt-5 lg:pt-4', className)}>
-        {back !== undefined && <div className={joinClasses('mb-3', phoneOnly)}>{back}</div>}
+        {backLink !== undefined && !compactOnScroll && <div className="mb-3 hidden lg:flex">{backLink}</div>}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           <div className="flex min-w-0 flex-1 items-start gap-4">
             {avatar}
