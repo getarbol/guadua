@@ -10,6 +10,8 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     'Panels the person widens, narrows or folds, on ui-sdk. `useSplit` remembers the side panel in this browser and folds it with a glide; `Split` draws a main panel and a side one; `ResizableRoot` and its parts take every prop ui-sdk documents.',
+  accessibility:
+    'The divider is a separator that takes focus: the arrow keys resize the panels, and Enter folds or unfolds the side panel.',
   examples: [
     {
       title: 'A side panel that folds',

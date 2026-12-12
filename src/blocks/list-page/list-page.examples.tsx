@@ -36,6 +36,8 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     'A page that lists things, whole: its frame, heading and toolbar, and the one state that applies: the problem, «nothing matches», «nothing yet», or the rows and the pager. `ListToolbar`, `ListStates` and `useCursorPager` are its parts.',
+  accessibility:
+    "The page's one `h1` is its `PageHeading`. The toolbar's search keeps focus while the rows refresh, and the gold line says «loading» to a screen reader; the rows stay where they are instead of turning into a skeleton, so a reader's place is kept.",
   examples: [
     {
       title: 'Search and pages',

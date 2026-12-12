@@ -38,6 +38,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'Where the person asks: Enter sends, Shift and Enter starts a line. «/» offers shortcuts, «@» mentions records, Tab takes the suggested question; documents are picked with +, dropped or pasted.',
+  accessibility:
+    "Enter sends and Shift+Enter starts a new line (never while an input method is composing). Typing `/` offers the product's shortcuts and `@` its mentions: the arrows move through them, Enter or Tab takes one. Tab or → takes the suggestion shown in an empty field. The attach and dictation buttons are named.",
   examples: [
     { title: 'The field', description: 'Try «/», «@» and Tab.', render: () => <Sending /> },
     {

@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     "A choice drawn as a chip in a bar, on ui-sdk's combobox: a press opens a list with a search at its top, and choosing returns focus to the chip. The list narrows by itself, accents aside, or a server narrows it a page at a time.",
+  accessibility:
+    'The trigger is named by its label and what is chosen («Aseguradora: Sura»). In the list, typing filters the options without accents mattering, the arrows move, Enter chooses the highlighted one and Escape closes it, returning focus to the trigger.',
   examples: [
     {
       title: 'The template of a consultation',

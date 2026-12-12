@@ -10,6 +10,8 @@ export const docs: ComponentDocs = {
   category: 'Actions',
   description:
     'One menu for every «…»: rows as tall as a control with their icon first, a hairline between groups, and what takes something away last, in coral. It grows from where it was opened in 150 ms and leaves in 100.',
+  accessibility:
+    'The «…» trigger is a button named by `label`, unique on the page («Acciones de Marta Gómez»). The menu opens with Enter, Space or the arrow keys; arrows move between rows, typing a letter jumps to the row that starts with it, Escape closes it and gives focus back to the trigger. A `danger` row is said in words, never by its colour alone.',
   examples: [
     {
       title: "A row's actions",

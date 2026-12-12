@@ -106,6 +106,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'A whole conversation with an assistant: the welcome, the questions and answers, the field and the side panel with each answer’s sources and steps. Data in, callbacks out; `useEveChat` from `/chat/eve` feeds it from an eve agent.',
+  accessibility:
+    '⌘/ (Ctrl+/) puts focus in the field from anywhere on the page; Escape closes the side panel. The answers are a polite live region, so a screen reader hears an answer once it settles, not every word as it streams; a failure is an alert. When the person has scrolled up, a button named «Ir a lo último» takes them back.',
   examples: [
     { title: 'On the assistant’s page', render: () => <Conversation place="page" /> },
     {

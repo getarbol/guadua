@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'The assistant’s own page: the history in a column that folds (a drawer on a phone), the conversation under a header with its title, and the side panel beside it.',
+  accessibility:
+    '⌘⇧O (Ctrl+Shift+O) starts a new conversation when the page gives `onNew`. The history is a named region that folds; on a phone it is a drawer that closes once a conversation is chosen. The download and «Nueva conversación» buttons are named.',
   examples: [
     {
       title: 'The page',

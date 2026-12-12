@@ -19,6 +19,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     "A side sheet on ui-sdk, with Modal's frame: from the right on a computer, from the bottom on a phone, where a swipe closes it. It takes ui-sdk's `open` and `onOpenChange`; `DrawerRoot` and its parts take every prop ui-sdk documents.",
+  accessibility:
+    'A dialog from the edge: focus moves into it and returns to its trigger, Escape closes it, and on a phone it can be swiped away.',
   examples: [
     {
       title: 'A form beside the list',

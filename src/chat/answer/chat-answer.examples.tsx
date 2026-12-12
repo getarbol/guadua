@@ -15,6 +15,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'The assistant’s answer beside its face: its text, the step it is on, its chart and follow-ups, and under it copy, read aloud, its sources and a menu to ask again.',
+  accessibility:
+    "An answer's versions are switched with two named buttons, and «2 de 3» is a polite live region.",
   examples: [
     {
       title: 'An answer',

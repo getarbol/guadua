@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'One choice among a few options that stay visible (period, view, sort). The white pill slides to the selection. Prefer a Switch for on/off and Choice for long lists.',
+  accessibility:
+    'A radio group named by `label`: the arrow keys move the choice, and only the chosen option is in the Tab order.',
   examples: [
     {
       title: 'Period on a patient list',

@@ -14,6 +14,8 @@ export const docs: ComponentDocs = {
   category: 'Shell',
   description:
     "Who is signed in and where, at the foot of the sidebar. It opens a menu as wide as itself: the email, the organizations to enter when there are several (the one being entered spins), then the product's actions. The product owns all of it; the menu only draws it.",
+  accessibility:
+    'A menu button named for the person signed in; the arrows move through organizations and actions, Escape closes it and returns focus. An external action says so with an arrow and opens in a new tab.',
   examples: [
     {
       title: 'With several organizations',

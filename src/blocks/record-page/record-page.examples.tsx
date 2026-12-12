@@ -49,5 +49,7 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     "A record's page: its head, a sticky line of sections under the head's bar, the shown section, and an aside that stays beside it from 1280 px. Sections that are addresses give their router links in `tabs.items[].render`.",
+  accessibility:
+    'The sections are a tab list named by `tabs.label`: the arrow keys move between them. The aside is a region named by `asideLabel`.',
   examples: [{ title: 'A patient', render: () => <PatientPage /> }],
 };

@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'A date or an hour written part by part, on ui-sdk, in the pill of a text field: day, month and year and a 24-hour clock, as Colombia writes them, whatever language the browser is in. Its value is ISO 8601. In a TanStack form: `DateInputField` and `TimeInputField`.',
+  accessibility:
+    'Each part of the date (day, month, year) is its own segment: the arrows change it and typing fills it. The field is named by its label.',
   examples: [
     {
       title: 'A date',

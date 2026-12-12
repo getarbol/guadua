@@ -25,5 +25,7 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'The assistant docked at the right of any screen, without a backdrop so the work beside it stays in reach, and the round button that opens it.',
+  accessibility:
+    '⌘J (Ctrl+J) opens and closes the chat from any page (`ChatButton`), which says whether it is open; Escape closes the drawer. The drawer is a region named for the assistant.',
   examples: [{ title: 'Docked', render: () => <Docked /> }],
 };

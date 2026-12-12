@@ -13,6 +13,8 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     "The head of a record's page: its name as the page's `h1` with its state beside it, a quiet line of what it is, the facts in small capitals (a quiet «+ Agregar» for one nobody recorded), and its actions with a «…» menu. `compactOnScroll` adds the sticky bar that keeps the way back, the actions and the name in view on a computer.",
+  accessibility:
+    "The record's name is the page's one `h1`. A fact nobody recorded is a button that says what is missing («Agregar la aseguradora»), and the «…» menu is named for the record (`menuLabel`), unique on the page.",
   examples: [
     {
       title: 'A patient',

@@ -98,6 +98,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'A form of `useAppForm` in a dialog (`FormDialog`) or a sheet from the right edge (`FormSheet`): its fields on `.form-grid`, and at its foot the refusal, «Cancelar» and the send button. Nothing closes it while the write runs. From `@arbol-ai/guadua/form`.',
+  accessibility:
+    "A dialog named by its title: focus moves to its first field, a field's message is tied to it and the server's refusal is an alert. Escape and the backdrop close it, except while the write runs.",
   examples: [
     { title: 'A short task', render: () => <Rename /> },
     { title: "A record's whole form", render: () => <NewPatient /> },

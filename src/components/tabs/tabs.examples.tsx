@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Actions',
   description:
     'The sections of a page on a line, the one shown in medium ink with a line under it that slides in 250 ms. A section that is its own address gives the router\'s link in render. variant="pill" is the quieter set for a few views inside a card.',
+  accessibility:
+    "A tab list named by `label`: the arrow keys move between tabs, Home and End reach the ends, and only the current tab is in the Tab order. A count is read with its tab («Consultas, 4»). A tab that is a link (`render`) keeps the browser's own behaviour: open in a new tab, copy the address.",
   examples: [
     {
       title: 'Sections of a page',

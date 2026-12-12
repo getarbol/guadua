@@ -34,5 +34,7 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'One setting in a `settingsPanel`: its name, a fact about it and its control at the right. `SettingToggle` is an on/off setting whose name labels its switch.',
+  accessibility:
+    "A `SettingToggle`'s name labels its switch, so a screen reader hears the setting's name with «on» or «off»; a `SettingRow` ties its name to its control through `htmlFor`.",
   examples: [{ title: 'A section of settings', render: () => <Notifications /> }],
 };

@@ -51,5 +51,7 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     "A product's settings: the page's title, its sections as links on a sticky line of tabs, and the shown section in a column of 820 px.",
+  accessibility:
+    "The sections are links on a tab line named by `label`, drawn with the product's router (`renderLink`): each is an address, so Back, a new tab and a shared link work as they should.",
   examples: [{ title: 'Settings', render: () => <Settings /> }],
 };

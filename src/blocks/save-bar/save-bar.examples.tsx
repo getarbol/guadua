@@ -69,6 +69,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'The foot of a form that is a page: while something is unsaved, saving or refused it floats over the bottom of the page with «Descartar» and «Guardar cambios». `FormSaveBar` (`@arbol-ai/guadua/form`) reads it all from a form of `useAppForm`.',
+  accessibility:
+    "«Cambios sin guardar» is a status and a refusal an alert, so both are heard when they appear. «Descartar» carries `data-agent-confirm`: an agent asks before throwing a person's changes away.",
   examples: [
     { title: 'Settings saved together', render: () => <Toggles /> },
     {

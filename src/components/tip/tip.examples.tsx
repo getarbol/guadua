@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'One tip for every screen: ink, white 14 px on one line. `Tip` names what an icon does, `Hint` explains a word in a sentence, and neighbours share one tip that slides between them. It is help, never the only place something lives.',
+  accessibility:
+    "Shown on hover and on keyboard focus, after a short delay. A tip only repeats what a control's name already says: an icon-only button keeps its own `aria-label`.",
   examples: [
     {
       title: 'Naming an icon',

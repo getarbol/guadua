@@ -51,6 +51,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'The history of conversations: a new one, a search that finds archived ones too, pinned ones on top and the rest by age, each with its menu, several selected at once, and the history’s settings.',
+  accessibility:
+    "The history is a `nav` named by `labels.history` («Conversaciones con Arbi»); each conversation's menu is named for its title. Deleting asks first and its confirming button carries `data-agent-confirm`; deleting everything asks to type the word, so neither a slip nor an agent does it.",
   examples: [
     { title: 'The history', render: () => <History /> },
     {

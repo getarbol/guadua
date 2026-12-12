@@ -7,6 +7,8 @@ export const docs: ComponentDocs = {
   category: 'Chat',
   description:
     'The person’s question, which opens its turn: its documents, its mentions as links, and a pencil to change it and send it again.',
+  accessibility:
+    'Editing a question opens it in place: Escape cancels and puts back the words that were there. Its time is a `time` element read whole, with its label.',
   examples: [
     {
       title: 'A question',

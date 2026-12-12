@@ -6,6 +6,8 @@ export const docs: ComponentDocs = {
   category: 'Feedback',
   description:
     'Why a page or a list could not be shown, in words that fit the kind (not found, no access, offline, session ended, a failure), with the one step that helps. `problemKindOf` reads the kind from what was thrown or answered.',
+  accessibility:
+    'Its words fit the kind, never a status code. The one step it offers is a link or a button in the Tab order, and the reference is plain text a person can select and copy.',
   examples: [
     {
       title: 'A record that does not exist',
