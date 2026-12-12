@@ -1,0 +1,98 @@
+---
+title: List page
+description: 'A list of records: the heading with its count and one action, a search kept in the address, rows in a table, a pager, the empty state, and the outline while it loads.'
+sidebar:
+  order: 2
+---
+
+The screen a product shows most: patients, consultations, documents. From top to bottom: a
+[`PageHeading`](/components/page-heading/) with the count and the one ink action, a
+[`SearchField`](/components/search-field/), the rows in a [`Table`](/components/table/), and a
+[`ListPager`](/components/list-pager/). With nothing to show, an [`EmptyState`](/components/empty-state/); while the
+route loads, `ListSkeleton`.
+
+```tsx title="src/routes/patients/index.tsx"
+import {
+  Button,
+  button,
+  EmptyState,
+  Icon,
+  ListPager,
+  PageHeading,
+  RefreshingList,
+  SearchField,
+  Table,
+  TableCell,
+  TableRow,
+  useRefreshing,
+  useSearchText,
+} from '@arbol-ai/guadua';
+
+function Patients({ search, list, setSearch, setPage }: PatientsProps) {
+  const box = useSearchText(search.q, (q) => setSearch(q));
+  const refreshing = useRefreshing(list.isPlaceholderData);
+  return (
+    <main className="page-frame px-6 py-10 lg:px-12">
+      <PageHeading
+        title="Pacientes"
+        count={list.total}
+        action={
+          <Button className={button({ tone: 'ink' })}>
+            <Icon name="plus" />
+            Nuevo paciente
+          </Button>
+        }
+      />
+      <SearchField
+        box={box}
+        label="Buscar pacientes"
+        placeholder="Nombre o documento"
+        clearLabel="Borrar la búsqueda"
+      />
+      {list.rows.length === 0 ? (
+        <EmptyState icon="users" title="Ningún paciente coincide">
+          Prueba con otro nombre o con el documento.
+        </EmptyState>
+      ) : (
+        <RefreshingList refreshing={refreshing}>
+          <Table head={['Nombre', 'Documento', 'Última consulta']}>
+            {list.rows.map((patient) => (
+              <TableRow key={patient.id} link>
+                <TableCell label="Nombre" lead>
+                  {patient.name}
+                </TableCell>
+                <TableCell label="Documento" figures>
+                  {patient.document}
+                </TableCell>
+                <TableCell label="Última consulta">{patient.lastVisit}</TableCell>
+              </TableRow>
+            ))}
+          </Table>
+        </RefreshingList>
+      )}
+      <ListPager
+        page={search.page}
+        count={list.total}
+        noun={{ one: 'paciente', many: 'pacientes' }}
+        hasPrevious={search.page > 1}
+        hasNext={list.hasNext}
+        busy={refreshing}
+        onPrevious={() => setPage(search.page - 1)}
+        onNext={() => setPage(search.page + 1)}
+      />
+    </main>
+  );
+}
+```
+
+## What it keeps
+
+- **The search and the page live in the address** ([The address](/patterns/address/)): a reload or a shared link
+  shows the same list. `useSearchText` keeps the field steady while the address catches up.
+- **A new search dims the rows in place** (`RefreshingList`) instead of blanking them ([Waiting](/patterns/waiting/)).
+- **A row's actions** go in an [`ActionMenu`](/components/action-menu/) at its end, named for the row («Acciones de
+  Marta Gómez»).
+- **On a phone** each row of the table becomes a block, and the main action moves to the bar (`phoneAction` on
+  `AppShell`).
+
+The wiring to TanStack Router and Query, with code: [With TanStack](/patterns/tanstack/).
