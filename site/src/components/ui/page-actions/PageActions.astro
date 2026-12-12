@@ -7,9 +7,11 @@ import type { HTMLAttributes } from "astro/types";
 interface Props extends HTMLAttributes<"div"> {
   markdownUrl?: string;
   lastUpdated?: Date;
+  /** Where the page's subject is written (a component's file on GitHub): "View source", first in the row. */
+  sourceUrl?: string;
 }
 
-const { markdownUrl, lastUpdated, class: className, ...attrs } = Astro.props;
+const { markdownUrl, lastUpdated, sourceUrl, class: className, ...attrs } = Astro.props;
 const resolvedMarkdownUrl = markdownUrl
   ? withBase(markdownUrl, import.meta.env.BASE_URL)
   : undefined;
@@ -26,7 +28,7 @@ const formattedDate = lastUpdated
   : null;
 ---
 
-{(markdownUrl || lastUpdated || extra) && (
+{(markdownUrl || lastUpdated || sourceUrl || extra) && (
   <div
     data-nb-page-actions
     data-slot="page-actions"
@@ -35,6 +37,17 @@ const formattedDate = lastUpdated
     class={cn("not-prose -ms-2 flex flex-wrap items-center gap-y-1 text-[0.8125rem] leading-5", className)}
     {...attrs}
   >
+    {sourceUrl && (
+      <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class={baseBtn}>
+        <Icon name="ph:github-logo" class="w-3.5 h-3.5" />
+        View source
+      </a>
+    )}
+
+    {sourceUrl && (markdownUrl || lastUpdated) && (
+      <span aria-hidden="true" data-slot="page-actions-separator" class="hidden select-none text-muted-foreground/40 sm:inline">|</span>
+    )}
+
     {/* Phones get the short forms ("Oct 12, 2026", "Markdown"), so the row stays on one line. */}
     {lastUpdated && (
       <span class="inline-flex items-center gap-1.5 px-2 py-1 text-muted-foreground">
