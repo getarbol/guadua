@@ -4,6 +4,15 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## 0.5.0 (unreleased)
 
+- Arbi's chat in `@arbol-ai/guadua/chat`, so every product draws the same assistant: `ChatThread`, `ChatQuestion`,
+  `ChatAnswer` with `VersionSwitch`, `ChatComposer`, `ChatWelcome`, `ChatLiveBar`, `ChatWorking`/`ChatSkeleton`,
+  `ChatFollowUps`, `ChatChart`, `StepsPanel`, `ConversationList`, `ChatReminders`, `DocumentsDialog`,
+  `ChatFileViewer`, `ChatLayout`, and `ChatDrawer` with `ChatButton`. Words in Spanish (`CHAT_SPANISH`) and English
+  (`CHAT_ENGLISH`); settings shared through `ChatProvider`. `describeApprovals` turns an agent's pending tool calls
+  into approval cards with the product's names and values.
+- `@arbol-ai/guadua/chat/eve`: `useEveChat`, `eveTurnOf` and `createChatResources` (presets `foliumPaths` and
+  `arbiPaths`) connect the chat to an eve agent and its conversations, branches, reminders and documents. `eve` and
+  `recharts` are optional peers; `ChatChart` loads recharts the first time an answer has a chart.
 - `Page`: the frame every page sits in, with the standard gutter and a `list`, `read`, `form` or `full` width;
   `pageBleed` and `pageGutter` let a sticky bar reach the screen's edges.
 - `PageHeading` takes `description`, secondary `actions`, a `back` link through the product's router (`renderLink`),

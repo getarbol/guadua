@@ -2,11 +2,12 @@ import { createContext, useContext, useMemo } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 
 import type { SpeechReader } from '../audio/use-speech';
+import type { ReadingOptions } from '../components/data-inspector/reading';
 import { plainLink } from '../components/shell/nav-link';
 import type { RenderLink } from '../components/shell/nav-link';
 import { CHAT_SPANISH } from './labels';
 import type { ChatLabels } from './labels';
-import type { ChatFile } from './types';
+import type { ChatFile, ChatStep, StepReading } from './types';
 
 /**
  * What every block of a chat shares: its words, the product's router, the assistant's face, the voice that reads
@@ -31,6 +32,15 @@ export interface ChatSettings {
   renderFile?: ((file: ChatFile, options: { onRemove?: (() => void) | undefined }) => ReactNode) | undefined;
   /** Opens a document over the conversation. `ChatThread` sets it when it is given `readFile`. */
   openFile?: ((file: ChatFile) => void) | undefined;
+  /**
+   * Reads one of the assistant's steps into words: what it did and on what («Revisó la consulta · 12 de marzo»).
+   * Default `defaultStepReading`, from the step's kind. Guadua never shows a tool's name.
+   */
+  readStep?: ((step: ChatStep) => StepReading) | undefined;
+  /** Names several steps in a row that read alike as one line («Revisó 8 consultas»). */
+  readSteps?: ((steps: readonly ChatStep[], title: string) => string | undefined) | undefined;
+  /** How a step's record reads in its dialog: the product's field names and values. */
+  reading?: ReadingOptions | undefined;
 }
 
 /** The settings as the blocks read them: every word filled in. */
@@ -54,7 +64,8 @@ const ChatSettingsContext = createContext<ResolvedChatSettings>(DEFAULTS);
  */
 export function ChatProvider({ children, ...settings }: ChatSettings & { children: ReactNode }) {
   const outer = useContext(ChatSettingsContext);
-  const { labels, renderLink, face, locale, speech, renderFile, openFile } = settings;
+  const { labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading } =
+    settings;
   const value = useMemo<ResolvedChatSettings>(
     () => ({
       labels: labels ? { ...outer.labels, ...labels } : outer.labels,
@@ -64,8 +75,11 @@ export function ChatProvider({ children, ...settings }: ChatSettings & { childre
       speech: speech ?? outer.speech,
       renderFile: renderFile ?? outer.renderFile,
       openFile: openFile ?? outer.openFile,
+      readStep: readStep ?? outer.readStep,
+      readSteps: readSteps ?? outer.readSteps,
+      reading: reading ?? outer.reading,
     }),
-    [outer, labels, renderLink, face, locale, speech, renderFile, openFile]
+    [outer, labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading]
   );
   return <ChatSettingsContext value={value}>{children}</ChatSettingsContext>;
 }
