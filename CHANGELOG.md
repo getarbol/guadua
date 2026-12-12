@@ -41,6 +41,11 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   value says «Sin definir», never a dash.
 - `Stat`, `StatGrid` and `BreakdownList`: figures with their unit, a `Sparkline` trend and a change written with its
   sign, never coloured; a whole split into parts as meters in one ink.
+- Documentation site: Blocks and Chat are sections of their own beside Components, each block and piece of the chat
+  with a generated page; whole screens (app shell, list, record, settings, form in a dialog, problem states, document,
+  chat) are under Blocks → Screens, assembled from the real blocks; `/chat/eve/` documents the eve glue. Every page
+  follows Kumo's order (Installation, Usage, Examples, API reference with item-type tables, Accessibility) with
+  "View source" and "Copy page" in its header; `ComponentDocs` takes `accessibility`. Old addresses redirect.
 - The folded sidebar's places light up as a 52 px pill centred in the rail on hover, as the current one does: a
   place no longer keeps its open width and spills its ground past the rail's edge.
 

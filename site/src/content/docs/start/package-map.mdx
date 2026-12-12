@@ -35,6 +35,20 @@ import {
 Examples: [Sidebar](/components/sidebar/), [Account menu](/components/account-menu/),
 [Command palette](/components/command-palette/), [Page heading](/components/page-heading/).
 
+### Blocks
+
+| Export                                                           | Role                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| `Page`, `pageFrame`, `pageGutter`, `pageBleed`                   | The frame every page sits in: gutter, width, bleed.        |
+| `ListPage`, `ListToolbar`, `ListStates`, `useCursorPager`        | A list page whole: toolbar, states, cursor paging.         |
+| `RecordPage`, `RecordHeader`, `Facts`, `Fact`, `StickyRecordBar` | A record's page: its head, facts, sections and aside.      |
+| `SettingsPage`, `SettingRow`, `SettingToggle`, `SaveBar`         | Settings as rows, sections on a tab line, a floating save. |
+| `ProblemState`, `problemKindOf`                                  | Why a page or a list could not be shown.                   |
+| `GroupedRows`, `PropertyList`, `Property`, `DialogActions`       | Grouped rows, labels and values, a dialog's foot.          |
+| `Stat`, `StatGrid`, `BreakdownList`, `PhoneActionBar`            | Figures, a whole in parts, a phone's main action.          |
+
+Every block, live: [Blocks](/blocks/). Whole screens: [Screens](/blocks/screens/).
+
 ### Actions and choices
 
 | Export                                   | Role                                         |
@@ -77,6 +91,7 @@ Needs `@tanstack/react-form` ^1.
 | Export                                                           | Role                                               |
 | ---------------------------------------------------------------- | -------------------------------------------------- |
 | `useAppForm`                                                     | Form hook that attaches Guadua fields.             |
+| `FormDialog`, `FormSheet`, `FormSaveBar`                         | A form in a dialog or a sheet; a page form's save. |
 | `FormProblem`, `FieldTitle`, `FieldNote`, `useFieldError`        | Server errors and custom fields that match Guadua. |
 | `fieldContext`, `formContext`, `guaduaFields`, `guaduaFormParts` | Build a product field on the same stack.           |
 
@@ -85,7 +100,7 @@ Live examples: [Form](/components/form/). Rules: [Forms](/patterns/forms/).
 ## `@arbol-ai/guadua/markdown`
 
 Needs the `@tiptap/*` peers. Exports `MarkdownEditor` and its label / props types. Examples:
-[Markdown editor](/components/markdown-editor/); on a page: [Document page](/blocks/document-page/).
+[Markdown editor](/components/markdown-editor/); on a page: [Document page](/blocks/screens/document-page/).
 
 ## `@arbol-ai/guadua/format`
 
@@ -101,8 +116,23 @@ How a number, a date and a time are written, in Spanish (Colombia) and the produ
 
 ## `@arbol-ai/guadua/chat`
 
-An assistant's conversation: `AnswerText` and `AnswerSources`, `ApprovalCard`, `ApprovalDock` and `ApprovalAnswered`,
-`AttachmentCards` with `useAttachments`, and `LiveCaptions`. Put together: [Chat](/blocks/chat/).
+Needs `react-markdown` and `remark-gfm`; `ChatChart` loads `recharts` when an answer has a chart.
+
+| Export                                                                          | Role                                                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `ChatThread`, `ChatQuestion`, `ChatAnswer`, `VersionSwitch`                     | A conversation: questions, answers and their versions.     |
+| `ChatComposer`, `ChatWelcome`, `ChatFollowUps`, `ChatLiveBar`                   | Writing, the first screen, the next questions, live help.  |
+| `ChatLayout`, `ConversationList`, `ChatDrawer`, `ChatButton`                    | The assistant's page, its history, a drawer from any page. |
+| `StepsPanel`, `ChatChart`, `ChatReminders`, `DocumentsDialog`                   | What it did, its charts, reminders, documents.             |
+| `AnswerText`, `ApprovalCard`, `ApprovalDock`, `AttachmentCards`, `LiveCaptions` | Markdown answers, approvals, attachments, captions.        |
+| `ChatProvider`, `CHAT_SPANISH`, `CHAT_ENGLISH`                                  | The chat's words and people.                               |
+
+Every piece, live: [Chat](/chat/). Put together: [Chat screen](/blocks/screens/chat/).
+
+## `@arbol-ai/guadua/chat/eve`
+
+Needs `eve`. `useEveChat`, `eveTurnOf` and `createChatResources` (with `evePaths`, `amatePaths` and `arbiPaths`)
+connect the chat to an eve agent: [eve](/chat/eve/).
 
 ## `@arbol-ai/guadua/audio`
 
@@ -112,6 +142,11 @@ say why a microphone could not be used.
 ## `@arbol-ai/guadua/pdf`
 
 `drawPages`, `drawFirstPage` and `pdfPageRenderer`: a PDF's pages drawn as images, for a preview.
+
+## `@arbol-ai/guadua/agent`
+
+ui-sdk's agent bridge (`createAgent`, `agentTools`, `registerTools`), so a product never imports ui-sdk itself
+([For agents](/for-agents/)).
 
 ## Stylesheets
 
