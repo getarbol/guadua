@@ -39,6 +39,7 @@ export function DialogActions({
   form,
   onSubmit,
   submit,
+  secondary,
   pending = false,
   error,
   tone = 'ink',
@@ -57,6 +58,11 @@ export function DialogActions({
   onSubmit?: () => void;
   /** A send button the caller draws (a form's own `SubmitButton`), in place of Guadua's. */
   submit?: ReactNode;
+  /**
+   * Another way out at the far side of the foot, such as «Registrado por error»: a second action that is neither
+   * sending nor cancelling. None by default.
+   */
+  secondary?: ReactNode;
   /** The send is running: the button spins and «Cancelar» waits. Default `false`. */
   pending?: boolean;
   /** What the server refused, in a few words; nothing when it did not. */
@@ -84,6 +90,7 @@ export function DialogActions({
           {error}
         </p>
       )}
+      {secondary !== undefined && <div className="me-auto flex">{secondary}</div>}
       <Button className={button({ tone: 'ghost' })} disabled={pending} onClick={onCancel}>
         {words.cancel}
       </Button>

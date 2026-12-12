@@ -45,6 +45,8 @@ export interface FormDialogProps {
   initialFocus?: ComponentProps<typeof Modal>['initialFocus'];
   /** Lays the fields on `.form-grid` (two columns, a full row with `is-wide`). Default `true`. */
   grid?: boolean;
+  /** Another action at the far side of the foot, such as «Registrado por error». None by default. */
+  secondary?: ReactNode;
   /** The words it says on its own («Cancelar», «Cerrar»). Default: Spanish. */
   labels?: Partial<DialogActionsLabels & { close: string }>;
   /** The form's fields (`form.AppField`), and anything else its body shows. */
@@ -66,6 +68,7 @@ function FormOverlay({
   loader = 'spinner',
   initialFocus,
   grid = true,
+  secondary,
   labels,
   children,
 }: FormDialogProps & { variant: 'modal' | 'drawer' }) {
@@ -88,6 +91,7 @@ function FormOverlay({
           pending={pending}
           error={error}
           labels={labels}
+          secondary={secondary}
           submit={
             <form.AppForm>
               <form.SubmitButton form={formId} className={button({ tone })} loader={loader}>

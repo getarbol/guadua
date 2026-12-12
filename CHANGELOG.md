@@ -10,8 +10,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   `ChatFileViewer`, `ChatLayout`, and `ChatDrawer` with `ChatButton`. Words in Spanish (`CHAT_SPANISH`) and English
   (`CHAT_ENGLISH`); settings shared through `ChatProvider`. `describeApprovals` turns an agent's pending tool calls
   into approval cards with the product's names and values.
-- `@arbol-ai/guadua/chat/eve`: `useEveChat`, `eveTurnOf` and `createChatResources` (presets `foliumPaths` and
-  `arbiPaths`) connect the chat to an eve agent and its conversations, branches, reminders and documents. `eve` and
+- `@arbol-ai/guadua/chat/eve`: `useEveChat`, `eveTurnOf` and `createChatResources` (presets `amatePaths`, `arbiPaths` and
+  `evePaths(channel)` for any product's channel) connect the chat to an eve agent and its conversations, branches, reminders and documents. `eve` and
   `recharts` are optional peers; `ChatChart` loads recharts the first time an answer has a chart.
 - `Page`: the frame every page sits in, with the standard gutter and a `list`, `read`, `form` or `full` width;
   `pageBleed` and `pageGutter` let a sticky bar reach the screen's edges.
@@ -35,7 +35,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   `settingsPanel`, sections as links on a sticky tab line, and a foot that floats while something is unsaved, saving or
   refused.
 - `FormDialog` and `FormSheet` (in `/form`) and `DialogActions`: a `useAppForm` form in a dialog or a sheet from the
-  right, with the refusal once, «Cancelar» and the send button at its foot; nothing closes it while the write runs.
+  right, with the refusal once, «Cancelar» and the send button at its foot, and an optional `secondary` action at the
+  far side; nothing closes it while the write runs.
 - `PropertyList` and `Property`: a record's labels and values as one `<dl>`, `stacked`, `inline` or `row`; an empty
   value says «Sin definir», never a dash.
 - `Stat`, `StatGrid` and `BreakdownList`: figures with their unit, a `Sparkline` trend and a change written with its

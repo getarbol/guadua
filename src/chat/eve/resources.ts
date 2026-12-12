@@ -28,16 +28,28 @@ export interface ChatPaths {
 
 const escaped = encodeURIComponent;
 
-/** Folium's assistant: its routes under `/eve/v1/folium`, beside eve's own. */
-export const foliumPaths: ChatPaths = {
-  conversations: '/eve/v1/folium/conversations',
-  conversation: (id) => `/eve/v1/folium/conversations/${escaped(id)}`,
-  title: (id) => `/eve/v1/folium/conversations/${escaped(id)}/title`,
-  branches: (id) => `/eve/v1/folium/conversations/${escaped(id)}/branches`,
-  bulk: '/eve/v1/folium/conversations/bulk',
-  reminders: '/eve/v1/folium/reminders',
-  dismissReminder: (id) => `/eve/v1/folium/reminders/${escaped(id)}/dismiss`,
-};
+/**
+ * The routes of a product's own eve channel, `/eve/v1/<channel>`, beside eve's own: conversations, their titles and
+ * branches, bulk changes and reminders.
+ */
+export function evePaths(channel: string): ChatPaths {
+  const root = `/eve/v1/${escaped(channel)}`;
+  return {
+    conversations: `${root}/conversations`,
+    conversation: (id) => `${root}/conversations/${escaped(id)}`,
+    title: (id) => `${root}/conversations/${escaped(id)}/title`,
+    branches: (id) => `${root}/conversations/${escaped(id)}/branches`,
+    bulk: `${root}/conversations/bulk`,
+    reminders: `${root}/reminders`,
+    dismissReminder: (id) => `${root}/reminders/${escaped(id)}/dismiss`,
+  };
+}
+
+/** Amate's assistant (formerly Folium): its channel `amate`. */
+export const amatePaths: ChatPaths = evePaths('amate');
+
+/** The `folium` channel, for deployments that still serve it. */
+export const foliumPaths: ChatPaths = evePaths('folium');
 
 /** Arbi, Árbol's agent (`arbi.getarbol.com`): its routes under `/v1`. */
 export const arbiPaths: ChatPaths = {

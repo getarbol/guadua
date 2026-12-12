@@ -110,7 +110,8 @@ function presentationOf(output: unknown): EvePresentation | undefined {
         typeof link === 'object' && link !== null && 'href' in link && 'label' in link
     );
   }
-  const chart = chartOf(record.chart);
+  // Some agents name it `plot`.
+  const chart = chartOf(record.chart ?? record.plot);
   if (chart) {
     presentation.chart = chart;
   }
