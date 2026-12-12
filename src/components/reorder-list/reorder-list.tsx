@@ -10,6 +10,8 @@ import { reorderListPrimitive } from './reorder-list-primitive';
 import type { ReorderListOptions } from './reorder-list-primitive';
 
 export { reorderMessageEs } from './reorder-list-primitive';
+/** ReorderList's words in English, as ui-sdk ships them: pass it as `message` on an English screen. */
+export { reorderMessage as reorderMessageEn } from '@ui-sdk/core';
 
 // Generated parts, so a handle inside an item takes the item's key from it.
 const { Item, Handle } = createParts(reorderListPrimitive, { item: 'li', handle: 'button' });

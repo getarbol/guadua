@@ -33,6 +33,13 @@ export const DrawerBackdrop = styledPart(DrawerBackdropPart, 'ui-dialog-backdrop
  */
 export const DrawerContent = styledPart(DrawerContentPart, 'ui-dialog ui-dialog--drawer');
 
+/**
+ * A drawer's content with no frame of Guadua's: the caller draws the whole sheet. For a list of places that slides in
+ * from the side and stays a side sheet on a phone (a conversation history), where {@link DrawerContent} would rise from
+ * the bottom with a handle. Every prop of ui-sdk's part reaches it.
+ */
+export const DrawerPanel = styledPart(DrawerContentPart, '');
+
 /** A drawer's name, in the serif. */
 export const DrawerTitle = styledPart(DrawerTitlePart, 'ui-dialog__title');
 

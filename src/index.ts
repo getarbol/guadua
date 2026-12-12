@@ -168,6 +168,8 @@ export {
   DateField,
   DateInputRoot,
   DateInputSegment,
+  InlineDateInput,
+  InlineTimeInput,
   TimeField,
   TimeInputRoot,
   TimeInputSegment,
@@ -197,14 +199,18 @@ export { SearchField } from './components/search-field/search-field';
 export { useSearchText } from './components/search-field/use-search-text';
 export type { SearchText } from './components/search-field/use-search-text';
 
-export { TextArea } from './components/text-area/text-area';
-export { FilePicker, FilePickerTrigger } from './components/file-picker/file-picker';
+export { InlineTextArea, TextArea, TextAreaRoot } from './components/text-area/text-area';
+export { InlineInput } from './components/inline-input/inline-input';
+export { FieldDescription, FieldError, FieldLabel, FieldRoot } from './components/field/field';
+export { Toggle, toggleChip } from './components/toggle/toggle';
+export { FileDropzone, FilePicker, FilePickerTrigger } from './components/file-picker/file-picker';
 
 // Order
 export {
   ReorderHandle,
   ReorderItem,
   ReorderList,
+  reorderMessageEn,
   reorderMessageEs,
 } from './components/reorder-list/reorder-list';
 export type { ReorderListLabels, ReorderListOptions } from './components/reorder-list/reorder-list';
@@ -261,6 +267,7 @@ export {
   DrawerDescription,
   DrawerHandle,
   DrawerOutlet,
+  DrawerPanel,
   DrawerRoot,
   DrawerShortcut,
   DrawerTitle,
@@ -449,6 +456,8 @@ export type { PartClassName } from './components/parts';
 
 // Hooks
 export { useDebouncedValue } from './hooks/use-debounced-value';
+export { formatShortcut, useShortcut, useShortcutHint } from './hooks/use-shortcut';
+export type { ShortcutKeys, UseShortcutOptions } from './hooks/use-shortcut';
 export { canFloat, useFloatingWindow } from './hooks/use-floating-window';
 export type { FloatingWindowOptions } from './hooks/use-floating-window';
 export { HostSlot, useMovingHost } from './hooks/use-moving-host';

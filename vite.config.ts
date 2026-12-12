@@ -47,6 +47,7 @@ export default defineConfig({
       pdf: 'src/pdf.ts',
       chat: 'src/chat.ts',
       audio: 'src/audio.ts',
+      agent: 'src/agent.ts',
       // The worklet is loaded by address (`new URL(…, import.meta.url)`), never imported, so it is an entry of its
       // own: unbundled output keeps it at dist/audio/pcm-capture.worklet.js, beside the recorder that names it.
       'audio/pcm-capture.worklet': 'src/audio/pcm-capture.worklet.ts',

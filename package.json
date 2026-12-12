@@ -72,6 +72,10 @@
       "types": "./dist/audio.d.ts",
       "import": "./dist/audio.js"
     },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
+    },
     "./audio/pcm-capture.worklet.js": "./dist/audio/pcm-capture.worklet.js",
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",

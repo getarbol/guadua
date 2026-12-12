@@ -45,6 +45,32 @@ export function TimeInputRoot({ className, children, ...props }: ComponentProps<
   );
 }
 
+/**
+ * A date written part by part with no pill around it: the value of a note or a sheet written in place, on the line
+ * the screen draws. ui-sdk's date input with every one of its props; Guadua's parts inside unless `children` renders
+ * them.
+ */
+export function InlineDateInput({ children, ...props }: ComponentProps<typeof DateInputPart>) {
+  return (
+    <DateInputPart {...props}>
+      {children ??
+        (({ segments }) =>
+          segments.map((segment) => <DateInputSegment key={segment.key} segment={segment} />))}
+    </DateInputPart>
+  );
+}
+
+/** An hour written part by part with no pill around it, as {@link InlineDateInput} writes a date. */
+export function InlineTimeInput({ children, ...props }: ComponentProps<typeof TimeInputPart>) {
+  return (
+    <TimeInputPart {...props}>
+      {children ??
+        (({ segments }) =>
+          segments.map((segment) => <TimeInputSegment key={segment.key} segment={segment} />))}
+    </TimeInputPart>
+  );
+}
+
 export { createDateInputController, createTimeInputController };
 export type { DateInputController } from '@ui-sdk/react/date-input';
 export type { TimeInputController } from '@ui-sdk/react/time-input';

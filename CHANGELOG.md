@@ -22,6 +22,13 @@ everything ui-sdk does without leaving Guadua's look: dialog and alert dialog (`
   `UnsavedChangesDialog`, `DataInspector` with its reading helpers, `FileViewerDialog`, `PageDropZone`,
   `WorkingIndicator` / `Orbit`, `LevelMeter` / `SpeakingBars`, `AgoTime`, and the hooks `useNarrowerThan`,
   `useOnline`, `useFloatingWindow` / `canFloat` and `useMovingHost` / `HostSlot`.
+- Bare parts for what a screen draws itself, each ui-sdk's own with every prop: `InlineInput` (words written in
+  place), `TextAreaRoot` and `InlineTextArea` (a text area whose keyboard the screen handles), `FieldRoot` and the
+  field's label, description and error, `FileDropzone`, `InlineDateInput` / `InlineTimeInput` (no pill),
+  `DrawerPanel` (a side sheet that stays one on a phone), and `Toggle` with its `toggleChip` recipe.
+- `useShortcut`, `useShortcutHint` and `formatShortcut` re-exported; `reorderMessageEn` beside `reorderMessageEs`;
+  and a new entry, `@arbol-ai/guadua/agent`, with ui-sdk's agent bridge (`createAgent`, `agentTools`,
+  `registerTools`), so a product never imports ui-sdk itself.
 - `say(text, { action, duration })`: a toast with a way back («Deshacer») and its time running out; it returns a
   dismiss function.
 - `EmptyState` `plain`; `Skeleton` `className`; `SkeletonRows` `as="li"`, `detail` and per-row `widths`; `initialsOf`

@@ -1,6 +1,7 @@
 import { Textarea } from '@ui-sdk/react/textarea';
 
 import { NO_AUTOFILL } from '../no-autofill';
+import { styledPart } from '../parts';
 
 const PLAIN =
   'block w-full resize-none field-sizing-content bg-transparent text-[15px] leading-[1.5] text-ink outline-none placeholder:text-faint';
@@ -64,3 +65,16 @@ export function TextArea({
     />
   );
 }
+
+/**
+ * ui-sdk's text area in the form field's box (`ui-input ui-textarea`), with every prop it takes: `ref`, `id`,
+ * `onKeyDown`, `onBlur`, `render`. For a text area whose keyboard the screen handles itself, such as a composer that
+ * sends on Enter; {@link TextArea} is the ready-made one.
+ */
+export const TextAreaRoot = styledPart(Textarea, 'ui-input ui-textarea', NO_AUTOFILL);
+
+/**
+ * ui-sdk's text area with no box of Guadua's, and every prop it takes: the screen draws its own frame around it, as a
+ * chat's composer does. Browsers' autofill stays off, as in every Guadua field.
+ */
+export const InlineTextArea = styledPart(Textarea, '', NO_AUTOFILL);
