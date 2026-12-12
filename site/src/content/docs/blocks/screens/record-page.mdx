@@ -1,68 +1,126 @@
 ---
 title: Record page
-description: 'One record: its heading and main action, its sections on tabs that are addresses, cards of what it holds, and the questions asked before what cannot be undone.'
+description: 'One record: RecordHeader with its name, state, facts and actions, its sections on a sticky tab line that are addresses, an aside from 1280 px, and the questions asked before what cannot be undone.'
 sidebar:
   order: 3
 ---
 
-A patient, a consultation, an order: the page of one thing. Its title in the serif, its sections on a line of
-[`Tabs`](/components/tabs/), each section a column of cards, and what takes something away behind a question
+A patient, a consultation, an order: the page of one thing. [`RecordPage`](/blocks/record-page/) lays it out: the
+[`RecordHeader`](/blocks/record-header/) (the record's name as the page's `h1`, its state, a quiet line of what it
+is, its facts in small capitals and its actions), a sticky line of sections, the shown section, and an aside that
+stays beside it from 1280 px. What a person reads about the record is a [`PropertyList`](/blocks/property-list/);
+what changes it opens a [`FormDialog`](/blocks/form-dialog/); what takes something away asks first
 ([`ConfirmDialog`](/components/confirm-dialog/) or [`useAsk`](/components/ask/)). While it loads, `DetailSkeleton`.
 
 ```tsx title="src/routes/patients/$patientId.tsx"
-import { ActionMenu, Badge, card, cardTitle, DocumentId, PageHeading, Tabs } from '@arbol-ai/guadua';
+import {
+  Badge,
+  Button,
+  button,
+  card,
+  DocumentId,
+  Property,
+  PropertyList,
+  RecordHeader,
+  RecordPage,
+} from '@arbol-ai/guadua';
+import type { RenderLink } from '@arbol-ai/guadua';
+import { Link, Outlet, useMatchRoute } from '@tanstack/react-router';
 
-function Patient({ patient, section, onSection, onEdit, onArchive }: PatientProps) {
+const routerLink: RenderLink = ({ href, children, ...rest }) => (
+  <Link to={href} {...rest}>
+    {children}
+  </Link>
+);
+
+function PatientPage({ patient, onEdit, onArchive }: PatientPageProps) {
+  const section = useSection();
+  const base = `/patients/${patient.id}`;
   return (
-    <main className="page-frame px-6 py-10 lg:px-12">
-      <PageHeading
-        title={patient.name}
-        action={
-          <ActionMenu
-            label={`Acciones de ${patient.name}`}
-            actions={[
-              { value: 'edit', label: 'Editar', icon: 'pencil', onSelect: onEdit },
-              {
-                value: 'archive',
-                label: 'Archivar',
-                icon: 'archive',
-                danger: true,
-                separated: true,
-                onSelect: onArchive,
-              },
-            ]}
-          />
-        }
-      />
-      <p className="mb-6 flex items-center gap-3">
-        <DocumentId type={patient.documentType} number={patient.document} />
-        <Badge tone="pending">Por confirmar</Badge>
-      </p>
-      <Tabs
-        label="Secciones del paciente"
-        value={section}
-        onValueChange={onSection}
-        items={[
-          { value: 'summary', label: 'Resumen' },
-          { value: 'consultations', label: 'Consultas', count: patient.consultations },
-          { value: 'medications', label: 'Medicamentos', count: patient.medications },
-        ]}
-      >
-        <section className={card}>
-          <h2 className={cardTitle}>Antecedentes</h2>
-          {/* … */}
-        </section>
-      </Tabs>
-    </main>
+    <RecordPage
+      header={
+        <RecordHeader
+          compactOnScroll
+          back={{ href: '/patients', label: 'Pacientes' }}
+          renderLink={routerLink}
+          title={patient.name}
+          status={patient.pending && <Badge tone="pending">Por confirmar</Badge>}
+          meta={[patient.sex, `${patient.age} años`]}
+          compactMeta={<DocumentId type={patient.documentType} number={patient.documentNumber} />}
+          facts={[
+            {
+              label: 'Documento',
+              value: <DocumentId type={patient.documentType} number={patient.documentNumber} />,
+            },
+            { label: 'Aseguradora', value: patient.insurer, onAdd: onEdit, addLabel: 'la aseguradora' },
+            { label: 'Celular', value: patient.phone, onAdd: onEdit },
+          ]}
+          primaryAction={
+            <Button className={button({ tone: 'ink' })} onClick={startConsultation}>
+              Nueva consulta
+            </Button>
+          }
+          menu={[
+            { value: 'edit', label: 'Editar datos', icon: 'pencil', onSelect: onEdit },
+            {
+              value: 'archive',
+              label: 'Archivar',
+              icon: 'archive',
+              danger: true,
+              separated: true,
+              onSelect: onArchive,
+            },
+          ]}
+          menuLabel={`Acciones de ${patient.name}`}
+        />
+      }
+      tabs={{
+        label: `Historia de ${patient.name}`,
+        value: section,
+        // Each section is an address: a person can send it to a colleague, and Back returns to it.
+        items: [
+          { value: 'summary', label: 'Resumen', render: <Link to={base} /> },
+          {
+            value: 'consultations',
+            label: 'Consultas',
+            count: patient.consultations,
+            render: <Link to={`${base}/consultations`} />,
+          },
+          {
+            value: 'measures',
+            label: 'Medidas',
+            count: patient.measures,
+            render: <Link to={`${base}/measures`} />,
+          },
+        ],
+      }}
+      aside={
+        <div className={card}>
+          <PropertyList>
+            <Property label="Ciudad">{patient.city}</Property>
+            <Property label="Correo">{patient.email}</Property>
+          </PropertyList>
+        </div>
+      }
+      asideLabel="Datos del paciente"
+    >
+      <Outlet />
+    </RecordPage>
   );
 }
 ```
 
 ## What it keeps
 
-- **Each section is an address** when a person would send it to a colleague: give a tab its router link in `render`,
-  and the shell's `frameKey` the record's path, so moving between sections does not fade the page.
+- **Each section is an address** when a person would send it to a colleague: give each tab its router link in
+  `tabs.items[].render`, and the shell's `frameKey` the record's path, so moving between sections does not fade the
+  page ([The address](/patterns/address/)).
+- **A fact nobody recorded** is a quiet «+ Agregar» that opens where it is recorded (`onAdd`), never a dash; in a
+  `PropertyList` an empty value says «Sin definir».
+- **One main action** (`primaryAction`, in ink), the others in the «…» menu, what takes something away last and in
+  coral. On a computer, `compactOnScroll` keeps the way back, the actions and the name in a sticky bar.
 - **Never a card inside a card.** A card the product wrote itself (a summary, a draft) is `paperCard`.
 - **The question comes first.** The control that opens it is `danger`; the one solid coral button answers it, and
   carries `agentConfirm` so an agent waits for a person ([For agents](/for-agents/)).
-- **A long record** gets a [`SectionMenu`](/components/section-menu/) to jump between its parts.
+- **A record that does not exist or cannot be read** is a whole-page [`ProblemState`](/blocks/screens/problem-states/),
+  with the way back to its list.

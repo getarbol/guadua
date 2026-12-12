@@ -1,98 +1,160 @@
 ---
 title: List page
-description: 'A list of records: the heading with its count and one action, a search kept in the address, rows in a table, a pager, the empty state, and the outline while it loads.'
+description: 'A list of records, whole: the heading with its count and one action, a sticky toolbar with the search kept in the address, rows, a cursor pager, and the one state that applies, from ListPage.'
 sidebar:
   order: 2
 ---
 
-The screen a product shows most: patients, consultations, documents. From top to bottom: a
-[`PageHeading`](/components/page-heading/) with the count and the one ink action, a
-[`SearchField`](/components/search-field/), the rows in a [`Table`](/components/table/), and a
-[`ListPager`](/components/list-pager/). With nothing to show, an [`EmptyState`](/components/empty-state/); while the
-route loads, `ListSkeleton`.
+The screen a product shows most: patients, consultations, documents. [`ListPage`](/blocks/list-page/) draws all of
+it inside a [`Page`](/blocks/page/) of width `list`: a [`PageHeading`](/components/page-heading/) with the count and
+the one ink action, a [`ListToolbar`](/blocks/list-page/) that holds at the top while the rows scroll, and then the
+one state that applies: why the list could not be read ([`ProblemState`](/blocks/problem-state/)), «nothing
+matches», «nothing yet», or the rows and the [`ListPager`](/components/list-pager/). The page says only what is its
+own.
 
 ```tsx title="src/routes/patients/index.tsx"
 import {
   Button,
   button,
+  DocumentId,
   EmptyState,
   Icon,
+  ListPage,
   ListPager,
+  ListSkeleton,
+  ListToolbar,
   PageHeading,
-  RefreshingList,
+  ProblemState,
+  problemKindOf,
   SearchField,
   Table,
   TableCell,
   TableRow,
+  useCursorPager,
   useRefreshing,
   useSearchText,
 } from '@arbol-ai/guadua';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { createFileRoute } from '@tanstack/react-router';
 
-function Patients({ search, list, setSearch, setPage }: PatientsProps) {
-  const box = useSearchText(search.q, (q) => setSearch(q));
-  const refreshing = useRefreshing(list.isPlaceholderData);
+export const Route = createFileRoute('/_app/patients/')({
+  validateSearch: validatePatientsSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(patientsQuery(deps)),
+  pendingComponent: () => <ListSkeleton />,
+  component: PatientsPage,
+});
+
+function PatientsPage() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const answer = useQuery({ ...patientsQuery(search), placeholderData: keepPreviousData });
+  const refreshing = useRefreshing(answer.isPlaceholderData);
+  // The search lives in the address: a reload or a shared link shows the same list.
+  const searchBox = useSearchText(search.q, (q) => {
+    void navigate({ replace: true, search: (previous) => ({ ...previous, q, cursor: undefined }) });
+  });
+  const pager = useCursorPager({
+    pageInfo: answer.data?.pageInfo,
+    page: search.page,
+    onNavigate: (target) => void navigate({ search: (previous) => ({ ...previous, ...target }) }),
+  });
+
+  if (!answer.data) {
+    return <ListSkeleton />;
+  }
+  const rows = answer.data.data;
+  const filtered = Boolean(search.q);
+  const newPatient = (
+    <Button className={button({ tone: 'ink' })} onClick={openNewPatient}>
+      <Icon name="plus" />
+      Nuevo paciente
+    </Button>
+  );
+
   return (
-    <main className="page-frame px-6 py-10 lg:px-12">
-      <PageHeading
-        title="Pacientes"
-        count={list.total}
-        action={
-          <Button className={button({ tone: 'ink' })}>
-            <Icon name="plus" />
-            Nuevo paciente
-          </Button>
-        }
-      />
-      <SearchField
-        box={box}
-        label="Buscar pacientes"
-        placeholder="Nombre o documento"
-        clearLabel="Borrar la búsqueda"
-      />
-      {list.rows.length === 0 ? (
-        <EmptyState icon="users" title="Ningún paciente coincide">
+    <ListPage
+      heading={
+        <PageHeading
+          title="Pacientes"
+          count={answer.data.total}
+          action={newPatient}
+          phoneAction={
+            <Button className={button({ tone: 'ink', size: 'sm' })} onClick={openNewPatient}>
+              <Icon name="plus" />
+              Nuevo
+            </Button>
+          }
+        />
+      }
+      toolbar={
+        <ListToolbar
+          search={
+            <SearchField
+              box={searchBox}
+              label="Buscar pacientes"
+              placeholder="Nombre o documento"
+              clearLabel="Borrar la búsqueda"
+            />
+          }
+          refreshing={refreshing}
+        />
+      }
+      problem={answer.error && <ProblemState kind={problemKindOf(answer.error)} onRetry={answer.refetch} />}
+      itemCount={rows.length}
+      filtered={filtered}
+      refreshing={refreshing}
+      empty={
+        <EmptyState icon="users" title="Aún no hay pacientes" actions={newPatient}>
+          Los pacientes que registres aparecen aquí.
+        </EmptyState>
+      }
+      noMatch={
+        <EmptyState icon="search" title="Ningún paciente coincide">
           Prueba con otro nombre o con el documento.
         </EmptyState>
-      ) : (
-        <RefreshingList refreshing={refreshing}>
-          <Table head={['Nombre', 'Documento', 'Última consulta']}>
-            {list.rows.map((patient) => (
-              <TableRow key={patient.id} link>
-                <TableCell label="Nombre" lead>
-                  {patient.name}
-                </TableCell>
-                <TableCell label="Documento" figures>
-                  {patient.document}
-                </TableCell>
-                <TableCell label="Última consulta">{patient.lastVisit}</TableCell>
-              </TableRow>
-            ))}
-          </Table>
-        </RefreshingList>
-      )}
-      <ListPager
-        page={search.page}
-        count={list.total}
-        noun={{ one: 'paciente', many: 'pacientes' }}
-        hasPrevious={search.page > 1}
-        hasNext={list.hasNext}
-        busy={refreshing}
-        onPrevious={() => setPage(search.page - 1)}
-        onNext={() => setPage(search.page + 1)}
-      />
-    </main>
+      }
+      pager={
+        <ListPager
+          {...pager}
+          count={rows.length}
+          noun={{ one: 'paciente', many: 'pacientes' }}
+          busy={refreshing}
+        />
+      }
+    >
+      <Table head={['Nombre', 'Documento', 'Última consulta']}>
+        {rows.map((patient) => (
+          <TableRow key={patient.id} link>
+            <TableCell label="Nombre" lead>
+              {patient.name}
+            </TableCell>
+            <TableCell label="Documento">
+              <DocumentId type={patient.documentType} number={patient.documentNumber} />
+            </TableCell>
+            <TableCell label="Última consulta">{patient.lastVisit}</TableCell>
+          </TableRow>
+        ))}
+      </Table>
+    </ListPage>
   );
 }
 ```
 
 ## What it keeps
 
-- **The search and the page live in the address** ([The address](/patterns/address/)): a reload or a shared link
-  shows the same list. `useSearchText` keeps the field steady while the address catches up.
-- **A new search dims the rows in place** (`RefreshingList`) instead of blanking them ([Waiting](/patterns/waiting/)).
+- **One gutter for every page.** `ListPage` sits in a `Page` (16 px on a phone, 32 px on a computer); the toolbar
+  bleeds past it with `pageBleed` so rows pass under it, and a table's head sticks under the toolbar at `top-[68px]`.
+- **The search and the page live in the address** ([The address](/patterns/address/)): `useSearchText` keeps the
+  field steady while the address catches up, and `useCursorPager` turns the API's `pageInfo` into the pager's props.
+- **A new search dims the rows in place** and runs the gold line along the toolbar's foot (`refreshing`, from
+  `useRefreshing`), instead of blanking them ([Waiting](/patterns/waiting/)).
+- **«Nothing matches» is not «nothing yet».** `filtered` decides which empty state shows, so a person with a search
+  on is offered to clear it, not to add the first record.
+- **A dialog the list opens** («Nuevo paciente») goes in `overlays`: it is drawn whatever the state, so an empty list
+  can still open the dialog that adds the first. See [Form in a dialog](/blocks/screens/form-dialog/).
 - **A row's actions** go in an [`ActionMenu`](/components/action-menu/) at its end, named for the row («Acciones de
-  Marta Gómez»).
-- **On a phone** each row of the table becomes a block, and the main action moves to the bar (`phoneAction` on
-  `AppShell`).
+  Marta Gómez»). On a phone each row of the table becomes a block, and the main action moves to the shell's bar
+  (`phoneAction`).
 
 The wiring to TanStack Router and Query, with code: [With TanStack](/patterns/tanstack/).

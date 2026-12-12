@@ -2,25 +2,24 @@
 title: Document page
 description: 'A page of written text, such as a consultation note: its heading, the text in the Markdown editor on paper, and its outline while it loads.'
 sidebar:
-  order: 5
+  order: 7
 ---
 
-A note, a letter, a report: a page whose content is written text. The text sits in the
-[`MarkdownEditor`](/components/markdown-editor/) (from `@arbol-ai/guadua/markdown`), its title above it, and while the
+A note, a letter, a report: a page whose content is written text. It sits in a [`Page`](/blocks/page/) of width
+`read` (820 px, so a line stays readable), its [`PageHeading`](/components/page-heading/) above with the way back,
+and the text in the [`MarkdownEditor`](/components/markdown-editor/) (from `@arbol-ai/guadua/markdown`). While the
 page loads, `DocumentSkeleton` draws its shape.
 
 ```tsx title="src/routes/notes/$noteId.tsx"
-import { PageHeading } from '@arbol-ai/guadua';
+import { Page, PageHeading } from '@arbol-ai/guadua';
 import { MarkdownEditor } from '@arbol-ai/guadua/markdown';
 
 function Note({ note, onChange }: NoteProps) {
   return (
-    <main className="page-frame px-6 py-10 lg:px-12">
-      <PageHeading title={note.title} />
-      <div className="max-w-3xl">
-        <MarkdownEditor label="Nota de la consulta" lang="es" value={note.text} onChange={onChange} />
-      </div>
-    </main>
+    <Page width="read">
+      <PageHeading title={note.title} back={{ href: '/notes', label: 'Notas' }} renderLink={routerLink} />
+      <MarkdownEditor label="Nota de la consulta" lang="es" value={note.text} onChange={onChange} />
+    </Page>
   );
 }
 ```

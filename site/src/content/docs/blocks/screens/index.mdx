@@ -1,0 +1,24 @@
+---
+title: Screens
+description: 'Whole screens put together from Guadua blocks and components, with the code a product writes for each: the shell, a list, a record, settings, a form in a dialog, problem states, a document and the chat.'
+sidebar:
+  label: All screens
+  order: 1
+  group:
+    label: Screens
+---
+
+Each page here is a whole screen and the code that assembles it, the way Amate, Árbol's clinical workspace, writes it
+with TanStack Router and Query. The blocks do the drawing; the screen says only what is its own: its data, its
+words, its actions.
+
+| Screen                                            | Blocks it uses                                               |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| [App shell](/blocks/screens/app-shell/)           | `AppShell`, `Sidebar`, `AccountMenu`, `CommandPalette`       |
+| [List page](/blocks/screens/list-page/)           | `ListPage`, `ListToolbar`, `useCursorPager`, `ProblemState`  |
+| [Record page](/blocks/screens/record-page/)       | `RecordPage`, `RecordHeader`, `PropertyList`, `FormDialog`   |
+| [Settings page](/blocks/screens/settings-page/)   | `SettingsPage`, `SettingRow`, `SettingToggle`, `FormSaveBar` |
+| [Form in a dialog](/blocks/screens/form-dialog/)  | `FormDialog`, `FormSheet`, `DialogActions`                   |
+| [Problem states](/blocks/screens/problem-states/) | `ProblemState`, `problemKindOf`, `ListStates`                |
+| [Document page](/blocks/screens/document-page/)   | `Page`, `PageHeading`, `MarkdownEditor`, `DocumentSkeleton`  |
+| [Chat](/blocks/screens/chat/)                     | `ChatLayout`, `ConversationList`, `ChatThread`, `useEveChat` |

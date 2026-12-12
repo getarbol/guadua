@@ -1,0 +1,89 @@
+---
+title: Problem states
+description: 'Why a page or a list could not be shown (not found, no access, offline, session ended, a failure), in words that fit the kind, with the one step that helps: ProblemState and problemKindOf.'
+sidebar:
+  order: 6
+---
+
+A page that could not be shown says why, in a person's words, and offers the one step that helps: the way back, «Intentar
+de nuevo», or «Iniciar sesión». [`ProblemState`](/blocks/problem-state/) draws it for five kinds, and `problemKindOf`
+reads the kind from whatever was thrown or answered: an HTTP status, a stable `code` (`PATIENT_NOT_FOUND`), an OAuth
+`error`, TanStack Router's `notFound()`, or a `fetch` that never left. While the browser says it has no connection,
+any failure is `offline`.
+
+| Kind        | When                                              | The step it offers                     |
+| ----------- | ------------------------------------------------- | -------------------------------------- |
+| `notFound`  | 404, a `…_NOT_FOUND` code, the router's not found | The way back (`back`)                  |
+| `forbidden` | 403, `FORBIDDEN`                                  | The way back                           |
+| `offline`   | No connection, a `fetch` that never left          | «Intentar de nuevo» (`onRetry`)        |
+| `session`   | 401, `UNAUTHORIZED`, `login_required`             | «Iniciar sesión» (`onSignIn`)          |
+| `server`    | Anything else                                     | «Intentar de nuevo», and a `reference` |
+
+## A whole page
+
+A record that does not exist, or a route that failed, takes the whole page (`full`). With TanStack Router it is the
+route's `errorComponent` and `notFoundComponent`:
+
+```tsx title="src/routes/_app/patients/$patientId.tsx"
+import { ProblemState, problemKindOf } from '@arbol-ai/guadua';
+import type { RenderLink } from '@arbol-ai/guadua';
+import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+
+const routerLink: RenderLink = ({ href, children, ...rest }) => (
+  <Link to={href} {...rest}>
+    {children}
+  </Link>
+);
+
+const BACK = { href: '/patients', label: 'Pacientes' };
+
+export const Route = createFileRoute('/_app/patients/$patientId')({
+  loader: async ({ context, params }) => {
+    const patient = await context.queryClient.ensureQueryData(patientQuery(params.patientId));
+    if (!patient) {
+      throw notFound();
+    }
+  },
+  notFoundComponent: () => (
+    <ProblemState full kind="notFound" title="Este paciente no existe" back={BACK} renderLink={routerLink} />
+  ),
+  errorComponent: ({ error, reset }) => (
+    <ProblemState
+      full
+      kind={problemKindOf(error)}
+      back={BACK}
+      renderLink={routerLink}
+      onRetry={reset}
+      onSignIn={signIn}
+      reference={requestIdOf(error)}
+    />
+  ),
+  component: PatientPage,
+});
+```
+
+## Inside a list
+
+A list that could not be read keeps its heading and toolbar, and says why where its rows would be: `ListPage` (or
+`ListStates`, for a list inside a tab) shows `problem` instead of every other state.
+
+```tsx
+<ListPage
+  heading={<PageHeading title="Consultas" />}
+  problem={answer.error && <ProblemState kind={problemKindOf(answer.error)} onRetry={answer.refetch} />}
+  itemCount={rows.length}
+  empty={<EmptyState icon="stethoscope" title="Aún no hay consultas" />}
+>
+  <ConsultationRows consultations={rows} />
+</ListPage>
+```
+
+## What it keeps
+
+- **Never a status code or a stack** in the words a person reads. The `reference` (a request id) is there to quote
+  to support, small and copyable.
+- **One step, not three.** The kind decides it; a product adds its own with `action` only when it has a better one.
+- **Words that fit the kind**, Spanish (Colombia) by default; a product changes them with `title`, `description` or
+  `labels` (all five at once, in another language).
+- **An empty list is not a problem**: nothing yet or nothing matching is an [`EmptyState`](/components/empty-state/)
+  ([List page](/blocks/screens/list-page/)).
