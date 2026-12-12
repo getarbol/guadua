@@ -1,14 +1,14 @@
 import { Textarea } from '@ui-sdk/react/textarea';
 
 import { NO_AUTOFILL } from '../no-autofill';
-import { field } from '../recipes';
 
 const PLAIN =
   'block w-full resize-none field-sizing-content bg-transparent text-[15px] leading-[1.5] text-ink outline-none placeholder:text-faint';
 
 /**
  * A text area outside a form (a note beside a record, a question): it takes the height of what is written, from
- * `rows` up to `maxRows`, and only then scrolls, at 15 px with a line height of 1.5. In a form use `TextAreaField`.
+ * `rows` up to `maxRows`, and only then scrolls, at 15 px with a line height of 1.5. It wears the form field's line and
+ * focus with the radius of a small card (`ui-textarea`), the same as `TextAreaField`, which is what to use in a form.
  *
  * `variant="plain"` has no box: text written straight into a cell or a sheet, one line that grows with what is written.
  */
@@ -55,7 +55,7 @@ export function TextArea({
       lang={lang}
       spellCheck={spellCheck}
       rows={plain ? lines : undefined}
-      className={plain ? `${PLAIN} ${className}` : `${field} ui-textarea h-auto py-2.5 ${className}`}
+      className={plain ? `${PLAIN} ${className}` : `ui-input ui-textarea ${className}`}
       style={
         plain
           ? { maxHeight: `${maxRows}lh` }

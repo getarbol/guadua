@@ -550,6 +550,19 @@ mark.ui-hl {
 .ui-input[aria-invalid='true'] {
   border-color: var(--coral);
 }
+/* A text area keeps the field's line and focus but not the pill: a pill's curve clips every line past the first.
+   It takes the radius of a small card and the height of what is written, from the least its rows give to the most. */
+.ui-input.ui-textarea,
+.ui-textarea {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 9px 16px;
+  border-radius: 14px;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
 .ui-select {
   appearance: none;
   padding-right: 38px;

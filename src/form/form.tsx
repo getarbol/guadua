@@ -229,7 +229,7 @@ function TextAreaField({
       <FieldTitle label={label} aside={aside} />
       <Textarea
         className="ui-input ui-textarea"
-        style={{ minHeight: `calc(${rows}lh + 22px)`, maxHeight: `calc(${maxRows}lh + 22px)` }}
+        style={{ minHeight: `calc(${rows}lh + 20px)`, maxHeight: `calc(${maxRows}lh + 20px)` }}
         value={field.state.value}
         {...NO_AUTOFILL}
         placeholder={placeholder}
