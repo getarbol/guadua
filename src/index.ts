@@ -23,7 +23,26 @@ export { AccountMenu, initialsOf } from './components/shell/account-menu';
 export type { AccountAction, AccountOrganization, AccountPerson } from './components/shell/account-menu';
 export { CommandPalette } from './components/shell/command-palette';
 export type { CommandEntry, CommandPaletteLabels, CommandSection } from './components/shell/command-palette';
-export { PageHeading } from './components/shell/page-heading';
+export {
+  PageActions,
+  PageCount,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from './components/shell/page-heading';
+export type { PageBack } from './components/shell/page-heading';
+export { PhoneAction, PhoneActionSlotContext } from './components/shell/phone-action';
+export { Page, pageBleed, pageFrame, pageGutter } from './blocks/page/page';
+export type { PageWidth } from './blocks/page/page';
+export { ListPage, ListStates, ListToolbar } from './blocks/list-page/list-page';
+export type { ListStatesProps } from './blocks/list-page/list-page';
+export { useCursorPager } from './blocks/list-page/use-cursor-pager';
+export type { CursorPageInfo, CursorPager, CursorTarget } from './blocks/list-page/use-cursor-pager';
+export { GroupedRows } from './blocks/grouped-rows/grouped-rows';
+export type { GroupedRowsLabels, RowGroup } from './blocks/grouped-rows/grouped-rows';
+export { ProblemState, problemKindOf } from './blocks/problem-state/problem-state';
+export type { ProblemKind, ProblemStateLabels } from './blocks/problem-state/problem-state';
+export { PhoneActionBar } from './blocks/phone-action-bar/phone-action-bar';
 export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/shell/page-skeleton';
 export { TopBar } from './components/shell/top-bar';
 export { BrowserTab, useDocumentTitle, useTabMark, useTabTitle } from './components/shell/browser-tab';

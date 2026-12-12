@@ -4,6 +4,20 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## 0.5.0 (unreleased)
 
+- `Page`: the frame every page sits in, with the standard gutter and a `list`, `read`, `form` or `full` width;
+  `pageBleed` and `pageGutter` let a sticky bar reach the screen's edges.
+- `PageHeading` takes `description`, secondary `actions`, a `back` link through the product's router (`renderLink`),
+  `countLabel` and `countCap` («1.000+»); its `phoneAction` goes into the shell's phone bar with no portal of the
+  product's own. New parts: `PageTitle`, `PageCount`, `PageActions`, `PageDescription`; and `PhoneAction`, the shell's
+  phone-bar slot.
+- `ListPage`, `ListToolbar`, `ListStates` and `useCursorPager`: a list page whole, with its 68 px sticky toolbar and gold
+  refresh line, one rule for problem, no match, empty or rows, and cursor paging turned into `ListPager` props.
+- `GroupedRows`: a list cut into named groups inside one card, such as a day's consultations.
+- `ProblemState` and `problemKindOf`: why a page or list could not be shown (not found, no access, offline, session
+  ended, server), with the one step that helps, as a block or the whole page.
+- `PhoneActionBar`: the main action fixed at the foot of a phone's screen, with its fade and safe-area inset, keeping
+  its own room at the end of the page.
+- `Section` writes its count in the shell's locale.
 - The folded sidebar's places light up as a 52 px pill centred in the rail on hover, as the current one does: a
   place no longer keeps its open width and spills its ground past the rail's edge.
 
