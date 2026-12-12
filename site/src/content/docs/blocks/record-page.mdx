@@ -1,0 +1,61 @@
+---
+title: Record page
+description: "One record: its heading and main action, its sections on tabs that are addresses, cards of what it holds, and the questions asked before what cannot be undone."
+sidebar:
+  order: 3
+---
+
+A patient, a consultation, an order: the page of one thing. Its title in the serif, its sections on a line of
+[`Tabs`](/components/tabs/), each section a column of cards, and what takes something away behind a question
+([`ConfirmDialog`](/components/confirm-dialog/) or [`useAsk`](/components/ask/)). While it loads, `DetailSkeleton`.
+
+```tsx title="src/routes/patients/$patientId.tsx"
+import { ActionMenu, Badge, card, cardTitle, DocumentId, PageHeading, Tabs } from '@arbol-ai/guadua';
+
+function Patient({ patient, section, onSection, onEdit, onArchive }: PatientProps) {
+  return (
+    <main className="page-frame px-6 py-10 lg:px-12">
+      <PageHeading
+        title={patient.name}
+        action={
+          <ActionMenu
+            label={`Acciones de ${patient.name}`}
+            actions={[
+              { value: 'edit', label: 'Editar', icon: 'pencil', onSelect: onEdit },
+              { value: 'archive', label: 'Archivar', icon: 'archive', danger: true, separated: true, onSelect: onArchive },
+            ]}
+          />
+        }
+      />
+      <p className="mb-6 flex items-center gap-3">
+        <DocumentId type={patient.documentType} number={patient.document} />
+        <Badge tone="pending">Por confirmar</Badge>
+      </p>
+      <Tabs
+        label="Secciones del paciente"
+        value={section}
+        onValueChange={onSection}
+        items={[
+          { value: 'summary', label: 'Resumen' },
+          { value: 'consultations', label: 'Consultas', count: patient.consultations },
+          { value: 'medications', label: 'Medicamentos', count: patient.medications },
+        ]}
+      >
+        <section className={card}>
+          <h2 className={cardTitle}>Antecedentes</h2>
+          {/* … */}
+        </section>
+      </Tabs>
+    </main>
+  );
+}
+```
+
+## What it keeps
+
+- **Each section is an address** when a person would send it to a colleague: give a tab its router link in `render`,
+  and the shell's `frameKey` the record's path, so moving between sections does not fade the page.
+- **Never a card inside a card.** A card the product wrote itself (a summary, a draft) is `paperCard`.
+- **The question comes first.** The control that opens it is `danger`; the one solid coral button answers it, and
+  carries `agentConfirm` so an agent waits for a person ([For agents](/for-agents/)).
+- **A long record** gets a [`SectionMenu`](/components/section-menu/) to jump between its parts.

@@ -1,0 +1,233 @@
+---
+title: With TanStack
+description: "How a product wires Guadua to TanStack Router, Query and Form: links with Guadua's look, page transitions and outlines, searches in the address, lists that dim while they refresh, writes on their own buttons, and forms that show the server's refusal."
+sidebar:
+  order: 5
+---
+
+Guadua's components take values and callbacks; they import no router and no data library. A product drawn with it keeps
+its state with the TanStack libraries, as Folium does: the address with **Router**, the server's data with **Query**,
+what a person types with **Form**. The rules behind this page are [Where state lives](/patterns/state/),
+[The address](/patterns/address/) and [Waiting](/patterns/waiting/).
+
+```bash
+bun add @tanstack/react-router @tanstack/react-query @tanstack/react-form
+```
+
+## Router: links, transitions and outlines
+
+A link keeps the router's element and takes Guadua's look from a recipe, so it is a real link (a new tab, a copy):
+
+```tsx
+import { Link } from '@tanstack/react-router';
+import { button, textLink } from '@arbol-ai/guadua';
+
+<Link to="/patients/new" className={button({ tone: 'ink' })}>
+  Nuevo paciente
+</Link>
+<Link to="/patients/$patientId/medications" params={{ patientId }} className={textLink}>
+  Ver medicamentos
+</Link>
+```
+
+The router preloads a page when the pointer rests on its link, shows a page's outline only when it takes long, and asks
+the browser for a view transition when the path changes to another screen. The page area carries `page-frame`:
+
+```tsx title="src/router.tsx"
+import { createRouter } from '@tanstack/react-router';
+import { Skeleton } from '@arbol-ai/guadua';
+
+export const router = createRouter({
+  routeTree,
+  context: { queryClient },
+  defaultPreload: 'intent',
+  // An outline only after 500 ms, and then for at least 400 ms, so it never flickers.
+  defaultPendingMs: 500,
+  defaultPendingMinMs: 400,
+  // A page names its own outline (pendingComponent); the default is nothing, never a logo.
+  defaultPendingComponent: () => null,
+  // The page area fades through when the path changes;
+  // a search, a view or a dialog does not animate.
+  defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ['page'] : false) },
+});
+```
+
+```tsx title="src/routes/__root.tsx"
+import { Outlet, useRouterState } from '@tanstack/react-router';
+import { RefreshBar, Toaster, useRefreshing } from '@arbol-ai/guadua';
+
+function Root() {
+  const loading = useRouterState({ select: (state) => state.status === 'pending' });
+  const shown = useRefreshing(loading);
+  return (
+    <div className="relative">
+      <RefreshBar shown={shown} />
+      <main className="page-frame">
+        <Outlet />
+      </main>
+      <Toaster />
+    </div>
+  );
+}
+```
+
+## Router: the search in the address
+
+A route validates its search once; the page reads it on every render and never copies it into `useState`:
+
+```tsx title="src/routes/patients/index.tsx"
+import { createFileRoute } from '@tanstack/react-router';
+import { SearchField, useSearchText } from '@arbol-ai/guadua';
+
+type PatientsSearch = { q?: string; page?: number };
+
+export const Route = createFileRoute('/patients/')({
+  validateSearch: (search: Record<string, unknown>): PatientsSearch => ({
+    q:
+      typeof search.q === 'string' || typeof search.q === 'number'
+        ? String(search.q).trim().slice(0, 80) || undefined
+        : undefined,
+    page:
+      typeof search.page === 'number' && search.page > 1 ? Math.floor(search.page) : undefined,
+  }),
+  component: Patients,
+});
+
+function Patients() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const box = useSearchText(search.q, (q) => {
+    void navigate({ replace: true, search: (previous) => ({ ...previous, q, page: undefined }) });
+  });
+  return (
+    <SearchField
+      box={box}
+      label="Buscar pacientes"
+      placeholder="Nombre o documento"
+      clearLabel="Borrar la búsqueda"
+    />
+  );
+}
+```
+
+## Query: a list that dims while it refreshes
+
+One `queryOptions` per read: the loader warms it, the page reads it. A new search keeps the previous rows on screen,
+quieter, with the gold line, instead of blanking the list:
+
+```tsx
+import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query';
+import { EmptyState, ListPager, RefreshBar, RefreshingList, useRefreshing } from '@arbol-ai/guadua';
+
+const patientsQuery = (search: PatientsSearch) =>
+  queryOptions({
+    queryKey: ['patients', 'list', search],
+    queryFn: () => api.patients.list(search),
+  });
+
+function PatientList({ search }: { search: PatientsSearch }) {
+  const query = useQuery({ ...patientsQuery(search), placeholderData: keepPreviousData });
+  const refreshing = useRefreshing(query.isPlaceholderData);
+  if (query.isError) {
+    return <EmptyState tone="error" icon="circle-alert" title="No se pudo cargar la lista" />;
+  }
+  return (
+    <div className="relative">
+      <RefreshBar shown={refreshing} label="Buscando…" />
+      <RefreshingList refreshing={refreshing}>
+        <ul className="rows-rise">{/* rows */}</ul>
+      </RefreshingList>
+    </div>
+  );
+}
+```
+
+## Query: a write on its own button
+
+A write's state is the mutation's: its button spins from `isPending`, a question runs it as its `work`, and a dialog
+that closes on a save says so with `say`:
+
+```tsx
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button, button, say, useAsk } from '@arbol-ai/guadua';
+
+function ArchiveButton({ patientId }: { patientId: string }) {
+  const queryClient = useQueryClient();
+  const archive = useMutation({
+    mutationFn: () => api.patients.archive(patientId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['patients'] }),
+  });
+  const { ask, dialog } = useAsk();
+  const confirm = async () => {
+    const answer = await ask({
+      title: '¿Archivar este paciente?',
+      description: 'Deja de aparecer en la lista. Se puede restaurar.',
+      confirmLabel: 'Archivar',
+      work: async () => {
+        await archive.mutateAsync();
+        return null;
+      },
+    });
+    if (answer === 'yes') {
+      say('Paciente archivado');
+    }
+  };
+  return (
+    <>
+      <Button className={button({ tone: 'danger' })} onClick={() => void confirm()}>
+        Archivar
+      </Button>
+      {dialog}
+    </>
+  );
+}
+```
+
+## Form: sending through a mutation
+
+The form owns what is typed; on sending it calls the mutation, and the server's refusal is shown above the button while
+the values stay as they were typed:
+
+```tsx
+import { useMutation } from '@tanstack/react-query';
+import { FormProblem, useAppForm, useFormFocus } from '@arbol-ai/guadua/form';
+import { Modal } from '@arbol-ai/guadua';
+
+function NewPatient({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const create = useMutation({ mutationFn: api.patients.create });
+  const form = useAppForm({
+    defaultValues: { name: '', document: '' },
+    onSubmit: async ({ value }) => {
+      await create.mutateAsync(value);
+      onClose();
+    },
+  });
+  return (
+    <Modal
+      variant="drawer"
+      open={open}
+      onClose={onClose}
+      busy={create.isPending}
+      title="Nuevo paciente"
+      initialFocus={useFormFocus()}
+    >
+      <form.AppForm>
+        <form.Form className="form-grid">
+          <form.AppField name="name">
+            {(field) => <field.TextField label="Nombre completo" className="is-wide" />}
+          </form.AppField>
+          <form.AppField name="document">
+            {(field) => <field.TextField label="Documento" inputMode="numeric" />}
+          </form.AppField>
+          {create.error && (
+            <FormProblem className="is-wide">{create.error.message}</FormProblem>
+          )}
+          <form.SubmitButton>Registrar</form.SubmitButton>
+        </form.Form>
+      </form.AppForm>
+    </Modal>
+  );
+}
+```
+
+Call `create.reset()` when the dialog opens, so a refusal from last time never greets the next one.

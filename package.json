@@ -56,6 +56,23 @@
       "types": "./dist/markdown.d.ts",
       "import": "./dist/markdown.js"
     },
+    "./format": {
+      "types": "./dist/format.d.ts",
+      "import": "./dist/format.js"
+    },
+    "./pdf": {
+      "types": "./dist/pdf.d.ts",
+      "import": "./dist/pdf.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "import": "./dist/audio.js"
+    },
+    "./audio/pcm-capture.worklet.js": "./dist/audio/pcm-capture.worklet.js",
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",
     "./package.json": "./package.json"
@@ -74,7 +91,7 @@
     "fmt": "vp fmt",
     "lint": "vp lint",
     "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
-    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css",
+    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css ./audio/pcm-capture.worklet.js",
     "prepare": "vp config",
     "postinstall": "node scripts/install-skills.mjs",
     "deploy": "vp run site:build && bun run --cwd site deploy",
@@ -105,12 +122,15 @@
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "ultracite": "8.3.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
-    "wrangler": "4.169.1"
+    "wrangler": "4.169.1",
+    "pdfjs-dist": "6.5.438"
   },
   "peerDependencies": {
     "@tanstack/react-form": "^1.30.0",
@@ -124,7 +144,10 @@
     "@ui-sdk/react": "0.1.0-beta.20",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "pdfjs-dist": "^6.5.438"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-form": {
@@ -146,6 +169,15 @@
       "optional": true
     },
     "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "react-markdown": {
+      "optional": true
+    },
+    "remark-gfm": {
+      "optional": true
+    },
+    "pdfjs-dist": {
       "optional": true
     }
   },

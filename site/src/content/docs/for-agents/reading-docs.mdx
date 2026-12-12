@@ -13,12 +13,12 @@ Prefer machine-readable surfaces. Do not scrape the HTML chrome.
 | ------------------------------------------------------------------------------ | ----------------------------------- |
 | [`/llms.txt`](/llms.txt)                                                       | Site index plus package links.      |
 | [`/llms-full.txt`](/llms-full.txt)                                             | Every page in one document (large). |
-| `/components/llms.txt`, `/guides/llms.txt`, …                                  | Per-section indexes.                |
+| `/components/llms.txt`, `/foundations/llms.txt`, …                             | Per-section indexes.                |
 | [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json) | Published skills.                   |
 
 ## Markdown for every page
 
-- Each page has Markdown at `<page>/index.md` (for example `/components/actions/button/index.md`).
+- Each page has Markdown at `<page>/index.md` (for example `/components/button/index.md`).
 - A request to the page URL with `Accept: text/markdown` returns that Markdown.
 - Component Markdown keeps each example's title, description and **pasteable** code (imports rewritten to
   `@arbol-ai/guadua` / `/form` / `/markdown`). Live previews are omitted from Markdown on purpose.
@@ -27,22 +27,14 @@ Author-facing MDX source is also available at `<page>/index.mdx` when you need t
 
 ## MCP
 
-`https://guadua.getarbol.com/mcp` is a read-only MCP server (Streamable HTTP, no key):
-
-| Tool         | Use                                        |
-| ------------ | ------------------------------------------ |
-| `list_pages` | Discover pages (optionally by section).    |
-| `get_page`   | Fetch one page as Markdown by URL or path. |
-
-Its card is at `/mcp/server-card`. Agents in the reader's browser can also search through WebMCP
-(`search_documentation`).
+The same pages over MCP: see [MCP](/for-agents/mcp/).
 
 ## Recommended fetch order for a coding task
 
 1. `/llms.txt` or `list_pages` — find the right section.
-2. [Package map](/get-started/package-map/) — confirm the export and entry.
+2. [Package map](/start/package-map/) — confirm the export and entry.
 3. The component's `/index.md` — copy an example that matches the job.
-4. [System](/system/interface/) only when inventing layout, colour, size or motion.
+4. [Foundations](/foundations/) only when inventing layout, colour, size or motion.
 
 ## In this repository
 

@@ -24,12 +24,21 @@ const NO_ORGANIZATIONS: AccountOrganization[] = [];
 /** Words a name's initials skip: «Clínica del Río» is CR. */
 const LINKING_WORDS: ReadonlySet<string> = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e']);
 
-/** Two letters for a name: the first of its first two words that are not linking words. */
+/** A title before a name, which its initials leave out: «Dr.», «Dra.», «Sr.», «Lic.». */
+const HONORIFIC = /^(?:dr|dra|doctor|doctora|sr|sra|srta|lic|ing|prof|mr|mrs|ms)\.?$/iu;
+
+/**
+ * Two letters for a name: the first of its first two words that are neither a title («Dra.») nor a linking word
+ * («de», «la»). «Dra. Ana de la Torre» is AT.
+ *
+ * @example
+ * initialsOf('Dra. Ana Gómez'); // 'AG'
+ */
 export function initialsOf(name: string): string {
   const words = name
     .trim()
     .split(/\s+/u)
-    .filter((word) => word !== '' && !LINKING_WORDS.has(word.toLowerCase()));
+    .filter((word) => word !== '' && !LINKING_WORDS.has(word.toLowerCase()) && !HONORIFIC.test(word));
   return words
     .slice(0, 2)
     .map((word) => word.charAt(0))

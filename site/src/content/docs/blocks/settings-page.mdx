@@ -1,0 +1,56 @@
+---
+title: Settings page
+description: 'Settings: a section menu, a column of cards, switches that act at once, short choices, and a form that saves on its own button.'
+sidebar:
+  order: 4
+---
+
+Settings are a column of cards, one subject each, read from top to bottom. What changes at once is a
+[`Switch`](/components/switch/) or a [`SegmentedChoice`](/components/segmented-choice/); what is typed is a
+[`Form`](/components/form/) with its own button. A long page gets a [`SectionMenu`](/components/section-menu/).
+
+```tsx title="src/routes/settings.tsx"
+import { card, cardTitle, PageHeading, SegmentedChoice, Switch, say } from '@arbol-ai/guadua';
+
+function Settings({ settings, save }: SettingsProps) {
+  return (
+    <main className="page-frame px-6 py-10 lg:px-12">
+      <PageHeading title="Ajustes" />
+      <div className="flex max-w-2xl flex-col gap-6">
+        <section className={card}>
+          <h2 className={cardTitle}>Notificaciones</h2>
+          <Switch
+            label="Avisarme cuando llegue un paciente"
+            checked={settings.arrivals}
+            onChange={async (arrivals) => {
+              await save({ arrivals });
+              say('Ajuste guardado');
+            }}
+          >
+            Avisarme cuando llegue un paciente
+          </Switch>
+        </section>
+        <section className={card}>
+          <h2 className={cardTitle}>Formato de la hora</h2>
+          <SegmentedChoice
+            label="Formato de la hora"
+            options={[
+              { value: '24h', label: '24 horas' },
+              { value: '12h', label: '12 horas' },
+            ]}
+            value={settings.clock}
+            onChange={(clock) => save({ clock })}
+          />
+        </section>
+      </div>
+    </main>
+  );
+}
+```
+
+## What it keeps
+
+- **A switch acts at once** and says so with `say()`; it never waits for a save button.
+- **A typed setting** is a form that sends on its own button, with the server's refusal above it
+  ([Forms](/patterns/forms/)).
+- **Leaving with unsaved changes** asks first: see [`UnsavedChangesDialog`](/components/unsaved-changes-dialog/).

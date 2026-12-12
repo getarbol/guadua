@@ -2324,3 +2324,330 @@ mark.ui-hl {
     margin-left: 0;
   }
 }
+
+/* A split's panel glides when a toggle folds or unfolds it (`useSplit`); a drag on the line follows the pointer. */
+.ui-split-glide > [data-slot='resizable-panel'] {
+  transition: flex-basis 400ms var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-split-glide > [data-slot='resizable-panel'] {
+    transition: none;
+  }
+}
+
+/* A field written part by part (a date, an hour): the pill takes the focus ring while any of its parts has it. */
+.ui-input--segments {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+.ui-input--segments:has(:focus-visible) {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.ui-input--segments[data-invalid],
+.ui-input--segments[aria-invalid='true'] {
+  border-color: var(--coral);
+}
+
+/* A drawer from the left edge (`Drawer side="left"`): the right-hand drawer, mirrored. */
+.ui-dialog--drawer[data-side='left'] {
+  margin: 0 auto 0 0;
+  border-radius: 0 22px 22px 0;
+}
+
+/* --- Chat (@arbol-ai/guadua/chat) ---------------------------------------------------------------------------------
+ * Something new in a conversation comes in: a paragraph of an answer as it is written, a document added to the field.
+ * It fades up a little, once. Used as `motion-safe:animate-[ui-enter_400ms_var(--ease)]`.
+ */
+@keyframes ui-enter {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Scenes and motion classes that came from Folium (docs/ui-system.md, "Motion": each is a scene of its list).
+ * Everything still under prefers-reduced-motion: what was animated arrives in place.
+ * ------------------------------------------------------------------------------------------------------------------ */
+
+/* Work in progress, in words: they shimmer softly, as a line being written (WorkingIndicator). */
+.ui-shimmer {
+  background: linear-gradient(90deg, var(--muted) 35%, var(--ink) 50%, var(--muted) 65%) 0 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-shimmer {
+    animation: ui-shimmer 1.8s linear infinite;
+  }
+}
+@keyframes ui-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* Work in progress, as a mark: three gold dots turning around each other, each breathing in turn (Orbit). */
+.ui-orbit > i {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 9999px;
+  background: var(--bloom-deep);
+}
+.ui-orbit > i:nth-child(1) {
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+.ui-orbit > i:nth-child(2) {
+  bottom: 4%;
+  left: 0;
+  opacity: 0.75;
+}
+.ui-orbit > i:nth-child(3) {
+  bottom: 4%;
+  right: 0;
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-orbit {
+    animation: ui-orbit 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .ui-orbit > i {
+    animation: ui-orbit-dot 1.6s ease-in-out infinite;
+  }
+  .ui-orbit > i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .ui-orbit > i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+@keyframes ui-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ui-orbit-dot {
+  0%,
+  100% {
+    scale: 0.7;
+  }
+  50% {
+    scale: 1.15;
+  }
+}
+
+/* A file dragged over the page veils it, and dropped anywhere it is taken (PageDropZone). */
+.ui-drop-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, white 70%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 150ms var(--ease),
+    visibility 0s linear 150ms;
+}
+.ui-drop-veil[data-dragging] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.ui-drop-veil__card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 44px;
+  border-radius: 24px;
+  background: var(--white);
+  text-align: center;
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--lift-dialog);
+  scale: 0.96;
+  transition: scale 250ms var(--ease);
+}
+.ui-drop-veil[data-dragging] .ui-drop-veil__card {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-drop-veil[data-dragging] .ui-drop-veil__mark {
+    animation: ui-drop-swing 1.6s var(--ease) infinite;
+  }
+}
+/* Over another place that takes files (a composer's own drop zone) a drop goes there, so the veil steps aside. */
+body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes ui-drop-swing {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -16deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-drop-veil,
+  .ui-drop-veil__card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/*
+ * A first page's welcome: its children (a greeting, its sentence, the button) rise in one after another, a light
+ * behind them breathes slowly (`ui-glow-breathe`), and the main button sends out a soft gold ring (`ui-cta-ring`, on a
+ * positioned button), as a microphone ready to listen.
+ */
+@keyframes ui-hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes ui-glow-breathe {
+  50% {
+    opacity: 0.95;
+    scale: 1.04 1.08;
+  }
+}
+@keyframes ui-cta-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(244 185 56 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(244 185 56 / 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hero-rise > * {
+    animation: ui-hero-rise 0.7s var(--ease) both;
+    animation-delay: 0.36s;
+  }
+  .ui-hero-rise > :nth-child(1) {
+    animation-delay: 0.04s;
+  }
+  .ui-hero-rise > :nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .ui-hero-rise > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .ui-glow-breathe {
+    transform-origin: 50% 100%;
+    animation: ui-glow-breathe 7s ease-in-out infinite;
+  }
+  .ui-cta-ring:not(:disabled)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: ui-cta-ring 2.8s var(--ease) 1.2s infinite;
+  }
+}
+
+/* The signed-in app arrives in one soft fade instead of popping in at once after its loading screen. */
+@keyframes ui-app-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-app-in {
+    animation: ui-app-in 150ms ease-out both;
+  }
+}
+
+/* The part of a screen a first-steps bubble explains: a gold ring around it, while `data-tour-active` is on. */
+[data-tour] {
+  border-radius: 14px;
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color 250ms ease-out;
+}
+[data-tour][data-tour-active] {
+  outline-color: var(--bloom);
+}
+
+/*
+ * The Markdown editor filling its part and scrolling inside it (`md-fill` around a docked editor). Lines scrolled past
+ * either edge fade instead of being cut through: each edge fades only while there is text past it, so the first line
+ * is never dimmed at rest. Where the scroll cannot drive it, the edges stay sharp. `md-lines` makes each Enter a new
+ * line of the same note rather than a new paragraph.
+ */
+.md-lines p {
+  margin: 0.2em 0;
+}
+.md-fill > div,
+.md-fill .md-docked {
+  height: 100%;
+}
+.md-fill .md-docked {
+  display: flex;
+  flex-direction: column;
+}
+.md-fill .md-docked > div:first-child {
+  flex: 1;
+  min-height: 0;
+}
+@property --fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.md-fill .md-doc.ProseMirror {
+  height: 100%;
+  overflow-y: auto;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--fade-top),
+    black calc(100% - var(--fade-bottom)),
+    transparent
+  );
+}
+@supports (animation-timeline: scroll()) {
+  .md-fill .md-doc.ProseMirror {
+    animation:
+      md-fade-top linear both,
+      md-fade-bottom linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 24px,
+      calc(100% - 24px) 100%;
+  }
+}
+@keyframes md-fade-top {
+  to {
+    --fade-top: 12px;
+  }
+}
+@keyframes md-fade-bottom {
+  from {
+    --fade-bottom: 14px;
+  }
+}

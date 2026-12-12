@@ -1,0 +1,62 @@
+---
+title: Setup
+description: 'The stylesheet and the toaster: what an app does once before its first screen.'
+sidebar:
+  order: 2
+---
+
+<Steps>
+  <Step title="Import the stylesheet">
+    In the application's entry stylesheet, under ui-sdk's layer and right after Tailwind:
+
+    ```css title="src/styles/app.css"
+    @layer ui-sdk;
+    @import 'tailwindcss';
+    @import '@arbol-ai/guadua/theme.css';
+    ```
+
+    `@layer ui-sdk;` comes first: ui-sdk puts the little CSS its behaviours need in a layer of that name, and a layer
+    declared first is the lowest, so Guadua's classes and your utilities win over it. `theme.css` brings the faces,
+    brand.css, the tokens as Tailwind's theme (`bg-ink`, `text-muted`, `bg-paper`, `shadow-control`, `ease-brand`) and
+    an `@source` so Tailwind generates the classes Guadua's components use.
+
+  </Step>
+  <Step title="Mount the toaster">
+    `say('Cambios guardados')` speaks at the foot of the screen for a few seconds. Mount its `Toaster` once, at the
+    root:
+
+    ```tsx title="src/main.tsx"
+    import { Toaster } from '@arbol-ai/guadua';
+
+    root.render(
+      <>
+        <App />
+        <Toaster />
+      </>
+    );
+    ```
+
+  </Step>
+</Steps>
+
+## Look, then behaviour
+
+A component is ui-sdk's behaviour with Guadua's look. Where a product needs an element Guadua does not draw (a router
+link, a native `<button>`, ui-sdk's `Menu`), it takes the look from a **recipe** and keeps its own element:
+
+```tsx
+import { button, menuItem, menuSurface } from '@arbol-ai/guadua';
+
+<Link to="/consultas/nueva" className={button({ tone: 'ink', size: 'lg' })}>
+  Empezar consulta
+</Link>;
+```
+
+Every size, colour and duration a recipe uses is one of [the system's](/foundations/). A product that adds its
+own keeps to the same tables, and can run Guadua's check over its own source:
+
+```bash
+bunx guadua-check src
+```
+
+Next: [Your first screen](/start/first-screen/).

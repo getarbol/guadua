@@ -43,6 +43,13 @@ export default defineConfig({
       index: 'src/index.ts',
       form: 'src/form.ts',
       markdown: 'src/markdown.ts',
+      format: 'src/format.ts',
+      pdf: 'src/pdf.ts',
+      chat: 'src/chat.ts',
+      audio: 'src/audio.ts',
+      // The worklet is loaded by address (`new URL(…, import.meta.url)`), never imported, so it is an entry of its
+      // own: unbundled output keeps it at dist/audio/pcm-capture.worklet.js, beside the recorder that names it.
+      'audio/pcm-capture.worklet': 'src/audio/pcm-capture.worklet.ts',
     },
     format: 'esm',
     platform: 'browser',

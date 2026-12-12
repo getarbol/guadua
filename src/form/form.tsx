@@ -4,9 +4,10 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/f
 import { Input } from '@ui-sdk/react/input';
 import { Textarea } from '@ui-sdk/react/textarea';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, SyntheticEvent, ReactElement, ReactNode } from 'react';
+import type { FocusEvent, KeyboardEvent, SyntheticEvent, ReactElement, ReactNode } from 'react';
 
 import { Button } from '../components/button/button';
+import { DateField, TimeField } from '../components/date-field/date-field';
 import { Icon } from '../components/icon/icon';
 import { NO_AUTOFILL } from '../components/no-autofill';
 import { checkboxControl } from '../components/recipes';
@@ -279,6 +280,120 @@ function SelectField({
   );
 }
 
+/** A date's value as ui-sdk takes it: an empty string, as a form may start, is no date. */
+function emptyAsNull(value: string | null | undefined): string | null {
+  if (value === undefined || value === '') {
+    return null;
+  }
+  return value;
+}
+
+/** Calls `leave` only when focus leaves the whole control, not when it moves from one part of a date to the next. */
+function leavingWhole(leave: () => void) {
+  return (event: FocusEvent<HTMLElement>) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) {
+      return;
+    }
+    leave();
+  };
+}
+
+/**
+ * A date in a form, written part by part as Colombia writes it (`DateField`): day, month and year, and a 24-hour
+ * clock when `granularity` adds the time. Its value is ISO 8601 (`'2026-12-07'`, `'2026-12-07T09:58'`), or `null`
+ * until every part is written; an empty string is read as `null`.
+ */
+function DateInputField({
+  label,
+  aside,
+  hint,
+  granularity,
+  min,
+  max,
+  className,
+}: {
+  label: string;
+  aside?: string;
+  hint?: ReactNode;
+  /** `day` for a date (the default); `minute` adds the hour. */
+  granularity?: 'day' | 'hour' | 'minute' | 'second';
+  /** The earliest value, as an ISO date: one before it shows as wrong where it is written. */
+  min?: string;
+  max?: string;
+  className?: string;
+}) {
+  const field = useFieldContext<string | null>();
+  const { error, onBlur } = useFieldError();
+  return (
+    <Field
+      className={`ui-field ${className ?? ''}`}
+      name={field.name}
+      invalid={error ? true : undefined}
+      data-field={field.name}
+    >
+      <FieldTitle label={label} aside={aside} />
+      <DateField
+        className="w-fit"
+        value={emptyAsNull(field.state.value)}
+        granularity={granularity}
+        min={min}
+        max={max}
+        onBlur={leavingWhole(onBlur)}
+        onValueChange={(value) => {
+          field.handleChange(value);
+        }}
+      />
+      <FieldNote hint={hint} error={error} />
+    </Field>
+  );
+}
+
+/**
+ * An hour in a form, on a 24-hour clock (`TimeField`). Its value is `'09:58'`, or `null` until both parts are
+ * written; an empty string is read as `null`.
+ */
+function TimeInputField({
+  label,
+  aside,
+  hint,
+  min,
+  max,
+  className,
+}: {
+  label: string;
+  aside?: string;
+  hint?: ReactNode;
+  /** The earliest hour (`'07:00'`): one before it shows as wrong where it is written. */
+  min?: string;
+  max?: string;
+  className?: string;
+}) {
+  const field = useFieldContext<string | null>();
+  const { error, onBlur } = useFieldError();
+  return (
+    <Field
+      className={`ui-field ${className ?? ''}`}
+      name={field.name}
+      invalid={error ? true : undefined}
+      data-field={field.name}
+    >
+      <FieldTitle label={label} aside={aside} />
+      <TimeField
+        className="w-fit"
+        value={emptyAsNull(field.state.value)}
+        min={min}
+        max={max}
+        onBlur={leavingWhole(onBlur)}
+        onValueChange={(value) => {
+          field.handleChange(value);
+        }}
+      />
+      <FieldNote hint={hint} error={error} />
+    </Field>
+  );
+}
+
 function CheckboxField({ label }: { label: string }) {
   const field = useFieldContext<boolean>();
   return (
@@ -440,7 +555,14 @@ export function useFormFocus(field?: string): string | undefined {
 }
 
 /** Guadua's fields, to spread into a product's own `createFormHook`. */
-export const guaduaFields = { CheckboxField, SelectField, TextAreaField, TextField };
+export const guaduaFields = {
+  CheckboxField,
+  DateInputField,
+  SelectField,
+  TextAreaField,
+  TextField,
+  TimeInputField,
+};
 
 /** Guadua's form parts, to spread into a product's own `createFormHook`. */
 export const guaduaFormParts = { Form, SavedNote, SubmitButton };

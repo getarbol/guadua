@@ -38,6 +38,39 @@ export const docs: ComponentDocs = {
       ),
     },
     {
+      title: 'List rows',
+      description: 'A history of conversations while it loads: one line per row, each its own length.',
+      render: () => (
+        <ul role="status" aria-label="Cargando conversaciones" className="max-w-[280px]">
+          <SkeletonRows
+            as="li"
+            rows={5}
+            widths={(row) => [['78%', '62%', '86%', '54%', '70%'][row] ?? '60%']}
+          />
+        </ul>
+      ),
+    },
+    {
+      title: 'A conversation',
+      description:
+        'The shape of the messages that are coming: a question at the right, an answer of three lines.',
+      render: () => (
+        <div role="status" aria-label="Cargando la conversación" className="grid max-w-[480px] gap-6">
+          <div className="flex justify-end">
+            <Skeleton width="52%" height={40} className="rounded-[20px]" />
+          </div>
+          <div className="flex gap-3">
+            <Skeleton circle width={28} height={28} />
+            <div className="grid flex-1 gap-2.5 pt-1">
+              <Skeleton width="92%" height={14} />
+              <Skeleton width="84%" height={14} />
+              <Skeleton width="58%" height={14} />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
       title: 'Spinner',
       render: () => (
         <div className="flex items-center gap-6">

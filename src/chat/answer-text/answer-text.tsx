@@ -1,0 +1,361 @@
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@ui-sdk/react/hover-card';
+import { createContext, isValidElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import ReactMarkdown from 'react-markdown';
+import type { Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+import { Button } from '../../components/button/button';
+import { Icon } from '../../components/icon/icon';
+import type { IconSize } from '../../components/icon/icon';
+
+/** The words an answer says on its own: the copy button of a code block, before and after it copies. */
+export interface AnswerTextLabels {
+  copy: string;
+  copied: string;
+}
+
+const SPANISH: AnswerTextLabels = { copy: 'Copiar', copied: 'Copiado' };
+
+/** A source an answer cites: its address, its title and, when known, its date, as the assistant read it. */
+export interface AnswerSource {
+  title: string;
+  url: string;
+  date?: string | undefined;
+}
+
+/**
+ * The sources an answer cites, so a citation pill previews the page's title and date when rested on. Provide it around
+ * the answer; a citation whose address is not listed previews its own label.
+ *
+ * @example
+ * <AnswerSources.Provider value={turn.sources}>
+ *   <AnswerText text={turn.text} />
+ * </AnswerSources.Provider>
+ */
+export const AnswerSources = createContext<readonly AnswerSource[]>([]);
+
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(textOf).join('');
+  }
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return textOf(node.props.children);
+  }
+  return '';
+}
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+/**
+ * The text an answer shows while it streams: it follows what has arrived a few words at a time, at a pace that slows as
+ * it catches up, so words flow instead of landing in bursts. Once the stream ends it catches up and stops; with reduced
+ * motion it shows what arrived at once.
+ */
+export function useSmoothText(text: string, streaming: boolean): string {
+  const [shown, setShown] = useState(streaming ? '' : text);
+  const [flowing, setFlowing] = useState(streaming);
+  const [reduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION).matches
+  );
+  // An answer that starts streaming again (a retry) flows again.
+  if (streaming && !flowing) {
+    setFlowing(true);
+  }
+  const target = useRef(text);
+  const stillStreaming = useRef(streaming);
+  useEffect(() => {
+    target.current = text;
+    stillStreaming.current = streaming;
+  });
+  useEffect(() => {
+    if (!flowing || reduced) {
+      return;
+    }
+    let frame = 0;
+    const tick = () => {
+      const goal = target.current;
+      let caughtUp = false;
+      setShown((previous) => {
+        if (!goal.startsWith(previous) || previous.length >= goal.length) {
+          caughtUp = true;
+          return goal;
+        }
+        const remaining = goal.length - previous.length;
+        let end = previous.length + Math.max(2, Math.ceil(remaining / 14));
+        const space = goal.indexOf(' ', end);
+        if (space !== -1 && space - end < 10) {
+          end = space + 1;
+        }
+        return goal.slice(0, end);
+      });
+      if (caughtUp && !stillStreaming.current) {
+        setFlowing(false);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [flowing, reduced]);
+  return flowing && !reduced ? shown : text;
+}
+
+/**
+ * The site a link leads to, as a person reads it: `minsalud.gov.co`, without `www.`. An address that does not parse is
+ * returned as it is.
+ *
+ * @example
+ * siteOf('https://www.minsalud.gov.co/guia.pdf'); // 'minsalud.gov.co'
+ */
+export function siteOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./u, '');
+  } catch {
+    return url;
+  }
+}
+
+function plainText(children: ReactNode): string {
+  if (typeof children === 'string') {
+    return children;
+  }
+  return Array.isArray(children) && children.every((child) => typeof child === 'string')
+    ? children.join('')
+    : '';
+}
+
+function citationLabel(children: ReactNode, href: string) {
+  const text = plainText(children).trim();
+  const bare = !text || text === href || /^\[?\d+\]?$/u.test(text);
+  return bare || text.length > 32 ? siteOf(href) : text;
+}
+
+// Made once per set of labels, never per render: a new map gives React a new component for every paragraph each time
+// words arrive, so it rebuilds the whole answer and every paragraph fades in again while the answer is written.
+function markdownComponents(labels: AnswerTextLabels): Components {
+  return {
+    h1: ({ children }) => <h3 className="mt-6 mb-2 text-[16px] font-semibold">{children}</h3>,
+    h2: ({ children }) => <h3 className="mt-6 mb-2 text-[16px] font-semibold">{children}</h3>,
+    h3: ({ children }) => <h4 className="mt-5 mb-1.5 text-[15px] font-semibold">{children}</h4>,
+    h4: ({ children }) => <h5 className="mt-4 mb-1 text-[15px] font-semibold">{children}</h5>,
+    p: ({ children }) => <p className="my-3">{children}</p>,
+    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+    ul: ({ children }) => <ul className="marker:text-faint my-3 list-disc space-y-1.5 ps-5">{children}</ul>,
+    ol: ({ children }) => (
+      <ol className="marker:text-muted my-3 list-decimal space-y-1.5 ps-5">{children}</ol>
+    ),
+    li: ({ children }) => <li className="ps-1">{children}</li>,
+    blockquote: ({ children }) => (
+      <blockquote className="text-muted my-4 text-[14px] [&>p]:my-1">{children}</blockquote>
+    ),
+    hr: () => <hr className="border-hairline my-6" />,
+    code: ({ children, className }) =>
+      className ? (
+        <code className={className}>{children}</code>
+      ) : (
+        <code className="bg-paper rounded-md px-1.5 py-0.5 font-mono text-[14px]">{children}</code>
+      ),
+    pre: ({ children }) => (
+      <div className="group/code bg-paper relative my-4 rounded-xl">
+        <CopyBlock text={textOf(children)} labels={labels} />
+        <pre className="overflow-x-auto p-4 pe-12 font-mono text-[13px] leading-[1.6]">{children}</pre>
+      </div>
+    ),
+    table: ({ children }) => (
+      <div className="-mx-1 my-5 [scrollbar-width:thin] [scrollbar-color:var(--color-line-2)_transparent] overflow-x-auto px-1 pb-1">
+        <table className="w-full min-w-max border-collapse text-[14px] leading-[1.5]">{children}</table>
+      </div>
+    ),
+    th: ({ children }) => (
+      <th className="text-muted border-hairline border-b py-2 pe-6 text-start text-[13px] font-normal whitespace-nowrap">
+        {children}
+      </th>
+    ),
+    td: ({ children }) => <td className="border-hairline border-b py-2.5 pe-6 align-top">{children}</td>,
+    a: ({ href, children }) => {
+      if (!href) {
+        return <span>{children}</span>;
+      }
+      return <Citation href={href} label={citationLabel(children, href)} />;
+    },
+  };
+}
+
+const SPANISH_COMPONENTS = markdownComponents(SPANISH);
+
+/** Only web addresses become links: `javascript:` and every other scheme a model might write is dropped. */
+function webOnly(url: string): string | undefined {
+  return /^https?:\/\//iu.test(url) ? url : undefined;
+}
+
+// A paragraph keeps its element as words join it, so each one fades in once, when it appears (`ui-enter`, brand.css).
+const ENTERING =
+  'motion-safe:[&_li]:animate-[ui-enter_400ms_var(--ease)] motion-safe:[&_p]:animate-[ui-enter_400ms_var(--ease)]';
+
+/**
+ * An assistant's answer, written in Markdown (with GitHub's tables and lists), as a person reads it: headings scaled to
+ * the 15 px text, code blocks with a copy button, and every link a quiet citation pill named after its site. While
+ * `streaming`, the text flows in a few words at a time and each new paragraph fades in once. Raw HTML and images in the
+ * text are never drawn, and only `http(s)` links are kept: the text comes from a model.
+ *
+ * @example
+ * <AnswerSources.Provider value={sources}>
+ *   <AnswerText text={answer} streaming={!done} />
+ * </AnswerSources.Provider>
+ */
+export function AnswerText({
+  text,
+  streaming = false,
+  labels,
+}: {
+  /** The answer's Markdown, as much as has arrived. */
+  text: string;
+  /** More text is still arriving. Default false. */
+  streaming?: boolean;
+  /** The copy button's words. Default Spanish (Colombia). */
+  labels?: Partial<AnswerTextLabels>;
+}) {
+  const shown = useSmoothText(text, streaming);
+  const copy = labels?.copy;
+  const copied = labels?.copied;
+  const components = useMemo(
+    () =>
+      copy === undefined && copied === undefined
+        ? SPANISH_COMPONENTS
+        : markdownComponents({ copy: copy ?? SPANISH.copy, copied: copied ?? SPANISH.copied }),
+    [copy, copied]
+  );
+  return (
+    <div
+      className={`text-ink text-[15px] leading-[1.65] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 ${
+        streaming ? ENTERING : ''
+      }`}
+    >
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        skipHtml
+        disallowedElements={['img']}
+        urlTransform={webOnly}
+        components={components}
+      >
+        {shown}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+function CopyBlock({ text, labels }: { text: string; labels: AnswerTextLabels }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setCopied(false);
+    }, 1600);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [copied]);
+  const copy = async () => {
+    await navigator.clipboard.writeText(text.replace(/\n$/u, ''));
+    setCopied(true);
+  };
+  return (
+    <Button
+      aria-label={copied ? labels.copied : labels.copy}
+      onClick={() => {
+        void copy();
+      }}
+      className="text-muted hover:text-ink absolute top-2 right-2 grid size-7 place-items-center rounded-md bg-white/70 opacity-60 transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100"
+    >
+      <Icon name={copied ? 'check' : 'copy'} size={14} />
+    </Button>
+  );
+}
+
+/**
+ * A source named in the text: a quiet gray pill with the site's name, beside the sentence it supports. Resting on it
+ * previews the page: its site, title and date, from {@link AnswerSources}. `AnswerText` draws one for every link; use
+ * it alone to cite outside an answer.
+ *
+ * @example
+ * <Citation href="https://www.minsalud.gov.co/guia.pdf" label="MinSalud" />
+ */
+export function Citation({ href, label }: { href: string; label: string }) {
+  const sources = useContext(AnswerSources);
+  const source = sources.find((item) => item.url === href);
+  return (
+    <HoverCard>
+      <HoverCardTrigger
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="bg-ghost text-muted hover:bg-ink data-open:bg-ink ms-1 inline-flex h-[19px] max-w-[160px] items-center rounded-full px-2 align-[1px] text-[12px] leading-none whitespace-nowrap no-underline transition-colors hover:text-white data-open:text-white"
+      >
+        <span className="truncate">{label}</span>
+      </HoverCardTrigger>
+      <HoverCardContent
+        side="top"
+        sideOffset={8}
+        className="shadow-dialog z-50 w-[300px] origin-[var(--transform-origin)] rounded-2xl bg-white p-3.5 transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+      >
+        <a href={href} target="_blank" rel="noopener noreferrer" className="block no-underline">
+          <span className="text-muted flex items-center gap-1.5 text-[12px]">
+            <SiteIcon url={href} size={14} />
+            {siteOf(href)}
+          </span>
+          <span className="text-ink mt-1.5 line-clamp-3 block text-[14px] leading-[1.45] font-medium">
+            {source?.title ?? label}
+          </span>
+          {source?.date && <span className="text-faint mt-1 block text-[12px]">{source.date}</span>}
+        </a>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
+/**
+ * The icon a site shows in its tab, which the browser fetches by the site's name alone: a source's domain is public,
+ * and nothing of the conversation goes with it. Google's service, because it knows the most clinical sites and draws a
+ * plain globe, as a browser tab does, for one it does not know. A product's Content-Security-Policy must allow
+ * `https://t1.gstatic.com` in `img-src`; when the request fails, the site's first letter takes its place.
+ *
+ * @example
+ * <SiteIcon url="https://www.who.int/" size={14} />
+ */
+export function SiteIcon({ url, size = 14 }: { url: string; size?: IconSize }) {
+  const site = siteOf(url);
+  const [missing, setMissing] = useState(false);
+  if (missing) {
+    return (
+      <span
+        aria-hidden="true"
+        style={{ width: size, height: size, fontSize: Math.round(size * 0.65) }}
+        className="bg-ink-2 grid shrink-0 place-items-center rounded-full leading-none text-white uppercase"
+      >
+        {site.charAt(0)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={`https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(`http://${site}`)}&size=32`}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => {
+        setMissing(true);
+      }}
+      className="shrink-0 rounded-[3px]"
+    />
+  );
+}

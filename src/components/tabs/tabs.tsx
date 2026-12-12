@@ -1,8 +1,17 @@
-import { Tabs as TabsRoot, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
-import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import {
+  Tabs as TabsPart,
+  TabsIndicator as TabsIndicatorPart,
+  TabsList as TabsListPart,
+  TabsPanel,
+  TabsTab as TabsTabPart,
+  TabsTabIcon,
+  createTabsController,
+} from '@ui-sdk/react/tabs';
+import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
 
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';
+import { composeClassName } from '../parts';
 import { hitBridge, tabLineInset, tabPill, tabPillTab } from '../recipes';
 import { useShellSettings } from '../shell/shell-settings';
 
@@ -30,6 +39,56 @@ function tabsTop(top: number): CSSProperties {
   const property = '--tabs-top' as string;
   return { [property]: `${top}px` };
 }
+
+/** The two looks of a set of tabs: a line under the page's sections, or a pill for a few views inside a card. */
+export type TabsVariant = 'line' | 'pill';
+
+/*
+ * The parts of a set of tabs, wearing Tabs' look, for a set the ready-made `Tabs` does not draw: panels of their own
+ * for each tab, a tab with an element inside. Every prop ui-sdk documents reaches them (`value`, `onValueChange`,
+ * `orientation`, `controller`); `variant` picks the line or the pill and must be the same on the list, its tabs and
+ * its indicator.
+ */
+
+/** A set's root, ui-sdk's own element with no look: `value`, `onValueChange` and `controller` live here. */
+export const TabsRoot = TabsPart;
+
+/** The row of tabs: a hairline under them (`line`), or the paper ground of the pill (`pill`). */
+export function TabsList({
+  variant = 'line',
+  className,
+  ...props
+}: ComponentProps<typeof TabsListPart> & { variant?: TabsVariant }) {
+  const base =
+    variant === 'pill'
+      ? 'bg-paper-2 relative inline-flex gap-0.5 rounded-full p-[3px]'
+      : 'no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)]';
+  return <TabsListPart {...props} className={composeClassName(base, className)} />;
+}
+
+/** One tab: 48 px with 15 px words (`line`), or 32 px over the pill (`pill`). */
+export function TabsTab({
+  variant = 'line',
+  className,
+  ...props
+}: ComponentProps<typeof TabsTabPart> & { variant?: TabsVariant }) {
+  const base = variant === 'pill' ? tabPillTab : `${LINE_TAB} ${TEXT.md}`;
+  return <TabsTabPart {...props} className={composeClassName(base, className)} />;
+}
+
+/** What marks the tab shown, sliding to the next in 250 ms: the ink line, or the white pill. */
+export function TabsIndicator({
+  variant = 'line',
+  className,
+  ...props
+}: ComponentProps<typeof TabsIndicatorPart> & { variant?: TabsVariant }) {
+  const base = variant === 'pill' ? tabPill : tabLineInset;
+  return <TabsIndicatorPart {...props} className={composeClassName(base, className)} />;
+}
+
+/** Unstyled, as ui-sdk ships them: a panel's room is where the page places it. */
+export { TabsPanel, TabsTabIcon, createTabsController };
+export type { TabsController } from '@ui-sdk/react/tabs';
 
 /**
  * The sections of a page, on a line: 48 px tabs of 15 px (`size="lg"`: 16 px), the one shown in medium ink with an
@@ -80,7 +139,7 @@ export function Tabs({
   const held = sticky ? 'sticky top-[60px] z-[5] lg:top-(--tabs-top)' : '';
   const listStyle = sticky ? tabsTop(stickyTop) : undefined;
   return (
-    <TabsRoot
+    <TabsPart
       value={value}
       onValueChange={(next: unknown) => {
         if (typeof next === 'string') {
@@ -88,7 +147,7 @@ export function Tabs({
         }
       }}
     >
-      <TabsList
+      <TabsListPart
         aria-label={label}
         style={listStyle}
         className={
@@ -98,7 +157,7 @@ export function Tabs({
         }
       >
         {items.map((item) => (
-          <TabsTab
+          <TabsTabPart
             key={item.value}
             value={item.value}
             render={item.render}
@@ -117,15 +176,15 @@ export function Tabs({
                 {new Intl.NumberFormat(locale).format(item.count)}
               </span>
             )}
-          </TabsTab>
+          </TabsTabPart>
         ))}
-        <TabsIndicator className={pill ? tabPill : tabLineInset} />
-      </TabsList>
+        <TabsIndicatorPart className={pill ? tabPill : tabLineInset} />
+      </TabsListPart>
       {children !== undefined && (
         <TabsPanel value={value} className={panelClassName ?? (pill ? 'mt-4' : 'mt-6')}>
           {children}
         </TabsPanel>
       )}
-    </TabsRoot>
+    </TabsPart>
   );
 }

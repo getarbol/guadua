@@ -237,6 +237,12 @@
   margin-bottom: 0;
 }
 
+/* Arbol Mono runs wide: a step under 13 px lets an 80-column line of an
+   example fit the column without scrolling. */
+.docs-content pre.astro-code {
+  font-size: 0.78125rem;
+}
+
 .docs-content pre.astro-code code {
   direction: ltr;
   unicode-bidi: isolate;

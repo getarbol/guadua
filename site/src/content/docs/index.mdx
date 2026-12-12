@@ -6,57 +6,38 @@ sidebar:
 ---
 
 Guadua is the interface [Árbol](https://www.getarbol.com) draws its products with. It was born in Folium, the
-clinical workspace a doctor keeps open through a consultation, and it carries what was learned there: a doctor reads
-the screen in glances, for eight or ten hours, often past forty-five. So the letters are larger and fewer, a number
-looks the same everywhere and always carries its unit, colour always travels with a word, and nothing moves unless the
-person did something.
+clinical workspace a doctor keeps open through a consultation, read in glances for eight or ten hours. So the letters
+are larger and fewer, a number looks the same everywhere and carries its unit, colour always travels with a word, and
+nothing moves unless the person did something.
 
-It is two things, kept together:
-
-- **`@arbol-ai/guadua`**, the package: React components on [ui-sdk](https://ui-sdk.dev) for behaviour (keyboard,
-  focus, screen readers, touch), Árbol's classes on [Tailwind CSS v4](https://tailwindcss.com) for look, and recipes
-  that put the same look on any element. Open source under the MIT license.
-- **[The system](/system/)**: the rules every screen keeps, the eleven sizes, the four faces, the four durations,
-  what each colour means, and the study behind each one.
-
-## Pick a path
+- **The package**, `@arbol-ai/guadua`: React components on [ui-sdk](https://ui-sdk.dev) for behaviour (keyboard,
+  focus, screen readers, touch) and Árbol's classes on [Tailwind CSS v4](https://tailwindcss.com) for look. MIT.
+- **[The system](/foundations/)**: eleven sizes, four faces, four durations, what each colour means, and the study
+  behind each rule.
 
 <CardGrid>
-  <Card title="Install and draw" href="/get-started/" icon="ph:rocket-launch">
-    Package, peers, stylesheet, toaster, first screen.
-  </Card>
-  <Card title="For agents" href="/for-agents/" icon="ph:robot">
-    Skill, llms.txt, Markdown pages, MCP, how to read these docs.
-  </Card>
-  <Card title="Build a screen" href="/guides/building-a-screen/" icon="ph:layout">
-    Page, title, cards, lists, forms, questions, empty and loading.
+  <Card title="Start" href="/start/installation/" icon="ph:rocket-launch">
+    Install, set up the stylesheet, draw a first screen, and find every export in the package map.
   </Card>
   <Card title="Components" href="/components/" icon="ph:squares-four">
-    Every component, live, with pasteable TypeScript.
+    Every component live, with the code to paste and its props.
   </Card>
-  <Card title="The system" href="/system/interface/" icon="ph:ruler">
-    Sizes, faces, colour, motion, and the study behind each rule.
-  </Card>
-  <Card title="Internals" href="/internals/" icon="ph:wrench">
-    Contributing, releasing, and how the docs site is generated.
+  <Card title="For agents" href="/for-agents/" icon="ph:robot">
+    The skill, Markdown pages, llms.txt and the MCP server.
   </Card>
 </CardGrid>
 
-## What it holds
+## Five promises
 
-Presentation only: components, recipes, the tokens and the few words components say by themselves, in Spanish by
-default. No API calls, routes, permissions or product copy. A product passes its own text through props and children,
-and keeps its state, its data and its URLs.
+1. **Legible before beautiful.** Eleven text sizes, nothing under 12 px; four faces, each with one job. See
+   [Type](/foundations/type/).
+2. **A number is exact everywhere.** The same in a sentence, a table and a chart, one width per digit, always with its
+   unit: «148/92 mmHg», «7,4 %», «+7».
+3. **Calm.** Ink on white paper, hairlines instead of boxes, a shadow only for what floats, four durations.
+4. **Colour never speaks alone.** One gold marks Árbol itself; amber waits, coral is critical, each with its word. No
+   green, and no colour for up or down. See [Colour](/foundations/colour/).
+5. **Ask before what cannot be undone.** A quiet control opens the question; the one solid coral button answers it.
 
-| Entry                        | What                                                                                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------- |
-| `@arbol-ai/guadua`           | Every component, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
-| `@arbol-ai/guadua/form`      | TanStack Form with Guadua's fields (optional peer `@tanstack/react-form`).                        |
-| `@arbol-ai/guadua/markdown`  | `MarkdownEditor` (optional Tiptap peers).                                                         |
-| `@arbol-ai/guadua/theme.css` | The faces, the tokens as Tailwind's theme, brand.css and the motion, for Tailwind CSS v4.         |
-| `@arbol-ai/guadua/brand.css` | Árbol's tokens and `ui-*` classes as plain CSS, for a page without Tailwind.                      |
-
-See the [package map](/get-started/package-map/) for a type-first index of exports.
-
-Guadua replaces Epidermis for new screens. [Arbol UI](https://epidermis.getarbol.com) remains the component library
-of Raíz, Agenda and Account.
+Presentation only: no API calls, routes, permissions or product copy. A product passes its own text through props and
+keeps its state, data and URLs. Guadua replaces Epidermis for new screens; [Arbol UI](https://epidermis.getarbol.com)
+remains the library of Raíz, Agenda and Account.

@@ -3,7 +3,20 @@ import { useState } from 'react';
 import type { ComponentDocs } from '../../docs/component-docs';
 import { Button } from '../button/button';
 import { button } from '../recipes';
-import { Modal } from './modal';
+import {
+  DialogBody,
+  DialogCloseX,
+  DialogContent,
+  DialogBackdrop,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogRoot,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+  Modal,
+} from './modal';
 
 export const docs: ComponentDocs = {
   title: 'Modal',
@@ -19,6 +32,30 @@ export const docs: ComponentDocs = {
       title: 'Drawer',
       description: 'The page it came from stays in view beside it.',
       render: () => <DrawerExample />,
+    },
+    {
+      title: 'Composed from its parts',
+      description:
+        "For a dialog `Modal` does not draw: ui-sdk's parts with Modal's look, opened by their own trigger.",
+      render: () => (
+        <DialogRoot>
+          <DialogTrigger className={button()}>Ver la nota</DialogTrigger>
+          <DialogBackdrop />
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Nota del 4 dic 2026</DialogTitle>
+              <DialogCloseX />
+              <DialogDescription>Marta Lucía Gómez Restrepo</DialogDescription>
+            </DialogHeader>
+            <DialogBody>
+              <p className="text-ink-2 m-0 text-[15px]">Control de HTA. 148/92 mmHg.</p>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose className={button({ tone: 'ink' })}>Listo</DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </DialogRoot>
+      ),
     },
   ],
 };

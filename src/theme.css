@@ -778,3 +778,27 @@
     }
   }
 }
+
+/*
+ * Two scenes' clocks as Tailwind animations (docs/ui-system.md, "Motion"): a voice heard aloud, whose bars breathe
+ * (`animate-voice-bar`, SpeakingBars), and a toast's time running out (`animate-toast-time`, `say` with an action),
+ * whose length the toast sets with `animation-duration`.
+ */
+@theme {
+  --animate-voice-bar: voice-bar 0.9s ease-in-out infinite;
+  --animate-toast-time: toast-time 8s linear forwards;
+  @keyframes voice-bar {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes toast-time {
+    to {
+      transform: scaleX(0);
+    }
+  }
+}
