@@ -53,14 +53,15 @@ const nimbusConfig = defineNimbusConfig({
   // The top-level order is this list. Inside a group, `sidebar.order` sorts
   // its pages (a folder's index page leads with order 0 and a label of its
   // own, so a group's name never repeats as its first child); the components
-  // carry no order, so they list A to Z. Internals is for maintainers: it comes
-  // last, folded.
+  // carry no order, so they list A to Z. Components fold unless the page is
+  // one of them (sixty names would push every later group off the screen).
+  // Internals is for maintainers: it comes last, folded.
   sidebar: {
     items: [
       'index',
       { label: 'Start', autogenerate: { directory: 'start' } },
       { label: 'Foundations', autogenerate: { directory: 'foundations' } },
-      { label: 'Components', autogenerate: { directory: 'components' } },
+      { label: 'Components', autogenerate: { directory: 'components' }, collapsed: true },
       { label: 'Blocks', autogenerate: { directory: 'blocks' } },
       { label: 'Patterns', autogenerate: { directory: 'patterns' } },
       { label: 'For agents', autogenerate: { directory: 'for-agents' } },

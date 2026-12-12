@@ -17,6 +17,9 @@ export interface NavLinkProps {
   className: string;
   'aria-current'?: 'page';
   'aria-label'?: string;
+  /** Set while the link is out of sight (the logo in the folded rail): it stays mounted so it can fade back. */
+  'aria-hidden'?: boolean;
+  tabIndex?: number;
   onClick?: () => void;
   children: ReactNode;
 }

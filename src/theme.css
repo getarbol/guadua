@@ -146,14 +146,28 @@
 }
 
 /*
- * The shell's column (`AppShell`): 252 px open, 76 px folded to its rail. The page behind it is painted ink up to the
- * column's edge on a computer, so the column's own width change never shows white under it.
+ * The shell's column (`AppShell`): 252 px open, 76 px folded to its rail. `--side` is registered as a length so it
+ * animates itself: the column's width, the page's left edge and the ink painted behind them all read this one value,
+ * so on every frame of a fold they stand at the same pixel and nothing overlaps or shows white between them
+ * (docs/ui-system.md, "The sidebar"). Animating the three apart let the ink jump to its new edge at once while the
+ * page slid, and the page's white drew over the menu.
  */
+@property --side {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 252px;
+}
 [data-guadua-rail] {
   --side: 252px;
+  transition: --side 250ms var(--ease);
 }
 [data-guadua-rail='collapsed'] {
   --side: 76px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-guadua-rail] {
+    transition: none;
+  }
 }
 @media (min-width: 1024px) {
   [data-guadua-rail] {

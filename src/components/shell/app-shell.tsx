@@ -142,13 +142,15 @@ export function AppShell({
         {labels.skip}
       </a>
       <aside
-        className="bg-ink ease-brand fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-y-auto overscroll-contain text-white transition-[width] duration-250 motion-reduce:transition-none lg:block"
+        className="bg-ink fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-x-hidden overflow-y-auto overscroll-contain text-white lg:block"
         aria-label={labels.menu}
       >
         {sidebar({ rail: folded, onToggleRail: toggleRail, onSearch })}
       </aside>
 
-      <div className="ease-brand transition-[padding] duration-250 motion-reduce:transition-none lg:pl-(--side)">
+      {/* `--side` moves the page's edge with the column (theme.css). The page never scrolls sideways: a drawing that reaches
+          past it (a glow, a scaled card) is clipped here, without making a scroll container that would break `sticky`. */}
+      <div className="min-w-0 overflow-x-clip lg:pl-(--side)">
         <PhoneHeader
           hidden={focused !== false}
           menuOpen={menu}

@@ -2,12 +2,53 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.4.0 (2026-12-12)
 
-- Documentation site: clearer sidebar (Get started → For agents → Guides → Components → System → Internals),
-  package map, agent reading guide, internals for maintainers, richer live examples (`SegmentedChoice`, `Spinner` /
-  refresh, badges, notices, documents, toasts), and JSDoc on feedback/forms hooks that were missing it.
-- Nimbus review baseline recorded for `@cloudflare/nimbus-docs` 0.20.2.
+Everything Folium still drew itself, now in Guadua, and Guadua as a true wrapper of ui-sdk.
+
+**Two levels for every ui-sdk family.** A ready-made component for the usual case and its styled parts (`XRoot`,
+`XTrigger`, `XContent`…), which take every ui-sdk prop and add the caller's `className` last, so a product reaches
+everything ui-sdk does without leaving Guadua's look: dialog and alert dialog (`Modal`'s parts, `confirm`), menu
+(`ActionMenu`'s), select (`Choice`'s), tooltip (`Tip`'s), tabs, switch and segmented control. `styledPart`,
+`composeClassName` and `joinClasses` build a new one the same way.
+
+- New wrappers with their parts: `Popover`, `HoverCard`, `Drawer`, `Collapsible`, `Accordion`, `Split` and the
+  `Resizable*` parts with `useSplit(storageKey)` (a side panel remembered in this browser, `ui-split-glide`),
+  `Combobox`, `Autocomplete`, `ChipCombobox` (the chip picker, client or server filtered, accent-insensitive with
+  `foldForSearch`), `DateField`, `TimeField` and a standalone `Checkbox`. `useAppForm` gains `DateInputField` and
+  `TimeInputField`.
+- From Folium: `Sparkline` (a measure's trend), `FilterPopover`, `BulkBar`, `MoreRows`, `Section`, `Avatar` /
+  `PersonInitial`, `TopBar`, `BrowserTab` with `useTabTitle`, `useTabMark` and `useDocumentTitle`,
+  `UnsavedChangesDialog`, `DataInspector` with its reading helpers, `FileViewerDialog`, `PageDropZone`,
+  `WorkingIndicator` / `Orbit`, `LevelMeter` / `SpeakingBars`, `AgoTime`, and the hooks `useNarrowerThan`,
+  `useOnline`, `useFloatingWindow` / `canFloat` and `useMovingHost` / `HostSlot`.
+- `say(text, { action, duration })`: a toast with a way back («Deshacer») and its time running out; it returns a
+  dismiss function.
+- `EmptyState` `plain`; `Skeleton` `className`; `SkeletonRows` `as="li"`, `detail` and per-row `widths`; `initialsOf`
+  skips titles such as «Dr.» or «Dra.».
+- New entries, each with its own optional peers:
+  - `@arbol-ai/guadua/format`: dates, times, numbers, counts, sizes and relative time (`agoText`, `groupByDay`,
+    `groupByAge`, `clock`, `durationOf`…), every one with its locale and time zone as options (default `es-CO`,
+    `America/Bogota`).
+  - `@arbol-ai/guadua/chat`: `AnswerText` (streamed Markdown with citations), `ApprovalCard` / `ApprovalDock`,
+    `useAttachments` with `AttachmentCards` and `DocumentThumb`, `LiveCaptions`. Peers `react-markdown` 10 and
+    `remark-gfm` 4.
+  - `@arbol-ai/guadua/audio`: `useAudioRecorder` (microphone and tab audio, live PCM; its worklet at
+    `@arbol-ai/guadua/audio/pcm-capture.worklet.js`), `useDictation`, `useSpeech` / `createSpeech`.
+  - `@arbol-ai/guadua/pdf`: `drawPages`, `drawFirstPage`, `pdfPageRenderer`. Peer `pdfjs-dist` 6.
+- The sidebar folds without drawing itself again: the column's edge is the only thing that moves (`--side`, an
+  animated length the column, the page's edge and the ink behind them share), every icon stays 38 px from the left,
+  words fade instead of wrapping or ending in «…», and the account at the foot does the same. The page never scrolls
+  sideways (`overflow-x: clip` in `AppShell`). docs/ui-system.md, "How it folds", has the frames and the reasons.
+  `Tip` and `TipGroupBubble` take `disabled`; `NavLinkProps` takes `aria-hidden` and `tabIndex`.
+- A text area is a box with the field's line and focus and a small card's radius (`ui-textarea`), not a pill whose
+  curve clipped its lines; `TextArea` and `TextAreaField` share it.
+- brand.css and theme.css add `ui-shimmer`, `ui-orbit`, `ui-enter`, `ui-drop-veil`, `ui-hero-rise`,
+  `ui-glow-breathe`, `ui-cta-ring`, `ui-app-in`, `[data-tour]`, `md-lines`, `md-fill`, `animate-voice-bar` and
+  `animate-toast-time`.
+- Documentation site, rebuilt: Overview, Start, Foundations (the system, one page per subject), Components (one flat
+  A–Z list, each page with its props table read from the types and the ui-sdk part it wraps), Blocks (whole screens),
+  Patterns, For agents and Internals. Every old address redirects to its new page.
 
 ## 0.3.1 (2026-12-10)
 

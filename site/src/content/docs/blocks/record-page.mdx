@@ -1,6 +1,6 @@
 ---
 title: Record page
-description: "One record: its heading and main action, its sections on tabs that are addresses, cards of what it holds, and the questions asked before what cannot be undone."
+description: 'One record: its heading and main action, its sections on tabs that are addresses, cards of what it holds, and the questions asked before what cannot be undone.'
 sidebar:
   order: 3
 ---
@@ -22,7 +22,14 @@ function Patient({ patient, section, onSection, onEdit, onArchive }: PatientProp
             label={`Acciones de ${patient.name}`}
             actions={[
               { value: 'edit', label: 'Editar', icon: 'pencil', onSelect: onEdit },
-              { value: 'archive', label: 'Archivar', icon: 'archive', danger: true, separated: true, onSelect: onArchive },
+              {
+                value: 'archive',
+                label: 'Archivar',
+                icon: 'archive',
+                danger: true,
+                separated: true,
+                onSelect: onArchive,
+              },
             ]}
           />
         }

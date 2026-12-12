@@ -9,7 +9,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { joinClasses, styledPart } from '../parts';
 import { resizableHandle } from '../recipes';
-import type { Split as SplitState } from './use-split';
+import type { SplitState } from './use-split';
 
 /** The split's root: `layout`, `onLayoutChange`, `autoSaveId`, `orientation` and `controller` live here. */
 export const ResizableRoot = styledPart(ResizablePart, 'flex min-h-0 min-w-0');

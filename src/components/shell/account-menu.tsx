@@ -140,19 +140,23 @@ export function AccountMenu({
   /** Names the list of organizations for a screen reader. */
   organizationsLabel?: string;
 }) {
-  const trigger = (
-    <MenuTrigger
-      className={
-        rail
-          ? 'grid size-11 place-items-center rounded-full transition-colors hover:bg-white/8 data-open:bg-white/8'
-          : 'flex w-full items-center gap-2.5 rounded-[14px] py-2 pr-2.5 pl-2 text-left text-white transition-colors hover:bg-white/8 data-open:bg-white/8'
-      }
-      aria-label={rail ? [person.name, organization?.name].filter(Boolean).join(', ') : undefined}
-    >
-      <PersonAvatar person={person} />
-      {!rail && (
-        <>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+  // One trigger, open or folded: the photo stays centred on the rail's 38 px and the words fade, so folding the menu
+  // never draws the account anew (docs/ui-system.md, "The sidebar").
+  const words = `transition-opacity ease-brand motion-reduce:transition-none ${
+    rail ? 'opacity-0 duration-100' : 'opacity-100 delay-100 duration-150'
+  }`;
+  return (
+    <Menu>
+      <Tip label={person.name} sideOffset={30} disabled={!rail}>
+        <MenuTrigger
+          className="flex w-full items-center gap-2.5 overflow-hidden rounded-[14px] py-2 pr-2.5 pl-[9px] text-left text-white transition-colors hover:bg-white/8 data-open:bg-white/8"
+          aria-label={rail ? [person.name, organization?.name].filter(Boolean).join(', ') : undefined}
+        >
+          <PersonAvatar person={person} />
+          <span
+            className={`flex min-w-0 flex-1 flex-col gap-0.5 whitespace-nowrap ${words}`}
+            aria-hidden={rail || undefined}
+          >
             <b className="truncate text-[14px] leading-[1.25] font-medium">{person.name}</b>
             {organization !== undefined && (
               <span className="flex min-w-0 items-center gap-1.5 text-[13px] leading-[1.3] text-white/62">
@@ -161,21 +165,9 @@ export function AccountMenu({
               </span>
             )}
           </span>
-          <Icon name="chevrons-up-down" className="shrink-0 text-white/56" />
-        </>
-      )}
-    </MenuTrigger>
-  );
-
-  return (
-    <Menu>
-      {rail ? (
-        <Tip label={person.name} sideOffset={30}>
-          {trigger}
-        </Tip>
-      ) : (
-        trigger
-      )}
+          <Icon name="chevrons-up-down" className={`shrink-0 text-white/56 ${words}`} />
+        </MenuTrigger>
+      </Tip>
       <MenuContent
         side={rail ? 'right' : 'top'}
         align={rail ? 'end' : 'start'}

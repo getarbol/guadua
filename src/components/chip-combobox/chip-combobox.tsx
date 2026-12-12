@@ -112,19 +112,11 @@ export function ChipCombobox({
   const words = { ...LABELS_ES, ...labels };
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const [ownQuery, setOwnQuery] = useState('');
-  const query = queryProp ?? ownQuery;
-  const setQuery = (next: string) => {
-    setOwnQuery(next);
-    onQueryChange?.(next);
-  };
-  const searchedByServer = onQueryChange !== undefined;
-  const narrowing = filter ?? (searchedByServer ? false : labelMatches);
-  // The chip names what is chosen even when the page of results does not hold it.
-  const held =
-    selected !== undefined && selected !== null && !items.some((item) => item.value === selected.value);
-  const listed = held ? [selected, ...items] : items;
+  const search = useSearch(queryProp, onQueryChange);
+  const narrowing = filter ?? (onQueryChange === undefined ? labelMatches : false);
+  const listed = withSelected(items, selected);
   const chosen = listed.find((item) => item.value === value) ?? selected ?? null;
+  const heading = title ?? label;
   return (
     <ComboboxRoot
       items={listed}

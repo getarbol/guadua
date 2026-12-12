@@ -20,7 +20,7 @@ export interface SplitOptions {
 }
 
 /** What {@link useSplit} gives: the state, the actions, and the props for the split and its side panel. */
-export interface Split {
+export interface SplitState {
   controller: ResizableController;
   /** Which panel is the side one. */
   side: 'start' | 'end';
@@ -52,13 +52,13 @@ export interface Split {
  * A main panel and a side one the person can widen, narrow or fold, remembered in this browser (`localStorage`, under
  * `storageKey`) so the page opens as they left it. Only a fold asked for with `toggle`, `show` or `hide` glides; a drag
  * on the line follows the pointer. Spread `rootProps` on the split and `panelProps` on the side panel, or pass the
- * whole result to {@link Split}.
+ * whole result to {@link SplitState}.
  *
  * @example
  * const side = useSplit('consultation-arbi', { defaultSize: '360px', min: '360px', max: '58%' });
  * <Split split={side} main={…} side={…} handleLabel="Cambiar el ancho de Arbi" />
  */
-export function useSplit(storageKey: string, options: SplitOptions = {}): Split {
+export function useSplit(storageKey: string, options: SplitOptions = {}): SplitState {
   const { defaultSize = '360px', min = '320px', max = '58%', collapsible = true, side = 'end' } = options;
   const panelId = `${storageKey}-side`;
   const [controller] = useState(createResizableController);

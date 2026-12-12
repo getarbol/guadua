@@ -12,14 +12,14 @@ The site is a Bun workspace under `site/`: Nimbus on Astro, Cloudflare Workers a
 
 `site/src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes:
 
-| Output                                                | Source                                                                    |
-| ----------------------------------------------------- | ------------------------------------------------------------------------- |
-| `src/content/docs/components/*.mdx`                    | Each `src/**/*.examples.tsx` (`docs` export), and its module's props.    |
-| `src/generated/examples/*.tsx`                         | One island per examples file (`client:visible`).                          |
-| `src/content/docs/foundations/*.md`                    | `docs/ui-system.md`, split by its `## ` headings, and `docs/design.md`.   |
-| `src/content/docs/patterns/{forms,waiting,state,address}.md` | `docs/forms.md`, `waiting.md`, `state.md`, `address.md`.            |
-| `public/ui-system/`                                    | Pictures from `docs/ui-system/`.                                          |
-| `skills/`                                              | Copy of repository `skills/` for `/.well-known/agent-skills/`.            |
+| Output                                                       | Source                                                                  |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `src/content/docs/components/*.mdx`                          | Each `src/**/*.examples.tsx` (`docs` export), and its module's props.   |
+| `src/generated/examples/*.tsx`                               | One island per examples file (`client:visible`).                        |
+| `src/content/docs/foundations/*.md`                          | `docs/ui-system.md`, split by its `## ` headings, and `docs/design.md`. |
+| `src/content/docs/patterns/{forms,waiting,state,address}.md` | `docs/forms.md`, `waiting.md`, `state.md`, `address.md`.                |
+| `public/ui-system/`                                          | Pictures from `docs/ui-system/`.                                        |
+| `skills/`                                                    | Copy of repository `skills/` for `/.well-known/agent-skills/`.          |
 
 Change the examples file, the document in `docs/`, or the generator. The components are one flat folder, so the
 sidebar lists them A to Z; their categories (`DOCS_CATEGORIES` in `src/docs/component-docs.ts`) group the

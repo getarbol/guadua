@@ -47,19 +47,25 @@ export function Tip({
   side = 'right',
   sideOffset = 12,
   group,
+  disabled = false,
   children,
 }: {
   label: string;
   side?: 'top' | 'right' | 'bottom' | 'left';
   sideOffset?: number;
   group?: TipGroup;
+  /**
+   * Keeps the tip from opening while the trigger stays mounted: a control whose word is sometimes on screen (the
+   * menu's places, open or folded) keeps one element, so nothing is drawn anew when the word comes and goes.
+   */
+  disabled?: boolean;
   children: ReactElement;
 }) {
   if (group) {
     return <TooltipTrigger controller={group} payload={label} render={children} />;
   }
   return (
-    <Tooltip delay={300} type="label">
+    <Tooltip delay={300} type="label" disabled={disabled}>
       <TooltipTrigger render={children} />
       <TooltipContentPart
         side={side}
@@ -85,13 +91,19 @@ export function TipGroupBubble({
   group,
   side = 'right',
   sideOffset = 12,
+  disabled = false,
 }: {
   group: TipGroup;
   side?: 'top' | 'right' | 'bottom' | 'left';
   sideOffset?: number;
+  /**
+   * Keeps the group's tip from opening. Render the bubble always and disable it, rather than mounting it only when
+   * wanted: its triggers are drawn anew whenever the bubble comes and goes, which loses their transitions.
+   */
+  disabled?: boolean;
 }) {
   return (
-    <Tooltip controller={group} delay={300} closeDelay={120} type="description">
+    <Tooltip controller={group} delay={300} closeDelay={120} type="description" disabled={disabled}>
       <TooltipContentPart<ReactNode>
         side={side}
         sideOffset={sideOffset}

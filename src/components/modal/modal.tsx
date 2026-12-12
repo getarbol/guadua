@@ -50,7 +50,10 @@ export const DialogRoot = Dialog;
 export const DialogBackdrop = styledPart(DialogBackdropPart, 'ui-dialog-backdrop');
 
 /** A centred dialog: white, 22 px corners, as tall as what it holds up to 88 % of the screen. */
-export const DialogContent = styledPart(DialogContentPart, 'ui-dialog ui-dialog--modal');
+export const DialogContent: typeof DialogContentPart = styledPart(
+  DialogContentPart,
+  'ui-dialog ui-dialog--modal'
+);
 
 /** A dialog's name, in the serif. */
 export const DialogTitle = styledPart(DialogTitlePart, 'ui-dialog__title');
@@ -65,7 +68,7 @@ export const AlertDialogRoot = AlertDialog;
 export const AlertDialogBackdrop = styledPart(AlertDialogBackdropPart, 'ui-dialog-backdrop');
 
 /** A question: narrower than a dialog, with no rule dividing it and no X; «Cancelar» is its way out. */
-export const AlertDialogContent = styledPart(
+export const AlertDialogContent: typeof AlertDialogContentPart = styledPart(
   AlertDialogContentPart,
   'ui-dialog ui-dialog--modal ui-dialog--alert'
 );

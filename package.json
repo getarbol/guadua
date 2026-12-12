@@ -1,6 +1,6 @@
 {
   "name": "@arbol-ai/guadua",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Guadua, Árbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
   "keywords": [
     "accessibility",
@@ -119,6 +119,7 @@
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "@vitejs/plugin-react": "6.3.0",
+    "pdfjs-dist": "6.5.438",
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -129,8 +130,7 @@
     "ultracite": "8.3.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
-    "wrangler": "4.169.1",
-    "pdfjs-dist": "6.5.438"
+    "wrangler": "4.169.1"
   },
   "peerDependencies": {
     "@tanstack/react-form": "^1.30.0",
@@ -142,12 +142,12 @@
     "@tiptap/starter-kit": "^3.35.1",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.1.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "pdfjs-dist": "^6.5.438"
+    "tailwindcss": "^4.1.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-form": {

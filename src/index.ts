@@ -1,7 +1,12 @@
 /**
  * @arbol-ai/guadua: the interface Folium is drawn with, for every Árbol product. Its components are on ui-sdk for
  * behaviour and on Árbol's classes (theme.css, brand.css) for look; docs/ui-system.md holds the rules and their reasons.
- * TanStack Form's fields are in `@arbol-ai/guadua/form`.
+ * TanStack Form's fields are in `@arbol-ai/guadua/form`; dates and numbers in `/format`; Markdown, chat, audio and PDF
+ * pieces in `/markdown`, `/chat`, `/audio` and `/pdf`, each with its own optional peers.
+ *
+ * Every interactive component comes at two levels: a ready-made one (`Popover`, `Modal`, `Choice`) and its styled
+ * ui-sdk parts (`PopoverRoot`, `PopoverTrigger`, `PopoverContent`…), which take every ui-sdk prop, so a product reaches
+ * all ui-sdk does without leaving Guadua's look.
  */
 
 // The shell: the frame of a signed-in product.
@@ -20,18 +25,174 @@ export { CommandPalette } from './components/shell/command-palette';
 export type { CommandEntry, CommandPaletteLabels, CommandSection } from './components/shell/command-palette';
 export { PageHeading } from './components/shell/page-heading';
 export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/shell/page-skeleton';
+export { TopBar } from './components/shell/top-bar';
+export { BrowserTab, useDocumentTitle, useTabMark, useTabTitle } from './components/shell/browser-tab';
+export type { TabMark } from './components/shell/browser-tab';
 
 // Actions
-export { ActionMenu } from './components/action-menu/action-menu';
-export type { MenuAction } from './components/action-menu/action-menu';
+export {
+  ActionMenu,
+  createMenuController,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuContextTrigger,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemIndicator,
+  MenuItems,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuRoot,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from './components/action-menu/action-menu';
+export type { MenuAction, MenuController } from './components/action-menu/action-menu';
+export { FilterPopover } from './components/filter-popover/filter-popover';
+export type { FilterGroup, FilterPopoverLabels } from './components/filter-popover/filter-popover';
+export { BulkBar } from './components/bulk-bar/bulk-bar';
+export type { BulkAction } from './components/bulk-bar/bulk-bar';
 export { SectionMenu } from './components/section-menu/section-menu';
 export type { SectionMenuItem, SectionMenuLabels } from './components/section-menu/section-menu';
 export { Button } from './components/button/button';
 export type { ButtonProps } from './components/button/button';
-export { SegmentedChoice } from './components/segmented-choice/segmented-choice';
-export { Switch } from './components/switch/switch';
-export { Choice, optionList, optionRow } from './components/select/select';
-export type { Option } from './components/select/select';
+export {
+  createSegmentedControlController,
+  SegmentedChoice,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+  SegmentedControlRoot,
+} from './components/segmented-choice/segmented-choice';
+export type { SegmentedControlController } from './components/segmented-choice/segmented-choice';
+export { createSwitchController, Switch, SwitchRoot, SwitchThumb } from './components/switch/switch';
+export type { SwitchController } from './components/switch/switch';
+export {
+  Choice,
+  createSelectController,
+  optionList,
+  optionRow,
+  SelectArrow,
+  SelectClear,
+  SelectContent,
+  SelectEmpty,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectInput,
+  SelectItem,
+  SelectItemIcon,
+  SelectItemIndicator,
+  SelectItems,
+  SelectItemText,
+  SelectLabel,
+  SelectList,
+  SelectRoot,
+  SelectSelectAll,
+  SelectSeparator,
+  SelectStatus,
+  SelectTrigger,
+  SelectValue,
+  SelectValueIcon,
+} from './components/select/select';
+export type { Option, SelectController } from './components/select/select';
+export {
+  Combobox,
+  ComboboxArrow,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxChipsOverflow,
+  ComboboxClear,
+  ComboboxContent,
+  ComboboxCreate,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIcon,
+  ComboboxItemIndicator,
+  ComboboxItems,
+  ComboboxItemText,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxOptionRow,
+  ComboboxRoot,
+  ComboboxSearchInput,
+  ComboboxSelectAll,
+  ComboboxSeparator,
+  ComboboxStatus,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxValueIcon,
+  createComboboxController,
+} from './components/combobox/combobox';
+export type {
+  ComboboxController,
+  ComboboxLabels,
+  ComboboxOption,
+  ListAnnouncement,
+  SingleComboboxProps,
+} from './components/combobox/combobox';
+export { ChipCombobox } from './components/chip-combobox/chip-combobox';
+export type { ChipComboboxLabels } from './components/chip-combobox/chip-combobox';
+export {
+  Autocomplete,
+  AutocompleteArrow,
+  AutocompleteClear,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteItemIcon,
+  AutocompleteItems,
+  AutocompleteItemText,
+  AutocompleteLabel,
+  AutocompleteList,
+  AutocompleteRoot,
+  AutocompleteSeparator,
+  AutocompleteStatus,
+  AutocompleteTrigger,
+  createAutocompleteController,
+} from './components/autocomplete/autocomplete';
+export type { AutocompleteController, AutocompleteSuggestion } from './components/autocomplete/autocomplete';
+export {
+  createDateInputController,
+  createTimeInputController,
+  DateField,
+  DateInputRoot,
+  DateInputSegment,
+  TimeField,
+  TimeInputRoot,
+  TimeInputSegment,
+} from './components/date-field/date-field';
+export type { DateInputController, TimeInputController } from './components/date-field/date-field';
+export {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
+  CheckboxRoot,
+  createCheckboxController,
+  createCheckboxGroupController,
+} from './components/checkbox/checkbox';
+export type {
+  CheckboxController,
+  CheckboxGroupController,
+  CheckedState,
+} from './components/checkbox/checkbox';
+export {
+  announceIn,
+  foldForSearch,
+  labelMatches,
+  SEARCH_ANNOUNCEMENTS_ES,
+} from './components/combobox/search';
+export type { SearchAnnouncements } from './components/combobox/search';
 export { SearchField } from './components/search-field/search-field';
 export { useSearchText } from './components/search-field/use-search-text';
 export type { SearchText } from './components/search-field/use-search-text';
@@ -49,16 +210,150 @@ export {
 export type { ReorderListLabels, ReorderListOptions } from './components/reorder-list/reorder-list';
 
 // Navigation within a page
-export { Tabs } from './components/tabs/tabs';
-export type { TabItem } from './components/tabs/tabs';
+export {
+  createTabsController,
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsPanel,
+  TabsRoot,
+  TabsTab,
+  TabsTabIcon,
+} from './components/tabs/tabs';
+export type { TabItem, TabsController, TabsVariant } from './components/tabs/tabs';
 
 // Overlays
-export { Modal } from './components/modal/modal';
+export {
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogRoot,
+  AlertDialogShortcut,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  confirm,
+  createAlertDialogController,
+  createConfirm,
+  createDialogController,
+  DialogBackdrop,
+  DialogBody,
+  DialogClose,
+  DialogCloseX,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogRoot,
+  DialogShortcut,
+  DialogTitle,
+  DialogTrigger,
+  Modal,
+} from './components/modal/modal';
+export type { AlertDialogController, DialogController } from './components/modal/modal';
+export {
+  createDrawerController,
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerCloseX,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHandle,
+  DrawerOutlet,
+  DrawerRoot,
+  DrawerShortcut,
+  DrawerTitle,
+  DrawerTrigger,
+  sheetPhysics,
+} from './components/drawer/drawer';
+export type { DrawerController, DrawerRootProps } from './components/drawer/drawer';
+export {
+  createPopoverController,
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverRoot,
+  PopoverShortcut,
+  PopoverTitle,
+  PopoverTrigger,
+} from './components/popover/popover';
+export type { PopoverController, PopoverRootProps } from './components/popover/popover';
+export {
+  createHoverCardController,
+  HoverCard,
+  HoverCardArrow,
+  HoverCardContent,
+  HoverCardRoot,
+  HoverCardTrigger,
+} from './components/hover-card/hover-card';
+export type { HoverCardRootProps } from './components/hover-card/hover-card';
+export { UnsavedChangesDialog } from './components/unsaved-changes-dialog/unsaved-changes-dialog';
+export type { UnsavedChangesLabels } from './components/unsaved-changes-dialog/unsaved-changes-dialog';
+export { DataInspector } from './components/data-inspector/data-inspector';
+export type { DataInspectorLabels } from './components/data-inspector/data-inspector';
+export {
+  itemsOf,
+  plainValue,
+  rawOf,
+  readableFields,
+  subjectOf,
+  wordsOf,
+} from './components/data-inspector/reading';
+export type { ReadingOptions } from './components/data-inspector/reading';
 export { ConfirmDialog } from './components/confirm-dialog/confirm-dialog';
 export { Changed, useAsk } from './components/ask/ask';
 export type { Answer, AskLabels, Question } from './components/ask/ask';
-export { Explain, Hint, Tip, TipGroupBubble, useTipGroup } from './components/tip/tip';
-export type { TipGroup } from './components/tip/tip';
+export {
+  createTooltipController,
+  Explain,
+  Hint,
+  Tip,
+  TipGroupBubble,
+  TooltipArrow,
+  TooltipContent,
+  TooltipRoot,
+  TooltipShortcut,
+  TooltipTrigger,
+  useTipGroup,
+} from './components/tip/tip';
+export type { TipGroup, TooltipController } from './components/tip/tip';
+
+// Layout
+export { Section } from './components/section/section';
+export { Avatar, PersonInitial } from './components/avatar/avatar';
+export {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleRoot,
+  CollapsibleTrigger,
+  createCollapsibleController,
+  DisclosureChevron,
+} from './components/collapsible/collapsible';
+export type { CollapsibleController } from './components/collapsible/collapsible';
+export {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionRoot,
+  AccordionTrigger,
+  createAccordionController,
+} from './components/accordion/accordion';
+export type { AccordionController, AccordionSection } from './components/accordion/accordion';
+export {
+  createResizableController,
+  ResizableHandle,
+  ResizablePanel,
+  ResizableRoot,
+  resizableStorageKey,
+  Split,
+} from './components/resizable/resizable';
+export type { ResizableController, ResizableSize } from './components/resizable/resizable';
+export { useSplit } from './components/resizable/use-split';
+export type { SplitOptions, SplitState } from './components/resizable/use-split';
 
 // Feedback
 export { Badge } from './components/badge/badge';
@@ -68,9 +363,12 @@ export { Notice } from './components/notice/notice';
 export { Skeleton, SkeletonRows } from './components/skeleton/skeleton';
 export { Spinner } from './components/spinner/spinner';
 export { say, Toaster } from './components/toast/toast';
+export type { SayOptions, ToastAction } from './components/toast/toast';
+export { Orbit, WorkingIndicator } from './components/working-indicator/working-indicator';
 export { RefreshBar, RefreshingList } from './components/refreshing/refreshing';
 export { ListPager } from './components/list-pager/list-pager';
 export type { PagerLabels } from './components/list-pager/list-pager';
+export { MoreRows } from './components/more-rows/more-rows';
 
 // Data
 export { Table, TableCell, TableRow } from './components/table/table';
@@ -78,9 +376,37 @@ export { DocumentId, formatDocumentNumber } from './components/document-id/docum
 export { Icon } from './components/icon/icon';
 export type { IconName, IconSize } from './components/icon/icon';
 export { ICONS } from './components/icon/icons';
+export { AgoTime } from './components/ago-time/ago-time';
+
+// Charts
+export { Sparkline } from './components/sparkline/sparkline';
+export type { SparklineLabels, SparklinePoint } from './components/sparkline/sparkline';
+
+// Media
+export { LevelMeter, SpeakingBars } from './components/level-meter/level-meter';
+export { PageDropZone } from './components/page-drop-zone/page-drop-zone';
+export { FileViewerDialog } from './components/file-viewer-dialog/file-viewer-dialog';
+export type { FileViewerLabels } from './components/file-viewer-dialog/file-viewer-dialog';
 
 // Recipes: the classes of a look, for any element.
 export {
+  accordionItem,
+  accordionPanel,
+  accordionRoot,
+  accordionTrigger,
+  collapsiblePanel,
+  disclosureChevron,
+  disclosureTrigger,
+  hoverCardSurface,
+  popoverArrow,
+  popoverDescription,
+  popoverSurface,
+  popoverTitle,
+  resizableHandle,
+  segmentedField,
+  segmentedFieldPart,
+  settingsPanel,
+  settingsRow,
   button,
   cardTitle,
   card,
@@ -118,9 +444,16 @@ export {
   tooltipSlide,
 } from './components/tip/tooltip-styles';
 export { NO_AUTOFILL } from './components/no-autofill';
+export { composeClassName, joinClasses, styledPart } from './components/parts';
+export type { PartClassName } from './components/parts';
 
 // Hooks
 export { useDebouncedValue } from './hooks/use-debounced-value';
+export { canFloat, useFloatingWindow } from './hooks/use-floating-window';
+export type { FloatingWindowOptions } from './hooks/use-floating-window';
+export { HostSlot, useMovingHost } from './hooks/use-moving-host';
+export { useNarrowerThan } from './hooks/use-narrower-than';
+export { useOnline } from './hooks/use-online';
 export { useNarrowScreen } from './hooks/use-narrow-screen';
 export { useRefreshing } from './hooks/use-refreshing';
 export { useScrolledPast } from './hooks/use-scrolled-past';

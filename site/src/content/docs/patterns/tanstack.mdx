@@ -87,8 +87,7 @@ export const Route = createFileRoute('/patients/')({
       typeof search.q === 'string' || typeof search.q === 'number'
         ? String(search.q).trim().slice(0, 80) || undefined
         : undefined,
-    page:
-      typeof search.page === 'number' && search.page > 1 ? Math.floor(search.page) : undefined,
+    page: typeof search.page === 'number' && search.page > 1 ? Math.floor(search.page) : undefined,
   }),
   component: Patients,
 });
@@ -219,9 +218,7 @@ function NewPatient({ open, onClose }: { open: boolean; onClose: () => void }) {
           <form.AppField name="document">
             {(field) => <field.TextField label="Documento" inputMode="numeric" />}
           </form.AppField>
-          {create.error && (
-            <FormProblem className="is-wide">{create.error.message}</FormProblem>
-          )}
+          {create.error && <FormProblem className="is-wide">{create.error.message}</FormProblem>}
           <form.SubmitButton>Registrar</form.SubmitButton>
         </form.Form>
       </form.AppForm>
