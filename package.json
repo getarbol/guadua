@@ -1,6 +1,6 @@
 {
   "name": "@arbol-ai/guadua",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Guadua, Árbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
   "keywords": [
     "accessibility",
@@ -56,6 +56,27 @@
       "types": "./dist/markdown.d.ts",
       "import": "./dist/markdown.js"
     },
+    "./format": {
+      "types": "./dist/format.d.ts",
+      "import": "./dist/format.js"
+    },
+    "./pdf": {
+      "types": "./dist/pdf.d.ts",
+      "import": "./dist/pdf.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "import": "./dist/audio.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
+    },
+    "./audio/pcm-capture.worklet.js": "./dist/audio/pcm-capture.worklet.js",
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",
     "./package.json": "./package.json"
@@ -74,7 +95,7 @@
     "fmt": "vp fmt",
     "lint": "vp lint",
     "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
-    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css",
+    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css ./audio/pcm-capture.worklet.js",
     "prepare": "vp config",
     "postinstall": "node scripts/install-skills.mjs",
     "deploy": "vp run site:build && bun run --cwd site deploy",
@@ -102,9 +123,12 @@
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "@vitejs/plugin-react": "6.3.0",
+    "pdfjs-dist": "6.5.438",
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "ultracite": "8.3.1",
@@ -122,8 +146,11 @@
     "@tiptap/starter-kit": "^3.35.1",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.1.0"
   },
   "peerDependenciesMeta": {
@@ -146,6 +173,15 @@
       "optional": true
     },
     "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "react-markdown": {
+      "optional": true
+    },
+    "remark-gfm": {
+      "optional": true
+    },
+    "pdfjs-dist": {
       "optional": true
     }
   },

@@ -38,5 +38,18 @@ export const docs: ComponentDocs = {
       title: 'Compact',
       render: () => <EmptyState compact icon="search" title="Nada coincide con «Gómez»" />,
     },
+    {
+      title: 'Plain',
+      description: 'A tab or a panel with nothing in it yet: centred, on no ground, with its one action.',
+      render: () => (
+        <EmptyState
+          plain
+          title="Aún no hay medidas"
+          actions={<Button className={button()}>Añadir medida</Button>}
+        >
+          Las medidas de cada consulta aparecen aquí.
+        </EmptyState>
+      ),
+    },
   ],
 };

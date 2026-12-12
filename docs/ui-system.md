@@ -230,7 +230,8 @@ a tip).
 
 ![The sidebar open and folded](ui-system/sidebar.png)
 
-Folium's `src/shell/sidebar.tsx`. 252 px open, 76 px folded to a rail; a person folds it, a page never does.
+Guadua's `Sidebar` in `AppShell` (`src/components/shell/`). 252 px open, 76 px folded to a rail; a person folds it, a page
+never does.
 
 - Ink ground. Labels are 15 px in white at 74 % (10.4 to 1); icons in white at 56 % (6.4 to 1), so the word leads
   and the icon follows.
@@ -240,6 +241,27 @@ Folium's `src/shell/sidebar.tsx`. 252 px open, 76 px folded to a rail; a person 
 - Folded, each icon keeps a label a pointer or a keyboard brings out, and the gold dot moves to the icon's corner.
 - A new module is one entry in the product's navigation: an icon from Guadua's set and a word. No counts, no badges
   and no second level: what needs attention is said on the page it belongs to.
+
+#### How it folds
+
+Folding is the one movement a person makes many times a day, so it was studied frame by frame (the transitions
+paused and stepped every 25 ms in the browser). What broke before, and the rule that replaced it:
+
+| Seen at the first frames                                                         | Why                                                                                                              | The rule                                                                                                                    |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Opening, «Nueva consulta» wrapped onto two lines and «Buscar» was cut to «Busca» | The words were drawn at once while the column was still 76 px wide                                               | A word never wraps and never ends in «…»: it fades, and only once there is room                                             |
+| Folding, the icons jumped to the centre, then slid left as the column closed     | An open row padded its icon 12 px in; a folded one centred it                                                    | Every icon sits 38 px from the left edge, open or folded: the centre of the rail                                            |
+| Opening, the page's white drew over the menu                                     | The ink behind the column jumped to 252 px at once; the column and the page's edge each ran their own transition | One animated length, `--side`, read by the column, the page's edge and the ink: they stand at the same pixel on every frame |
+| The words appeared with no fade at all                                           | The tips of the rail mounted and unmounted their bubble, which drew every place anew                             | The bubble stays mounted and is only disabled while open: the places are the same elements in both states                   |
+
+So the column's edge is the only thing that moves (250 ms, the brand's ease). Each row is drawn at the open menu's
+geometry and the column clips it; a row's ground (the sliding pill, the search's line) is as wide as the column and
+narrows with it. Folding, the words leave first (100 ms) and the column follows; opening, the column leads and the
+words arrive after 100 ms, in 150 ms. The panel button stands 6 px from the row's right, which is the rail's centre
+once the column is 76 px, so it slides there with the edge; the product's mark appears in it after the logo has
+gone. The gold dot moves from the end of the row to the icon's corner in the same 250 ms. With reduced motion the
+column snaps and nothing fades. The page beside it never scrolls sideways: whatever reaches past it (a glow, a scaled
+card) is clipped by the shell (`overflow-x: clip`, which keeps `sticky` working).
 
 ### Cards, lists and tables
 

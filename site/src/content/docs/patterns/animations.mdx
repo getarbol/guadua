@@ -1,0 +1,52 @@
+---
+title: Animations
+description: "Guadua's four durations and one curve, what moves and what never does, and every animation it ships, with the class or component that gives it."
+sidebar:
+  order: 6
+---
+
+Motion in Guadua is intentional and scarce: it says that something the person did took effect, and then it gets out
+of the way. Watch each one live on the [Motion component page](/components/motion/); the rules are in
+[Foundations: Motion](/foundations/motion/).
+
+## Four durations, one curve
+
+| Duration | Name  | For                                                                              |
+| -------- | ----- | -------------------------------------------------------------------------------- |
+| 100 ms   | Press | What answers the finger: a button sinking, a row under the pointer.              |
+| 150 ms   | Quick | A colour, a line or an opacity that changes; anything leaving.                   |
+| 250 ms   | Move  | Something that changes place or size: a tab's line, a dialog or a page arriving. |
+| 400 ms   | Enter | A large surface: a sheet rising on a phone, a panel opening beside the page.     |
+
+The curve is `ease-brand` (`cubic-bezier(0.22, 1, 0.36, 1)`): fast at first, long to settle. In a class, a duration
+is `duration-100`, `duration-150`, `duration-250` or `duration-400`; `bun run check` refuses any other.
+
+## Three rules
+
+1. **Only what the person did moves.** A page does not animate when a search refines its list, a number does not
+   count up, a chart does not draw itself.
+2. **Leaving is one step shorter than arriving.** A dialog arrives in 250 ms and leaves in 150; a page leaves in 100
+   and the next arrives in 250.
+3. **Reduced motion stops all of it.** Under `prefers-reduced-motion` everything arrives in place.
+
+## What ships
+
+| Animation        | How to get it                          | What it does                                                                                                                                                                        |
+| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A page arriving  | `page-frame` on the page area          | With view transitions of type `page`, the old page fades out in 100 ms and the new one rises in over 250 ms; otherwise the new page fades in. The sidebar and bars change in place. |
+| A list arriving  | `rows-rise` on the list                | Its first ten rows rise 6 px into place, 20 ms apart.                                                                                                                               |
+| Pressing         | `button()`, `iconButton`, `chip`       | A button sinks while pressed and the ink one lifts under the pointer; `steady-hit` keeps the place that answers the pointer still.                                                  |
+| A dialog         | `Modal`, `ConfirmDialog`, `useAsk`     | Arrives in 250 ms and leaves in 150; on a phone it rises as a sheet in 400 ms.                                                                                                      |
+| A field's note   | `animate-field-note`                   | A message under a field drops in over 150 ms.                                                                                                                                       |
+| A form's problem | `animate-form-problem`                 | What the server refused rises in over 250 ms.                                                                                                                                       |
+| A button's mark  | `loader` on `Button`                   | A custom mark turns in over 400 ms while the button waits.                                                                                                                          |
+| A page loading   | `RefreshBar` (`animate-page-progress`) | A gold line grows at the top while the next page loads.                                                                                                                             |
+| An empty list    | `EmptyState`                           | Arrives in 400 ms; its icon floats slowly, every 3.6 s.                                                                                                                             |
+| A skeleton       | `Skeleton`                             | A band of light crosses the shape of what is coming.                                                                                                                                |
+| A tip            | `Tip`, `Hint`                          | Arrives in 150 ms, leaves in 100, and slides between neighbours that share one.                                                                                                     |
+
+## Scenes
+
+A **scene** has a clock of its own: a drawing that writes itself or a loop that says "working". They are few (an empty
+state's float, a skeleton's light, a page's progress, a button's mark) and each is named in
+[Foundations: Motion](/foundations/motion/). A new scene needs a recording as its proof and its name there.

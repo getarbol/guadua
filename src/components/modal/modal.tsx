@@ -1,18 +1,26 @@
 import {
   AlertDialog,
-  AlertDialogBackdrop,
+  AlertDialogBackdrop as AlertDialogBackdropPart,
   AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
+  AlertDialogContent as AlertDialogContentPart,
+  AlertDialogDescription as AlertDialogDescriptionPart,
+  AlertDialogShortcut,
+  AlertDialogTitle as AlertDialogTitlePart,
+  AlertDialogTrigger,
+  confirm,
+  createAlertDialogController,
+  createConfirm,
 } from '@ui-sdk/react/alert-dialog';
 import {
   Dialog,
-  DialogBackdrop,
+  DialogBackdrop as DialogBackdropPart,
   DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
+  DialogContent as DialogContentPart,
+  DialogDescription as DialogDescriptionPart,
+  DialogShortcut,
+  DialogTitle as DialogTitlePart,
+  DialogTrigger,
+  createDialogController,
 } from '@ui-sdk/react/dialog';
 import {
   Drawer,
@@ -26,17 +34,107 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { useNarrowScreen } from '../../hooks/use-narrow-screen';
 import { Icon } from '../icon/icon';
+import { joinClasses, styledPart } from '../parts';
+
+/*
+ * The parts of a dialog and of a question, wearing Modal's look, for one the ready-made `Modal` does not draw. Every
+ * prop ui-sdk documents reaches them (`open`, `onOpenChange`, `dismissible`, `controller`, `render`): compose them as
+ * ui-sdk's documentation shows, with `DialogHeader`, `DialogBody` and `DialogFooter` inside the content for Modal's
+ * frame. A drawer's parts are in `drawer/drawer.tsx`.
+ */
+
+/** A dialog's root, ui-sdk's own: it draws nothing and holds `open`, `onOpenChange`, `dismissible` and `controller`. */
+export const DialogRoot = Dialog;
+
+/** The dimmed page under a dialog, which fades with it. */
+export const DialogBackdrop = styledPart(DialogBackdropPart, 'ui-dialog-backdrop');
+
+/** A centred dialog: white, 22 px corners, as tall as what it holds up to 88 % of the screen. */
+export const DialogContent: typeof DialogContentPart = styledPart(
+  DialogContentPart,
+  'ui-dialog ui-dialog--modal'
+);
+
+/** A dialog's name, in the serif. */
+export const DialogTitle = styledPart(DialogTitlePart, 'ui-dialog__title');
+
+/** The fact under a dialog's name. */
+export const DialogDescription = styledPart(DialogDescriptionPart, 'ui-dialog__desc');
+
+/** A question's root (an alert dialog): it wants an answer, so a press outside does not close it. */
+export const AlertDialogRoot = AlertDialog;
+
+/** The dimmed page under a question. */
+export const AlertDialogBackdrop = styledPart(AlertDialogBackdropPart, 'ui-dialog-backdrop');
+
+/** A question: narrower than a dialog, with no rule dividing it and no X; «Cancelar» is its way out. */
+export const AlertDialogContent: typeof AlertDialogContentPart = styledPart(
+  AlertDialogContentPart,
+  'ui-dialog ui-dialog--modal ui-dialog--alert'
+);
+
+/** A question's title, in the serif. */
+export const AlertDialogTitle = styledPart(AlertDialogTitlePart, 'ui-dialog__title');
+
+/** The fact a question needs, under its title. */
+export const AlertDialogDescription = styledPart(AlertDialogDescriptionPart, 'ui-dialog__desc');
+
+/*
+ * Unstyled, as ui-sdk ships them: a trigger and a Close take the look of the button they are (`button()`), and the
+ * controllers and `confirm` open a dialog from anywhere.
+ */
+export {
+  AlertDialogClose,
+  AlertDialogShortcut,
+  AlertDialogTrigger,
+  DialogClose,
+  DialogShortcut,
+  DialogTrigger,
+  confirm,
+  createAlertDialogController,
+  createConfirm,
+  createDialogController,
+};
+export type { AlertDialogController, DialogController } from '@ui-sdk/react/dialog';
+
+/** The head of a dialog or a drawer: its title, its description and its X, on a hairline. */
+export function DialogHeader({ className, children }: { className?: string; children: ReactNode }) {
+  return <header className={joinClasses('ui-dialog__head', className)}>{children}</header>;
+}
+
+/** The body of a dialog or a drawer: the one part that scrolls. */
+export function DialogBody({ className, children }: { className?: string; children?: ReactNode }) {
+  return <div className={joinClasses('ui-dialog__body', className)}>{children}</div>;
+}
+
+/** The foot of a dialog or a drawer: its actions, kept in view under what scrolls. */
+export function DialogFooter({ className, children }: { className?: string; children: ReactNode }) {
+  return <footer className={joinClasses('ui-dialog__foot', className)}>{children}</footer>;
+}
+
+/** The X in a dialog's head, named for a screen reader by `label` («Cerrar»). */
+export function DialogCloseX({ label = 'Cerrar', disabled }: { label?: string; disabled?: boolean }) {
+  return (
+    <DialogClose className="ui-iconbtn ui-dialog__close" aria-label={label} disabled={disabled}>
+      <Icon name="x" size={18} />
+    </DialogClose>
+  );
+}
 
 type Variant = 'modal' | 'drawer' | 'alert';
-type InitialFocus = ComponentProps<typeof DialogContent>['initialFocus'];
+type InitialFocus = ComponentProps<typeof DialogContentPart>['initialFocus'];
 
 /** The parts every kind of dialog has, so one frame draws any of them. */
-const DIALOG_PARTS = { Title: DialogTitle, Description: DialogDescription, Close: DialogClose };
-const DRAWER_PARTS = { Title: DrawerTitle, Description: DrawerDescription, Close: DrawerClose };
-const ALERT_PARTS = { Title: AlertDialogTitle, Description: AlertDialogDescription, Close: AlertDialogClose };
+const DIALOG_PARTS = { Title: DialogTitlePart, Description: DialogDescriptionPart, Close: DialogClose };
+export const DRAWER_PARTS = { Title: DrawerTitle, Description: DrawerDescription, Close: DrawerClose };
+const ALERT_PARTS = {
+  Title: AlertDialogTitlePart,
+  Description: AlertDialogDescriptionPart,
+  Close: AlertDialogClose,
+};
 
 /** The head, the body that scrolls and the foot of a dialog, drawn with Árbol's `ui-dialog` classes. */
-function Frame({
+export function Frame({
   parts,
   title,
   description,
@@ -123,27 +221,27 @@ export function Modal({
   if (variant === 'alert') {
     return (
       <AlertDialog open={open} onOpenChange={onOpenChange}>
-        <AlertDialogBackdrop className="ui-dialog-backdrop" />
-        <AlertDialogContent
+        <AlertDialogBackdropPart className="ui-dialog-backdrop" />
+        <AlertDialogContentPart
           className="ui-dialog ui-dialog--modal ui-dialog--alert"
           initialFocus={initialFocus}
         >
           <Frame parts={ALERT_PARTS} {...frame} closable={false}>
             {children}
           </Frame>
-        </AlertDialogContent>
+        </AlertDialogContentPart>
       </AlertDialog>
     );
   }
   if (variant === 'modal' && !narrow) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogBackdrop className="ui-dialog-backdrop" />
-        <DialogContent className="ui-dialog ui-dialog--modal" initialFocus={initialFocus}>
+        <DialogBackdropPart className="ui-dialog-backdrop" />
+        <DialogContentPart className="ui-dialog ui-dialog--modal" initialFocus={initialFocus}>
           <Frame parts={DIALOG_PARTS} {...frame}>
             {children}
           </Frame>
-        </DialogContent>
+        </DialogContentPart>
       </Dialog>
     );
   }

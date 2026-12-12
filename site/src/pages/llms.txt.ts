@@ -8,15 +8,16 @@ const PACKAGE = `
 - [@arbol-ai/guadua on npm](https://www.npmjs.com/package/@arbol-ai/guadua): install with \`bun add @arbol-ai/guadua @ui-sdk/react@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20\`.
 - [Source on GitHub](https://github.com/getarbol/guadua): MIT. Every component page's examples are its \`src/**/*.examples.tsx\` files; the system's rules are \`docs/ui-system.md\`.
 - [For agents](https://guadua.getarbol.com/for-agents/): skill, Markdown negotiation, MCP, recommended fetch order.
-- [Package map](https://guadua.getarbol.com/get-started/package-map/): type-first index of public exports.
+- [Package map](https://guadua.getarbol.com/start/package-map/): type-first index of public exports.
 - [Agent skill](https://guadua.getarbol.com/.well-known/agent-skills/index.json): \`guadua\`, also linked into a project by installing the package.
 - [ui-sdk for agents](https://ui-sdk.dev/llms.txt): the components and behaviors this library styles, and the agent bridge it re-exports.
 
 ## Agent reading order
 
-1. /for-agents/ then /get-started/package-map/
-2. The component's /index.md (pasteable examples)
-3. /system/interface/ only when choosing size, colour, face or duration
+1. /for-agents/ then /start/package-map/
+2. The component's /components/<slug>/index.md (pasteable examples, then its props)
+3. /blocks/ for a whole screen; /patterns/ for forms, waiting, state and the address
+4. /foundations/ only when choosing size, colour, face or duration
 `;
 
 export const { GET } = llmsRoute({ body: (text) => `${text.trimEnd()}\n${PACKAGE}` });

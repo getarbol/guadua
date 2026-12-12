@@ -39,9 +39,9 @@ https://guadua.getarbol.com documents `@arbol-ai/guadua`, Árbol's public (MIT) 
 
 `src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes, from each `src/**/*.examples.tsx` of the library (the one source of a component's documentation):
 
-- `src/content/docs/components/<category>/<slug>.mdx`: the title, the description, each example's live preview and its code, with the library's imports rewritten to the published entries (`@arbol-ai/guadua`, `@arbol-ai/guadua/form`), plus an index page per category and one for all components. Categories and their order are `DOCS_CATEGORIES` in `src/docs/component-docs.ts`.
+- `src/content/docs/components/<slug>.mdx`, one flat folder (the sidebar lists components A to Z): the title, the description (only as the page's lead), each example's live preview and its code, with the library's imports rewritten to the published entries, then an "API" section read from the component's source (the ui-sdk parts it is built on, and its props with types, defaults and JSDoc), plus the components index, grouped by category. Categories and their order are `DOCS_CATEGORIES` in `src/docs/component-docs.ts`; each page carries its own in the frontmatter `category`.
 - `src/generated/examples/<slug>.tsx`: the island a page hydrates (`client:visible`), one module per examples file so each page loads only its own examples.
-- `src/content/docs/system/` and `public/ui-system/`: the repository's `docs/ui-system.md` and `docs/design.md` as the System pages, and their pictures.
+- `src/content/docs/foundations/`: the repository's `docs/ui-system.md`, split at its `## ` headings into one page per subject (`FOUNDATION_PAGES` in the generator: a new heading fails the build until it is placed), and `docs/design.md`; `src/content/docs/patterns/{forms,waiting,state,address}.md` from the documents of those names; `public/ui-system/`, their pictures.
 - `skills/`: a copy of the repository's `skills/` (the package's `guadua` skill), which Nimbus publishes at `/.well-known/agent-skills/` (it skips symlinks).
 
 All of them are gitignored. Never edit them: change the examples file, the document in `docs/`, or the generator. A component page's Markdown version leaves the live previews out (`markdown.componentMap` in `astro.config.ts`) and keeps each example's code.
@@ -60,9 +60,12 @@ Navigation is the browser's own (no client router, no Astro prefetch): the getar
 
 ### Prose pages
 
-`index.mdx`, `get-started/`, `for-agents/`, `guides/` and `internals/` are written by hand, from the README and the
-skill. Keep them true to the code: every component, prop and entry named must exist. The sidebar order is set in
-`astro.config.ts` (`Get started` → `For agents` → `Guides` → `Components` → `System` → `Internals`).
+`index.mdx`, `start/`, `blocks/`, `for-agents/`, `internals/` and the rest of `patterns/` are written by hand, from the
+README and the skill. Keep them true to the code: every component, prop and entry named must exist. The sidebar order
+is set in `astro.config.ts` (Overview → Start → Foundations → Components → Blocks → Patterns → For agents → Internals,
+folded). A folder's `index` page leads its group with `sidebar.order: 0` and a `sidebar.label` of its own, so the
+group's name never repeats as a child; a folder without one has a redirect in `astro.config.ts`, as every moved page
+does.
 
 ### Checks and deploys
 

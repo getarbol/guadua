@@ -1,0 +1,33 @@
+---
+title: Document page
+description: 'A page of written text, such as a consultation note: its heading, the text in the Markdown editor on paper, and its outline while it loads.'
+sidebar:
+  order: 5
+---
+
+A note, a letter, a report: a page whose content is written text. The text sits in the
+[`MarkdownEditor`](/components/markdown-editor/) (from `@arbol-ai/guadua/markdown`), its title above it, and while the
+page loads, `DocumentSkeleton` draws its shape.
+
+```tsx title="src/routes/notes/$noteId.tsx"
+import { PageHeading } from '@arbol-ai/guadua';
+import { MarkdownEditor } from '@arbol-ai/guadua/markdown';
+
+function Note({ note, onChange }: NoteProps) {
+  return (
+    <main className="page-frame px-6 py-10 lg:px-12">
+      <PageHeading title={note.title} />
+      <div className="max-w-3xl">
+        <MarkdownEditor label="Nota de la consulta" lang="es" value={note.text} onChange={onChange} />
+      </div>
+    </main>
+  );
+}
+```
+
+## What it keeps
+
+- **The measure stays readable**: the text column stays near 70 characters, the page around it white.
+- **A text the product wrote itself** (a summary the assistant drafted) stands on `paperCard`, never a card in a card.
+- **While it saves** nothing jumps: the editor keeps its place and the page says it saved with `say()`
+  ([Waiting](/patterns/waiting/)).

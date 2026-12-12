@@ -108,3 +108,68 @@ export const tableRowHover =
 
 export const checkboxControl =
   'data-checked:bg-ink focus-visible:outline-ink grid size-[18px] shrink-0 place-items-center rounded-[4px] bg-white text-white shadow-[inset_0_0_0_1.5px_var(--color-line-2)] transition-[background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:shadow-none';
+
+/**
+ * A popover: a small task kept beside what opened it (filters, a patient's card, a first step). White, 16 px corners
+ * and the room of a card; it grows from its trigger in 150 ms, as a menu does. Its width is said where it is used.
+ */
+export const popoverSurface =
+  'z-50 max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-4 text-ink shadow-dialog ring-1 ring-line outline-none transition-[opacity,scale,translate] duration-150 ease-brand data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-opacity';
+
+/** A popover's or a hover card's name: medium 15 px, the weight that names a thing. */
+export const popoverTitle = 'm-0 text-[15px] leading-[1.3] font-medium text-ink';
+
+/** The fact under a popover's name. */
+export const popoverDescription = 'm-0 mt-1 text-[14px] leading-[1.45] text-muted';
+
+/** The point of a white popup toward its trigger; ui-sdk places it, this draws it. */
+export const popoverArrow =
+  'size-2.5 rotate-45 rounded-[2px] bg-white data-[side=bottom]:-top-[4px] data-[side=left]:-right-[4px] data-[side=right]:-left-[4px] data-[side=top]:-bottom-[4px]';
+
+/** A card that shows what a link or a name stands for while the pointer rests on it: never the only way to it. */
+export const hoverCardSurface =
+  'z-50 w-[300px] max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-3.5 text-ink shadow-dialog outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity';
+
+/** A collapsible's panel: it opens to the height of what it holds in 250 ms and folds the same way. */
+export const collapsiblePanel =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-250 ease-brand data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none';
+
+/** An accordion item's panel, the same motion as a collapsible's. */
+export const accordionPanel =
+  'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-250 ease-brand data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none';
+
+/** The words that open a collapsible: quiet ink with a chevron that turns as it opens. */
+export const disclosureTrigger =
+  'group/disclosure inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg text-[15px] text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-disabled:cursor-default data-disabled:opacity-45';
+
+/** The chevron of a disclosure: right when folded, down when open. */
+export const disclosureChevron =
+  'shrink-0 text-faint transition-transform duration-150 ease-brand group-data-open/disclosure:rotate-90 motion-reduce:transition-none';
+
+/** An accordion: rows divided by hairlines, never a box inside a box. */
+export const accordionRoot = 'm-0 list-none p-0';
+
+export const accordionItem = 'border-b border-hairline last:border-b-0';
+
+/** An accordion's row: as tall as a control, its words first and the chevron last. */
+export const accordionTrigger =
+  'group/disclosure flex min-h-12 w-full cursor-pointer items-center gap-3 px-1 text-left text-[15px] text-ink transition-colors duration-150 hover:bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink data-disabled:cursor-default data-disabled:opacity-45 data-open:font-medium';
+
+/** The line between two resizable panels: a hairline that thickens under the pointer, with a grip to hold. */
+export const resizableHandle =
+  'group/handle relative shrink-0 bg-hairline outline-none data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px';
+
+/** A field written part by part (a date, an hour): the pill of a text field, whose parts take the focus. */
+export const segmentedField =
+  'ui-input ui-input--segments figures inline-flex items-center whitespace-nowrap data-disabled:opacity-45';
+
+/** One part of a date or an hour: a figure a person types; the strokes between them stay faint. */
+export const segmentedFieldPart =
+  'bg-transparent p-0 text-center outline-none placeholder:text-faint focus:rounded-[4px] focus:bg-paper-2 data-[type=literal]:text-faint data-[type=day]:w-[2.2ch] data-[type=month]:w-[2.2ch] data-[type=year]:w-[4.3ch] data-[type=hour]:w-[2.2ch] data-[type=minute]:w-[2.2ch] data-[type=second]:w-[2.2ch]';
+
+/** A row of a settings list (a member, a key, an integration): 66 px at least, a hairline under all but the last. */
+export const settingsRow =
+  'border-hairline flex min-h-[66px] items-center gap-3.5 border-b py-3 last:border-b-0';
+
+/** The white card a settings list sits in, drawn by a hairline inside its edge; its rows bring their own height. */
+export const settingsPanel = 'min-w-0 rounded-[18px] bg-white px-[18px] shadow-hairline lg:px-[22px]';

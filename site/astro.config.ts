@@ -8,9 +8,30 @@ import { defineConfig } from 'astro/config';
 import { generateComponentPages } from './src/lib/component-pages';
 import { scopeExamplesCss } from './src/lib/scope-examples-css';
 
-// The component pages come from the library's *.examples.tsx files, written
-// before Astro reads the content (src/lib/component-pages.ts).
-generateComponentPages();
+// The component, Foundations and Patterns pages come from the library's
+// *.examples.tsx files and docs/, written before Astro reads the content
+// (src/lib/component-pages.ts). It answers the redirects from the addresses
+// those pages had before.
+const generated = generateComponentPages();
+
+// Addresses the site used to have, so links already shared keep working.
+const redirects: Record<string, string> = {
+  ...generated.redirects,
+  '/get-started/': '/start/installation/',
+  '/get-started/installation/': '/start/installation/',
+  '/get-started/setup/': '/start/setup/',
+  '/get-started/package-map/': '/start/package-map/',
+  '/guides/': '/blocks/',
+  '/guides/the-idea/': '/',
+  '/guides/building-a-screen/': '/start/first-screen/',
+  '/guides/the-shell/': '/blocks/app-shell/',
+  '/guides/motion/': '/patterns/animations/',
+  '/guides/tanstack/': '/patterns/tanstack/',
+  '/guides/text-and-languages/': '/patterns/text-and-languages/',
+  '/start/': '/start/installation/',
+  '/patterns/': '/patterns/forms/',
+  '/internals/': '/internals/contributing/',
+};
 
 // Live examples have no Markdown form: the code under each one carries it.
 const leaveOut = { revision: 'examples-v1', render: () => '' };
@@ -29,22 +50,28 @@ const nimbusConfig = defineNimbusConfig({
   // /mcp: a read-only MCP server with list_pages and get_page over the
   // published Markdown, and its card at /mcp/server-card.
   agents: { mcp: true },
-  // Explicit top-level order: start → agents → guides → components → system →
-  // internals. Folder `sidebar.group.label` still names each group.
+  // The top-level order is this list. Inside a group, `sidebar.order` sorts
+  // its pages (a folder's index page leads with order 0 and a label of its
+  // own, so a group's name never repeats as its first child); the components
+  // carry no order, so they list A to Z. Components fold unless the page is
+  // one of them (sixty names would push every later group off the screen).
+  // Internals is for maintainers: it comes last, folded.
   sidebar: {
     items: [
       'index',
-      { label: 'Get started', autogenerate: { directory: 'get-started' } },
+      { label: 'Start', autogenerate: { directory: 'start' } },
+      { label: 'Foundations', autogenerate: { directory: 'foundations' } },
+      { label: 'Components', autogenerate: { directory: 'components' }, collapsed: true },
+      { label: 'Blocks', autogenerate: { directory: 'blocks' } },
+      { label: 'Patterns', autogenerate: { directory: 'patterns' } },
       { label: 'For agents', autogenerate: { directory: 'for-agents' } },
-      { label: 'Guides', autogenerate: { directory: 'guides' } },
-      { label: 'Components', autogenerate: { directory: 'components' } },
-      { label: 'System', autogenerate: { directory: 'system' } },
-      { label: 'Internals', autogenerate: { directory: 'internals' } },
+      { label: 'Internals', autogenerate: { directory: 'internals' }, collapsed: true },
     ],
   },
 });
 
 export default defineConfig({
+  redirects,
   // nimbus:adapter
   output: 'server',
   // The site shows no optimized images (social cards are drawn at build), so

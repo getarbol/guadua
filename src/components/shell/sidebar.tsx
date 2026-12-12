@@ -16,6 +16,29 @@ const TIP_OFFSET = { link: 24, toggle: { rail: 30, open: 24 } } as const;
 /** The height of a row plus the gap between rows: the step the pill slides by. */
 const ROW_STEP = 42;
 
+/*
+ * How the menu folds (docs/ui-system.md, "The sidebar"). The column's width is the one thing that moves: `--side`, an
+ * animated length (theme.css) that the column, the page's left edge and the ink behind them all read, so the three
+ * move as one. Nothing inside is laid out again. Every row is drawn at the open menu's geometry and the column clips
+ * it: each icon sits 38 px from the left edge, the centre of the 76 px rail, open or folded, so it never moves; a
+ * row's ground (the sliding pill, the search's line) is as wide as the column and narrows with it; a word never wraps
+ * and fades. Folding, the words leave first (100 ms) and the column follows; opening, the column leads and the words
+ * arrive once there is room for them (150 ms after 100 ms). With reduced motion the column snaps and nothing fades.
+ */
+
+/** A row's inside: the icon's left edge 17 px in, so its 18 px sit centred on the rail's 38 px. */
+const ROW = 'pl-[17px] pr-3';
+
+/**
+ * A word of the menu: it stays on one line and fades instead of moving. Clipped, never ended with «…»: an ellipsis
+ * would come and go as the column narrows, which reads as the word being written again.
+ */
+function fades(rail: boolean): string {
+  return `min-w-0 overflow-hidden whitespace-nowrap transition-opacity ease-brand motion-reduce:transition-none ${
+    rail ? 'opacity-0 duration-100' : 'opacity-100 delay-100 duration-150'
+  }`;
+}
+
 export interface SidebarLabels {
   navigation: string;
   openMenu: string;
@@ -38,7 +61,9 @@ const NO_ITEMS: NavItem[] = [];
  * place in 250 ms, with a gold dot: on most screens the one gold mark. Folded, every place keeps its word in a tip. No
  * counts and no badges: what needs attention is said on the page it belongs to (docs/ui-system.md, "The sidebar").
  *
- * Drawn by `AppShell` twice: in the desktop column and in the phone's drawer (`onNavigate` closes it).
+ * Folding moves only the column's edge: every icon keeps its place and the words fade, so the menu never draws itself
+ * again half-way (see "How the menu folds" above). Drawn by `AppShell` twice: in the desktop column and in the phone's
+ * drawer (`onNavigate` closes it).
  */
 export function Sidebar({
   logo,
@@ -62,10 +87,11 @@ export function Sidebar({
   items: NavItem[];
   /** Places at the foot, above the account: settings. */
   footerItems?: NavItem[];
-  /** The account at the foot (`AccountMenu`). */
+  /** The account at the foot (`AccountMenu`, given the same `rail`). */
   account?: ReactNode;
   /** The search that opens the command palette, with its keys (`mod+k`). */
   search?: { label: string; keys?: string; onSearch: () => void };
+  /** Folded to the 76 px rail. */
   rail?: boolean;
   onToggleRail?: () => void;
   onNavigate?: () => void;
@@ -75,21 +101,27 @@ export function Sidebar({
   const tips = useTipGroup();
   const hereIndex = items.findIndex((item) => item.current === true);
   return (
-    <div className="flex min-h-full flex-col px-3 pt-[calc(22px+env(safe-area-inset-top))] pb-[calc(12px+env(safe-area-inset-bottom))] [&_:focus-visible]:outline-white">
-      <div className={`flex min-h-10 items-center ${rail ? 'justify-center' : 'justify-between pl-2.5'}`}>
-        {!rail &&
-          renderLink({
-            href: homeHref,
-            className: 'flex text-white',
-            'aria-label': labels.home,
-            onClick: onNavigate,
-            children: logo,
-          })}
+    <div
+      className="flex min-h-full flex-col px-3 pt-[calc(22px+env(safe-area-inset-top))] pb-[calc(12px+env(safe-area-inset-bottom))] [&_:focus-visible]:outline-white"
+      data-rail={rail ? '' : undefined}
+    >
+      <div className="relative flex h-10 items-center pl-2.5">
+        {renderLink({
+          href: homeHref,
+          className: `flex text-white transition-opacity ease-brand motion-reduce:transition-none ${
+            rail ? 'pointer-events-none opacity-0 duration-100' : 'opacity-100 delay-100 duration-150'
+          }`,
+          'aria-label': labels.home,
+          'aria-hidden': rail ? true : undefined,
+          tabIndex: rail ? -1 : undefined,
+          onClick: onNavigate,
+          children: logo,
+        })}
         {onToggleRail && <RailToggle rail={rail} mark={mark} labels={labels} onToggle={onToggleRail} />}
       </div>
 
       {search && <SearchButton rail={rail} search={search} tips={tips} />}
-      {rail && <TipGroupBubble group={tips} sideOffset={TIP_OFFSET.link} />}
+      <TipGroupBubble group={tips} sideOffset={TIP_OFFSET.link} disabled={!rail} />
 
       <nav className={search ? 'mt-3' : 'mt-6'} aria-label={labels.navigation}>
         <ul className="relative grid gap-0.5">
@@ -119,16 +151,21 @@ export function Sidebar({
         <ul className="mt-auto grid gap-0.5 pt-6">
           {footerItems.map((item) => (
             <li key={item.href}>
-              <Place item={item} rail={rail} onNavigate={onNavigate} renderLink={renderLink} slides={false} />
+              <Place
+                item={item}
+                rail={rail}
+                tips={tips}
+                onNavigate={onNavigate}
+                renderLink={renderLink}
+                slides={false}
+              />
             </li>
           ))}
         </ul>
       )}
 
       {account !== undefined && (
-        <div
-          className={`${footerItems.length > 0 ? 'mt-2' : 'mt-auto'} border-t border-white/12 pt-2 ${rail ? 'flex justify-center' : ''}`}
-        >
+        <div className={`${footerItems.length > 0 ? 'mt-2' : 'mt-auto'} border-t border-white/12 pt-2`}>
           {account}
         </div>
       )}
@@ -147,7 +184,7 @@ function Place({
 }: {
   item: NavItem;
   rail: boolean;
-  tips?: TipGroup;
+  tips: TipGroup;
   onNavigate?: () => void;
   renderLink: RenderLink;
   /** Whether the sliding pill draws its ground; a place at the foot draws its own. */
@@ -158,41 +195,47 @@ function Place({
   if (current) {
     ground = slides ? 'font-medium text-white' : 'bg-white/13 font-medium text-white';
   }
-  const link = renderLink({
-    href: item.href,
-    onClick: onNavigate,
-    'aria-current': current ? 'page' : undefined,
-    className: `relative flex h-10 items-center gap-3 rounded-full text-[15px] transition-colors duration-150 ${hitBridge} ${
-      rail ? 'justify-center' : 'px-3'
-    } ${ground}`,
-    children: (
-      <>
-        {isValidElement(item.icon) ? (
-          item.icon
-        ) : (
-          <Icon name={item.icon} size={18} className={current ? 'text-white' : 'text-white/56'} />
-        )}
-        <span className={rail ? 'sr-only' : undefined}>{item.label}</span>
-        {current && (
-          <span
-            className={`bg-bloom motion-safe:animate-nav-dot rounded-full ${rail ? 'absolute top-2 right-2 size-1.5' : 'ml-auto size-[7px]'}`}
-            aria-hidden="true"
-          />
-        )}
-      </>
-    ),
-  });
-  if (!rail) {
-    return link;
-  }
+  // The link is the same element open or folded (its tip only answers in the rail), so its word fades in place
+  // instead of being drawn anew.
   return (
     <Tip label={item.label} group={tips} sideOffset={TIP_OFFSET.link}>
-      {link}
+      {renderLink({
+        href: item.href,
+        onClick: onNavigate,
+        'aria-current': current ? 'page' : undefined,
+        className: `relative flex h-10 items-center gap-3 overflow-hidden rounded-full text-[15px] transition-colors duration-150 ${hitBridge} ${ROW} ${ground}`,
+        children: (
+          <>
+            {isValidElement(item.icon) ? (
+              <span className="grid size-[18px] shrink-0 place-items-center">{item.icon}</span>
+            ) : (
+              <Icon
+                name={item.icon}
+                size={18}
+                className={`shrink-0 ${current ? 'text-white' : 'text-white/56'}`}
+              />
+            )}
+            <span className={fades(rail)}>{item.label}</span>
+            {current && (
+              <span
+                className={`bg-bloom motion-safe:animate-nav-dot ease-brand absolute rounded-full transition-[top,right,width,height] duration-250 motion-reduce:transition-none ${
+                  rail ? 'top-2 right-2 size-1.5' : 'top-[16.5px] right-3.5 size-[7px]'
+                }`}
+                aria-hidden="true"
+              />
+            )}
+          </>
+        ),
+      })}
     </Tip>
   );
 }
 
-/** Folds the menu to its rail and opens it again; folded, the product's mark turns into the panel icon under the pointer. */
+/**
+ * Folds the menu to its rail and opens it again. It stands at the row's right, 6 px in, which is the rail's centre
+ * once the column is 76 px: it slides there with the column's edge instead of jumping. Folded, the product's mark
+ * stands in it and turns into the panel icon under the pointer.
+ */
 function RailToggle({
   rail,
   mark,
@@ -205,27 +248,35 @@ function RailToggle({
   onToggle: () => void;
 }) {
   const label = rail ? labels.openMenu : labels.collapseMenu;
-  const showsMark = rail && mark !== undefined;
+  const hasMark = mark !== undefined;
+  const showsMark = rail && hasMark;
   return (
     <Tip label={label} sideOffset={rail ? TIP_OFFSET.toggle.rail : TIP_OFFSET.toggle.open}>
       <Button
-        className="group/toggle relative grid size-10 place-items-center rounded-full text-white/56 transition-colors hover:bg-white/8 hover:text-white"
+        className="group/toggle absolute top-0 right-1.5 grid size-10 place-items-center rounded-full text-white/56 transition-colors hover:bg-white/8 hover:text-white"
         onClick={onToggle}
         aria-label={label}
       >
-        {showsMark && (
-          <span className="ease-brand absolute grid size-[26px] place-items-center text-white transition-[opacity,scale] duration-250 group-hover/toggle:scale-75 group-hover/toggle:opacity-0 group-focus-visible/toggle:opacity-0">
+        {hasMark && (
+          <span
+            className={`ease-brand absolute grid size-[26px] place-items-center text-white transition-[opacity,scale] duration-250 motion-reduce:transition-none ${
+              showsMark
+                ? 'opacity-100 delay-100 group-hover/toggle:scale-75 group-hover/toggle:opacity-0 group-hover/toggle:delay-0 group-focus-visible/toggle:opacity-0'
+                : 'scale-75 opacity-0'
+            }`}
+            aria-hidden="true"
+          >
             {mark}
           </span>
         )}
         <Icon
           name="panel-left"
           size={18}
-          className={
+          className={`ease-brand transition-[opacity,scale] duration-250 motion-reduce:transition-none ${
             showsMark
-              ? 'ease-brand scale-75 opacity-0 transition-[opacity,scale] duration-250 group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100'
-              : undefined
-          }
+              ? 'scale-75 opacity-0 group-hover/toggle:scale-100 group-hover/toggle:opacity-100 group-focus-visible/toggle:scale-100 group-focus-visible/toggle:opacity-100'
+              : ''
+          }`}
         />
       </Button>
     </Tip>
@@ -243,37 +294,30 @@ function SearchButton({
   tips: TipGroup;
 }) {
   const keys = useShortcutHint(search.keys ?? 'mod+k');
-  const button = (
-    <Button
-      className={`group/search mt-5 flex h-10 w-full items-center gap-3 rounded-full text-[15px] text-white/74 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] transition-[background-color,color,box-shadow] duration-150 hover:bg-white/8 hover:text-white hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] ${
-        rail ? 'justify-center' : 'px-3'
-      }`}
-      onClick={search.onSearch}
-      aria-label={rail ? search.label : undefined}
-      aria-keyshortcuts={keys.ariaKeyshortcuts}
-      aria-haspopup="dialog"
-    >
-      <Icon
-        name="search"
-        size={18}
-        className="text-white/56 transition-colors group-hover/search:text-white"
-      />
-      {!rail && (
-        <>
-          <span>{search.label}</span>
-          <kbd className="ml-auto rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[12px] text-white/64">
-            {keys.text}
-          </kbd>
-        </>
-      )}
-    </Button>
-  );
-  if (!rail) {
-    return button;
-  }
   return (
     <Tip label={`${search.label} · ${keys.text}`} group={tips}>
-      {button}
+      <Button
+        className={`group/search mt-5 flex h-10 w-full items-center gap-3 overflow-hidden rounded-full text-[15px] text-white/74 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] transition-[background-color,color,box-shadow] duration-150 hover:bg-white/8 hover:text-white hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] ${ROW}`}
+        onClick={search.onSearch}
+        aria-label={search.label}
+        aria-keyshortcuts={keys.ariaKeyshortcuts}
+        aria-haspopup="dialog"
+      >
+        <Icon
+          name="search"
+          size={18}
+          className="shrink-0 text-white/56 transition-colors group-hover/search:text-white"
+        />
+        <span className={`${fades(rail)} flex-1 text-left`} aria-hidden="true">
+          {search.label}
+        </span>
+        <kbd
+          className={`${fades(rail)} shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[12px] text-white/64`}
+          aria-hidden="true"
+        >
+          {keys.text}
+        </kbd>
+      </Button>
     </Tip>
   );
 }

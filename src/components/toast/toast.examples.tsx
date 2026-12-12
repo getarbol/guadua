@@ -34,5 +34,30 @@ export const docs: ComponentDocs = {
         </div>
       ),
     },
+    {
+      title: 'With a way back',
+      description:
+        'After something that can be undone (an archive, a deletion that can be restored), the toast offers «Deshacer» and shows its time running out.',
+      render: () => (
+        <div className="flex flex-wrap gap-3">
+          <Button
+            className={button()}
+            onClick={() => {
+              say('Conversación archivada', {
+                action: {
+                  label: 'Deshacer',
+                  onClick: () => {
+                    say('Conversación restaurada');
+                  },
+                },
+              });
+            }}
+          >
+            Archivar
+          </Button>
+          <Toaster />
+        </div>
+      ),
+    },
   ],
 };

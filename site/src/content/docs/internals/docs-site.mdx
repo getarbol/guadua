@@ -12,20 +12,32 @@ The site is a Bun workspace under `site/`: Nimbus on Astro, Cloudflare Workers a
 
 `site/src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes:
 
-| Output                           | Source                                                         |
-| -------------------------------- | -------------------------------------------------------------- |
-| `src/content/docs/components/**` | Each `src/**/*.examples.tsx` (`docs` export).                  |
-| `src/generated/examples/*.tsx`   | One island per examples file (`client:visible`).               |
-| `src/content/docs/system/**`     | `docs/*.md` at the repository root.                            |
-| `public/ui-system/`              | Pictures from `docs/ui-system/`.                               |
-| `skills/`                        | Copy of repository `skills/` for `/.well-known/agent-skills/`. |
+| Output                                                       | Source                                                                  |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `src/content/docs/components/*.mdx`                          | Each `src/**/*.examples.tsx` (`docs` export), and its module's props.   |
+| `src/generated/examples/*.tsx`                               | One island per examples file (`client:visible`).                        |
+| `src/content/docs/foundations/*.md`                          | `docs/ui-system.md`, split by its `## ` headings, and `docs/design.md`. |
+| `src/content/docs/patterns/{forms,waiting,state,address}.md` | `docs/forms.md`, `waiting.md`, `state.md`, `address.md`.                |
+| `public/ui-system/`                                          | Pictures from `docs/ui-system/`.                                        |
+| `skills/`                                                    | Copy of repository `skills/` for `/.well-known/agent-skills/`.          |
 
-Change the examples file, the document in `docs/`, or the generator. Categories and order live in
-`src/docs/component-docs.ts` (`DOCS_CATEGORIES`).
+Change the examples file, the document in `docs/`, or the generator. The components are one flat folder, so the
+sidebar lists them A to Z; their categories (`DOCS_CATEGORIES` in `src/docs/component-docs.ts`) group the
+[components index](/components/) and each page's frontmatter `category`. Which `## ` of `docs/ui-system.md` goes on
+which Foundations page is `FOUNDATION_PAGES` in the generator: a new heading fails the build until it is placed.
+
+Each component page ends with an **API** section read from the component's source with Babel: the ui-sdk parts it
+imports (linked to ui-sdk's docs), and for each component its examples import from beside them, a table of the props
+its source writes out, with their types, defaults and JSDoc. Props it inherits from a ui-sdk part are named in one
+line, not listed.
+
+The generator also returns redirects from the addresses pages had before (`/components/<category>/<slug>/`,
+`/system/…`); `astro.config.ts` adds those of the hand-written pages that moved.
 
 ## Hand-written prose
 
-`index.mdx`, `get-started/`, `for-agents/`, `guides/` and `internals/` are authored. Keep every named export true to
+`index.mdx`, `start/`, `blocks/`, `for-agents/`, `internals/` and the rest of `patterns/` (`tanstack`, `animations`,
+`text-and-languages`) are authored. Keep every named export true to
 the code.
 
 ## Agent surfaces
@@ -33,6 +45,13 @@ the code.
 - `rendering: { default: 'request' }` — Markdown negotiation on every page.
 - `agents: { mcp: true }` — `/mcp` with `list_pages` and `get_page`.
 - `src/pages/llms.txt.ts` wraps the generated index with package links.
+
+## Sidebar
+
+The top-level order is `sidebar.items` in `astro.config.ts`: Overview, Start, Foundations, Components, Blocks,
+Patterns, For agents, Internals (folded). A folder's `index` page leads its group with `sidebar.order: 0` and a
+`sidebar.label` of its own («All components», «Start here»), so a group's name never repeats as a child; a folder
+without an index redirects to its first page.
 
 ## Checks
 

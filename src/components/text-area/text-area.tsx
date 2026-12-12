@@ -1,14 +1,15 @@
 import { Textarea } from '@ui-sdk/react/textarea';
 
 import { NO_AUTOFILL } from '../no-autofill';
-import { field } from '../recipes';
+import { styledPart } from '../parts';
 
 const PLAIN =
   'block w-full resize-none field-sizing-content bg-transparent text-[15px] leading-[1.5] text-ink outline-none placeholder:text-faint';
 
 /**
  * A text area outside a form (a note beside a record, a question): it takes the height of what is written, from
- * `rows` up to `maxRows`, and only then scrolls, at 15 px with a line height of 1.5. In a form use `TextAreaField`.
+ * `rows` up to `maxRows`, and only then scrolls, at 15 px with a line height of 1.5. It wears the form field's line and
+ * focus with the radius of a small card (`ui-textarea`), the same as `TextAreaField`, which is what to use in a form.
  *
  * `variant="plain"` has no box: text written straight into a cell or a sheet, one line that grows with what is written.
  */
@@ -55,7 +56,7 @@ export function TextArea({
       lang={lang}
       spellCheck={spellCheck}
       rows={plain ? lines : undefined}
-      className={plain ? `${PLAIN} ${className}` : `${field} ui-textarea h-auto py-2.5 ${className}`}
+      className={plain ? `${PLAIN} ${className}` : `ui-input ui-textarea ${className}`}
       style={
         plain
           ? { maxHeight: `${maxRows}lh` }
@@ -64,3 +65,16 @@ export function TextArea({
     />
   );
 }
+
+/**
+ * ui-sdk's text area in the form field's box (`ui-input ui-textarea`), with every prop it takes: `ref`, `id`,
+ * `onKeyDown`, `onBlur`, `render`. For a text area whose keyboard the screen handles itself, such as a composer that
+ * sends on Enter; {@link TextArea} is the ready-made one.
+ */
+export const TextAreaRoot = styledPart(Textarea, 'ui-input ui-textarea', NO_AUTOFILL);
+
+/**
+ * ui-sdk's text area with no box of Guadua's, and every prop it takes: the screen draws its own frame around it, as a
+ * chat's composer does. Browsers' autofill stays off, as in every Guadua field.
+ */
+export const InlineTextArea = styledPart(Textarea, '', NO_AUTOFILL);

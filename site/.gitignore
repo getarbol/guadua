@@ -24,6 +24,11 @@ pnpm-debug.log*
 # Written by src/lib/component-pages.ts on every Astro run, from the library's
 # *.examples.tsx files, its docs/ and its skills/ folder.
 src/content/docs/components/
+src/content/docs/foundations/
+src/content/docs/patterns/forms.md
+src/content/docs/patterns/waiting.md
+src/content/docs/patterns/state.md
+src/content/docs/patterns/address.md
 src/content/docs/system/
 public/ui-system/
 src/generated/

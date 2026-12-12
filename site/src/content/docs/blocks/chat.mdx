@@ -1,0 +1,40 @@
+---
+title: Chat
+description: "An assistant's conversation beside the work: its answers, the changes it asks a person to approve, attachments and live captions, from the chat entry."
+sidebar:
+  order: 6
+---
+
+Folium's assistant, Arbi, talks beside the work, not in front of it: a panel at the side of a consultation, or a page
+of its own. Its pieces are in the chat entry, `@arbol-ai/guadua/chat`:
+
+| Piece                                                        | What it is                                                                   |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| [`AnswerText`](/components/answer-text/)                     | An answer in Markdown as a person reads it, flowing in while it streams.     |
+| [`ApprovalDock`, `ApprovalCard`](/components/approval-card/) | The changes the assistant waits for a person to approve, above the composer. |
+| [`AttachmentCards`](/components/attachment-cards/)           | The files a person attached, as cards, with `useAttachments` to keep them.   |
+| [`LiveCaptions`](/components/live-captions/)                 | What is being said, written as it is said.                                   |
+
+The composer is Guadua's [`TextArea`](/components/text-area/) and a [`Button`](/components/button/) that sends.
+
+```tsx title="src/assistant/turn.tsx"
+import { AnswerText, ApprovalDock } from '@arbol-ai/guadua/chat';
+
+function Turn({ answer, done, pending, answerApprovals }: TurnProps) {
+  return (
+    <div className="flex flex-col gap-4">
+      <AnswerText text={answer} streaming={!done} />
+      <ApprovalDock approvals={pending} onAnswer={answerApprovals} />
+    </div>
+  );
+}
+```
+
+## What it keeps
+
+- **Nothing it proposes is applied without a person.** Each change waits in the dock; the approving button carries
+  `data-agent-confirm` with the change's title, so another agent waits too.
+- **The answer flows in a few words at a time** and each new paragraph fades in once; it never types letter by
+  letter.
+- **Its text comes from a model**, so raw HTML and images are never drawn and only `http(s)` links are kept.
+- **Its charts** follow [Charts](/foundations/charts/): no colour for up or down, every number with its unit.

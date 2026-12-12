@@ -22,8 +22,12 @@ export const DOCS_CATEGORIES = [
   'Actions',
   'Forms',
   'Overlays',
+  'Layout',
   'Feedback',
   'Data',
+  'Charts',
+  'Chat',
+  'Media',
 ] as const;
 
 /** A sidebar group of the documentation site. */

@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 
 import { Icon } from '../icon/icon';
+import { styledPart } from '../parts';
 import { button } from '../recipes';
 
 /** Nothing is ever kept as chosen: each pick hands its files over and the input starts empty again. */
@@ -124,3 +125,10 @@ export function FilePicker({
     </FileInput>
   );
 }
+
+/**
+ * ui-sdk's drop zone inside a {@link FilePicker} (or ui-sdk's FileInput), with every prop it takes: a frame that takes
+ * files dropped on it and says so with `data-dragging`. It carries no look of its own, because what it frames (a
+ * composer, a list) draws one.
+ */
+export const FileDropzone = styledPart(FileInputDropzone, '');

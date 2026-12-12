@@ -1,10 +1,34 @@
 import {
   SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
+  SegmentedControlIndicator as SegmentedControlIndicatorPart,
+  SegmentedControlItem as SegmentedControlItemPart,
+  createSegmentedControlController,
 } from '@ui-sdk/react/segmented-control';
 
+import { styledPart } from '../parts';
 import { hitBridge, segmentPill } from '../recipes';
+
+const ITEM = `${hitBridge} text-ink-2 hover:text-ink focus-visible:outline-ink data-checked:text-ink relative z-[1] rounded-full whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:font-medium data-disabled:cursor-default`;
+
+/*
+ * The parts of a segmented choice, wearing SegmentedChoice's look, for one the ready-made component does not draw (an
+ * icon in an option, a `controller`). Every prop ui-sdk documents reaches them.
+ */
+
+/** The ghost track. Takes ui-sdk's `value`, `onValueChange`, `disabled` and `controller`; name it with `aria-label`. */
+export const SegmentedControlRoot = styledPart(
+  SegmentedControl,
+  'bg-ghost relative inline-flex max-w-full gap-0.5 rounded-full p-[3px]'
+);
+
+/** One option: 32 px and 14 px words, medium while chosen. */
+export const SegmentedControlItem = styledPart(SegmentedControlItemPart, `h-8 px-[13px] text-[14px] ${ITEM}`);
+
+/** The white pill that slides to the chosen option. */
+export const SegmentedControlIndicator = styledPart(SegmentedControlIndicatorPart, segmentPill);
+
+export { createSegmentedControlController };
+export type { SegmentedControlController } from '@ui-sdk/react/segmented-control';
 
 /**
  * One choice among a few (views, periods, sort). The white pill slides to the selected option.
@@ -45,15 +69,11 @@ export function SegmentedChoice<T extends string>({
       disabled={disabled}
       className={`${track} bg-ghost relative gap-0.5 rounded-full p-[3px] ${className}`}
     >
-      <SegmentedControlIndicator className={segmentPill} />
+      <SegmentedControlIndicatorPart className={segmentPill} />
       {options.map((option) => (
-        <SegmentedControlItem
-          key={option.value}
-          value={option.value}
-          className={`${size} ${hitBridge} text-ink-2 hover:text-ink focus-visible:outline-ink data-checked:text-ink relative z-[1] rounded-full whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:font-medium data-disabled:cursor-default`}
-        >
+        <SegmentedControlItemPart key={option.value} value={option.value} className={`${size} ${ITEM}`}>
           {option.label}
-        </SegmentedControlItem>
+        </SegmentedControlItemPart>
       ))}
     </SegmentedControl>
   );

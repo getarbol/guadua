@@ -179,10 +179,20 @@
   }
 }
 
-/* Wider content area on large displays (e.g. MacBook Pro 16″) */
+/* Wider content on a laptop and up: code, tables and live examples need room
+   more than prose needs a strict measure. The column takes what the sidebar
+   and the On this page rail leave (at 1440 px, about 52rem), and the rail
+   narrows so the column gets it. */
+@media (min-width: 80rem) {
+  :root {
+    --nb-toc-width: 15rem;
+    --nb-content-max: 54rem;
+  }
+}
+
 @media (min-width: 1536px) {
   :root {
-    --nb-content-max: 46rem;
+    --nb-content-max: 58rem;
   }
 }
 

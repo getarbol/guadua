@@ -1,0 +1,123 @@
+---
+title: App shell
+description: "The frame of a signed-in product drawn with Guadua: AppShell, the ink Sidebar that folds to a rail, the AccountMenu, the ⌘K CommandPalette, the phone's bar and drawer, PageHeading and the page outlines, wired to TanStack Router."
+sidebar:
+  order: 1
+---
+
+A product drawn with Guadua has one frame, Folium's: an ink sidebar at the left on a computer, which a person folds
+to a 76 px rail and the browser remembers; on a phone a white bar with the menu, the page's name and search, and the
+sidebar in a drawer. Every page sits in `page-frame`, so moving between pages fades through, and a gold line at the top
+says the next page is on its way. See each piece live: [Sidebar](/components/sidebar/),
+[AccountMenu](/components/account-menu/), [CommandPalette](/components/command-palette/),
+[PageHeading](/components/page-heading/).
+
+| Piece                                                | What it is                                                                                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `AppShell`                                           | The frame: the desktop column, the phone's bar and drawer, the skip link, the page frame, the loading line and the toaster. |
+| `Sidebar`                                            | The menu: logo, search, places, settings and the account. The current place is a sliding pill with the gold dot.            |
+| `AccountMenu`                                        | Who is signed in and where; organizations to enter; the product's actions (account, sign out).                              |
+| `CommandPalette`                                     | ⌘K: recent things, actions and pages, and a search the server answers.                                                      |
+| `PageHeading`                                        | A page's serif title with its count and its one main action, on a computer.                                                 |
+| `ListSkeleton`, `DetailSkeleton`, `DocumentSkeleton` | A page's outline while it loads, in the shape of its layout.                                                                |
+
+## Wired to TanStack Router
+
+Guadua imports no router. The shell draws its links with `renderLink`, so each is the router's own `Link`: it preloads,
+keeps its history and opens in a new tab.
+
+```tsx title="src/shell.tsx"
+import { Link, useRouterState } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
+import { useState } from 'react';
+import { AccountMenu, AppShell, CommandPalette, Sidebar } from '@arbol-ai/guadua';
+import type { NavItem, RenderLink } from '@arbol-ai/guadua';
+
+const routerLink: RenderLink = ({ href, children, ...rest }) => (
+  <Link to={href} {...rest}>
+    {children}
+  </Link>
+);
+
+const PLACES = [
+  { href: '/consultations/new', label: 'Nueva consulta', icon: 'plus' },
+  { href: '/consultations', label: 'Consultas', icon: 'stethoscope' },
+  { href: '/patients', label: 'Pacientes', icon: 'users' },
+] as const;
+
+export function Shell({ viewer, children }: { viewer: Viewer; children: ReactNode }) {
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const loading = useRouterState({ select: (state) => state.status === 'pending' });
+  const [searching, setSearching] = useState(false);
+  const items: NavItem[] = PLACES.map((place) => ({
+    ...place,
+    current: path === place.href || path.startsWith(`${place.href}/`),
+  }));
+
+  return (
+    <>
+      <AppShell
+        title={pageTitle(path)}
+        loading={loading}
+        frameKey={path}
+        onSearch={() => setSearching(true)}
+        sidebar={(slot) => (
+          <Sidebar
+            {...slot}
+            logo={<ProductLogo />}
+            mark={<ProductMark />}
+            items={items}
+            footerItems={[
+              {
+                href: '/settings',
+                label: 'Ajustes',
+                icon: 'settings',
+                current: path.startsWith('/settings'),
+              },
+            ]}
+            search={slot.onSearch ? { label: 'Buscar', onSearch: slot.onSearch } : undefined}
+            renderLink={routerLink}
+            account={
+              <AccountMenu
+                rail={slot.rail}
+                person={{ name: viewer.name, email: viewer.email, picture: viewer.picture }}
+                organization={viewer.organization}
+                actions={[
+                  {
+                    value: 'account',
+                    label: 'Cuenta',
+                    icon: 'user',
+                    href: ACCOUNT_URL,
+                    external: true,
+                  },
+                  { value: 'sign-out', label: 'Cerrar sesión', icon: 'log-out', onSelect: signOut },
+                ]}
+              />
+            }
+          />
+        )}
+      >
+        {children}
+      </AppShell>
+      <CommandPalette open={searching} onOpenChange={setSearching} sections={paletteSections()} />
+    </>
+  );
+}
+```
+
+- **`frameKey`** names the screen shown. Give it the path, not the search, so opening a dialog or changing a filter
+  does not fade the page ([The address](/patterns/address/)). A record with tabs gives the record's path, so moving
+  between its sections does not either.
+- **`focused`** gives a page the whole screen: the phone's bar hides and the desktop menu folds to its rail, until the
+  person opens it again.
+- **`phoneAction`** puts the page's main action, as an icon, at the right of the phone's bar; on a computer the page's
+  `PageHeading` holds it.
+- The router's own outline: give each route its `pendingComponent` (`ListSkeleton` for a list, `DetailSkeleton` for a
+  record) with `defaultPendingMs: 500` and `defaultPendingMinMs: 400` ([With TanStack](/patterns/tanstack/)).
+
+## The rules it keeps
+
+- **A person folds the menu; a page never does**, except a page that asks for the whole screen (`focused`).
+- **No counts and no badges in the menu.** What needs attention is said on the page it belongs to.
+- **One gold mark**: the dot of the place you are on.
+- **The palette never moves the page**: navigate from `onSelect` without a page transition.

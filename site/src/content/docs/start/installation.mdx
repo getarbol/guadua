@@ -1,0 +1,34 @@
+---
+title: Installation
+description: 'Install @arbol-ai/guadua with its peers, the optional form entry, and the agent skill it links into your project.'
+sidebar:
+  order: 1
+---
+
+<PackageManagers pkg="@arbol-ai/guadua @ui-sdk/react@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20" />
+
+## Peers
+
+| Package                         | Version                 | For                                                                              |
+| ------------------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `react`, `react-dom`            | 19                      | Everything.                                                                      |
+| `@ui-sdk/react`, `@ui-sdk/core` | `0.1.0-beta.20` exactly | Every component's behaviour. ui-sdk is in beta: Guadua is built on this version. |
+| `tailwindcss`                   | 4.1 or later            | `theme.css`, and the classes the components use.                                 |
+| `@tanstack/react-form`          | 1                       | `@arbol-ai/guadua/form` only.                                                    |
+
+Árbol's four open faces (Schibsted Grotesk, Newsreader, Funnel Display and Martian Mono, SIL Open Font License) come
+with the package, from Fontsource, and your bundler serves them from your own origin.
+
+## The agent skill {#the-agent-skill}
+
+Installing the package links its `guadua` skill into your project (`.agents/skills/guadua` and
+`.claude/skills/guadua`, pointing into `node_modules`, so it always matches the installed version). Bun runs a
+dependency's install script only when the app trusts it: list `@arbol-ai/guadua` in `trustedDependencies`, or link
+it by hand:
+
+```bash
+bunx guadua-skills
+```
+
+The link is never made in CI, and never replaces a folder a person made. How agents should read these docs:
+[For agents](/for-agents/). Next: [Setup](/start/setup/).

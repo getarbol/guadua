@@ -1,0 +1,132 @@
+---
+title: Package map
+description: 'Type-first map of @arbol-ai/guadua entries: what each export is for, and where to find live examples.'
+sidebar:
+  order: 4
+---
+
+Every public name below is typed and documented with JSDoc in the package. Prefer the types and the component pages
+over inventing props. Imports always come from a published entry, never from a deep path.
+
+## `@arbol-ai/guadua`
+
+```ts
+import {
+  Button,
+  button,
+  card,
+  EmptyState,
+  Icon,
+  say,
+  Toaster,
+  // …
+} from '@arbol-ai/guadua';
+```
+
+### Shell
+
+| Export                                                                | Role                                                |
+| --------------------------------------------------------------------- | --------------------------------------------------- |
+| `AppShell`, `Sidebar`, `AccountMenu`, `CommandPalette`, `PageHeading` | Signed-in frame: nav, account, ⌘K, page title.      |
+| `PhoneHeader`, `PhoneTitle`                                           | Compact top bar on a phone.                         |
+| `DetailSkeleton`, `DocumentSkeleton`, `ListSkeleton`                  | Page outlines while data loads.                     |
+| `useShellSettings`, `plainLink`                                       | Shell labels / locale; router-agnostic link helper. |
+
+Examples: [Sidebar](/components/sidebar/), [Account menu](/components/account-menu/),
+[Command palette](/components/command-palette/), [Page heading](/components/page-heading/).
+
+### Actions and choices
+
+| Export                                   | Role                                         |
+| ---------------------------------------- | -------------------------------------------- |
+| `Button`, `button`, `iconButton`, `chip` | Actions; look from recipes on any element.   |
+| `ActionMenu`, `SectionMenu`              | Row menus; numbered section jump list.       |
+| `Switch`, `SegmentedChoice`, `Choice`    | Instant toggles, short choices, select.      |
+| `SearchField`, `useSearchText`           | Search that stays put while results refresh. |
+| `Tabs`, `ReorderList`                    | In-page sections; drag-to-reorder lists.     |
+
+### Overlays and feedback
+
+| Export                                        | Role                                                 |
+| --------------------------------------------- | ---------------------------------------------------- |
+| `Modal`, `ConfirmDialog`, `useAsk`, `Changed` | Drawers, irreversible questions, multi-answer asks.  |
+| `Tip`, `Hint`, `Explain`, `useTipGroup`       | Tooltips and inline explanations.                    |
+| `Badge`, `Notice`, `EmptyState`, `Skeleton`   | State word, page callout, empty/error, placeholders. |
+| `say`, `Toaster`, `Spinner`, `RefreshBar`     | Toasts, short waits, page-progress gold line.        |
+| `ListPager`, `RefreshingList`                 | Pagination footer; dim-in-place refresh.             |
+
+### Data and marks
+
+| Export                               | Role                                 |
+| ------------------------------------ | ------------------------------------ |
+| `Table`, `TableRow`, `TableCell`     | Responsive tables.                   |
+| `DocumentId`, `formatDocumentNumber` | Colombian ID display and formatting. |
+| `Icon`, `ICONS`                      | Lucide drawings used across Folium.  |
+
+### Recipes and hooks
+
+Recipes (`button()`, `card`, `field`, `menuItem`, `paperCard`, `pendingPill`, `criticalPill`, …) are class strings
+for elements Guadua does not wrap. Hooks: `useDebouncedValue`, `useRefreshing`, `useNarrowScreen`, `useWideScreen`,
+`useScrolledPast`. Live look of recipes: [Recipes](/components/recipes/). Motion tokens:
+[Motion](/components/motion/).
+
+## `@arbol-ai/guadua/form`
+
+Needs `@tanstack/react-form` ^1.
+
+| Export                                                           | Role                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------- |
+| `useAppForm`                                                     | Form hook that attaches Guadua fields.             |
+| `FormProblem`, `FieldTitle`, `FieldNote`, `useFieldError`        | Server errors and custom fields that match Guadua. |
+| `fieldContext`, `formContext`, `guaduaFields`, `guaduaFormParts` | Build a product field on the same stack.           |
+
+Live examples: [Form](/components/form/). Rules: [Forms](/patterns/forms/).
+
+## `@arbol-ai/guadua/markdown`
+
+Needs the `@tiptap/*` peers. Exports `MarkdownEditor` and its label / props types. Examples:
+[Markdown editor](/components/markdown-editor/); on a page: [Document page](/blocks/document-page/).
+
+## `@arbol-ai/guadua/format`
+
+How a number, a date and a time are written, in Spanish (Colombia) and the product's time zone by default.
+
+| Export                                                                             | Role                                      |
+| ---------------------------------------------------------------------------------- | ----------------------------------------- |
+| `shortDate`, `longDay`, `listDay`, `dayHeading`, `timeOf`, `fullTime`, `whenShort` | Dates and hours, the month in letters.    |
+| `agoText`, `sinceText`                                                             | How long ago, in words.                   |
+| `formatNumber`, `countText`, `plural`, `byCount`, `clock`, `durationOf`, `sizeOf`  | Numbers, counts and durations with units. |
+| `groupByDay`, `groupByAge`                                                         | A list grouped under day or age headings. |
+| `DEFAULT_LOCALE`, `DEFAULT_TIME_ZONE`                                              | The defaults every formatter takes.       |
+
+## `@arbol-ai/guadua/chat`
+
+An assistant's conversation: `AnswerText` and `AnswerSources`, `ApprovalCard`, `ApprovalDock` and `ApprovalAnswered`,
+`AttachmentCards` with `useAttachments`, and `LiveCaptions`. Put together: [Chat](/blocks/chat/).
+
+## `@arbol-ai/guadua/audio`
+
+Hooks for the microphone and the voice: `useAudioRecorder`, `useDictation`, `useSpeech`, and `microphoneProblem` to
+say why a microphone could not be used.
+
+## `@arbol-ai/guadua/pdf`
+
+`drawPages`, `drawFirstPage` and `pdfPageRenderer`: a PDF's pages drawn as images, for a preview.
+
+## Stylesheets
+
+```css
+@layer ui-sdk;
+@import 'tailwindcss';
+@import '@arbol-ai/guadua/theme.css';
+```
+
+`theme.css` is the default for Tailwind apps. `brand.css` alone is for a page that does not use Tailwind.
+
+## Check the system in your app
+
+```bash
+bunx guadua-check src
+```
+
+Refuses text sizes and durations outside [the interface system](/foundations/).
