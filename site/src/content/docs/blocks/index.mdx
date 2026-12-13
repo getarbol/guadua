@@ -1,23 +1,77 @@
 ---
 title: Blocks
-description: 'Whole screens put together from Guadua components: the app shell, a list, a record, settings, a document and a chat, each with the code that assembles it.'
+description: 'The parts of a page every Arbol product draws the same way, exported from Guadua: the page frame, a list page, a record, settings, a form in a dialog, why a page failed, and the figures of a dashboard. And the whole screens put together from them.'
 sidebar:
-  label: Introduction
+  label: Overview
   order: 0
 ---
 
-A component is one piece; a block is a screen a product draws again and again, put together from those pieces in the
-same order every time. These pages are recipes, not exports: each one names the components it uses and shows the code
-that assembles them, so two products drawn with Guadua have the same list, the same record and the same settings.
+A component is one control; a block is a part of a page, or a whole page, that a product would otherwise draw again
+and again: the frame and gutter of every page, a list with its toolbar and its states, the head of a record, a row of
+settings. Blocks are exported like components, from the same entries, so two products drawn with Guadua have the
+same list, the same record and the same settings, and a fix in one reaches every product with the next version.
 
-| Block                                   | What it is                                                                            |
-| --------------------------------------- | ------------------------------------------------------------------------------------- |
-| [App shell](/blocks/app-shell/)         | The frame of a signed-in product: sidebar, account, ⌘K, the phone's bar and outlines. |
-| [List page](/blocks/list-page/)         | A title with its count and one action, a search, rows, a pager, and the empty state.  |
-| [Record page](/blocks/record-page/)     | One thing: its heading, its sections on tabs, cards, and the questions it asks.       |
-| [Settings page](/blocks/settings-page/) | A section menu beside a column of cards with switches, choices and a save.            |
-| [Document page](/blocks/document-page/) | A page of written text: a paper card, its editor, and its outline while it loads.     |
-| [Chat](/blocks/chat/)                   | An assistant's conversation beside the work, and how it waits.                        |
+```tsx
+import { ListPage, ListToolbar, Page } from '@arbol-ai/guadua';
+import { ProblemState, RecordHeader, RecordPage } from '@arbol-ai/guadua';
+import { FormDialog, FormSaveBar, FormSheet } from '@arbol-ai/guadua/form';
+```
 
-Start from the nearest block, then change what the screen needs. Rules every block keeps are in
+A block takes data and callbacks and draws the rest. It never fetches, routes or keeps a product's state: links go
+through the product's router (`renderLink`), and every word a product says is a prop.
+
+## Whole screens
+
+Each screen below is put together from blocks and components, with the code a product writes, as
+[Amate](https://www.getarbol.com) (Folium) writes it. Start from the nearest one.
+
+| Screen                                            | What it is                                                                             |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [App shell](/blocks/screens/app-shell/)           | The frame of a signed-in product: sidebar, account, ⌘K, the phone's bar, outlines.     |
+| [List page](/blocks/screens/list-page/)           | A title with its count and one action, a toolbar, rows, a pager, and every list state. |
+| [Record page](/blocks/screens/record-page/)       | One thing: its head and facts, its sections on tabs, an aside, and its questions.      |
+| [Settings page](/blocks/screens/settings-page/)   | Sections on a tab line, rows of settings, and a bar that saves what is typed.          |
+| [Form in a dialog](/blocks/screens/form-dialog/)  | A short task in a dialog, a longer one in a sheet: fields, the refusal, the send.      |
+| [Problem states](/blocks/screens/problem-states/) | Why a page or a list could not be shown, and the one step that helps.                  |
+| [Document page](/blocks/screens/document-page/)   | A page of written text: a paper card, its editor, and its outline while it loads.      |
+| [Chat](/blocks/screens/chat/)                     | The assistant's own page: the history, the conversation, the composer, an eve agent.   |
+
+## The blocks
+
+### Pages
+
+| Block                                       | What it is                                                                               |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Page](/blocks/page/)                       | The frame every page sits in: the gutter, the room under the phone's bar, the width.     |
+| [ListPage](/blocks/list-page/)              | A list page whole, with `ListToolbar`, `ListStates` and `useCursorPager`.                |
+| [RecordPage](/blocks/record-page/)          | A record's head, its sections on a sticky tab line, and an aside from 1280 px.           |
+| [RecordHeader](/blocks/record-header/)      | A record's name, state, facts and actions, with a sticky bar on scroll.                  |
+| [SettingsPage](/blocks/settings-page/)      | Settings: the title, sections as links on a tab line, the shown section.                 |
+| [ProblemState](/blocks/problem-state/)      | Not found, no access, offline, session ended or a failure, with the one step that helps. |
+| [PhoneActionBar](/blocks/phone-action-bar/) | The main action fixed at the foot of a phone's screen.                                   |
+
+The page's title is [`PageHeading`](/components/page-heading/), a component of the shell: the serif title with its
+count, its secondary actions and its one main action, a way back, and the phone bar's action.
+
+### Rows and forms
+
+| Block                                        | What it is                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [GroupedRows](/blocks/grouped-rows/)         | A list cut into named groups inside one card, such as a day's consultations.                                  |
+| [PropertyList](/blocks/property-list/)       | A record's labels and values as one `<dl>`: stacked, inline or in a row.                                      |
+| [SessionList](/blocks/session-list/)         | Signed-in devices, the current one first, and confirmation before ending an individual session or the others. |
+| [LanguageSetting](/blocks/language-setting/) | A choice between languages, each named in its own language.                                                   |
+| [SettingRow](/blocks/setting-row/)           | One setting with its name, a fact about it and its control; `SettingToggle` for on/off.                       |
+| [SaveBar](/blocks/save-bar/)                 | The foot of a form that is a page, floating while something is unsaved or refused.                            |
+| [FormDialog](/blocks/form-dialog/)           | A `useAppForm` form in a dialog or, as `FormSheet`, a sheet from the right.                                   |
+| [DialogActions](/blocks/dialog-actions/)     | The foot of a dialog with a form: the refusal, «Cancelar» and the send.                                       |
+
+### Figures
+
+| Block                                    | What it is                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| [Stat](/blocks/stat/)                    | One figure with its unit, its trend and its change, never coloured; `StatGrid`. |
+| [BreakdownList](/blocks/breakdown-list/) | A whole split into its parts, as meters in one ink.                             |
+
+The assistant's conversation has its own section: [Chat](/chat/). The rules every block keeps are in
 [Foundations](/foundations/) and [Patterns](/patterns/forms/).

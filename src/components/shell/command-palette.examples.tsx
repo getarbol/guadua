@@ -18,6 +18,8 @@ export const docs: ComponentDocs = {
   category: 'Shell',
   description:
     'Search and go from anywhere: ⌘K or Ctrl K opens it, the first result is highlighted, the arrows move and Enter opens. The product gives its sections; for a search the server answers it gives onQueryChange and loading.',
+  accessibility:
+    "⌘K (Ctrl+K elsewhere) opens it from anywhere, and the sidebar's search shows those keys. Focus starts in its search field; the arrow keys move through the results while the field keeps focus, Enter opens the highlighted one and Escape closes the palette, giving focus back to where it was.",
   examples: [
     {
       title: 'Recent people, actions and pages',

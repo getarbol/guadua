@@ -9,6 +9,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'A search box that sends what was typed after a pause (`useSearchText`), at once on Enter, and clears with Escape. The list it filters stays in place and dims while it refreshes.',
+  accessibility:
+    'The field is named by `label` (a placeholder is an example, never its name). Enter searches at once instead of waiting for the pause; Escape clears what was typed; the clear button is named by `clearLabel`. Results that refresh stay in place, so a screen reader is not sent back to the top.',
   examples: [
     {
       title: 'Search',

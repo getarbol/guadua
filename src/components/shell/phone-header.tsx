@@ -17,6 +17,7 @@ export function PhoneHeader({
   onSearch,
   title,
   action,
+  actionSlot,
   labels,
 }: {
   hidden?: boolean;
@@ -25,6 +26,11 @@ export function PhoneHeader({
   onSearch?: () => void;
   title: ReactNode;
   action?: ReactNode;
+  /**
+   * Receives the element a page's own action is drawn into (`PhoneAction`), at the right of the bar after `action`.
+   * Empty, it takes no room.
+   */
+  actionSlot?: (element: HTMLDivElement | null) => void;
   labels: { openMenu: string; search: string };
 }) {
   return (
@@ -53,6 +59,7 @@ export function PhoneHeader({
       {action !== undefined && (
         <div className="flex shrink-0 items-center gap-2 pr-1 empty:hidden">{action}</div>
       )}
+      <div ref={actionSlot} className="flex shrink-0 items-center gap-2 pr-1 empty:hidden" />
     </header>
   );
 }

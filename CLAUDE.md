@@ -31,9 +31,9 @@ ships are open (SIL OFL, from Fontsource); Arbol's licensed faces never enter it
 
 ## What this is
 
-Guadua is the interface Árbol draws its products with, published to npm as `@arbol-ai/guadua`. It was born in Folium
+Guadua is the interface Arbol draws its products with, published to npm as `@arbol-ai/guadua`. It was born in Folium
 (`getarbol/project-arbol-folium`), and Folium's `src/ui/` and `src/styles/brand.css` are where its pieces came from.
-It is ui-sdk's behaviour (`@ui-sdk/react`, `@ui-sdk/core`, pinned to the exact beta) with Árbol's look on Tailwind
+It is ui-sdk's behaviour (`@ui-sdk/react`, `@ui-sdk/core`, pinned to the exact beta) with Arbol's look on Tailwind
 CSS v4, plus the system that decides every size, colour, face and duration: [docs/ui-system.md](docs/ui-system.md)
 and [docs/design.md](docs/design.md). It holds presentation only: no API calls, routes, permissions or product copy.
 

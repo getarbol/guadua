@@ -49,6 +49,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'Asks before leaving a page with unsaved work: leave and lose it, keep editing, or save and leave. The product blocks the navigation with its router and answers it from the dialog.',
+  accessibility:
+    'An alert dialog: focus moves into it and returns to where it was, Escape stays on the page, and the button that leaves without saving carries `data-agent-confirm`, so an agent asks a person first.',
   examples: [
     { title: 'Save, leave or stay', render: () => <Example withSave /> },
     { title: 'Leave or stay', render: () => <Example withSave={false} /> },

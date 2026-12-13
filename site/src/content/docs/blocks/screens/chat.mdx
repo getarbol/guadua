@@ -1,0 +1,102 @@
+---
+title: Chat
+description: "The assistant's own page: ChatLayout with the history in a ConversationList, a ChatThread under the conversation's title, and an eve agent behind it through useEveChat and createChatResources."
+sidebar:
+  order: 8
+---
+
+Arbi talks beside the work: in a [`ChatDrawer`](/chat/chat-drawer/) from any page, in a narrow panel beside a
+consultation, or on a page of its own. That page is [`ChatLayout`](/chat/chat-layout/): the history in a column that
+folds (a drawer on a phone), the conversation under a header with its title, «Nueva conversación» and the transcript's
+download. The history is a [`ConversationList`](/chat/conversation-list/); the conversation is a
+[`ChatThread`](/chat/chat-thread/), which draws the questions, the answers with their steps and sources, the changes
+waiting for approval and the composer. An eve agent feeds it through
+[`@arbol-ai/guadua/chat/eve`](/chat/eve/).
+
+```tsx title="src/routes/_app/arbi.$conversationId.tsx"
+import { ChatLayout, ChatThread, ConversationList, describeApprovals } from '@arbol-ai/guadua/chat';
+import { createChatResources, evePaths, useEveChat } from '@arbol-ai/guadua/chat/eve';
+import { useQuery } from '@tanstack/react-query';
+
+const AGENT = 'https://agent.example.com';
+
+// The conversations, branches, reminders and documents the agent's server keeps beside its sessions.
+const resources = createChatResources({ origin: AGENT, paths: evePaths('clinic'), headers: personHeaders });
+
+function AssistantPage({ conversationId }: { conversationId: string }) {
+  const navigate = Route.useNavigate();
+  const conversations = useQuery({
+    queryKey: ['conversations'],
+    queryFn: () => resources.listConversations(),
+  });
+  const chat = useEveChat({ baseUrl: AGENT, headers: personHeaders, conversationId });
+  const open = conversations.data?.find((conversation) => conversation.id === conversationId);
+
+  return (
+    <ChatLayout
+      title={open?.title}
+      conversationKey={conversationId}
+      foldKey="clinic.assistant.history"
+      onNew={() => void navigate({ to: '/arbi' })}
+      history={(close) => (
+        <ConversationList
+          conversations={conversations.data ?? []}
+          loading={conversations.isPending}
+          activeId={conversationId}
+          hrefOf={(conversation) => `/arbi/${conversation.id}`}
+          onNew={() => void navigate({ to: '/arbi' })}
+          onNavigate={close}
+          onPin={(id, pinned) => settles(resources.placeConversation(id, { pinned }))}
+          onArchive={(ids, archived) =>
+            settles(resources.bulkConversations({ action: archived ? 'archive' : 'unarchive', ids }))
+          }
+          onRename={(id, title) => settles(resources.renameConversation(id, title))}
+          onDelete={(target) =>
+            resources.bulkConversations({ action: 'delete', ...target }).catch(() => null)
+          }
+        />
+      )}
+    >
+      <ChatThread
+        place="page"
+        messages={chat.messages}
+        busy={chat.busy}
+        loading={chat.loading}
+        reconnecting={chat.reconnecting}
+        failed={chat.failed}
+        onAsk={chat.ask}
+        onStop={chat.stop}
+        onEdit={chat.edit}
+        onRegenerate={chat.regenerate}
+        approvals={describeApprovals(chat.approvals, { actions: ACTIONS, names: FIELDS })}
+        onApprovals={chat.respond}
+        interactions={chat.interactions}
+        onInteraction={chat.answer}
+        welcome={{ title: '¿En qué te ayudo?', suggestions: SUGGESTIONS }}
+      />
+    </ChatLayout>
+  );
+}
+
+/** Whether a write the history asked for was accepted. */
+async function settles(write: Promise<unknown>) {
+  return await write.then(() => true).catch(() => false);
+}
+```
+
+`ACTIONS` and `FIELDS` name the agent's calls and their fields in the product's words, so an approval reads «Agendar
+una cita», not a tool's name. `personHeaders` reads the signed-in person's token afresh before each request.
+
+## What it keeps
+
+- **Nothing the assistant proposes is applied without a person.** Each change waits in the dock above the composer;
+  the approving button carries `data-agent-confirm` with the change's title, so another agent waits too.
+- **The answer flows in a few words at a time** and each new paragraph fades in once; it never types letter by
+  letter. Its text comes from a model, so raw HTML and images are never drawn and only `http(s)` links are kept.
+- **A conversation is an address** (`/arbi/<id>`): a reload reopens it, and a changed question opens its new version
+  beside the old one (`onFork`, `branches`).
+- **The history folds** and the browser remembers it (`foldKey`); on a phone it is a drawer that closes when a
+  conversation is chosen (`close`).
+- **Its words and people** come from a [`ChatProvider`](/chat/) around the page: Spanish by default, the assistant's
+  and the person's names and faces.
+- **Its charts** follow [Charts](/foundations/charts/): no colour for up or down, every number with its unit.

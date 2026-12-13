@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { durationOf } from '../../format/numbers';
 
 /**
- * Three gold dots turning around each other: something of Árbol's (an assistant) is at work. Stand it where the
+ * Three gold dots turning around each other: something of Arbol's (an assistant) is at work. Stand it where the
  * worker's face would be. It is decoration; say what is happening in words beside it ({@link WorkingIndicator}).
  *
  * @example

@@ -1,6 +1,6 @@
 /**
  * Where every helper of `@arbol-ai/guadua/format` takes its language and its calendar. Nothing here is a global: a
- * product passes its locale and time zone to each call, and leaving them out means Árbol's first ones, Spanish
+ * product passes its locale and time zone to each call, and leaving them out means Arbol's first ones, Spanish
  * (Colombia) on Bogotá's calendar, so the server and the browser write the same text.
  */
 

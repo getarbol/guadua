@@ -7,6 +7,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'More about a link while the pointer rests on it, on ui-sdk. A preview, never the only way to what it shows: the trigger stays a link. `HoverCardRoot` and its parts take every prop ui-sdk documents.',
+  accessibility:
+    'Opens on hover and on keyboard focus of its trigger, a link that works on its own; nothing a person needs lives only in the card.',
   examples: [
     {
       title: 'A source in an answer',

@@ -1,6 +1,6 @@
 {
   "name": "@arbol-ai/guadua",
-  "version": "0.5.0",
+  "version": "0.8.0",
   "description": "Guadua, Arbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
   "keywords": [
     "accessibility",
@@ -69,6 +69,10 @@
       "types": "./dist/chat.d.ts",
       "import": "./dist/chat.js"
     },
+    "./chat/eve": {
+      "types": "./dist/chat-eve.d.ts",
+      "import": "./dist/chat-eve.js"
+    },
     "./audio": {
       "types": "./dist/audio.d.ts",
       "import": "./dist/audio.js"
@@ -107,7 +111,8 @@
     "@fontsource-variable/funnel-display": "^5.3.0",
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.0"
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "bowser": "2.14.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
@@ -125,11 +130,13 @@
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "@vitejs/plugin-react": "6.3.0",
+    "eve": "1.9.0",
     "pdfjs-dist": "6.5.438",
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
+    "recharts": "3.11.3",
     "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
@@ -148,10 +155,12 @@
     "@tiptap/starter-kit": "^3.35.1",
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
+    "eve": "^1.9.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.1.0"
   },
@@ -184,6 +193,12 @@
       "optional": true
     },
     "pdfjs-dist": {
+      "optional": true
+    },
+    "eve": {
+      "optional": true
+    },
+    "recharts": {
       "optional": true
     }
   },

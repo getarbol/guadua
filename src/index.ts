@@ -1,6 +1,6 @@
 /**
- * @arbol-ai/guadua: the interface Folium is drawn with, for every Árbol product. Its components are on ui-sdk for
- * behaviour and on Árbol's classes (theme.css, brand.css) for look; docs/ui-system.md holds the rules and their reasons.
+ * @arbol-ai/guadua: the interface Folium is drawn with, for every Arbol product. Its components are on ui-sdk for
+ * behaviour and on Arbol's classes (theme.css, brand.css) for look; docs/ui-system.md holds the rules and their reasons.
  * TanStack Form's fields are in `@arbol-ai/guadua/form`; dates and numbers in `/format`; Markdown, chat, audio and PDF
  * pieces in `/markdown`, `/chat`, `/audio` and `/pdf`, each with its own optional peers.
  *
@@ -23,7 +23,26 @@ export { AccountMenu, initialsOf } from './components/shell/account-menu';
 export type { AccountAction, AccountOrganization, AccountPerson } from './components/shell/account-menu';
 export { CommandPalette } from './components/shell/command-palette';
 export type { CommandEntry, CommandPaletteLabels, CommandSection } from './components/shell/command-palette';
-export { PageHeading } from './components/shell/page-heading';
+export {
+  PageActions,
+  PageCount,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from './components/shell/page-heading';
+export type { PageBack } from './components/shell/page-heading';
+export { PhoneAction, PhoneActionSlotContext } from './components/shell/phone-action';
+export { Page, pageBleed, pageFrame, pageGutter } from './blocks/page/page';
+export type { PageWidth } from './blocks/page/page';
+export { ListPage, ListStates, ListToolbar } from './blocks/list-page/list-page';
+export type { ListStatesProps } from './blocks/list-page/list-page';
+export { useCursorPager } from './blocks/list-page/use-cursor-pager';
+export type { CursorPageInfo, CursorPager, CursorTarget } from './blocks/list-page/use-cursor-pager';
+export { GroupedRows } from './blocks/grouped-rows/grouped-rows';
+export type { GroupedRowsLabels, RowGroup } from './blocks/grouped-rows/grouped-rows';
+export { ProblemState, problemKindOf } from './blocks/problem-state/problem-state';
+export type { ProblemKind, ProblemStateLabels } from './blocks/problem-state/problem-state';
+export { PhoneActionBar } from './blocks/phone-action-bar/phone-action-bar';
 export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/shell/page-skeleton';
 export { TopBar } from './components/shell/top-bar';
 export { BrowserTab, useDocumentTitle, useTabMark, useTabTitle } from './components/shell/browser-tab';
@@ -388,6 +407,13 @@ export { AgoTime } from './components/ago-time/ago-time';
 // Charts
 export { Sparkline } from './components/sparkline/sparkline';
 export type { SparklineLabels, SparklinePoint } from './components/sparkline/sparkline';
+export { ThreadMap } from './components/thread-map/thread-map';
+export type {
+  ThreadMapColumn,
+  ThreadMapLabels,
+  ThreadMapLink,
+  ThreadMapNode,
+} from './components/thread-map/thread-map';
 
 // Media
 export { LevelMeter, SpeakingBars } from './components/level-meter/level-meter';
@@ -467,3 +493,26 @@ export { useNarrowScreen } from './hooks/use-narrow-screen';
 export { useRefreshing } from './hooks/use-refreshing';
 export { useScrolledPast } from './hooks/use-scrolled-past';
 export { useWideScreen } from './hooks/use-wide-screen';
+
+// Blocks: records, settings, figures
+export { Property, PropertyList } from './blocks/property-list/property-list';
+export type { PropertyListLabels, PropertyListLayout } from './blocks/property-list/property-list';
+export { AddFact, Fact, Facts, RecordHeader, StickyRecordBar } from './blocks/record-header/record-header';
+export type { RecordFact, RecordHeaderLabels } from './blocks/record-header/record-header';
+export { RecordPage } from './blocks/record-page/record-page';
+export type { RecordPageTabs } from './blocks/record-page/record-page';
+export { SettingRow, SettingToggle } from './blocks/setting-row/setting-row';
+export type { SettingRowElement } from './blocks/setting-row/setting-row';
+export { SettingsPage } from './blocks/settings-page/settings-page';
+export type { SettingsSection } from './blocks/settings-page/settings-page';
+export { SaveBar } from './blocks/save-bar/save-bar';
+export type { SaveBarLabels } from './blocks/save-bar/save-bar';
+export { DialogActions } from './blocks/dialog-actions/dialog-actions';
+export type { DialogActionsLabels } from './blocks/dialog-actions/dialog-actions';
+export { Stat, StatGrid } from './blocks/stat/stat';
+export type { StatSize } from './blocks/stat/stat';
+export { BreakdownList } from './blocks/breakdown-list/breakdown-list';
+export type { BreakdownItem, BreakdownListLabels } from './blocks/breakdown-list/breakdown-list';
+export { SessionList } from './blocks/session-list/session-list';
+export type { SessionDevice, SessionListLabels } from './blocks/session-list/session-list';
+export { LanguageSetting } from './blocks/language-setting/language-setting';

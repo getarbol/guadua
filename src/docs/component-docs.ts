@@ -11,6 +11,11 @@ export interface ComponentDocs {
   category: DocsCategory;
   /** What the component is for and when to use it, in one or two sentences. */
   description: string;
+  /**
+   * What a keyboard and a screen reader meet, when it is more than the ui-sdk part it is built on says: the keys it
+   * answers, where focus goes, what is announced. The site's Accessibility section. Optional.
+   */
+  accessibility?: string;
   /** Live examples, from the simplest to the most complete. */
   examples: ComponentExample[];
 }

@@ -1,4 +1,4 @@
-/* Árbol's design system as plain CSS: the tokens, the base type and the `ui-*` classes every product shares. It
+/* Arbol's design system as plain CSS: the tokens, the base type and the `ui-*` classes every product shares. It
    began as the file Folium and the SumiMedical dashboard drew from, and Guadua is now its home.
    Source of truth for the brand: https://www.getarbol.com/design.md (ink on white paper, one gold accent, hairline
    rules, a light serif for titles and a plain grotesk for everything else). Guadua's own rules, sizes and reasons
@@ -1015,7 +1015,7 @@ mark.ui-hl {
   margin-top: 10px;
 }
 
-/* Notices: a paper panel led by a dot. Gold is an Árbol note, amber pending, coral critical. */
+/* Notices: a paper panel led by a dot. Gold is an Arbol note, amber pending, coral critical. */
 .ui-notice {
   display: grid;
   grid-template-columns: 10px minmax(0, 1fr);
@@ -1280,7 +1280,7 @@ mark.ui-hl {
   bottom: calc(var(--dock) + 96px + env(safe-area-inset-bottom));
 }
 
-/* Subpages and tabs share the underline of Árbol's navigation. */
+/* Subpages and tabs share the underline of Arbol's navigation. */
 .ui-subnav {
   display: flex;
   gap: 6px;
@@ -1564,7 +1564,7 @@ mark.ui-hl {
   padding: 0;
 }
 
-/* Shell: an ink sidebar fixed to the left, Árbol's night; the page stays white paper.
+/* Shell: an ink sidebar fixed to the left, Arbol's night; the page stays white paper.
    On desktop the canvas repeats the ink column, so nothing white shows above or below it. */
 .shell {
   min-height: 100vh;

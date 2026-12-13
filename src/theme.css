@@ -1,5 +1,5 @@
 /**
- * @arbol-ai/guadua theme: Árbol's tokens, faces and base, the `ui-*` classes and Guadua's scale, as Tailwind CSS v4
+ * @arbol-ai/guadua theme: Arbol's tokens, faces and base, the `ui-*` classes and Guadua's scale, as Tailwind CSS v4
  * reads them. Import it once, right after Tailwind, in the application's entry stylesheet, under ui-sdk's layer:
  *
  *   @layer ui-sdk;
@@ -11,14 +11,14 @@
  * application write wins over it.
  *
  * What it brings (docs/ui-system.md says why each one is what it is):
- * - Árbol's four open faces, served from the application's own origin: Newsreader for titles, Schibsted Grotesk for
+ * - Arbol's four open faces, served from the application's own origin: Newsreader for titles, Schibsted Grotesk for
  *   text, Funnel Display for every digit and Martian Mono for codes.
  * - brand.css, in the `components` layer: it wins over Tailwind's reset, and every utility wins over it.
  * - The tokens as Tailwind's theme: `bg-ink`, `text-muted`, `bg-paper`, `shadow-control`, `ease-brand`…
  * - `@source`: Tailwind scans Guadua's own files, so the classes its components use are generated.
  */
 
-/* Árbol's open typefaces (getarbol.com/design.md), bundled by the application and served from its origin. */
+/* Arbol's open typefaces (getarbol.com/design.md), bundled by the application and served from its origin. */
 @import '@fontsource-variable/schibsted-grotesk';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/funnel-display';
@@ -29,7 +29,7 @@
 @source './';
 
 /*
- * Árbol's tokens as Tailwind's theme (getarbol.com/design.md): ink on white paper, one gold accent, amber for what is
+ * Arbol's tokens as Tailwind's theme (getarbol.com/design.md): ink on white paper, one gold accent, amber for what is
  * pending and coral for what is critical, always with a word. The values are brand.css's.
  */
 @theme static inline {

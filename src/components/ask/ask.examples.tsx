@@ -10,6 +10,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     "Asks in an app dialog and waits for the answer, as `window.confirm` did, so the code that asks reads top to bottom: `if ((await ask(question)) !== 'yes') return;`. It can list what changes, offer a third way out, and do work before it closes.",
+  accessibility:
+    '`useAsk` opens the same alert dialog as `ConfirmDialog`: focus moves into it and returns to where it was, Escape answers «no», and the answering button carries `data-agent-confirm` when the question is irreversible.',
   examples: [
     {
       title: 'Leaving with unsaved changes',

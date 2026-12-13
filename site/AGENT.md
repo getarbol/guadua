@@ -33,13 +33,13 @@ Astro-based docs. The `nimbus-docs` package handles content schemas, sidebar/TOC
 
 ## This site: Guadua's docs
 
-https://guadua.getarbol.com documents `@arbol-ai/guadua`, Árbol's public (MIT) interface born in Folium, and its interface system, for the developers and coding agents who build with it. English only. It is not docs.getarbol.com (Arbol's product docs, project-arbol-docs), which it follows in look and in how it serves agents.
+https://guadua.getarbol.com documents `@arbol-ai/guadua`, Arbol's public (MIT) interface born in Folium, and its interface system, for the developers and coding agents who build with it. English only. It is not docs.getarbol.com (Arbol's product docs, project-arbol-docs), which it follows in look and in how it serves agents.
 
 ### Component pages are generated
 
 `src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes, from each `src/**/*.examples.tsx` of the library (the one source of a component's documentation):
 
-- `src/content/docs/components/<slug>.mdx`, one flat folder (the sidebar lists components A to Z): the title, the description (only as the page's lead), each example's live preview and its code, with the library's imports rewritten to the published entries, then an "API" section read from the component's source (the ui-sdk parts it is built on, and its props with types, defaults and JSDoc), plus the components index, grouped by category. Categories and their order are `DOCS_CATEGORIES` in `src/docs/component-docs.ts`; each page carries its own in the frontmatter `category`.
+- `src/content/docs/<section>/<slug>.mdx`, where the section is where the examples file sits: `src/blocks/` → `blocks/`, `src/chat/` → `chat/`, anything else → `components/`. Each is one flat folder (the sidebar lists it A to Z, after the hand-written pages). A page follows Kumo's order: the description only as the page's lead; **Installation** (the import line of what it documents, from its published entry, and that entry's optional peers); **Usage** (the first example, live, with its code); **Examples** (the others by title); **API reference**, read from the source (props with types, defaults and JSDoc, then a table for each of the library's own object types those props name); **Accessibility** (the examples file's `docs.accessibility`, and the ui-sdk parts it is built on). Its frontmatter `source` is the documented module on GitHub, the header's "View source". The examples' imports are rewritten to the published entries; a name no entry exports (sample data) stays a local module. Plus `components/index.mdx` and `chat/index.mdx`, grouped by category. Categories and their order are `DOCS_CATEGORIES` in `src/docs/component-docs.ts`; each page carries its own in the frontmatter `category`. The hand-written pages of those folders stay (`KEPT` in the generator): `blocks/index.mdx`, which must link every block or the build fails, `blocks/screens/` and `chat/eve.mdx`.
 - `src/generated/examples/<slug>.tsx`: the island a page hydrates (`client:visible`), one module per examples file so each page loads only its own examples.
 - `src/content/docs/foundations/`: the repository's `docs/ui-system.md`, split at its `## ` headings into one page per subject (`FOUNDATION_PAGES` in the generator: a new heading fails the build until it is placed), and `docs/design.md`; `src/content/docs/patterns/{forms,waiting,state,address}.md` from the documents of those names; `public/ui-system/`, their pictures.
 - `skills/`: a copy of the repository's `skills/` (the package's `guadua` skill), which Nimbus publishes at `/.well-known/agent-skills/` (it skips symlinks).
@@ -60,10 +60,11 @@ Navigation is the browser's own (no client router, no Astro prefetch): the getar
 
 ### Prose pages
 
-`index.mdx`, `start/`, `blocks/`, `for-agents/`, `internals/` and the rest of `patterns/` are written by hand, from the
-README and the skill. Keep them true to the code: every component, prop and entry named must exist. The sidebar order
-is set in `astro.config.ts` (Overview → Start → Foundations → Components → Blocks → Patterns → For agents → Internals,
-folded). A folder's `index` page leads its group with `sidebar.order: 0` and a `sidebar.label` of its own, so the
+`index.mdx`, `start/`, `blocks/index.mdx`, `blocks/screens/` (whole screens assembled from blocks), `chat/eve.mdx`,
+`for-agents/`, `internals/` and the rest of `patterns/` are written by hand, from the README, the skill and Amate's
+code. Keep them true to the code: every component, prop and entry named must exist. The sidebar order is set in
+`astro.config.ts` (Overview → Start → Foundations → Components → Blocks → Chat → Patterns → For agents → Internals;
+Components, Blocks, Chat and Internals folded unless the page is in them). A folder's `index` page leads its group with `sidebar.order: 0` and a `sidebar.label` of its own, so the
 group's name never repeats as a child; a folder without one has a redirect in `astro.config.ts`, as every moved page
 does.
 
@@ -102,7 +103,7 @@ src/
 └── styles/                  # globals.css, prose.css
 ```
 
-Cloudflare deploys also have `wrangler.jsonc` at the project root. This site adds `src/lib/` (the component page generator and the examples' CSS scoping), `src/components/examples/` (the live examples' frame, settings, root and stylesheet), and the generated, gitignored `src/content/docs/components/`, `src/generated/` and `skills/`.
+Cloudflare deploys also have `wrangler.jsonc` at the project root. This site adds `src/lib/` (the component page generator and the examples' CSS scoping), `src/components/examples/` (the live examples' frame, settings, root and stylesheet), "View source" in `src/components/ui/page-actions/` (from the frontmatter `source`), and the generated, gitignored `src/content/docs/components/`, the generated pages of `blocks/` and `chat/`, `src/generated/` and `skills/`.
 
 ## Writing docs
 

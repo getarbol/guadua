@@ -2,15 +2,17 @@
  * The generated pages of the site, written before Astro reads the content. It runs from astro.config.ts, so
  * `astro dev`, `astro build` and `astro sync` always see current pages; nothing it writes is committed.
  *
- * Components: the library's `*.examples.tsx` files stay the one source of every component's documentation. For
- * each one it writes
- * - `src/content/docs/components/<slug>.mdx`: the title, the description (once, as the page's lead), each
- *   example's live preview (an island) and its code, rewritten to import from the published entries, then an
- *   "API" section read from the component's own source: the ui-sdk parts it is built on and a table of props,
- *   with their types, defaults and JSDoc;
+ * Components, blocks and the chat: the library's `*.examples.tsx` files stay the one source of their documentation.
+ * For each one it writes
+ * - `src/content/docs/<section>/<slug>.mdx` (`components`, `blocks` or `chat`, by where the file sits): the title,
+ *   the description (once, as the page's lead), then, as Kumo's pages, Installation (the import line), Usage (the
+ *   first example), Examples (the others), each a live preview (an island) and its code rewritten to import from
+ *   the published entries, an API reference read from the source (props with types, defaults and JSDoc, and the
+ *   item types they name), and Accessibility (`docs.accessibility` and the ui-sdk parts it is built on);
  * - `src/generated/examples/<slug>.tsx`: the island that renders one example by index. One module per file keeps
  *   each page's JavaScript to its own examples.
- * The components are one flat folder, so the sidebar lists them A to Z; the index groups them by category.
+ * Each section is one flat folder, so the sidebar lists it A to Z; the components' and the chat's indexes group them
+ * by category. The hand-written pages of those folders stay (`KEPT`).
  *
  * Foundations and Patterns: the repository's `docs/*.md`. `docs/ui-system.md` is split by its `## ` headings into
  * one short page per subject (`FOUNDATION_PAGES`); the other documents are one page each.
@@ -27,7 +29,7 @@ import { parse } from '@babel/parser';
 /** The repository's root, two folders above this site's `src/lib`. */
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const SITE = join(REPO, 'site');
-const PAGES = join(SITE, 'src/content/docs/components');
+const CONTENT = join(SITE, 'src/content/docs');
 const ISLANDS = join(SITE, 'src/generated/examples');
 const GITHUB = 'https://github.com/getarbol/guadua/blob/main';
 
@@ -39,10 +41,52 @@ const ENTRIES = (
     ['src/markdown.ts', '@arbol-ai/guadua/markdown'],
     ['src/format.ts', '@arbol-ai/guadua/format'],
     ['src/chat.ts', '@arbol-ai/guadua/chat'],
+    ['src/chat-eve.ts', '@arbol-ai/guadua/chat/eve'],
+    ['src/agent.ts', '@arbol-ai/guadua/agent'],
     ['src/audio.ts', '@arbol-ai/guadua/audio'],
     ['src/pdf.ts', '@arbol-ai/guadua/pdf'],
   ] as const
 ).filter(([file]) => existsSync(join(REPO, file)));
+
+/**
+ * The three sections of generated pages, by where the examples file sits in the library: `src/blocks/` are blocks
+ * (a part of a page or a whole one), `src/chat/` is the assistant's chat, everything else is a component. Each is a
+ * folder of the site (`/components/`, `/blocks/`, `/chat/`) and a group of the sidebar, its pages A to Z.
+ */
+type Section = 'components' | 'blocks' | 'chat';
+
+const sectionOf = (file: string): Section => {
+  const path = relative(join(REPO, 'src'), file);
+  if (path.startsWith('blocks/')) return 'blocks';
+  if (path.startsWith('chat/')) return 'chat';
+  return 'components';
+};
+
+/**
+ * The pages of a generated folder written by hand, which the generator keeps: the Blocks overview and its whole
+ * screens (`blocks/screens/`, a folder of its own), and the chat's page about eve.
+ */
+const KEPT: Record<Section, string[]> = {
+  components: [],
+  blocks: ['index.mdx', 'screens'],
+  chat: ['eve.mdx'],
+};
+
+/** The optional peers an entry needs beyond React, ui-sdk and Tailwind, for a page's Installation section. */
+const ENTRY_PEERS: Record<string, string[]> = {
+  '@arbol-ai/guadua/form': ['@tanstack/react-form'],
+  '@arbol-ai/guadua/markdown': [
+    '@tiptap/core',
+    '@tiptap/extensions',
+    '@tiptap/markdown',
+    '@tiptap/pm',
+    '@tiptap/react',
+    '@tiptap/starter-kit',
+  ],
+  '@arbol-ai/guadua/chat': ['react-markdown', 'remark-gfm'],
+  '@arbol-ai/guadua/chat/eve': ['eve'],
+  '@arbol-ai/guadua/pdf': ['pdfjs-dist'],
+};
 
 // Babel's AST, read structurally: the generator only needs node types, ranges and a few fields.
 interface Node {
@@ -60,11 +104,16 @@ interface Example {
 
 interface Page {
   slug: string;
+  section: Section;
   file: string;
   title: string;
   category: string;
   description: string;
+  /** What a keyboard and a screen reader meet, from `docs.accessibility`. */
+  accessibility?: string;
   examples: Example[];
+  /** The names a product imports to use it, by entry: the Installation section. */
+  installs: Map<string, string[]>;
   /** The library's names the examples import from modules beside them: what the API section documents. */
   subjects: { name: string; module: string }[];
 }
@@ -243,13 +292,18 @@ const readPage = (file: string, entries: Map<string, string>): Page => {
     return description === undefined ? { title, code } : { title, description, code };
   });
 
+  const subjects = subjectsOf(file, imports);
+  const accessibility = text(property(docs, 'accessibility'));
   return {
-    subjects: subjectsOf(file, imports),
+    subjects,
+    installs: installsOf(file, imports, subjects, entries),
     slug: basename(file).replace('.examples.tsx', ''),
+    section: sectionOf(file),
     file: relative(REPO, file),
     title: field('title'),
     category: field('category'),
     description: field('description'),
+    ...(accessibility === undefined ? {} : { accessibility }),
     examples,
   };
 };
@@ -275,7 +329,8 @@ const importLines = (
     let from = item.from;
     if (from.startsWith('.')) {
       const module = resolve(dirname(file), from);
-      from = entries.get(`${module}#${item.imported}`) ?? '@arbol-ai/guadua';
+      // A name no entry publishes is the examples' own (invented sample data): it stays a module of the reader's.
+      from = entries.get(`${module}#${item.imported}`) ?? `./${basename(module)}`;
     }
     const group = groups.get(from) ?? { values: [], types: [] };
     const name = item.imported === item.local ? item.local : `${item.imported} as ${item.local}`;
@@ -284,7 +339,10 @@ const importLines = (
   }
   const lines: string[] = [];
   const order = [...groups.keys()].toSorted((a, b) => {
-    const rank = (from: string) => (from.startsWith('@arbol-ai/') ? 1 : 0);
+    const rank = (from: string) => {
+      if (from.startsWith('.')) return 2;
+      return from.startsWith('@arbol-ai/') ? 1 : 0;
+    };
     return rank(a) - rank(b) || a.localeCompare(b);
   });
   for (const from of order) {
@@ -293,6 +351,33 @@ const importLines = (
     if (group.types.length > 0) lines.push(importLine('import type', group.types, from));
   }
   return lines.join('\n');
+};
+
+/**
+ * What a product imports to use a page's subject, by the entry that publishes it: the subjects the API section
+ * documents, or, for a page without one, every name of the library its examples import.
+ */
+const installsOf = (
+  file: string,
+  imports: Import[],
+  subjects: { name: string; module: string }[],
+  entries: Map<string, string>
+) => {
+  const installs = new Map<string, string[]>();
+  const add = (module: string, name: string) => {
+    const entry = entries.get(`${module.replace(/(\/index)?\.tsx?$/u, '')}#${name}`);
+    if (entry === undefined) return;
+    const names = installs.get(entry) ?? [];
+    if (!names.includes(name)) names.push(name);
+    installs.set(entry, names);
+  };
+  for (const subject of subjects) add(subject.module, subject.name);
+  if (installs.size > 0) return installs;
+  for (const item of imports) {
+    if (item.isType || !item.from.startsWith('.')) continue;
+    add(resolve(dirname(file), item.from), item.imported);
+  }
+  return installs;
 };
 
 /**
@@ -346,6 +431,8 @@ interface Api {
   /** What to show when the parameter is not an object type: its signature. */
   signature?: string;
   doc?: string;
+  /** The module the function is declared in, where the names its props' types use are looked up. */
+  file?: string;
 }
 
 const MODULE_EXTENSIONS = ['.tsx', '.ts', '/index.tsx', '/index.ts'];
@@ -526,16 +613,17 @@ const readApi = (name: string, module: string): Api | undefined => {
   const { source } = readModule(found.file);
   const doc = jsdoc(found.statement) ?? jsdoc(found.node);
   const parameter = (fn.params as Node[])[0];
-  if (parameter === undefined) return { name, props: [], inherits: [], signature: `${name}()`, doc };
+  const file = found.file;
+  if (parameter === undefined) return { name, props: [], inherits: [], signature: `${name}()`, doc, file };
   const pattern = parameter.type === 'AssignmentPattern' ? (parameter.left as Node) : parameter;
   const annotation = (pattern.typeAnnotation as Node | undefined)?.typeAnnotation as Node | undefined;
   const isComponent = /^[A-Z]/u.test(name);
-  if (annotation === undefined) return { name, props: [], inherits: [], doc };
+  if (annotation === undefined) return { name, props: [], inherits: [], doc, file };
   const typeText = oneLine(source.slice(annotation.start, annotation.end));
   // A hook or a function whose parameter is not an object: its signature says it best.
   if (!isComponent && pattern.type !== 'ObjectPattern') {
     const parameters = (fn.params as Node[]).map((param) => oneLine(source.slice(param.start, param.end)));
-    return { name, props: [], inherits: [], signature: `${name}(${parameters.join(', ')})`, doc };
+    return { name, props: [], inherits: [], signature: `${name}(${parameters.join(', ')})`, doc, file };
   }
   const { props, inherits } = membersOf(annotation, found.file);
   const defaults = defaultsOf(parameter, source);
@@ -544,9 +632,9 @@ const readApi = (name: string, module: string): Api | undefined => {
     if (fallback !== undefined) prop.fallback = fallback;
   }
   if (props.length === 0 && inherits.length === 0) {
-    return { name, props, inherits, signature: `${name}(props: ${typeText})`, doc };
+    return { name, props, inherits, signature: `${name}(props: ${typeText})`, doc, file };
   }
-  return { name, props, inherits, doc };
+  return { name, props, inherits, doc, file };
 };
 
 /** The ui-sdk parts a module's source imports (`@ui-sdk/react/dialog` → `dialog`). */
@@ -579,22 +667,60 @@ const codeCell = (value: string) => {
   return `\`${shown.replaceAll('`', "'").replaceAll('|', '\\|')}\``;
 };
 
+/** A props table: one row a member, its type and default as code, its JSDoc as prose. */
+const propsTable = (props: Prop[], heading = 'Prop') =>
+  [
+    `| ${heading} | Type | Default | Description |`,
+    '| --- | --- | --- | --- |',
+    ...props.map(
+      (prop) =>
+        `| \`${prop.name}\`${prop.optional ? '' : ' (required)'} | ${codeCell(prop.type)} | ${
+          prop.fallback === undefined ? '' : codeCell(prop.fallback)
+        } | ${prop.doc === undefined ? '' : cell(prop.doc)} |`
+    ),
+  ].join('\n');
+
+/**
+ * The library's own object types a set of props names (`items: NavItem[]`, `facts: readonly RecordFact[]`), each with
+ * its members: the item types a reader fills in, given a table of their own as the props are.
+ */
+const itemTypesOf = (apis: Api[], documented: Set<string>) => {
+  const found: { name: string; doc?: string; props: Prop[] }[] = [];
+  for (const api of apis) {
+    if (api.file === undefined) continue;
+    const names = new Set(
+      api.props.flatMap((prop) => [...prop.type.matchAll(/\b[A-Z][A-Za-z0-9]+\b/gu)].map((m) => m[0]))
+    );
+    for (const name of names) {
+      if (documented.has(name)) continue;
+      const declaration = findDeclaration(name, api.file);
+      if (declaration === undefined || !declaration.file.startsWith(join(REPO, 'src'))) continue;
+      const { node, statement } = declaration;
+      let members: { props: Prop[]; inherits: string[] } | undefined;
+      if (node.type === 'TSInterfaceDeclaration') members = membersOf(node.body as Node, declaration.file);
+      if (node.type === 'TSTypeAliasDeclaration' && (node.typeAnnotation as Node).type === 'TSTypeLiteral') {
+        members = membersOf(node.typeAnnotation as Node, declaration.file);
+      }
+      if (members === undefined || members.props.length === 0) continue;
+      documented.add(name);
+      const doc = jsdoc(statement) ?? jsdoc(node);
+      found.push({ name, props: members.props, ...(doc === undefined ? {} : { doc }) });
+    }
+  }
+  return found;
+};
+
 const apiSection = (page: Page) => {
-  const parts = new Set<string>();
   const apis: Api[] = [];
-  for (const subject of page.subjects) {
-    for (const part of uiSdkPartsOf(subject.module)) parts.add(part);
+  // The page's own name first (`RecordHeader` before its parts `AddFact`, `Fact`), then the rest as imported.
+  const subjects = page.subjects.toSorted(
+    (a, b) => Number(b.name === page.title) - Number(a.name === page.title)
+  );
+  for (const subject of subjects) {
     const api = readApi(subject.name, subject.module);
     if (api !== undefined) apis.push(api);
   }
-  const lines: string[] = ['## API'];
-  if (parts.size > 0) {
-    const links = [...parts].map((part) => `[${part}](https://ui-sdk.dev/docs/components/${part})`);
-    const whose = parts.size === 1 ? "that part's" : "those parts'";
-    lines.push(
-      `Built on ui-sdk: ${links.join(', ')}. Its keyboard, focus and screen-reader behaviour is ${whose}.`
-    );
-  }
+  const lines: string[] = ['## API reference'];
   if (apis.length === 0) {
     lines.push(
       'Typed on the export in the package: read the TypeScript types and the JSDoc there, and paste from the examples above (their imports already use the published entry).'
@@ -605,24 +731,59 @@ const apiSection = (page: Page) => {
     const section = [`### ${api.name}`];
     if (api.doc !== undefined) section.push(prose(api.doc));
     if (api.signature !== undefined) section.push(fence(api.signature, 'ts'));
-    if (api.props.length > 0) {
-      section.push(
-        [
-          '| Prop | Type | Default | Description |',
-          '| --- | --- | --- | --- |',
-          ...api.props.map(
-            (prop) =>
-              `| \`${prop.name}\`${prop.optional ? '' : ' (required)'} | ${codeCell(prop.type)} | ${
-                prop.fallback === undefined ? '' : codeCell(prop.fallback)
-              } | ${prop.doc === undefined ? '' : cell(prop.doc)} |`
-          ),
-        ].join('\n')
-      );
-    }
+    if (api.props.length > 0) section.push(propsTable(api.props));
     if (api.inherits.length > 0) {
       section.push(`Also takes every prop of ${api.inherits.map((type) => `\`${type}\``).join(' and ')}.`);
     }
     lines.push(section.join('\n\n'));
+  }
+  const items = itemTypesOf(apis, new Set(apis.map((api) => api.name)));
+  for (const item of items) {
+    const section = [`### ${item.name}`];
+    if (item.doc !== undefined) section.push(prose(item.doc));
+    section.push(propsTable(item.props, 'Field'));
+    lines.push(section.join('\n\n'));
+  }
+  return lines.join('\n\n');
+};
+
+/**
+ * What a keyboard and a screen reader meet: the page's own words (`docs.accessibility`), then the ui-sdk parts it is
+ * built on, whose behaviour it keeps. Nothing when there is neither.
+ */
+const accessibilitySection = (page: Page) => {
+  const parts = new Set<string>();
+  for (const subject of page.subjects) {
+    for (const part of uiSdkPartsOf(subject.module)) parts.add(part);
+  }
+  const lines: string[] = [];
+  if (page.accessibility !== undefined) lines.push(prose(page.accessibility));
+  if (parts.size > 0) {
+    const links = [...parts].map((part) => `[${part}](https://ui-sdk.dev/docs/components/${part})`);
+    const whose = parts.size === 1 ? "that part's" : "those parts'";
+    lines.push(
+      `Built on ui-sdk: ${links.join(', ')}. Its keyboard, focus and screen-reader behaviour is ${whose}.`
+    );
+  }
+  return lines.length === 0 ? '' : ['## Accessibility', ...lines].join('\n\n');
+};
+
+/** The import lines of a page's Installation section, and the optional peers their entries need. */
+const installationSection = (page: Page) => {
+  const lines = ['## Installation'];
+  if (page.installs.size === 0) {
+    lines.push('Read the examples below: each one imports from the entry that publishes what it uses.');
+    return lines.join('\n\n');
+  }
+  const code = [...page.installs].map(([entry, names]) => importLine('import', names, entry)).join('\n');
+  lines.push(fence(code, 'tsx'));
+  const peers = [...new Set([...page.installs.keys()].flatMap((entry) => ENTRY_PEERS[entry] ?? []))];
+  if (peers.length > 0) {
+    lines.push(
+      `Its entry needs the optional ${peers.length === 1 ? 'peer' : 'peers'} ${peers
+        .map((peer) => `\`${peer}\``)
+        .join(', ')} beside Guadua's own ([Installation](/start/installation/#peers)).`
+    );
   }
   return lines.join('\n\n');
 };
@@ -644,30 +805,53 @@ export default function Example({ index }: { index: number }) {
 `;
 };
 
-/** A component's page: the description is the page's lead (frontmatter), never repeated in the body. */
+/** Where a page's subject is written: the module of the first name it documents, or else its examples file. */
+const sourceOf = (page: Page) => {
+  const module = page.subjects[0]?.module;
+  return `${GITHUB}/${module === undefined ? page.file : relative(REPO, module)}`;
+};
+
+/** One example: its explanation, its live preview and its code. */
+const exampleBlock = (example: Example, index: number) => [
+  ...(example.description === undefined ? [] : [prose(example.description)]),
+  `<ExampleFrame>\n  <Example client:visible index={${index}} />\n</ExampleFrame>`,
+  fence(example.code, 'tsx'),
+];
+
+/**
+ * A page of a component, a block or a piece of the chat, in the order of Kumo's pages: how to import it, the first
+ * example as its usage, the other examples by name, its props, and what a keyboard and a screen reader meet. The
+ * description is the page's lead (frontmatter), never repeated in the body; the source link and "Copy page" are the
+ * layout's, from `source` and the page's Markdown.
+ */
 const pageSource = (page: Page) => {
-  const sections = page.examples.flatMap((example, index) => [
-    `## ${prose(example.title)}`,
-    ...(example.description === undefined ? [] : [prose(example.description)]),
-    `<ExampleFrame>\n  <Example client:visible index={${index}} />\n</ExampleFrame>`,
-    fence(example.code, 'tsx'),
-  ]);
+  const [usage, ...rest] = page.examples;
+  const sections: string[] = [installationSection(page)];
+  if (usage !== undefined) {
+    sections.push('## Usage', ...exampleBlock(usage, 0));
+  }
+  if (rest.length > 0) {
+    sections.push(
+      '## Examples',
+      ...rest.flatMap((example, index) => [
+        `### ${prose(example.title)}`,
+        ...exampleBlock(example, index + 1),
+      ])
+    );
+  }
+  sections.push(apiSection(page));
+  const accessibility = accessibilitySection(page);
+  if (accessibility !== '') sections.push(accessibility);
   return `---
 title: ${yaml(page.title)}
 description: ${yaml(page.description.replaceAll('`', ''))}
 category: ${yaml(page.category)}
+source: ${yaml(sourceOf(page))}
 ---
 {/* Generated by site/src/lib/component-pages.ts from ${page.file}. Edit that file. */}
 import Example from '@/generated/examples/${page.slug}';
 
 ${sections.join('\n\n')}
-
-${apiSection(page)}
-
-## Source
-
-Category: [${page.category}](/components/#${kebab(page.category)}). The examples above are
-[\`${page.file}\`](${GITHUB}/${page.file}).
 `;
 };
 
@@ -677,25 +861,58 @@ const firstSentence = (value: string) => {
   return end === null ? value : `${value.slice(0, end.index)}.`;
 };
 
+const pageList = (section: Section, pages: Page[]) =>
+  pages
+    .map((page) => `- [${page.title}](/${section}/${page.slug}/): ${prose(firstSentence(page.description))}`)
+    .join('\n');
+
+const byCategory = (section: Section, categories: [string, Page[]][]) =>
+  categories.map(([category, pages]) => `## ${category}\n\n${pageList(section, pages)}`).join('\n\n');
+
 const componentsIndex = (categories: [string, Page[]][]) => `---
 title: "Components"
 description: "Every component of @arbol-ai/guadua, by category, each with live examples, the code to paste and its props."
 sidebar:
-  label: "All components"
+  label: "Overview"
   order: 0
 ---
 {/* Generated by site/src/lib/component-pages.ts. */}
 
 Each page shows a component's live examples in the library's own theme, the code for each one (importing from the
-entry that publishes it), and its props. The sidebar lists them A to Z; here they are by what they are for. For
-whole screens put together from them, see [Blocks](/blocks/).
+entry that publishes it), its props and what a keyboard and a screen reader meet. The sidebar lists them A to Z; here
+they are by what they are for. A part of a page, or a whole one, put together from them is a
+[block](/blocks/); the assistant's conversation is the [chat](/chat/).
 
-${categories
-  .map(
-    ([category, pages]) =>
-      `## ${category}\n\n${pages.map((page) => `- [${page.title}](/components/${page.slug}/): ${prose(firstSentence(page.description))}`).join('\n')}`
-  )
-  .join('\n\n')}
+${byCategory('components', categories)}
+`;
+
+const chatIndex = (pages: Page[]) => `---
+title: "Chat"
+description: "The assistant's conversation every Arbol product draws the same way: the thread, its questions and answers, the composer, the history, the steps and the panels, from @arbol-ai/guadua/chat."
+sidebar:
+  label: "Overview"
+  order: 0
+---
+{/* Generated by site/src/lib/component-pages.ts. */}
+
+Arbi, Arbol's assistant, talks beside the work: in a panel at the side of a consultation, in a drawer from any page,
+or on a page of its own. Every product draws it with the same pieces, from their own entry, so a product without an
+assistant never loads them:
+
+\`\`\`tsx
+import { ChatLayout, ChatThread, ConversationList } from '@arbol-ai/guadua/chat';
+import { useEveChat } from '@arbol-ai/guadua/chat/eve';
+\`\`\`
+
+\`@arbol-ai/guadua/chat\` needs the optional peers \`react-markdown\` and \`remark-gfm\`; \`ChatChart\` loads
+\`recharts\` the first time an answer has a chart. Every piece reads its words and its people from \`ChatProvider\`
+(\`CHAT_SPANISH\` by default, \`CHAT_ENGLISH\` beside it). The pieces draw what they are given:
+[\`@arbol-ai/guadua/chat/eve\`](/chat/eve/) turns an eve agent's session into that. A whole page put together from
+them: [Chat screen](/blocks/screens/chat/).
+
+## Pieces
+
+${pageList('chat', pages)}
 `;
 
 const findExamples = (dir: string): string[] =>
@@ -718,27 +935,42 @@ export const generateComponentPages = () => {
 
   const unknown = pages.find((page) => !categories.includes(page.category));
   if (unknown !== undefined) throw new Error(`${unknown.file}: unknown category ${unknown.category}`);
-  const slugs = new Set<string>(['index']);
+  const slugs = new Set<string>(['index', 'screens', 'eve']);
   for (const page of pages) {
-    if (slugs.has(page.slug)) throw new Error(`Two examples files are named ${page.slug}.examples.tsx`);
+    if (slugs.has(page.slug)) throw new Error(`Two pages would be named ${page.slug}: rename ${page.file}`);
     slugs.add(page.slug);
   }
 
-  rmSync(PAGES, { recursive: true, force: true });
+  // Every generated page and island is written again; the hand-written pages of a folder stay (`KEPT`).
+  for (const section of Object.keys(KEPT) as Section[]) {
+    const folder = join(CONTENT, section);
+    if (!existsSync(folder)) continue;
+    for (const name of readdirSync(folder)) {
+      if (!KEPT[section].includes(name)) rmSync(join(folder, name), { recursive: true, force: true });
+    }
+  }
   rmSync(ISLANDS, { recursive: true, force: true });
   mkdirSync(ISLANDS, { recursive: true });
 
-  const grouped: [string, Page[]][] = categories
-    .map((category): [string, Page[]] => [category, pages.filter((page) => page.category === category)])
-    .filter(([, list]) => list.length > 0);
-  writeFile(join(PAGES, 'index.mdx'), componentsIndex(grouped));
+  const grouped = (list: Page[]) =>
+    categories
+      .map((category): [string, Page[]] => [category, list.filter((page) => page.category === category)])
+      .filter(([, inCategory]) => inCategory.length > 0);
+  const components = pages.filter((page) => page.section === 'components');
+  writeFile(join(CONTENT, 'components/index.mdx'), componentsIndex(grouped(components)));
+  writeFile(join(CONTENT, 'chat/index.mdx'), chatIndex(pages.filter((page) => page.section === 'chat')));
+  checkBlocksIndex(pages.filter((page) => page.section === 'blocks'));
+
   const redirects: Record<string, string> = {};
   for (const page of pages) {
-    writeFile(join(PAGES, `${page.slug}.mdx`), pageSource(page));
+    const url = `/${page.section}/${page.slug}/`;
+    writeFile(join(CONTENT, page.section, `${page.slug}.mdx`), pageSource(page));
     writeFile(join(ISLANDS, `${page.slug}.tsx`), islandModule(page));
-    redirects[`/components/${kebab(page.category)}/${page.slug}/`] = `/components/${page.slug}/`;
+    // The addresses a page had: under its category (before 0.4.0), and under /components/ (before 0.5.0).
+    redirects[`/components/${kebab(page.category)}/${page.slug}/`] = url;
+    if (page.section !== 'components') redirects[`/components/${page.slug}/`] = url;
   }
-  for (const [category] of grouped) {
+  for (const [category] of grouped(components)) {
     redirects[`/components/${kebab(category)}/`] = `/components/#${kebab(category)}`;
   }
 
@@ -749,6 +981,20 @@ export const generateComponentPages = () => {
   if (existsSync(join(REPO, 'skills'))) cpSync(join(REPO, 'skills'), skills, { recursive: true });
 
   return { pages: pages.length, redirects: { ...redirects, ...DOC_REDIRECTS } };
+};
+
+/**
+ * The Blocks overview is written by hand (it leads with the whole screens), so a block it does not link would go
+ * unseen: the build fails until it does.
+ */
+const checkBlocksIndex = (blocks: Page[]) => {
+  const index = readFileSync(join(CONTENT, 'blocks/index.mdx'), 'utf8');
+  const missing = blocks.filter((page) => !index.includes(`](/blocks/${page.slug}/)`));
+  if (missing.length > 0) {
+    throw new Error(
+      `site/src/content/docs/blocks/index.mdx links no page for ${missing.map((page) => page.title).join(', ')}`
+    );
+  }
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -794,7 +1040,7 @@ const FOUNDATION_PAGES: FoundationPage[] = [
     path: 'foundations/colour',
     title: 'Colour',
     description:
-      'What each colour means: ink and paper, one gold that marks Árbol, amber that waits, coral that is critical.',
+      'What each colour means: ink and paper, one gold that marks Arbol, amber that waits, coral that is critical.',
     order: 3,
     headings: ['Colour'],
   },

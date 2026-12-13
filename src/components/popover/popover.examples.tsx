@@ -19,6 +19,8 @@ export const docs: ComponentDocs = {
   category: 'Overlays',
   description:
     'A small task beside what opened it, on ui-sdk: focus moves in, Escape and a press outside close it, focus returns to the trigger. `Popover` takes a trigger, a title and what goes inside; `PopoverRoot` and its parts compose anything else, with every prop ui-sdk documents.',
+  accessibility:
+    'Opens from its trigger with Enter or Space; focus moves into it, Escape closes it and returns focus to the trigger.',
   examples: [
     {
       title: 'Filters beside their button',

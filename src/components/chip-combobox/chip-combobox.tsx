@@ -5,10 +5,10 @@ import type { ReactNode } from 'react';
 import {
   ComboboxEmpty,
   ComboboxList,
-  ComboboxOptionRow,
   ComboboxRoot,
   ComboboxSearchInput,
   ComboboxTrigger,
+  comboboxRows,
 } from '../combobox/combobox';
 import type { ComboboxOption } from '../combobox/combobox';
 import { SEARCH_ANNOUNCEMENTS_ES, announceIn, labelMatches } from '../combobox/search';
@@ -165,9 +165,7 @@ export function ChipCombobox({
         <p className="text-ink-2 m-0 px-1 pb-2 text-[13px] font-medium">{heading}</p>
         <ComboboxSearchInput ref={input} label={words.search} placeholder={words.searchPlaceholder} />
         <ComboboxList aria-label={heading} className="mt-2">
-          {listed.map((option) => (
-            <ComboboxOptionRow key={option.value} option={option} />
-          ))}
+          {comboboxRows}
         </ComboboxList>
         {loading ? (
           <p className="text-muted m-0 px-3 py-2 text-[14px]">{words.loading}</p>

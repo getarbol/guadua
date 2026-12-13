@@ -12,6 +12,8 @@ export const docs: ComponentDocs = {
   category: 'Data',
   description:
     'A table of records that reads on a phone too: on a computer a head on paper and rows divided by hairlines; under 1024 px each row becomes a block, its lead cell first and every other cell under its label, so nothing scrolls sideways. For sorting, columns and many rows, drive it with TanStack Table.',
+  accessibility:
+    'A real `table` with a header row; on a phone each row becomes a block whose cells keep their `label`, so a value is never read without its name. A row that is a link has one link, the whole row its target.',
   examples: [
     {
       title: 'Records',

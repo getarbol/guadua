@@ -10,33 +10,38 @@ anything ([Design principles](/foundations/design/#before-you-change-how-it-look
 these pieces, the frame included, are in [Blocks](/blocks/).
 
 ```tsx title="src/routes/patients.tsx"
-import { Button, button, card, cardTitle, EmptyState, Icon } from '@arbol-ai/guadua';
+import { Button, button, card, cardTitle, EmptyState, Icon, Page, PageHeading } from '@arbol-ai/guadua';
 
 export function Patients() {
   return (
-    <main className="page-frame px-6 py-10 lg:px-12">
-      <header className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="ui-title">Pacientes</h1>
-        <Button className={button({ tone: 'ink' })}>
-          <Icon name="plus" />
-          Nuevo paciente
-        </Button>
-      </header>
+    <Page>
+      <PageHeading
+        title="Pacientes"
+        action={
+          <Button className={button({ tone: 'ink' })}>
+            <Icon name="plus" />
+            Nuevo paciente
+          </Button>
+        }
+      />
       <section className={card}>
         <h2 className={cardTitle}>Hoy</h2>
         <EmptyState icon="users" title="Nadie agendado hoy">
           Los pacientes que lleguen aparecen aquí.
         </EmptyState>
       </section>
-    </main>
+    </Page>
   );
 }
 ```
 
 ## The page
 
-White paper, inside the product's frame ([App shell](/blocks/app-shell/)). The page area carries `page-frame`, so
-moving between pages fades through it ([Animations](/patterns/animations/)).
+White paper, inside the product's frame ([App shell](/blocks/screens/app-shell/)). The page area carries
+`page-frame`, so moving between pages fades through it ([Animations](/patterns/animations/)). Every page then starts
+with [`Page`](/blocks/page/): the gutter every page shares (16 px on a phone, 32 px on a computer), the room under the
+phone's bar, and how wide its content runs (`list`, `read`, `form` or `full`). Its title is
+[`PageHeading`](/components/page-heading/), with the count and the one main action.
 
 - **One title** in the serif (`ui-title`), in sentence case.
 - **At most one ink button** per area: the main action. The rest are `line` (the default), `soft` or `ghost`.
@@ -57,14 +62,15 @@ itself (a summary, a draft) is `paperCard`: paper, no hairline. Never a card ins
 Rows divided by hairlines; under the pointer the whole row turns to paper (`rowHover`). A row's first line is 15 px
 medium, its second 13 or 14 px muted. A table is [`Table`](/components/table/), which turns each row into a block on a
 phone; numbers go in a `figures` cell. A list that pages ends with [`ListPager`](/components/list-pager/); a list that
-is searched starts with [`SearchField`](/components/search-field/), and stays in place while it refreshes.
+is searched starts with [`SearchField`](/components/search-field/), and stays in place while it refreshes. A whole
+list page, toolbar and states included, is one block: [`ListPage`](/blocks/list-page/).
 
 ## Forms
 
 TanStack Form through `@arbol-ai/guadua/form`. Labels above their fields, a field's problem under it on a line it
 always keeps, and what the server refused once, above the buttons ([`Form`](/components/form/),
-[Forms](/patterns/forms/)). A form that creates or edits opens in a `Modal variant="drawer"`, so the page it came from
-stays in view.
+[Forms](/patterns/forms/)). A short form opens in a [`FormDialog`](/blocks/form-dialog/); one that creates or edits a
+record opens in a `FormSheet` from the right, so the page it came from stays in view.
 
 ## Questions
 
@@ -74,7 +80,8 @@ whose dialog closed when it was saved is said with `say()`; a failure is said wh
 
 ## Empty, loading and refreshing
 
-- A list with nothing in it says why and offers the next step: [`EmptyState`](/components/empty-state/).
+- A list with nothing in it says why and offers the next step: [`EmptyState`](/components/empty-state/). A page or a
+  list that could not be read says why, with the one step that helps: [`ProblemState`](/blocks/problem-state/).
 - A page that loads shows its shape at its final size: [`Skeleton`](/components/skeleton/). A spinner is only for a
   short wait on content already on screen ([Waiting](/patterns/waiting/)).
 - Moving to another page shows `RefreshBar` after a moment, so a fast change shows nothing.

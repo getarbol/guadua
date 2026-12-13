@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! `@arbol-ai/guadua` is the interface Árbol draws its products with, born in Folium.
+Thanks for helping! `@arbol-ai/guadua` is the interface Arbol draws its products with, born in Folium.
 
 ## Setup
 

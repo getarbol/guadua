@@ -16,6 +16,8 @@ export const docs: ComponentDocs = {
   category: 'Layout',
   description:
     'What a person opens only when they need it, on ui-sdk: the panel opens to its own height and stays findable with find in page while folded. `CollapsibleRoot` and its parts take every prop ui-sdk documents.',
+  accessibility:
+    'Its trigger is a button that says whether the panel is open (`aria-expanded`); Enter or Space opens and closes it.',
   examples: [
     {
       title: 'More, when needed',

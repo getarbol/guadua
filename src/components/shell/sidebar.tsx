@@ -124,7 +124,7 @@ export function Sidebar({
       <TipGroupBubble group={tips} sideOffset={TIP_OFFSET.link} disabled={!rail} />
 
       <nav className={search ? 'mt-3' : 'mt-6'} aria-label={labels.navigation}>
-        <ul className="relative grid gap-0.5">
+        <ul className="relative grid grid-cols-[minmax(0,1fr)] gap-0.5">
           <span
             className={`ease-brand pointer-events-none absolute inset-x-0 top-0 h-10 rounded-full bg-white/13 transition-[translate,opacity] duration-250 motion-reduce:transition-none ${
               hereIndex === -1 ? 'opacity-0' : 'opacity-100'
@@ -148,7 +148,7 @@ export function Sidebar({
       </nav>
 
       {footerItems.length > 0 && (
-        <ul className="mt-auto grid gap-0.5 pt-6">
+        <ul className="mt-auto grid grid-cols-[minmax(0,1fr)] gap-0.5 pt-6">
           {footerItems.map((item) => (
             <li key={item.href}>
               <Place

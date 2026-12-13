@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@arbol-ai/guadua)](https://www.npmjs.com/package/@arbol-ai/guadua)
 
-Árbol's calm, legible interface: the React components and CSS [Folium](https://folium.getarbol.com) is drawn with,
+Arbol's calm, legible interface: the React components and CSS [Folium](https://folium.getarbol.com) is drawn with,
 on [ui-sdk](https://ui-sdk.dev) and [Tailwind CSS v4](https://tailwindcss.com), with the rules and the reasons
 behind every size, colour, face and duration. Open source under the MIT license.
 
@@ -13,7 +13,7 @@ It was made for a doctor who reads the screen in glances, for eight or ten hours
 - **Eleven sizes and four faces.** Newsreader for titles, Schibsted Grotesk for text, Funnel Display for every
   number, Martian Mono only for codes; no letter under 12 px.
 - **A number looks the same everywhere** and always carries its unit: «148/92 mmHg», «7,4 %», «+7».
-- **Colour always travels with a word.** Ink on white paper, one gold accent for Árbol itself, amber for what
+- **Colour always travels with a word.** Ink on white paper, one gold accent for Arbol itself, amber for what
   waits, coral for what is critical. No green, no colour for direction.
 - **Calm.** Hairlines instead of boxes, four durations, and nothing moves unless the person did something.
 - **Accessible by construction.** Keyboard, focus, screen readers and touch come from ui-sdk.
@@ -49,7 +49,7 @@ import { Button, button, card, cardTitle, ConfirmDialog, Icon } from '@arbol-ai/
 | `@arbol-ai/guadua`           | The components, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
 | `@arbol-ai/guadua/form`      | TanStack Form with Guadua's fields.                                                              |
 | `@arbol-ai/guadua/theme.css` | The faces, the tokens as Tailwind's theme, brand.css and the motion.                             |
-| `@arbol-ai/guadua/brand.css` | Árbol's tokens and `ui-*` classes as plain CSS.                                                  |
+| `@arbol-ai/guadua/brand.css` | Arbol's tokens and `ui-*` classes as plain CSS.                                                  |
 
 ## The system
 

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { useRefreshing } from '../../hooks/use-refreshing';
 import { Toaster } from '../toast/toast';
+import { PhoneActionSlotContext } from './phone-action';
 import { PhoneHeader } from './phone-header';
 import { ShellSettingsContext } from './shell-settings';
 
@@ -79,7 +80,10 @@ export function AppShell({
   sidebar: (slot: SidebarSlot) => ReactNode;
   /** The page's name in the phone's bar: a title, or a link back. */
   title: ReactNode;
-  /** An action at the right of the phone's bar (the page's main button, as an icon). */
+  /**
+   * An action at the right of the phone's bar (the page's main button, as an icon). A page can also put its own there
+   * with `PhoneAction` or `PageHeading`'s `phoneAction`, which is drawn after this one.
+   */
   phoneAction?: ReactNode;
   /**
    * A page that wants the whole screen. `true` hides the phone's bar and folds the desktop menu to its rail; `'menu'`
@@ -99,6 +103,8 @@ export function AppShell({
   children: ReactNode;
 }) {
   const [menu, setMenu] = useState(false);
+  // The element in the phone's bar a page's `PhoneAction` is drawn into; known once the bar is drawn.
+  const [phoneSlot, setPhoneSlot] = useState<HTMLElement | null>(null);
   const [rail, setRail] = useState(() => readRail(railKey));
   // A focused page folds the menu; a person may open it for that screen alone, so the choice is kept with the screen
   // it was made on and lapses when the screen changes.
@@ -160,11 +166,14 @@ export function AppShell({
           onSearch={onSearch}
           title={title}
           action={phoneAction}
+          actionSlot={setPhoneSlot}
           labels={labels}
         />
         <main id="contenido" tabIndex={-1} className="outline-none">
           <div key={frameKey} className="page-frame">
-            <ShellSettingsContext.Provider value={settings}>{children}</ShellSettingsContext.Provider>
+            <ShellSettingsContext.Provider value={settings}>
+              <PhoneActionSlotContext.Provider value={phoneSlot}>{children}</PhoneActionSlotContext.Provider>
+            </ShellSettingsContext.Provider>
           </div>
         </main>
       </div>

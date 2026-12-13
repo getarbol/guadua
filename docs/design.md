@@ -9,7 +9,7 @@ must never shout; the same calm suits any screen people read for hours.
 1. **The product.** What a product's own design file says about its own screens wins for those screens.
 2. **This repository.** `README.md`, this file, [ui-system.md](ui-system.md), `src/brand.css`, `src/theme.css` and
    `src/components/recipes.ts` win when they say something about how a screen is drawn.
-3. **Árbol's public system.** https://www.getarbol.com/design.md fills gaps Guadua does not name (tokens, type,
+3. **Arbol's public system.** https://www.getarbol.com/design.md fills gaps Guadua does not name (tokens, type,
    elevation, what gold and coral mean).
 
 If Guadua and getarbol.com disagree, follow Guadua. If Guadua is silent, follow getarbol.com.
@@ -77,7 +77,7 @@ documentation stay English. Every word a component says on its own has a Spanish
 
 | File                                   | Role                                                                  |
 | -------------------------------------- | --------------------------------------------------------------------- |
-| `src/brand.css`                        | Árbol's tokens, base type and `ui-*` classes, as plain CSS.           |
+| `src/brand.css`                        | Arbol's tokens, base type and `ui-*` classes, as plain CSS.           |
 | `src/theme.css`                        | The faces, the tokens as Tailwind's theme, the scale and the motion.  |
 | `src/components/recipes.ts`            | The button, field, card, menu, tab and pill classes, for any element. |
 | `src/components/`                      | The components on ui-sdk, each beside its `*.examples.tsx`.           |

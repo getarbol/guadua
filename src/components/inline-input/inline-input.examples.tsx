@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     "ui-sdk's input with no box: words written in place, on a line the screen draws. Every prop of the part reaches it.",
+  accessibility:
+    'A bare ui-sdk input: the screen that writes in place decides what Enter and Escape do. It has no visible label, so name it with `aria-label`.',
   examples: [
     {
       title: 'A name written in place',

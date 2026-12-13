@@ -8,6 +8,8 @@ export const docs: ComponentDocs = {
   category: 'Forms',
   description:
     'Text where any words are valid, with suggestions as the person types, on ui-sdk: a diagnosis a catalog may lack, an address. For one option among a closed list use `Combobox`. `AutocompleteRoot` and its parts take every prop ui-sdk documents.',
+  accessibility:
+    'The field keeps what is typed; the arrows move through the suggestions while focus stays in the field, Enter takes the highlighted one and Escape closes the list.',
   examples: [
     {
       title: "A diagnosis, with the catalog's suggestions",
