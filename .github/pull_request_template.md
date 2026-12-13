@@ -9,5 +9,6 @@
 - [ ] Every string a component renders on its own has a Spanish default and a prop to change it.
 - [ ] Every exported component, prop and hook has JSDoc, and its `*.examples.tsx` shows it.
 - [ ] A change that shows in docs/ui-system/ draws those pictures again.
-- [ ] A line in CHANGELOG.md, if users see the change.
+- [ ] Visible changes are under `## Unreleased` in CHANGELOG.md.
+- [ ] The squash title uses `feat:` for a new feature or `!` for a breaking change. Other package changes get a patch.
 - [ ] Synthetic data only: no credentials, patient or customer data, or production domains.

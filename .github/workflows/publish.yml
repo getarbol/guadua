@@ -1,69 +1,156 @@
 name: Publish
-# When main gets a version of package.json that npm does not have yet, verifies it, publishes it to npm through
-# trusted publishing (no token: npm trusts this workflow) with provenance, and releases it on GitHub with its CHANGELOG
-# section. Only a change to package.json starts it, so a documentation change never does. A manual run on main does
-# the same. `verify` runs types, lint, the system's check, the pack, the site build and the package checks; no tests.
+
+# npm trusts this workflow by filename. The site and the package share one verified build.
 on:
   push:
     branches: [main]
-    paths: [package.json]
+    paths-ignore:
+      - '**/*.[mM][dD]'
+      - '**/*.[mM][dD][xX]'
+      - '**/*.[rR][sS][tT]'
+      - '**/*.[tT][xX][tT]'
+      - '**/*.markdown'
+      - '**/LICENSE'
+      - '**/LICENSE.*'
+      - '**/NOTICE'
+      - '**/NOTICE.*'
+      - '**/CODEOWNERS'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/ISSUE_TEMPLATE'
+      - '.github/ISSUE_TEMPLATE.*'
+      - '.github/PULL_REQUEST_TEMPLATE.*'
+      - '.github/pull_request_template.*'
+      - '.github/PULL_REQUEST_TEMPLATE/**'
+      - '.github/PULL_REQUEST_TEMPLATE'
+      - '.github/pull_request_template/**'
+      - '.github/pull_request_template'
   workflow_dispatch:
+
 permissions:
   contents: read
-# One release at a time; a newer push waits instead of cancelling a publish in progress.
+
+# Always finish the current release. A queued run picks up all changes since the last release.
 concurrency:
-  group: publish-guadua
+  group: publish-guadua-${{ github.ref }}
   cancel-in-progress: false
+
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'getarbol/guadua' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://guadua.getarbol.com
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      # The release and its tag.
       contents: write
-      # npm trusted publishing and provenance.
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Later steps, dependency install scripts among them, never see the job token.
+          ref: main
+          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
-      # npm publishes, and its CLI alone takes the workflow's OIDC token (trusted publishing needs npm 11.5.1 or later).
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.22.x'
           registry-url: https://registry.npmjs.org
-      - name: Check whether npm already has this version
-        id: release
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # Types, lint, design rules, package build, site build and static package checks. No test suites.
+      - run: bun run verify
+
+      - name: Find the last GitHub release
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(bun -p "require('./package.json').version")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          # bun info fails for a version the registry does not have.
-          if [ "$(bun info "@arbol-ai/guadua@$version" version 2>/dev/null)" = "$version" ]; then
-            echo "@arbol-ai/guadua@$version is already on npm; nothing to publish."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
+          tag=$(gh release view --json tagName --jq .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the version and changelog when the package changed
+        id: release
+        env:
+          BASE: ${{ steps.base.outputs.tag }}
+        run: |
+          # npm can accept a publish several minutes before the next queued run can download it.
+          curl --fail --silent --show-error --retry-all-errors --retry 12 --retry-delay 20 --max-time 15 \
+            --output /dev/null "https://registry.npmjs.org/@arbol-ai%2fguadua/${BASE#v}"
+          node scripts/prepare-release.ts "$BASE"
+          version=$(node -p "require('./package.json').version")
+          if [[ "v$version" == "$BASE" ]]; then
+            echo "Site only. The npm package is unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-      - if: steps.release.outputs.publish == 'true'
-        run: bun install --frozen-lockfile --ignore-scripts
-      - if: steps.release.outputs.publish == 'true'
-        run: bun run verify
-      - if: steps.release.outputs.publish == 'true'
-        run: npm publish --access public --provenance
-      - name: Release it on GitHub with its CHANGELOG section
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          awk -v version="$version" '
+            /^## / { inside = index($0, "## " version " ") == 1; next }
+            inside { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"
+
+          # A retry can finish the GitHub release after npm accepted the package. Only a 404 means absent.
+          status=$(curl --silent --show-error --retry 3 --output "$RUNNER_TEMP/npm.json" --write-out '%{http_code}' \
+            "https://registry.npmjs.org/@arbol-ai%2fguadua/$version")
+          case "$status" in
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            200)
+              published=$(jq -er .gitHead "$RUNNER_TEMP/npm.json")
+              git merge-base --is-ancestor "$published" HEAD
+              echo "published=$published" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm returned HTTP $status"; exit 1 ;;
+          esac
+
+      # The expected head prevents overwriting another push. The job token's commit does not start another run.
+      - name: Record the version on main
         if: steps.release.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          # The section under "## <version> (<date>)", up to the next version's heading.
-          awk -v version="$VERSION" '
-            /^## / { inside = index($0, "## " version " ") == 1; next }
-            inside { print }
-          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Guadua $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          if git diff --quiet -- package.json CHANGELOG.md; then exit 0; fi
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$(git rev-parse HEAD)" --arg version "$VERSION" \
+            --rawfile manifest package.json --rawfile notes CHANGELOG.md '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              variables: { input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                expectedHeadOid: $head,
+                message: {headline: ("Release Guadua " + $version)},
+                fileChanges: {additions: [
+                  {path: "package.json", contents: ($manifest | @base64)},
+                  {path: "CHANGELOG.md", contents: ($notes | @base64)}
+                ]}
+              }}
+            }' > "$RUNNER_TEMP/commit.json"
+          oid=$(gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.oid')
+          git fetch --no-tags origin "$oid"
+          git add package.json CHANGELOG.md
+          git checkout --detach "$oid"
+
+      - if: steps.release.outputs.publish == 'true'
+        run: npm publish --access public --provenance --ignore-scripts
+
+      - name: Create the GitHub release
+        if: steps.release.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+          PUBLISHED: ${{ steps.release.outputs.published }}
+        run: |
+          gh release create "v$VERSION" --target "${PUBLISHED:-$(git rev-parse HEAD)}" \
+            --title "Guadua $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+      # Routes and the existing custom domain stay in place. Only the Guadua Worker needs write access.
+      - name: Deploy the verified site and MCP server to Cloudflare
+        working-directory: site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/worker.jsonl"
+          node_modules/.bin/wrangler versions upload --tag "$(git rev-parse HEAD)"
+          version=$(jq -ser 'map(select(.type == "version-upload")) | last.version_id' "$WRANGLER_OUTPUT_FILE_PATH")
+          node_modules/.bin/wrangler versions deploy "$version@100%" --yes
+          echo "Deployed Worker version $version." >> "$GITHUB_STEP_SUMMARY"

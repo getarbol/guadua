@@ -70,7 +70,12 @@ does.
 
 ### Checks and deploys
 
-Before pushing: `bun run build` (generates the pages and is the real gate for request-rendered pages), then `bun run check` (`nimbus-docs check`: config, links, authoring, types). `astro check` does not run in this workspace. Tests never run without a person's request. There is no CI/CD. `bun run verify` at the root builds and checks everything; `bun run deploy` at the root builds the site and runs `wrangler deploy` (Worker `project-arbol-guadua`, custom domain `guadua.getarbol.com`) from a person's machine.
+Before pushing: `bun run build` (generates the pages and is the real gate for request-rendered pages), then `bun run check` (`nimbus-docs check`: config, links, authoring, types). `astro check` does not run in this workspace. Tests never run without a person's request.
+
+On `main`, the Publish workflow runs `bun run verify` from the root and deploys the built site with Wrangler
+to the existing Worker `project-arbol-guadua` at `guadua.getarbol.com`. Documentation and instruction-only
+pushes skip automation. Dispatch Publish on `main` to deploy them. The local `bun run deploy` remains available
+for recovery and changes to the custom domain.
 
 ## File layout
 

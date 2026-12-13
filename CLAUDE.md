@@ -63,7 +63,8 @@ Raíz, Agenda and Account.
 - Behaviour from ui-sdk, never re-implemented: a listbox, dialog or tab list is ui-sdk's.
 - Every word a component says on its own has a Spanish default and a prop that changes it.
 - Every export has JSDoc that says why, and every component has its examples file.
-- A change users see adds a line to `CHANGELOG.md`, under the version it ships in.
+- Describe visible changes under `## Unreleased` in `CHANGELOG.md`. Follow the commit conventions in
+  [CONTRIBUTING.md](CONTRIBUTING.md). Let Publish choose the version unless an explicit override is needed.
 
 ## Commands
 
@@ -79,8 +80,10 @@ bun run deploy       # build the site and deploy it to Cloudflare (Worker projec
 ```
 
 The toolchain is Vite+ (`vp`): Oxlint and Oxfmt through Ultracite, tsdown for the package. The site is Nimbus on
-Astro's Cloudflare adapter. A release is a change to main that raises `version` in `package.json`, with its dated
-section in `CHANGELOG.md`: `.github/workflows/publish.yml` then verifies it, publishes it to npm through trusted
-publishing (npm trusts that workflow; there is no token) with provenance, and releases it on GitHub as `v<version>`.
-The site still deploys from a person's machine (`bun run deploy`). There are no automated tests yet. Never run tests
-unless a person asks for that run.
+Astro's Cloudflare adapter. On `main`, `.github/workflows/publish.yml` verifies the package and site. It compares
+the installed files and public manifest against the last release, records the new version and dated changelog
+when needed, publishes via npm trusted publishing with provenance and creates the corresponding GitHub release.
+It deploys the built site to the existing Cloudflare Worker using a Worker-scoped production secret. Keep the
+workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to deploy
+prose alone or resume an interrupted publication. There are no automated tests yet. Never run tests unless a
+person asks for that run.

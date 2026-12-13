@@ -32,13 +32,18 @@ Needs Bun 1.4 and Node.js 22.18+. Toolchain is Vite+ (`vp`).
    bun run verify
    ```
 
-4. Add a line to `CHANGELOG.md` when users see the change.
+4. Add a line under `## Unreleased` in `CHANGELOG.md` when users see the change.
 
 ## Release
 
-Raise `version` in `package.json` and date its section in `CHANGELOG.md`. When that reaches `main`, the Publish
-workflow verifies, publishes to npm with provenance, and creates the GitHub release `v<version>`. Maintainers deploy
-the site with `bun run deploy` from their machines.
+On `main`, [Publish](https://github.com/getarbol/guadua/actions/workflows/publish.yml) verifies the build and
+compares the package with the last release. Package changes get a patch by default, a minor version for
+`feat:` and a major version for a breaking change marked with `!` or `BREAKING CHANGE:`. See the
+[release conventions](https://github.com/getarbol/guadua/blob/main/CONTRIBUTING.md#releases).
+
+Publish records the version and changelog, publishes to npm with provenance and creates the GitHub release.
+It deploys the site and MCP server to Cloudflare even when only the site's code changed. Documentation-only
+pushes skip automation. Maintainers can run Publish manually on `main` to deploy those pages.
 
 ## Reporting problems
 
