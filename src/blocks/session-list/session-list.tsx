@@ -6,6 +6,7 @@ import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { button, settingsPanel, settingsRow, tag } from '../../components/recipes';
 import { Section } from '../../components/section/section';
+import type { SectionLayout } from '../../components/section/section';
 import { useShellSettings } from '../../components/shell/shell-settings';
 import { agoText } from '../../format/relative';
 
@@ -53,12 +54,15 @@ export function SessionList({
   sessions,
   onRevoke,
   labels = SPANISH,
+  layout,
   children,
 }: {
   sessions: readonly SessionDevice[];
   /** Omit while the session list is stale. Reject on failure so the dialog stays open. */
   onRevoke?: (target: SessionDevice | 'others') => Promise<void>;
   labels?: SessionListLabels;
+  /** `beside` writes its name at the left on a computer, with no panel: a chapter of the page (see `Section`). */
+  layout?: SectionLayout;
   /** A loading outline or a read error from the owning page. */
   children?: ReactNode;
 }) {
@@ -85,7 +89,8 @@ export function SessionList({
 
   return (
     <Section
-      className="min-w-0 grid-cols-1 [&>header]:flex-wrap [&>header]:gap-y-1"
+      className={layout === 'beside' ? '' : 'min-w-0 grid-cols-1 [&>header]:flex-wrap [&>header]:gap-y-1'}
+      layout={layout}
       title={labels.title}
       count={sessions.length}
       action={
@@ -103,7 +108,7 @@ export function SessionList({
     >
       {children}
       {sessions.length > 0 && (
-        <ul className={settingsPanel}>
+        <ul className={layout === 'beside' ? 'min-w-0' : settingsPanel}>
           {[...current, ...others].map((session) => {
             const name = deviceName(session, labels);
             const detail = deviceDetail(session, locale);

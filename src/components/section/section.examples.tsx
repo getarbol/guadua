@@ -31,5 +31,24 @@ export const docs: ComponentDocs = {
         </Section>
       ),
     },
+    {
+      title: 'A chapter, its name beside it',
+      render: () => (
+        <Section
+          layout="beside"
+          title="Miembros"
+          action={<Button className={button({ size: 'sm' })}>Invitar</Button>}
+        >
+          <ul>
+            {MEMBERS.map((name) => (
+              <li key={name} className={settingsRow}>
+                <Avatar name={name} />
+                <span className="text-[15px] font-medium">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ),
+    },
   ],
 };

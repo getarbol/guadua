@@ -11,7 +11,7 @@
 
 // The shell: the frame of a signed-in product.
 export { AppShell } from './components/shell/app-shell';
-export type { AppShellLabels, SidebarSlot } from './components/shell/app-shell';
+export type { AppShellLabels, HeaderSlot, SidebarSlot } from './components/shell/app-shell';
 export { useShellSettings } from './components/shell/shell-settings';
 export type { ShellSettings } from './components/shell/shell-settings';
 export { Sidebar } from './components/shell/sidebar';
@@ -349,6 +349,7 @@ export type { TipGroup, TooltipController } from './components/tip/tip';
 
 // Layout
 export { Section } from './components/section/section';
+export type { SectionLayout } from './components/section/section';
 export { Avatar, PersonInitial } from './components/avatar/avatar';
 export {
   Collapsible,

@@ -2,6 +2,14 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `AppShell` takes `header`: a product of few places draws its own header over the page instead of the sidebar, on a
+  computer and on a phone, and keeps the rest of the frame (the skip link, the loading line, the page transitions, the
+  toaster, the locale). `sidebar` and `title` are optional with it.
+- `Section` takes `layout="beside"`: a chapter of a page, its name and action at the left on a computer and plain rows
+  at the right. `SessionList` and `LanguageSetting` take the same `layout`.
+
 ## 0.8.0 (2026-12-13)
 
 Arbol's product family, in the package and on the site.

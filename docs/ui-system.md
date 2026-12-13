@@ -242,6 +242,9 @@ never does.
 - A new module is one entry in the product's navigation: an icon from Guadua's set and a word. No counts, no badges
   and no second level: what needs attention is said on the page it belongs to.
 
+A product of few places, which a person enters to leave for another one (Nido), has a header over the page instead:
+`AppShell`'s `header`. 60 px and sticky on a phone; on a computer it scrolls away, and a page's own bars hold at the top.
+
 #### How it folds
 
 Folding is the one movement a person makes many times a day, so it was studied frame by frame (the transitions

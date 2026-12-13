@@ -20,6 +20,14 @@ export interface SidebarSlot {
   onSearch?: () => void;
 }
 
+/** What the shell gives the product's own header, drawn instead of the sidebar. */
+export interface HeaderSlot {
+  /** Opens the command palette. */
+  onSearch?: () => void;
+  /** The `ref` of the element in the phone's bar where a page's `PhoneAction` is drawn. */
+  phoneActionSlot: (element: HTMLElement | null) => void;
+}
+
 export interface AppShellLabels {
   skip: string;
   menu: string;
@@ -63,9 +71,15 @@ function writeRail(key: string, rail: boolean): void {
  * it the product's `locale` and its loading words (`PageHeading`'s count, the skeletons).
  *
  *   <AppShell title="Pacientes" sidebar={(slot) => <Sidebar {...slot} logo={…} items={…} />}>…</AppShell>
+ *
+ * A product of few places, where a person comes to leave for another one, has no menu to fold: `header` draws its own
+ * header over the page instead of the sidebar, on a computer and on a phone, and the rest of the frame is the same.
+ *
+ *   <AppShell header={({ onSearch, phoneActionSlot }) => <Header … />}>…</AppShell>
  */
 export function AppShell({
   sidebar,
+  header,
   title,
   phoneAction,
   focused = false,
@@ -77,9 +91,12 @@ export function AppShell({
   labels = SPANISH,
   children,
 }: {
-  sidebar: (slot: SidebarSlot) => ReactNode;
-  /** The page's name in the phone's bar: a title, or a link back. */
-  title: ReactNode;
+  /** The menu at the left on a computer and in the phone's drawer. */
+  sidebar?: (slot: SidebarSlot) => ReactNode;
+  /** The product's own header, on a computer and on a phone. With it there is no sidebar, drawer or phone's bar. */
+  header?: (slot: HeaderSlot) => ReactNode;
+  /** The page's name in the phone's bar: a title, or a link back. A `header` draws its own. */
+  title?: ReactNode;
   /**
    * An action at the right of the phone's bar (the page's main button, as an icon). A page can also put its own there
    * with `PhoneAction` or `PageHeading`'s `phoneAction`, which is drawn after this one.
@@ -131,8 +148,19 @@ export function AppShell({
       }
     : undefined;
 
+  const page = (
+    <main id="contenido" tabIndex={-1} className="outline-none">
+      <div key={frameKey} className="page-frame">
+        <ShellSettingsContext.Provider value={settings}>
+          <PhoneActionSlotContext.Provider value={phoneSlot}>{children}</PhoneActionSlotContext.Provider>
+        </ShellSettingsContext.Provider>
+      </div>
+    </main>
+  );
+  const rails = folded ? 'collapsed' : 'expanded';
+
   return (
-    <div className="min-h-svh bg-white" data-guadua-rail={folded ? 'collapsed' : 'expanded'}>
+    <div className="min-h-svh bg-white" data-guadua-rail={sidebar ? rails : undefined}>
       {progress && (
         <div
           role="progressbar"
@@ -147,58 +175,59 @@ export function AppShell({
       >
         {labels.skip}
       </a>
-      <aside
-        className="bg-ink fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-x-hidden overflow-y-auto overscroll-contain text-white lg:block"
-        aria-label={labels.menu}
-      >
-        {sidebar({ rail: folded, onToggleRail: toggleRail, onSearch })}
-      </aside>
+      {sidebar && (
+        <aside
+          className="bg-ink fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-x-hidden overflow-y-auto overscroll-contain text-white lg:block"
+          aria-label={labels.menu}
+        >
+          {sidebar({ rail: folded, onToggleRail: toggleRail, onSearch })}
+        </aside>
+      )}
 
       {/* `--side` moves the page's edge with the column (theme.css). The page never scrolls sideways: a drawing that reaches
           past it (a glow, a scaled card) is clipped here, without making a scroll container that would break `sticky`. */}
-      <div className="min-w-0 overflow-x-clip lg:pl-(--side)">
-        <PhoneHeader
-          hidden={focused !== false}
-          menuOpen={menu}
-          onMenu={() => {
-            setMenu(true);
-          }}
-          onSearch={onSearch}
-          title={title}
-          action={phoneAction}
-          actionSlot={setPhoneSlot}
-          labels={labels}
-        />
-        <main id="contenido" tabIndex={-1} className="outline-none">
-          <div key={frameKey} className="page-frame">
-            <ShellSettingsContext.Provider value={settings}>
-              <PhoneActionSlotContext.Provider value={phoneSlot}>{children}</PhoneActionSlotContext.Provider>
-            </ShellSettingsContext.Provider>
-          </div>
-        </main>
+      <div className={`min-w-0 overflow-x-clip ${sidebar ? 'lg:pl-(--side)' : ''}`}>
+        {header?.({ onSearch, phoneActionSlot: setPhoneSlot })}
+        {sidebar && (
+          <PhoneHeader
+            hidden={focused !== false}
+            menuOpen={menu}
+            onMenu={() => {
+              setMenu(true);
+            }}
+            onSearch={onSearch}
+            title={title}
+            action={phoneAction}
+            actionSlot={setPhoneSlot}
+            labels={labels}
+          />
+        )}
+        {page}
       </div>
 
-      <Drawer
-        open={menu}
-        onOpenChange={(next: boolean) => {
-          setMenu(next);
-        }}
-        side="left"
-      >
-        <DrawerBackdrop className="bg-ink/40 inset-0 lg:hidden" />
-        <DrawerContent
-          aria-label={labels.menu}
-          className="bg-ink mr-auto h-full w-[min(320px,86%)] overflow-y-auto text-white lg:hidden"
+      {sidebar && (
+        <Drawer
+          open={menu}
+          onOpenChange={(next: boolean) => {
+            setMenu(next);
+          }}
+          side="left"
         >
-          {sidebar({
-            rail: false,
-            onNavigate: () => {
-              setMenu(false);
-            },
-            onSearch: searchFromDrawer,
-          })}
-        </DrawerContent>
-      </Drawer>
+          <DrawerBackdrop className="bg-ink/40 inset-0 lg:hidden" />
+          <DrawerContent
+            aria-label={labels.menu}
+            className="bg-ink mr-auto h-full w-[min(320px,86%)] overflow-y-auto text-white lg:hidden"
+          >
+            {sidebar({
+              rail: false,
+              onNavigate: () => {
+                setMenu(false);
+              },
+              onSearch: searchFromDrawer,
+            })}
+          </DrawerContent>
+        </Drawer>
+      )}
       <Toaster />
     </div>
   );

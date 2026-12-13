@@ -112,8 +112,36 @@ export function Shell({ viewer, children }: { viewer: Viewer; children: ReactNod
   person opens it again.
 - **`phoneAction`** puts the page's main action, as an icon, at the right of the phone's bar; on a computer the page's
   `PageHeading` holds it.
+- **`header`** replaces the sidebar with the product's own header, for a product of few places (below).
 - The router's own outline: give each route its `pendingComponent` (`ListSkeleton` for a list, `DetailSkeleton` for a
   record) with `defaultPendingMs: 500` and `defaultPendingMinMs: 400` ([With TanStack](/patterns/tanstack/)).
+
+## A header instead of the sidebar
+
+A product of few places, which a person enters to leave for another one, has no menu to fold. `header` draws the
+product's own header over the page, on a computer and on a phone, and the frame keeps everything else: the skip link,
+the page transitions, the loading line and the toaster.
+
+```tsx
+<AppShell
+  loading={loading}
+  frameKey={path}
+  onSearch={() => setSearching(true)}
+  header={({ onSearch, phoneActionSlot }) => (
+    <header className="sticky top-0 z-20 flex h-[60px] items-center gap-2 bg-white px-4">
+      <ProductLogo />
+      <nav>{places}</nav>
+      <Button onClick={onSearch}>Buscar</Button>
+      <span ref={phoneActionSlot} />
+    </header>
+  )}
+>
+  {children}
+</AppShell>
+```
+
+On a phone the header is 60 px and stays at the top: the sticky bars of a page (`ListToolbar`, `Tabs`) hold under it.
+On a computer it scrolls away with the page, because those same bars hold at the top of the window.
 
 ## The rules it keeps
 
