@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.1 (2026-12-13)
 
 - `AppShell` takes `header`: a product of few places draws its own header over the page instead of the sidebar, on a
   computer and on a phone, and keeps the rest of the frame (the skip link, the loading line, the page transitions, the
