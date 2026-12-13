@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.2 (2026-12-13)
 
 - Documentation site: Vite+ 1.10 toolchain, Nimbus 0.20.2 (latest) with starter/registry sync (shortcuts, switch,
   copy-prompt, link-card, code-group, accordion, file-tree), `getPublishedLlmsUrl` / `getPageLanguage` in the layout,
