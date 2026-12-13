@@ -37,8 +37,8 @@ Needs Bun 1.4 and Node.js 22.18+. Toolchain is Vite+ (`vp`).
 ## Release
 
 On `main`, [Publish](https://github.com/getarbol/guadua/actions/workflows/publish.yml) verifies the build and
-compares the package with the last release. Package changes get a patch by default, a minor version for
-`feat:` and a major version for a breaking change marked with `!` or `BREAKING CHANGE:`. See the
+compares the package with the last release. Every package release increments only the last number in
+`0.8.x`, regardless of the commit title. See the
 [release conventions](https://github.com/getarbol/guadua/blob/main/CONTRIBUTING.md#releases).
 
 Publish records the version and changelog, publishes to npm with provenance and creates the GitHub release.

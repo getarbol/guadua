@@ -10,5 +10,5 @@
 - [ ] Every exported component, prop and hook has JSDoc, and its `*.examples.tsx` shows it.
 - [ ] A change that shows in docs/ui-system/ draws those pictures again.
 - [ ] Visible changes are under `## Unreleased` in CHANGELOG.md.
-- [ ] The squash title uses `feat:` for a new feature or `!` for a breaking change. Other package changes get a patch.
+- [ ] The version is unchanged. Publish increments the patch number in `0.8.x`.
 - [ ] Synthetic data only: no credentials, patient or customer data, or production domains.

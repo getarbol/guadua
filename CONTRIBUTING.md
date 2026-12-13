@@ -34,17 +34,12 @@ Documentation and instruction-only pushes skip it. A manual run on `main` can de
 
 After `bun run verify`, the workflow compares the built package with the last release. A change to an example
 or the site's code deploys the site without publishing a package if the distributed files and public manifest
-are unchanged. For a package change, use these conventions in the commit that reaches `main` (the pull request
-title for a squash merge).
+are unchanged.
 
-| Commit                                                      | Version change |
-| ----------------------------------------------------------- | -------------- |
-| `fix: …` or any other unmarked change                       | Patch          |
-| `feat: …` or `feat(scope): …`                               | Minor          |
-| `feat!: …`, `fix(scope)!: …` or a `BREAKING CHANGE:` footer | Major          |
+Each release increments only the patch number in `0.8.x`, for example `0.8.0` → `0.8.1` → `0.8.2`.
+Commit prefixes have no effect on the version. Explain any compatibility changes in the release notes.
 
-The largest change since the last release wins. A higher stable version supplied in `package.json` takes
-precedence. The workflow dates the Unreleased section or uses commit subjects if there is no section.
+The workflow dates the Unreleased section or uses commit subjects if there is no section.
 It records the version and notes together on `main`, publishes to npm with provenance, creates the GitHub
 release and deploys the verified site and MCP server to Cloudflare. To resume an interrupted release, run
 Publish on `main` again.

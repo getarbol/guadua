@@ -63,8 +63,8 @@ Raíz, Agenda and Account.
 - Behaviour from ui-sdk, never re-implemented: a listbox, dialog or tab list is ui-sdk's.
 - Every word a component says on its own has a Spanish default and a prop that changes it.
 - Every export has JSDoc that says why, and every component has its examples file.
-- Describe visible changes under `## Unreleased` in `CHANGELOG.md`. Follow the commit conventions in
-  [CONTRIBUTING.md](CONTRIBUTING.md). Let Publish choose the version unless an explicit override is needed.
+- Describe visible changes under `## Unreleased` in `CHANGELOG.md`. Publish increments only the
+  patch number in `0.8.x`. Leave `package.json` at the current version.
 
 ## Commands
 

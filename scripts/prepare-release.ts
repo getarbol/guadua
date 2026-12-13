@@ -44,10 +44,10 @@ function hasPackageChanges(tag: string) {
 }
 
 function readChanges(tag: string) {
-  // A feature on the documentation site should not turn a package fix into a minor release.
+  // Keep site-only commits out of the fallback release notes.
   const history = git(
     'log',
-    '--format=%s%n%b%x00',
+    '--format=%s',
     `${tag}..HEAD`,
     '--',
     'src',
@@ -64,19 +64,9 @@ function readChanges(tag: string) {
     ':(exclude)**/*.md'
   );
   return history
-    .split('\0')
+    .split('\n')
     .map((commit) => commit.trim())
     .filter(Boolean);
-}
-
-function releaseType(changes: string[]) {
-  if (changes.some((message) => /^(?:\w+(?:\([^)]*\))?!:|BREAKING[ -]CHANGE:)/mu.test(message))) {
-    return 'major';
-  }
-  if (changes.some((message) => /^feat(?:\([^)]*\))?:/u.test(message))) {
-    return 'minor';
-  }
-  return 'patch';
 }
 
 function writeNotes(version: string, changes: string[]) {
@@ -96,7 +86,7 @@ function writeNotes(version: string, changes: string[]) {
     return;
   }
 
-  const lines = changes.map((message) => `- ${message.split('\n')[0]}`);
+  const lines = changes.map((subject) => `- ${subject}`);
   const notes = lines.join('\n') || '- Update the published package.';
   writeFileSync(
     'CHANGELOG.md',
@@ -106,27 +96,26 @@ function writeNotes(version: string, changes: string[]) {
 
 function prepareRelease(tag: string) {
   const { version } = readManifest(readFileSync('package.json', 'utf-8'));
-  const stable = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u;
-  if (
-    !(stable.test(tag) && stable.test(`v${version}`)) ||
-    `v${version}`.localeCompare(tag, 'en', { numeric: true }) < 0
-  ) {
-    throw new Error(`Expected a stable version at or above ${tag}`);
+  const released = /^v0\.8\.(0|[1-9]\d*)$/u.exec(tag);
+  if (!released) {
+    throw new Error(`Expected a Guadua 0.8.x release, received ${tag}`);
+  }
+  const nextVersion = `0.8.${Number(released[1]) + 1}`;
+  // A retry can start after the workflow committed the next patch but before npm or GitHub published it.
+  if (`v${version}` !== tag && version !== nextVersion) {
+    throw new Error(`Expected ${tag.slice(1)} or the pending patch ${nextVersion} in package.json`);
   }
   git('merge-base', '--is-ancestor', tag, 'HEAD');
-  const changes = readChanges(tag);
   if (`v${version}` === tag) {
     if (!hasPackageChanges(tag)) {
       console.log(`Package unchanged since ${tag}.`);
       return;
     }
-    execFileSync('npm', ['version', releaseType(changes), '--no-git-tag-version', '--ignore-scripts'], {
+    execFileSync('npm', ['version', 'patch', '--no-git-tag-version', '--ignore-scripts'], {
       stdio: 'inherit',
     });
   }
-  // An explicit bump or a retry after the version commit already has its release number.
-  const next = readManifest(readFileSync('package.json', 'utf-8'));
-  writeNotes(next.version, changes);
+  writeNotes(nextVersion, readChanges(tag));
 }
 
 prepareRelease(process.argv[2] ?? '');
