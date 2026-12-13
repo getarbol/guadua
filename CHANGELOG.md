@@ -2,6 +2,18 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.5.0 (2026-12-13)
+
+Arbol's product family, in the package and on the site.
+
+- **`@arbol-ai/guadua/brand/*`**: every product's logo, mark and icon as SVG (arbol, amate, caoba, saman, ambar,
+  manglar, guadua, nido), in ink and white, plus each logo drawing itself (`<key>-logo-animated-<tone>.svg`) and each
+  mark's waiting gesture (`<key>-mark-loading-<tone>.svg`). The animations are CSS inside the file and stop under
+  reduced motion. `brand/family.json` lists each product with its colours: icon, text on white and soft fill.
+- **Brand** on the site: [the family](https://guadua.getarbol.com/brand/), [logos and
+  icons](https://guadua.getarbol.com/brand/logos/) and [logo motion](https://guadua.getarbol.com/brand/motion/), also
+  in `llms.txt`.
+
 ## 0.4.0 (2026-12-12)
 
 Everything Folium still drew itself, now in Guadua, and Guadua as a true wrapper of ui-sdk.

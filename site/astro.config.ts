@@ -40,7 +40,7 @@ const nimbusConfig = defineNimbusConfig({
   site: 'https://guadua.getarbol.com',
   title: 'Guadua',
   description:
-    "@arbol-ai/guadua: Árbol's calm, legible interface, the React components and CSS Folium is drawn with, and the rules and reasons behind every size, colour and duration.",
+    "@arbol-ai/guadua: Arbol's calm, legible interface, the React components and CSS Folium is drawn with, and the rules and reasons behind every size, colour and duration.",
   locale: 'en',
   github: 'https://github.com/getarbol/guadua',
   socialImageAlt: 'Guadua documentation',
@@ -61,6 +61,7 @@ const nimbusConfig = defineNimbusConfig({
       'index',
       { label: 'Start', autogenerate: { directory: 'start' } },
       { label: 'Foundations', autogenerate: { directory: 'foundations' } },
+      { label: 'Brand', autogenerate: { directory: 'brand' } },
       { label: 'Components', autogenerate: { directory: 'components' }, collapsed: true },
       { label: 'Blocks', autogenerate: { directory: 'blocks' } },
       { label: 'Patterns', autogenerate: { directory: 'patterns' } },

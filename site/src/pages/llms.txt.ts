@@ -12,6 +12,12 @@ const PACKAGE = `
 - [Agent skill](https://guadua.getarbol.com/.well-known/agent-skills/index.json): \`guadua\`, also linked into a project by installing the package.
 - [ui-sdk for agents](https://ui-sdk.dev/llms.txt): the components and behaviors this library styles, and the agent bridge it re-exports.
 
+## Brand
+
+- [The family](https://guadua.getarbol.com/brand/): Arbol's eight products (arbol, amate, caoba, saman, ambar, manglar, guadua, nido; names without accents), what each is, its colours (icon, text, soft) and the rules.
+- [Logos and icons](https://guadua.getarbol.com/brand/logos/) and [Logo motion](https://guadua.getarbol.com/brand/motion/): every SVG, still, animated and loading, in ink and white.
+- [family.json](https://guadua.getarbol.com/brand/family.json): the same list as data. Files are at \`https://guadua.getarbol.com/brand/<key>-<logo|mark|icon>…svg\` and in the package as \`@arbol-ai/guadua/brand/<file>\`.
+
 ## Agent reading order
 
 1. /for-agents/ then /start/package-map/
