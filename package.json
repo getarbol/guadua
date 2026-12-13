@@ -1,6 +1,6 @@
 {
   "name": "@arbol-ai/guadua",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Guadua, Árbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
   "keywords": [
     "accessibility",
@@ -109,7 +109,8 @@
     "@fontsource-variable/funnel-display": "^5.3.0",
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.0"
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "bowser": "2.14.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",

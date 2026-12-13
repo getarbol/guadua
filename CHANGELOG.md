@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.7.0 (2026-12-12)
+
+- `SessionList` displays signed-in devices and confirms a single or bulk sign-out. It keeps the current device and shows failed requests in the dialog.
+- `LanguageSetting` draws the language section with localized labels and a controlled selection.
+
 ## 0.6.0 (2026-12-12)
 
 - `ThreadMap`: who reaches what, and through what, as names in columns joined by fine threads. Pointing at a name

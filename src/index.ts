@@ -513,3 +513,6 @@ export { Stat, StatGrid } from './blocks/stat/stat';
 export type { StatSize } from './blocks/stat/stat';
 export { BreakdownList } from './blocks/breakdown-list/breakdown-list';
 export type { BreakdownItem, BreakdownListLabels } from './blocks/breakdown-list/breakdown-list';
+export { SessionList } from './blocks/session-list/session-list';
+export type { SessionDevice, SessionListLabels } from './blocks/session-list/session-list';
+export { LanguageSetting } from './blocks/language-setting/language-setting';
