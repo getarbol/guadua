@@ -388,6 +388,26 @@ stands at the top of the plot, beside the pointer's column, so it never covers t
 grows inside a white ring over a hairline; a bar turns ink-2 on a band of paper, with no outline around it. The
 latest keeps its ink under the pointer: it is already the mark that stands out.
 
+### The thread map
+
+![A team's threads at rest, and with one name picked](ui-system/thread-map.png)
+
+`ThreadMap`, for «who reaches what, and through what?» when there are a dozen of each: the teams of an organization,
+the applications they open and the systems those use. A table of crosses holds the same facts and nobody reads it.
+
+- **Names in columns, never in a cloud.** A name keeps its place whatever is picked, so a person finds it again. The
+  order of the columns is the order of the sentence: the team opens the application, the application uses the system.
+- **At rest the web is as quiet as the line between two rows** (`line-2`). It shows that things are joined and roughly
+  how much goes through each thread, by its width; which is joined to which is read by picking. This is the one mark
+  with meaning under 3 to 1: forty threads in a darker ink cover the names, and each link is also said in words.
+- **Picking answers.** The picked name's threads turn ink, 1.4 px, the rest fade, and each linked name says what the
+  link means («Solo consulta») where its detail was. Nothing moves: one opacity and one colour, in 150 ms.
+- **Threads leave a name 5 px apart**, in the order of where they go, so two of them never cross at the name and the
+  eye can follow one.
+- **A dashed thread is an exception**: something given outside the usual way. Its words say so too.
+- **Fifteen names a column at most.** Three hundred people are a dozen teams; a person is looked for, not drawn.
+- **Under 640 px of its own width it is a list**, one column at a time, with the same links in words.
+
 ### Any new chart
 
 1. Write the question it answers in one sentence. If a number answers it, show the number.
@@ -531,6 +551,7 @@ what changed the screen, and they do not need a new family.
 | [`measures.png`](ui-system/measures.png)           | The «Medidas» tab: a table with figures and trends.                |
 | [`trend-ranges.png`](ui-system/trend-ranges.png)   | The trend over one measure, a day, a month, a year, several years. |
 | [`trend-pointer.png`](ui-system/trend-pointer.png) | The pointer over a trend: the nearest measure, named.              |
+| [`thread-map.png`](ui-system/thread-map.png)       | Threads between names at rest, and with one name picked.           |
 | [`forms.png`](ui-system/forms.png)                 | A form in a dialog, with a field refused.                          |
 | [`consultation.png`](ui-system/consultation.png)   | A consultation's page: the note at reading size, Arbi beside it.   |
 

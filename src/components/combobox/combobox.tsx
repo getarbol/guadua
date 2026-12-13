@@ -158,6 +158,17 @@ export function ComboboxOptionRow({ option }: { option: ComboboxOption }) {
 }
 
 /**
+ * The options a picker given `items` shows: those that match, in the list's order. Once a list has `items`, ui-sdk
+ * narrows them in its state and leaves alone what its children draw, so a row has to come from there.
+ */
+export function comboboxRows({ items }: { items: readonly unknown[] }): ReactNode {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the list hands back the options it was given
+  return (items as ComboboxOption[]).map((option) => (
+    <ComboboxOptionRow key={option.value} option={option} />
+  ));
+}
+
+/**
  * One option among many, found by typing: a field's pill whose list narrows as the person writes, accents and case
  * aside («garcia» finds «García»). Its value is the option chosen, never the text: closing without choosing puts the
  * chosen option's words back. For text where any words are valid (a diagnosis the catalog may lack) use
@@ -211,11 +222,7 @@ export function Combobox({
       </div>
       <ComboboxContent>
         <ComboboxEmpty>{words.empty}</ComboboxEmpty>
-        <ComboboxList>
-          {items.map((option) => (
-            <ComboboxOptionRow key={option.value} option={option} />
-          ))}
-        </ComboboxList>
+        <ComboboxList>{comboboxRows}</ComboboxList>
       </ComboboxContent>
     </ComboboxRoot>
   );

@@ -407,6 +407,13 @@ export { AgoTime } from './components/ago-time/ago-time';
 // Charts
 export { Sparkline } from './components/sparkline/sparkline';
 export type { SparklineLabels, SparklinePoint } from './components/sparkline/sparkline';
+export { ThreadMap } from './components/thread-map/thread-map';
+export type {
+  ThreadMapColumn,
+  ThreadMapLabels,
+  ThreadMapLink,
+  ThreadMapNode,
+} from './components/thread-map/thread-map';
 
 // Media
 export { LevelMeter, SpeakingBars } from './components/level-meter/level-meter';

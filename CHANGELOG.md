@@ -2,6 +2,15 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.6.0 (2026-12-12)
+
+- `ThreadMap`: who reaches what, and through what, as names in columns joined by fine threads. Pointing at a name
+  leaves bright only what it is linked to and says what each link means; a press keeps it (`selected`,
+  `onSelectedChange`), Escape lets it go. `single` draws one record's own threads, its names links. Under 640 px of its
+  own width it is a list with the same links in words.
+- `Combobox` and `ChipCombobox` narrow their list as the person types: every option stayed in view, and Enter after
+  typing could choose one that did not match.
+
 ## 0.5.0 (2026-12-12)
 
 - Arbi's chat in `@arbol-ai/guadua/chat`, so every product draws the same assistant: `ChatThread`, `ChatQuestion`,
