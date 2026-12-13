@@ -1,6 +1,6 @@
 ---
 title: Reading these docs
-description: 'How coding agents should fetch Guadua documentation: llms.txt, Markdown negotiation, MCP, and component example code.'
+description: 'How coding agents should fetch Guadua documentation: llms.txt, section indexes, Markdown negotiation, MCP, and component example code.'
 sidebar:
   order: 2
 ---
@@ -9,12 +9,15 @@ Prefer machine-readable surfaces. Do not scrape the HTML chrome.
 
 ## Indexes
 
-| URL                                                                            | What                                |
-| ------------------------------------------------------------------------------ | ----------------------------------- |
-| [`/llms.txt`](/llms.txt)                                                       | Site index plus package links.      |
-| [`/llms-full.txt`](/llms-full.txt)                                             | Every page in one document (large). |
-| `/components/llms.txt`, `/foundations/llms.txt`, …                             | Per-section indexes.                |
-| [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json) | Published skills.                   |
+| URL                                                                            | What                                                                   |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| [`/llms.txt`](/llms.txt)                                                       | Site index plus package links and reading order.                       |
+| [`/llms-full.txt`](/llms-full.txt)                                             | Index of per-section full documents (split because the site is large). |
+| `/components/llms.txt`, `/foundations/llms.txt`, `/patterns/llms.txt`, …       | Per-section indexes.                                                   |
+| [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json) | Published skills.                                                      |
+| [`/.well-known/ard.json`](/.well-known/ard.json)                               | Discovery manifest.                                                    |
+
+Fetch a section's `llms-full.txt` (for example `/components/llms-full.txt`) when you need every page in that section in one document.
 
 ## Markdown for every page
 
@@ -27,17 +30,18 @@ Author-facing MDX source is also available at `<page>/index.mdx` when you need t
 
 ## MCP
 
-The same pages over MCP: see [MCP](/for-agents/mcp/).
+The same pages over MCP: see [MCP](/for-agents/mcp/). Discovery details: [Discovery](/for-agents/discovery/).
 
 ## Recommended fetch order for a coding task
 
 1. `/llms.txt` or `list_pages` — find the right section.
 2. [Package map](/start/package-map/) — confirm the export and entry.
 3. The component's `/index.md` — copy an example that matches the job.
-4. [Foundations](/foundations/) only when inventing layout, colour, size or motion.
+4. [Patterns](/patterns/) for forms, waiting, state and the address.
+5. [Foundations](/foundations/) only when inventing layout, colour, size or motion.
 
 ## In this repository
 
 - Library agent guide: `CLAUDE.md` at the repository root.
 - Site agent guide: `site/AGENT.md`.
-- ui-sdk agents docs: https://ui-sdk.dev/llms.txt and `node_modules/@ui-sdk/react/docs/`.
+- ui-sdk agents docs: [ui-sdk llms.txt](https://ui-sdk.dev/llms.txt) and `node_modules/@ui-sdk/react/docs/`.

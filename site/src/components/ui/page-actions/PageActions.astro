@@ -29,7 +29,8 @@ const formattedDate = lastUpdated
 ---
 
 {(markdownUrl || lastUpdated || sourceUrl || extra) && (
-  <div
+  <nav
+    aria-label="Page actions"
     data-nb-page-actions
     data-slot="page-actions"
     data-pagefind-ignore
@@ -88,7 +89,7 @@ const formattedDate = lastUpdated
       <span aria-hidden="true" data-slot="page-actions-separator" class="hidden select-none text-muted-foreground/40 sm:inline">|</span>
     )}
     {extra && <Fragment set:html={extra} />}
-  </div>
+  </nav>
 )}
 
 <script>

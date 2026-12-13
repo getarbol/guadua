@@ -33,8 +33,6 @@ const redirects: Record<string, string> = {
   '/guides/motion/': '/patterns/animations/',
   '/guides/tanstack/': '/patterns/tanstack/',
   '/guides/text-and-languages/': '/patterns/text-and-languages/',
-  '/start/': '/start/installation/',
-  '/patterns/': '/patterns/forms/',
   '/internals/': '/internals/contributing/',
 };
 
@@ -51,7 +49,9 @@ const nimbusConfig = defineNimbusConfig({
   socialImageAlt: 'Guadua documentation',
   // Docs render on request, so every page answers `Accept: text/markdown` at
   // its own URL (Markdown negotiation); the MCP server needs the Worker too.
-  rendering: { default: 'request' },
+  // Changelog list/RSS/OG stay prerendered; release pages follow request mode
+  // like the rest of the Worker (Markdown negotiation + MCP).
+  rendering: { default: 'request', collections: { changelog: 'request' } },
   // /mcp: a read-only MCP server with list_pages and get_page over the
   // published Markdown, and its card at /mcp/server-card.
   agents: { mcp: true },
@@ -76,6 +76,7 @@ const nimbusConfig = defineNimbusConfig({
       { label: 'Patterns', autogenerate: { directory: 'patterns' } },
       { label: 'For agents', autogenerate: { directory: 'for-agents' } },
       { label: 'Internals', autogenerate: { directory: 'internals' }, collapsed: true },
+      { label: 'Changelog', link: '/changelog/' },
     ],
   },
 });
@@ -113,7 +114,17 @@ export default defineConfig({
       // schema, and broken internal links are 404s for readers.
       rules: {
         'nimbus/frontmatter-shape': 'error',
+        'nimbus/description-required': 'error',
         'nimbus/internal-link': 'error',
+        'nimbus/redirected-link': 'warn',
+        'nimbus/image-ref': 'error',
+        'nimbus/single-h1': 'error',
+        'nimbus/heading-hierarchy': 'warn',
+        'nimbus/code-block-lang': 'error',
+        'nimbus/no-self-host-url': 'warn',
+        'nimbus/heading-punctuation': 'warn',
+        'nimbus/duplicate-heading-text': 'warn',
+        'nimbus/bare-url': 'warn',
       },
       markdown: {
         // Wrap wide tables so they scroll instead of overflowing the page

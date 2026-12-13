@@ -11,11 +11,14 @@
     "check": "nimbus-docs check",
     "lint:docs": "nimbus-docs lint",
     "lint:docs:fix": "nimbus-docs lint --fix",
+    "lint:prose": "textlint \"src/content/**/*.{md,mdx}\"",
+    "lint:prose:fix": "textlint --fix \"src/content/**/*.{md,mdx}\"",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "~14.4.9",
     "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.12",
     "@cloudflare/nimbus-docs": "0.20.2",
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/schibsted-grotesk": "^5.3.0",
@@ -24,6 +27,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "astro": "7.4.13",
     "clsx": "^2.1.1",
+    "mermaid": "^11.6.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "satori": "^0.63.2",
@@ -37,6 +41,11 @@
     "@types/react-dom": "19.3.0",
     "pagefind": "^1.6.0",
     "tailwindcss": "4.3.5",
+    "textlint": "^14.0.0",
+    "textlint-plugin-mdx": "^1.0.1",
+    "textlint-rule-alex": "^5.0.0",
+    "textlint-rule-terminology": "^5.2.0",
+    "textlint-rule-write-good": "^2.0.0",
     "typescript": "^7.0.2",
     "wrangler": "4.169.1"
   }

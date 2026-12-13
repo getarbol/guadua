@@ -19,4 +19,21 @@ export const collections = {
       },
     })
   ),
+  // Dated package releases at /changelog/ (list + per-release pages + RSS).
+  changelog: defineCollection(
+    docsCollection({
+      base: 'changelog',
+      schemaFields: {
+        date: z.coerce.date({
+          error: (iss) =>
+            iss.input === undefined
+              ? 'Missing required "date" in changelog frontmatter (e.g. 2026-06-16).'
+              : '"date" must be a valid date (e.g. 2026-06-16).',
+        }),
+        version: z.string().optional(),
+        tags: z.array(z.string()).default([]),
+      },
+      markdownFields: ['date', 'tags'],
+    })
+  ),
 };

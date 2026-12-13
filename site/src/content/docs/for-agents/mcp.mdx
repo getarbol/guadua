@@ -1,18 +1,18 @@
 ---
 title: MCP
-description: 'The read-only MCP server of these docs: its address, its two tools, and the search agents in a browser can use.'
+description: 'The read-only MCP server of these docs: its address, its two tools, the server card, and browser WebMCP search.'
 sidebar:
   order: 3
 ---
 
 `https://guadua.getarbol.com/mcp` is a read-only MCP server (Streamable HTTP, no key):
 
-| Tool         | Use                                        |
-| ------------ | ------------------------------------------ |
-| `list_pages` | Discover pages (optionally by section).    |
-| `get_page`   | Fetch one page as Markdown by URL or path. |
+| Tool         | Use                                                    |
+| ------------ | ------------------------------------------------------ |
+| `list_pages` | Discover pages (optionally by `section` or `version`). |
+| `get_page`   | Fetch one page as Markdown by URL or path.             |
 
-Its card is at `/mcp/server-card`. Agents in the reader's browser can also search through WebMCP
+Its card is at [`/mcp/server-card`](/mcp/server-card). Agents in the reader's browser can also search through WebMCP
 (`search_documentation`).
 
 ## Connect
@@ -25,3 +25,11 @@ Add it to a client as a remote server over Streamable HTTP, with no key:
 
 A coding task usually needs two calls: `list_pages` to find the component or pattern, then `get_page` for its
 Markdown, whose examples are ready to paste.
+
+## What the tools see
+
+- The same discoverable pages as site search and `llms.txt` (no drafts, no `noindex` unless `searchable: true`).
+- `get_page` returns Markdown even when you pass a site-relative path such as `/patterns/forms/`.
+- Long pages may be truncated; use `offset` / `nextOffset`, or fetch `markdownUrl` when present.
+
+See also [Discovery](/for-agents/discovery/) and [Reading these docs](/for-agents/reading-docs/).

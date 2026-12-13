@@ -60,23 +60,68 @@ the code.
 
 ## Agent surfaces
 
-- `rendering: { default: 'request' }` — Markdown negotiation on every page.
+- `rendering: { default: 'request', collections: { changelog: 'request' } }` — Markdown negotiation on every page and
+  each release.
 - `agents: { mcp: true }` — `/mcp` with `list_pages` and `get_page`.
 - `src/pages/llms.txt.ts` wraps the generated index with package links.
+- [`/changelog/`](/changelog/) — dated releases (seeded from `CHANGELOG.md`), Markdown per release, and
+  [`/changelog/rss.xml`](/changelog/rss.xml).
+
+## Nimbus MDX extras
+
+Registered in `src/components.ts` for authoring without imports.
+
+<AccordionGroup>
+  <Accordion>
+    <AccordionTrigger>Accordion</AccordionTrigger>
+    <AccordionContent>
+      Disclosure cards for long asides that should stay out of the main reading flow until opened.
+    </AccordionContent>
+  </Accordion>
+  <Accordion>
+    <AccordionTrigger>File tree</AccordionTrigger>
+    <AccordionContent>
+      Nested lists with folder icons; trailing `/` marks a directory, `**name**` highlights a file.
+    </AccordionContent>
+  </Accordion>
+</AccordionGroup>
+
+<FileTree>
+  - site/ - src/ - content/ - **docs/** - changelog/ - components/ - ui/ - **astro.config.ts** - package.json
+</FileTree>
+
+How a Guadua docs page reaches a reader (and an agent):
+
+<pre class="mermaid">{`flowchart LR
+  MDX[Authored MDX] --> Astro
+  Astro --> HTML[HTML page]
+  Astro --> MD[index.md]
+  Astro --> MCP[/mcp get_page]
+  HTML --> Spec[Speculation prerender]
+`}</pre>
+
+Prose lint (sibling to `nimbus-docs lint`): `bun run --cwd site lint:prose`.
+
+## Layout shape (same as docs.getarbol.com)
+
+- No Astro `ClientRouter` and no prefetch: the getarbol.com zone answers a plain Worker prefetch with 503.
+- Speculation rules prerender the next docs page; Markdown/text/image paths are excluded.
+- Brand faces are Schibsted Grotesk and Martian Mono from Fontsource (SIL OFL).
 
 ## Sidebar
 
 The top-level order is `sidebar.items` in `astro.config.ts`, as Kumo's: the search in the header, Overview, the
 guides (Start, Foundations), Components, Blocks and Chat (each A to Z, folded unless the page is in them), Patterns,
-For agents, Internals (folded). A folder's `index` page leads its group with `sidebar.order: 0` and a `sidebar.label`
-of its own («Overview»), so a group's name never repeats as a child; Blocks' `screens/` is a group inside it, after
-its overview. A folder without an index redirects to its first page.
+For agents, Internals (folded), then a direct [Changelog](/changelog/) link. A folder's `index` page leads its group
+with `sidebar.order: 0` and a `sidebar.label` of its own («Overview»), so a group's name never repeats as a child;
+Blocks' `screens/` is a group inside it, after its overview. A folder without an index redirects to its first page.
 
 ## Checks
 
 ```bash
 bun run --cwd site build
 bun run --cwd site check
+bun run --cwd site lint:docs
 ```
 
 Or from the root: `bun run verify`. No automated tests without an explicit human request.
