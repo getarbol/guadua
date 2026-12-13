@@ -1,0 +1,25 @@
+{
+  "plugins": {
+    "@textlint/markdown": { "extensions": [".md"] },
+    "mdx": { "extensions": [".mdx"] }
+  },
+  "rules": {
+    "write-good": {
+      "weasel": true,
+      "passive": true,
+      "tooWordy": true,
+      "adverb": true,
+      "cliches": true,
+      "illusion": true,
+      "thereIs": true,
+      "so": true,
+      "eprime": false
+    },
+    "alex": {
+      "allow": ["easy", "simple", "obvious", "straightforward", "just"]
+    },
+    "terminology": {
+      "defaultTerms": true
+    }
+  }
+}

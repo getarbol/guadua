@@ -49,7 +49,9 @@ const nimbusConfig = defineNimbusConfig({
   socialImageAlt: 'Guadua documentation',
   // Docs render on request, so every page answers `Accept: text/markdown` at
   // its own URL (Markdown negotiation); the MCP server needs the Worker too.
-  rendering: { default: 'request' },
+  // Changelog list/RSS/OG stay prerendered; release pages follow request mode
+  // like the rest of the Worker (Markdown negotiation + MCP).
+  rendering: { default: 'request', collections: { changelog: 'request' } },
   // /mcp: a read-only MCP server with list_pages and get_page over the
   // published Markdown, and its card at /mcp/server-card.
   agents: { mcp: true },
@@ -74,6 +76,7 @@ const nimbusConfig = defineNimbusConfig({
       { label: 'Patterns', autogenerate: { directory: 'patterns' } },
       { label: 'For agents', autogenerate: { directory: 'for-agents' } },
       { label: 'Internals', autogenerate: { directory: 'internals' }, collapsed: true },
+      { label: 'Changelog', link: '/changelog/' },
     ],
   },
 });

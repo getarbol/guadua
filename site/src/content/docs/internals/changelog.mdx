@@ -1,24 +1,29 @@
 ---
 title: Changelog
-description: 'What changed in @arbol-ai/guadua for people and agents: each published version on GitHub and in CHANGELOG.md.'
+description: 'What changed in @arbol-ai/guadua for people and agents: each published version on the site, GitHub and CHANGELOG.md.'
 sidebar:
   order: 2
 ---
 
-Package releases are dated sections in [`CHANGELOG.md`](https://github.com/getarbol/guadua/blob/main/CHANGELOG.md) at the repository root. GitHub releases use the same `v<version>` tags that npm publishes.
+Package releases are dated entries at [`/changelog/`](/changelog/) (with an [RSS feed](/changelog/rss.xml)), mirrored
+in [`CHANGELOG.md`](https://github.com/getarbol/guadua/blob/main/CHANGELOG.md) at the repository root. GitHub releases
+use the same `v<version>` tags that npm publishes.
 
 ## How to read it
 
-1. Prefer the [latest release notes on GitHub](https://github.com/getarbol/guadua/releases).
+1. Prefer the [changelog on this site](/changelog/) or the [latest release notes on GitHub](https://github.com/getarbol/guadua/releases).
 2. For a coding task, open the component or block page after the version you installed — each page's examples are the source of truth for that version's API.
 3. Breaking or behaviour changes that agents must notice are written in the changelog first; docs pages follow in the same release.
 
 ## Agent surfaces
 
-The docs site's Markdown, `llms.txt`, and MCP always describe the documentation that is currently deployed. Pin the package version in the app; do not assume the live docs match an older install without checking the changelog.
+The docs site's Markdown, `llms.txt`, and MCP always describe the documentation that is currently deployed. Pin the package version in the app; do not assume the live docs match an older install without checking the changelog. Releases also have Markdown at `/changelog/<slug>/index.md` and a collection index at `/changelog/llms.txt`.
 
-<LinkCard
-  title="CHANGELOG.md on GitHub"
-  description="Every published version of @arbol-ai/guadua"
-  href="https://github.com/getarbol/guadua/blob/main/CHANGELOG.md"
-/>
+<CardGrid>
+  <LinkCard title="Changelog" description="Dated releases with Newer / Older and RSS" href="/changelog/" />
+  <LinkCard
+    title="CHANGELOG.md on GitHub"
+    description="Every published version of @arbol-ai/guadua"
+    href="https://github.com/getarbol/guadua/blob/main/CHANGELOG.md"
+  />
+</CardGrid>

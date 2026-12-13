@@ -7,6 +7,7 @@ import "@fontsource-variable/martian-mono";
 import sansLatin from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
 import "../styles/globals.css";
 import "../styles/prose.css";
+import "../styles/mermaid.css";
 import { config } from "virtual:nimbus/config";
 import {
   getCollectionLlmsUrl,
@@ -182,6 +183,9 @@ const speculationRules = JSON.stringify({
       import { codeCopy, headingAnchors } from "@cloudflare/nimbus-docs/client";
       codeCopy();
       headingAnchors();
+    </script>
+    <script>
+      import "../scripts/mermaid";
     </script>
   </body>
 </html>

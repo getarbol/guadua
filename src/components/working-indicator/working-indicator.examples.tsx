@@ -17,7 +17,7 @@ export const docs: ComponentDocs = {
     { title: 'A named step', render: () => <WorkingIndicator label="Leyendo la historia clínica" /> },
     { title: 'With its time', render: () => <Since /> },
     {
-      title: 'Orbit',
+      title: 'Orbit sizes',
       render: () => (
         <div className="flex items-center gap-4">
           <Orbit />

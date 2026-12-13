@@ -5,8 +5,10 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 ## Unreleased
 
 - Documentation site: Vite+ 1.10 toolchain, Nimbus starter/registry sync (shortcuts, switch, copy-prompt, link-card,
-  code-group), fuller authoring lint rules, Content Signals in `robots.txt`, and cleaner agent Markdown (no
-  `{#id}` markers). New overview pages for Start and Patterns, plus For agents → Discovery and Internals → Changelog.
+  code-group, accordion, file-tree), fuller authoring lint rules, Content Signals in `robots.txt`, and cleaner agent
+  Markdown (no `{#id}` markers). New overview pages for Start and Patterns, plus For agents → Discovery and Internals →
+  Changelog. Optional Nimbus extras: Mermaid diagrams (speculation-rules layout, not ClientRouter), dated
+  `/changelog/` with RSS, and textlint prose lint beside `nimbus-docs lint`.
 
 ## 0.8.1 (2026-12-13)
 
