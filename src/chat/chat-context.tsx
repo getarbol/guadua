@@ -98,7 +98,7 @@ export function useChatSettings(labels?: Partial<ChatLabels>): ResolvedChatSetti
   );
 }
 
-/** The assistant's face at a size; without the product's, a quiet disc of Árbol's gold keeps its place. */
+/** The assistant's face at a size; without the product's, a quiet disc of Arbol's gold keeps its place. */
 export function ChatFace({ className }: { className: string }) {
   const { face: Face } = useChatSettings();
   if (!Face) {

@@ -1,6 +1,6 @@
 /**
- * @arbol-ai/guadua: the interface Folium is drawn with, for every Árbol product. Its components are on ui-sdk for
- * behaviour and on Árbol's classes (theme.css, brand.css) for look; docs/ui-system.md holds the rules and their reasons.
+ * @arbol-ai/guadua: the interface Folium is drawn with, for every Arbol product. Its components are on ui-sdk for
+ * behaviour and on Arbol's classes (theme.css, brand.css) for look; docs/ui-system.md holds the rules and their reasons.
  * TanStack Form's fields are in `@arbol-ai/guadua/form`; dates and numbers in `/format`; Markdown, chat, audio and PDF
  * pieces in `/markdown`, `/chat`, `/audio` and `/pdf`, each with its own optional peers.
  *

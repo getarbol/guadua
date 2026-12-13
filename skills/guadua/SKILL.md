@@ -1,6 +1,6 @@
 ---
 name: guadua
-description: Draw or change a screen with @arbol-ai/guadua, Árbol's calm, legible interface (born in Folium). Use when building a page, picking a size, colour, icon or duration, using its components or recipes, or proposing a change to how a screen looks.
+description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when building a page, picking a size, colour, icon or duration, using its components or recipes, or proposing a change to how a screen looks.
 ---
 
 # Guadua

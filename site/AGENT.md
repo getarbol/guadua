@@ -33,7 +33,7 @@ Astro-based docs. The `nimbus-docs` package handles content schemas, sidebar/TOC
 
 ## This site: Guadua's docs
 
-https://guadua.getarbol.com documents `@arbol-ai/guadua`, Árbol's public (MIT) interface born in Folium, and its interface system, for the developers and coding agents who build with it. English only. It is not docs.getarbol.com (Arbol's product docs, project-arbol-docs), which it follows in look and in how it serves agents.
+https://guadua.getarbol.com documents `@arbol-ai/guadua`, Arbol's public (MIT) interface born in Folium, and its interface system, for the developers and coding agents who build with it. English only. It is not docs.getarbol.com (Arbol's product docs, project-arbol-docs), which it follows in look and in how it serves agents.
 
 ### Component pages are generated
 

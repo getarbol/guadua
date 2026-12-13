@@ -133,7 +133,7 @@ const ALERT_PARTS = {
   Close: AlertDialogClose,
 };
 
-/** The head, the body that scrolls and the foot of a dialog, drawn with Árbol's `ui-dialog` classes. */
+/** The head, the body that scrolls and the foot of a dialog, drawn with Arbol's `ui-dialog` classes. */
 export function Frame({
   parts,
   title,

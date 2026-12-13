@@ -4,7 +4,7 @@ How every screen drawn with Guadua is drawn, and why: the faces and their sizes,
 colour means, the sidebar, cards, forms, charts and motion. A new screen starts here: it picks from these tables and
 adds nothing to them without a proof.
 
-Guadua was born in Folium, Árbol's clinical workspace, and this study was made there, on its screens, for the people
+Guadua was born in Folium, Arbol's clinical workspace, and this study was made there, on its screens, for the people
 who read them; the examples and the pictures are Folium's. [design.md](design.md) holds the principles a product
 drawn with Guadua keeps. This file holds the rules every screen shares and the study behind them. `bun run check`
 refuses, in Guadua's own source, a text size outside the scale, a duration class outside the four and
@@ -55,7 +55,7 @@ it too. Three things follow, and every rule below comes from one of them:
 | Funnel Display         | `--figures` | Every number in text and in data.                                  |
 | Martian Mono           | `--mono`    | Codes a person copies letter by letter: CIE-10, ATC, LOINC, a key. |
 
-They are Árbol's open faces (getarbol.com/design.md), served from this origin. Folium does not use Arbol Serif
+They are Arbol's open faces (getarbol.com/design.md), served from this origin. Folium does not use Arbol Serif
 (Faire Octave), which is licensed for getarbol.com alone.
 
 ### One face for a number
@@ -168,14 +168,14 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 | `faint`     | `#75746e` | What can be missed: a placeholder, a row number | 4.7               | On white only; on paper it falls to 4.3    |
 | `paper`     | `#f6f5f1` | A card Folium wrote; a row under the pointer    |                   | Surfaces                                   |
 | `hairline`  | `#e8e6e0` | The edge of a card, the line between rows       |                   | Lines, never text                          |
-| `bloom`     | `#f4b938` | Árbol: where you are, what Arbi is doing        | 1.8               | A dot or a ring; on ink it reaches 10.6    |
+| `bloom`     | `#f4b938` | Arbol: where you are, what Arbi is doing        | 1.8               | A dot or a ring; on ink it reaches 10.6    |
 | `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`             |
 | `coral-ink` | `#c8391b` | Critical: an allergy, what cannot be undone     | 4.5 on its soft   | With its word, on `coral-soft` or on white |
 | `coral`     | `#f0512b` | The dot of an allergy                           | 3.5               | A mark of 7 px or more, never text         |
 
 - **Colour always travels with a word.** One man in twelve does not tell red from green, and a clinic's screen is
   often dim. A coral pill says «Penicilina»; an amber line says «Por revisar».
-- **Gold is never text and never data.** On white it has a contrast of 1.8. It marks Árbol itself: the page you are
+- **Gold is never text and never data.** On white it has a contrast of 1.8. It marks Arbol itself: the page you are
   on in the sidebar, Arbi at work, a ring around what a first step explains. A patient's measure is the patient's
   fact, so its marks are ink.
 - **No green.** Folium does not say a value is good. Nothing here knows the target for this patient, and a green
@@ -501,7 +501,7 @@ what changed the screen, and they do not need a new family.
 **What was left out, and why.**
 
 - _The single family._ It is what Agenda, Account, Meristemo and Identity carry as «Arbol Sans». The files in those
-  repositories are the foundry's trial fonts. Folium does not copy them; whether Árbol holds the licence is a
+  repositories are the foundry's trial fonts. Folium does not copy them; whether Arbol holds the licence is a
   question for the CTO before any workspace ships them.
 - _Funnel's digits in serif titles._ Drawn at 22 and 36 px beside the serif's own: they read as bold ("One face for
   a number").

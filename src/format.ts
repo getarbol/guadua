@@ -1,5 +1,5 @@
 /**
- * @arbol-ai/guadua/format: how Árbol's screens write dates, times, numbers, counts and sizes. Every helper takes its
+ * @arbol-ai/guadua/format: how Arbol's screens write dates, times, numbers, counts and sizes. Every helper takes its
  * locale and time zone as options (default `es-CO` on `America/Bogota`), never from a global, so the server and the
  * browser write the same text and a product switches language by passing its own. Days are counted in the time zone,
  * never the browser's. Dates read short («4 dic 2026», «Hoy, 09:58») and periods as docs/ui-system.md says

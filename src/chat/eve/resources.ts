@@ -51,7 +51,7 @@ export const amatePaths: ChatPaths = evePaths('amate');
 /** The `folium` channel, for deployments that still serve it. */
 export const foliumPaths: ChatPaths = evePaths('folium');
 
-/** Arbi, Árbol's agent (`arbi.getarbol.com`): its routes under `/v1`. */
+/** Arbi, Arbol's agent (`arbi.getarbol.com`): its routes under `/v1`. */
 export const arbiPaths: ChatPaths = {
   conversations: '/v1/conversations',
   conversation: (id) => `/v1/conversations/${escaped(id)}`,

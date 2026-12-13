@@ -14,7 +14,7 @@ export const docs: ComponentDocs = {
       render: () => (
         <div className="grid max-w-[560px] gap-3">
           <Notice>La historia se guarda sola mientras escribes.</Notice>
-          <Notice tone="arbol">Árbol escribió este resumen; revísalo antes de firmar.</Notice>
+          <Notice tone="arbol">Arbol escribió este resumen; revísalo antes de firmar.</Notice>
           <Notice tone="pending">Faltan dos campos por llenar antes de cerrar la consulta.</Notice>
           <Notice tone="critical">No se pudo guardar la nota. Revisa tu conexión.</Notice>
         </div>

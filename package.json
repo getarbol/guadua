@@ -1,7 +1,7 @@
 {
   "name": "@arbol-ai/guadua",
-  "version": "0.7.1",
-  "description": "Guadua, Árbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
+  "version": "0.8.0",
+  "description": "Guadua, Arbol's interface: the calm, legible React components and CSS Folium is drawn with (ui-sdk for behaviour, Tailwind CSS v4 for look), with the rules and reasons behind every size, colour and duration.",
   "keywords": [
     "accessibility",
     "components",
@@ -31,6 +31,7 @@
   ],
   "files": [
     "dist",
+    "brand",
     "skills",
     "docs/*.md",
     "README.md",
@@ -83,6 +84,7 @@
     "./audio/pcm-capture.worklet.js": "./dist/audio/pcm-capture.worklet.js",
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",
+    "./brand/*": "./brand/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
