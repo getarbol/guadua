@@ -2,6 +2,10 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.7.1 (2026-12-12)
+
+- Keep the language and session panels within narrow settings pages. Long device names wrap and the bulk action can move below the heading.
+
 ## 0.7.0 (2026-12-12)
 
 - `SessionList` displays signed-in devices and confirms a single or bulk sign-out. It keeps the current device and shows failed requests in the dialog.

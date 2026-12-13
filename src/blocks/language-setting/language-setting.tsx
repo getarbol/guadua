@@ -20,7 +20,7 @@ export function LanguageSetting({
   options?: readonly { value: string; label: string }[];
 }) {
   return (
-    <Section title={label}>
+    <Section title={label} className="min-w-0 grid-cols-1">
       <div className={`${settingsPanel} py-[18px]`}>
         <SegmentedChoice
           label={label}

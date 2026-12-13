@@ -85,6 +85,7 @@ export function SessionList({
 
   return (
     <Section
+      className="min-w-0 grid-cols-1 [&>header]:flex-wrap [&>header]:gap-y-1"
       title={labels.title}
       count={sessions.length}
       action={
@@ -112,7 +113,7 @@ export function SessionList({
                 <span className="bg-paper text-ink-2 grid size-10 shrink-0 place-items-center rounded-full">
                   <Icon name="globe" size={18} />
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 wrap-anywhere">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <b className="text-[15px] font-medium">{name}</b>
                     {session.isCurrent && <span className={tag}>{labels.current}</span>}
