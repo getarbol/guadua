@@ -20,10 +20,11 @@ const PACKAGE = `
 
 ## Agent reading order
 
-1. /for-agents/ then /start/package-map/
+1. /for-agents/ (skill, discovery, MCP) then /start/package-map/
 2. The component's /components/<slug>/index.md (pasteable examples, then its props)
 3. /blocks/ for a whole screen; /patterns/ for forms, waiting, state and the address
 4. /foundations/ only when choosing size, colour, face or duration
+5. Prefer /section/llms-full.txt over scraping HTML when you need a whole section
 `;
 
 export const { GET } = llmsRoute({ body: (text) => `${text.trimEnd()}\n${PACKAGE}` });

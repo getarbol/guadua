@@ -28,6 +28,8 @@ const {
   markdownUrl,
   socialImage,
   socialImageSize,
+  socialImageAlt,
+  locale,
   lastUpdated,
   head: pageHead = [],
   collection,
@@ -36,7 +38,7 @@ const {
   coordinate,
 } = Astro.props;
 
-const lang = config.locale ?? "en";
+const lang = locale ?? config.locale ?? "en";
 // Per-page agent-index pointer. For pages in non-primary or version
 // collections, this resolves to `/<prefix>/llms.txt` (e.g. `/v0/llms.txt`
 // for a v0 docs page, `/blog/llms.txt` for a blog post). Falls back to
@@ -152,6 +154,8 @@ const speculationRules = JSON.stringify({
       markdownUrl={markdownUrl}
       socialImage={socialImage}
       socialImageSize={socialImageSize}
+      socialImageAlt={socialImageAlt}
+      locale={locale}
       lastUpdated={lastUpdated}
       head={pageHead}
       collection={collection}

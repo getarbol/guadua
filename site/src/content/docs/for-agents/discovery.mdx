@@ -1,0 +1,35 @@
+---
+title: Discovery
+description: 'How agents find Guadua docs: llms.txt, well-known manifests, skills, MCP, and Markdown at every page URL.'
+sidebar:
+  order: 4
+---
+
+An agent that lands on `guadua.getarbol.com` should start from the machine-readable surfaces, not the HTML chrome.
+
+## Well-known and indexes
+
+| URL                                                                            | What                                                                     |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [`/llms.txt`](/llms.txt)                                                       | Site index, package links, and the recommended reading order.            |
+| [`/llms-full.txt`](/llms-full.txt)                                             | Index of per-section full documents (the site is large enough to split). |
+| `/start/llms.txt`, `/components/llms.txt`, …                                   | One index per section.                                                   |
+| [`/.well-known/ard.json`](/.well-known/ard.json)                               | Discovery manifest (also at `ai-catalog.json`).                          |
+| [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json) | Published skills (`guadua`).                                             |
+| [`/mcp`](/mcp)                                                                 | Read-only MCP server; card at `/mcp/server-card`.                        |
+
+## Markdown for every page
+
+- Clean Markdown: `/path/index.md` (for example `/components/button/index.md`).
+- Authored MDX source: `/path/index.mdx` when you need the file as written.
+- Negotiation: `Accept: text/markdown` on the page URL returns that Markdown (`Vary: Accept`).
+
+Component Markdown keeps Installation, Usage, pasteable example code (imports rewritten to `@arbol-ai/guadua`), props, and accessibility notes. Live previews are omitted on purpose.
+
+## Prompt to paste
+
+<CopyPrompt text="Read https://guadua.getarbol.com/llms.txt then https://guadua.getarbol.com/for-agents/index.md and https://guadua.getarbol.com/start/package-map/index.md. Build the screen with @arbol-ai/guadua only: sizes, colours and durations from foundations; behaviour from ui-sdk; Spanish defaults for component-owned words." />
+
+## Next
+
+[Reading these docs](/for-agents/reading-docs/), [MCP](/for-agents/mcp/), [The skill](/for-agents/skill/).

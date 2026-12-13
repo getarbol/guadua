@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Documentation site: Vite+ 1.10 toolchain, Nimbus starter/registry sync (shortcuts, switch, copy-prompt, link-card,
+  code-group), fuller authoring lint rules, Content Signals in `robots.txt`, and cleaner agent Markdown (no
+  `{#id}` markers). New overview pages for Start and Patterns, plus For agents → Discovery and Internals → Changelog.
+
 ## 0.8.1 (2026-12-13)
 
 - `AppShell` takes `header`: a product of few places draws its own header over the page instead of the sidebar, on a

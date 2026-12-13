@@ -1,0 +1,37 @@
+---
+title: Patterns
+description: 'How a product wires Guadua into forms, waiting, state, the address, TanStack, motion, and text: the rules that sit above a single component.'
+sidebar:
+  label: Overview
+  order: 0
+---
+
+Patterns are the product-level habits Guadua expects: where state lives, how a form refuses a bad value, what a wait looks like, and what a shared link must keep. Components and [blocks](/blocks/) draw the pieces; these pages say how they fit together.
+
+<CardGrid>
+  <Card title="Forms" href="/patterns/forms/" icon="ph:textbox">
+    When a field says what is wrong, the keyboard, the send button, and asking before what cannot be undone.
+  </Card>
+  <Card title="Waiting" href="/patterns/waiting/" icon="ph:hourglass">
+    Which signal each wait gets: nothing under 150 ms, a gold line, a skeleton, a spinner that never changes
+    size.
+  </Card>
+  <Card title="Where state lives" href="/patterns/state/" icon="ph:stack">
+    One owner for every piece of state: the address, Query, Form, and the component for the rest.
+  </Card>
+  <Card title="The address" href="/patterns/address/" icon="ph:link">
+    What a reload, Back or a shared link keeps in typed search params, and what never goes in a URL.
+  </Card>
+  <Card title="With TanStack" href="/patterns/tanstack/" icon="ph:tree-structure">
+    Links, transitions, searches in the address, lists that dim while they refresh, and forms that show the
+    server's refusal.
+  </Card>
+  <Card title="Animations" href="/patterns/animations/" icon="ph:waveform">
+    Four durations and one curve, what moves and what never does.
+  </Card>
+  <Card title="Text and languages" href="/patterns/text-and-languages/" icon="ph:translate">
+    Product copy, the few words Guadua says on its own, and how numbers and dates are written.
+  </Card>
+</CardGrid>
+
+For sizes, colour, faces and durations themselves, see [Foundations](/foundations/).
