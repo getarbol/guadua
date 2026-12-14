@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.10 (2026-12-14)
 
 - `InviteDialog`'s `known` takes `invited: true` for an invitation whose end the product does not know: «Invitación
   pendiente».
