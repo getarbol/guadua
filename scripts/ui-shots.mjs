@@ -157,7 +157,7 @@ async function picture(screen, state, variant) {
     await screen.act?.(page, { state, phone: Boolean(variant.isMobile) });
     await page.waitForTimeout(450);
     // A dialog is pictured as the window shows it; a page whole, however long.
-    await page.screenshot({ path: join(out, file), fullPage: !screen.act });
+    await page.screenshot({ path: join(out, file), fullPage: !screen.act, animations: 'disabled' });
     found.push(
       ...(await page.evaluate(audit, { sizes: SIZES, durations: DURATIONS, ignore: screen.ignore ?? [] }))
     );

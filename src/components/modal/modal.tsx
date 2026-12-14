@@ -175,6 +175,9 @@ export function Frame({
 /** The longest way out a dialog draws (a sheet going down), with room to spare: past it, it closes anyway. */
 const LEAVE_LIMIT = 600;
 
+/** How long after opening a swipe or a press outside is still the tap that opened it, on a touch screen. */
+const TAP_ECHO = 500;
+
 /**
  * Closing a dialog plays its way out before the product hears of it. Most products open a dialog by rendering it and
  * close it by no longer rendering it, which would remove it in the same frame; so a close asked from inside (the X,
@@ -301,7 +304,21 @@ export function Modal({
   const narrow = useNarrowScreen();
   const wide = size === 'wide' ? ' ui-dialog--wide' : '';
   const leave = useDialogLeave(open, onClose);
-  const onOpenChange = (next: boolean) => {
+  const openedAt = useRef(0);
+  useEffect(() => {
+    if (open) {
+      openedAt.current = performance.now();
+    }
+  }, [open]);
+  const onOpenChange = (next: boolean, details?: { reason?: string; cancel?: () => void }) => {
+    // On a touch screen the tap that opened the sheet ends after the sheet is there, and the sheet read its last
+    // touch as a swipe down (or its click as a press outside): it closed in the same instant it opened. A dismissal
+    // that soon is that tap, not a choice.
+    const echo = details?.reason === 'swipe' || details?.reason === 'outside-press';
+    if (!next && echo && performance.now() - openedAt.current < TAP_ECHO) {
+      details.cancel?.();
+      return;
+    }
     if (!next && !busy) {
       leave.start();
     }
