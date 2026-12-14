@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.8 (2026-12-14)
 
 - `AccessPicker` and `InviteDialog` take `oneEach`: at most one of each group, such as one role per application.
 - A group's heading in `AccessPicker` covers the rows that scroll under it.
