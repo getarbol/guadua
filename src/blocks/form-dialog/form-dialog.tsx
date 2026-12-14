@@ -45,12 +45,22 @@ export interface FormDialogProps {
   initialFocus?: ComponentProps<typeof Modal>['initialFocus'];
   /** Lays the fields on `.form-grid` (two columns, a full row with `is-wide`). Default `true`. */
   grid?: boolean;
+  /** `wide` for two columns that scroll on their own (`Modal`'s `size`); the form then lays nothing out itself. */
+  size?: 'default' | 'wide';
   /** Another action at the far side of the foot, such as «Registrado por error». None by default. */
   secondary?: ReactNode;
   /** The words it says on its own («Cancelar», «Cerrar»). Default: Spanish. */
   labels?: Partial<DialogActionsLabels & { close: string }>;
   /** The form's fields (`form.AppField`), and anything else its body shows. */
   children: ReactNode;
+}
+
+/** How the form lays out its fields: on `.form-grid`, as its own columns when wide, or not at all. */
+function formLayout(grid: boolean, size: 'default' | 'wide'): string | undefined {
+  if (size === 'wide') {
+    return 'contents';
+  }
+  return grid ? 'form-grid' : undefined;
 }
 
 /** The dialog both kinds draw: `variant` decides the centred card or the sheet from the edge. */
@@ -68,6 +78,7 @@ function FormOverlay({
   loader = 'spinner',
   initialFocus,
   grid = true,
+  size = 'default',
   secondary,
   labels,
   children,
@@ -80,6 +91,7 @@ function FormOverlay({
       onClose={onClose}
       busy={pending}
       variant={variant}
+      size={size}
       title={title}
       description={description}
       closeLabel={labels?.close}
@@ -103,7 +115,7 @@ function FormOverlay({
       }
     >
       <form.AppForm>
-        <form.Form id={formId} className={grid ? 'form-grid' : undefined}>
+        <form.Form id={formId} className={formLayout(grid, size)}>
           {children}
         </form.Form>
       </form.AppForm>

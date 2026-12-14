@@ -2,6 +2,15 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `InviteDialog` is wide: the roles on one side under each application's mark, and the people on the other. Each
+  address becomes a row that says what sending does to it (invited, already a member, invitation waiting, not an
+  address); about three show and the rest scroll inside. `known` lists the organization's members and waiting
+  invitations; `members="add"` gives a member written again the roles chosen besides theirs, `"skip"` leaves them.
+  `onSubmit` receives `{ emails, members, access }`, and `labels.submit` takes the count: «Agregar 2 personas».
+- `Modal` and `FormDialog` take `size="wide"`: two columns that scroll on their own, up to 1080 px.
+
 ## 0.8.8 (2026-12-14)
 
 - `AccessPicker` and `InviteDialog` take `oneEach`: at most one of each group, such as one role per application.
