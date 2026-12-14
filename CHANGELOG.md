@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.16 (2026-12-14)
 
 - The tour draws its ring as a layer of its own around the target, 6 px outside it, and follows it while the page
   moves: an outline on a table head cell was clipped and sat off its column.
