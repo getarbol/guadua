@@ -811,11 +811,21 @@ const sourceOf = (page: Page) => {
   return `${GITHUB}/${module === undefined ? page.file : relative(REPO, module)}`;
 };
 
-/** One example: its explanation, its live preview and its code. */
+/** One example: its explanation, then Preview / Code tabs (live render, then pasteable source). */
 const exampleBlock = (example: Example, index: number) => [
   ...(example.description === undefined ? [] : [prose(example.description)]),
-  `<ExampleFrame>\n  <Example client:visible index={${index}} />\n</ExampleFrame>`,
-  fence(example.code, 'tsx'),
+  `<Tabs>
+  <TabItem label="Preview">
+    <ExampleFrame>
+      <Example client:visible index={${index}} />
+    </ExampleFrame>
+  </TabItem>
+  <TabItem label="Code">
+
+${fence(example.code, 'tsx')}
+
+  </TabItem>
+</Tabs>`,
 ];
 
 /**
@@ -1181,6 +1191,7 @@ const DOC_REDIRECTS: Record<string, string> = {
   '/system/waiting/': '/patterns/waiting/',
   '/system/state/': '/patterns/state/',
   '/system/address/': '/patterns/address/',
+  '/system/errors/': '/patterns/errors/',
 };
 
 /** Which page each heading of docs/ui-system.md is on, for links to `ui-system.md#…` (filled by writeDocPages). */
