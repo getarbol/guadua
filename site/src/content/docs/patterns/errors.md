@@ -58,15 +58,19 @@ A failure shows where the thing that failed would have been, never larger:
 
 ## The whole page
 
-`ProblemState full` draws Arbol's mark, the same in every product, with its fourth ring telling what happened: the
-rings weave in one after another, and the last does not close. A failure (`server`) leaves it open in coral, reaching
-for its end and falling short; `offline` draws it in coral dots that come and go; `session` leaves it open in grey,
-waiting; `forbidden` closes it as a hairline, there but out of reach; `notFound` leaves only its trace. Then the title
-rises, the sentence, the steps and the reference, each after the one before (400 ms each, 70 ms apart). Under reduced
-motion the mark is drawn whole and still and nothing moves.
+`ProblemState full` draws Arbol's tree, the same in every product, with one leaf telling what happened: the trunk and
+branches draw themselves, the leaves open one after another, ink with an amber bloom. A failure (`server`) lets a
+coral leaf fall, again and again; `offline` keeps it hanging on the branch, flickering like a signal; `session` leaves
+the tree at rest, its leaves pale, waiting; `forbidden` draws it pale and still, there but out of reach; `notFound`
+leaves only its dotted trace, with no leaves. The tree sways, barely. Then the title rises, the sentence, the steps and
+the reference, each after the one before. Under reduced motion the tree is drawn whole and still and nothing moves.
 
-It is centred in the space the page would fill, with no ground and no box. On a phone the mark is smaller, the title
-28 px, and the steps stack the width of a thumb's reach, the one that helps on top.
+Its steps come in two levels, so three never compete. The one that helps stands alone, large and in ink: try again
+(`server`, `offline`), sign in (`session`), or else the way back. Under it, the ways out are quiet words with their
+icon, divided by a hairline: back (`back`), another action, and sign out (`onSignOut`) last.
+
+It is centred in the space the page would fill, with no box. On a phone the tree is smaller, the title 28 px, the step
+that helps spans a thumb's reach, and the ways out stay on one line under it.
 
 ```tsx
 <ProblemState

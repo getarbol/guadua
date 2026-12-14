@@ -38,7 +38,7 @@ export const docs: ComponentDocs = {
     {
       title: 'A whole page that failed',
       description:
-        "`full`: Arbol's mark weaves in and its last ring reaches for its end in coral without closing. Try again first, the way home, and signing out last.",
+        "`full`: Arbol's tree draws itself and a coral leaf falls. Try again alone in ink; the way home and signing out as quiet words under it.",
       render: () => (
         <ProblemState
           full
@@ -52,17 +52,17 @@ export const docs: ComponentDocs = {
     },
     {
       title: 'A whole page, offline',
-      description: 'The last ring in coral dots that come and go until the connection is back.',
+      description: 'The coral leaf hangs on its branch, flickering until the connection is back.',
       render: () => <ProblemState full kind="offline" onRetry={() => undefined} />,
     },
     {
       title: 'A whole page, the session ended',
-      description: 'The last ring open in grey, waiting for the person to sign in again.',
+      description: 'The tree at rest, its leaves pale, waiting for the person to sign in again.',
       render: () => <ProblemState full kind="session" onSignIn={() => undefined} />,
     },
     {
       title: 'A whole page, no access',
-      description: 'Every ring closed, the last as a hairline: it is there, out of reach.',
+      description: 'The tree pale and still: it is there, out of reach. The way back leads, in ink.',
       render: () => (
         <ProblemState
           full
@@ -74,7 +74,7 @@ export const docs: ComponentDocs = {
     },
     {
       title: 'A record that does not exist',
-      description: 'Only the trace of the last ring.',
+      description: 'Only the dotted trace of the tree, no leaves.',
       render: () => <ProblemState full kind="notFound" back={{ href: '#', label: 'Volver a consultas' }} />,
     },
   ],

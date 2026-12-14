@@ -148,17 +148,8 @@ const ICONS: Record<ProblemKind, IconName> = {
   server: 'circle-alert',
 };
 
-/** The steps a problem offers, the one that helps in `ink`; `undefined` when it offers none. */
-function problemActions({
-  kind,
-  back,
-  renderLink,
-  onRetry,
-  onSignIn,
-  onSignOut,
-  action,
-  labels,
-}: {
+/** What `problemActions` and `sceneActions` read. */
+interface ActionsInput {
   kind: ProblemKind;
   back: PageBack | undefined;
   renderLink: RenderLink;
@@ -167,11 +158,21 @@ function problemActions({
   onSignOut: (() => void) | undefined;
   action: ReactNode;
   labels: ProblemStateLabels;
-}): ReactElement | undefined {
+}
+
+/** Which steps apply to this kind. */
+function stepsOf({ kind, onRetry, onSignIn, onSignOut }: ActionsInput) {
   const retries = onRetry !== undefined && (kind === 'offline' || kind === 'server');
   const signsIn = onSignIn !== undefined && kind === 'session';
   // Signing in again already leaves; elsewhere signing out is the way out of a page that keeps failing.
   const signsOut = onSignOut !== undefined && kind !== 'session';
+  return { retries, signsIn, signsOut };
+}
+
+/** The steps a problem in a list offers, the one that helps in `ink`; `undefined` when it offers none. */
+function problemActions(input: ActionsInput): ReactElement | undefined {
+  const { back, renderLink, onRetry, onSignIn, onSignOut, action, labels } = input;
+  const { retries, signsIn, signsOut } = stepsOf(input);
   const hasActions = back !== undefined || retries || signsIn || signsOut || action !== undefined;
   if (!hasActions) {
     return undefined;
@@ -213,7 +214,71 @@ function problemActions({
 }
 
 /**
- * A whole page that could not be shown: Arbol's mark telling what happened (see {@link ProblemMark}), the words in
+ * The steps of a whole page that failed, in two levels so three never compete: the one that helps alone, large and in
+ * ink (try again, sign in, or else the way back); under it, the ways out as quiet words with their icon, divided by a
+ * hairline (back, another action, sign out). On a phone the first spans a thumb's reach and the others stay on one line.
+ */
+function sceneActions(input: ActionsInput): ReactElement | undefined {
+  const { back, renderLink, onRetry, onSignIn, onSignOut, action, labels } = input;
+  const { retries, signsIn, signsOut } = stepsOf(input);
+  const primary = `${button({ tone: 'ink', size: 'lg' })} ui-problem__primary`;
+  const backLeads = !retries && !signsIn && back !== undefined;
+  const backLink =
+    back === undefined
+      ? undefined
+      : renderLink({
+          href: back.href,
+          className: backLeads ? primary : 'ui-problem__way',
+          children: (
+            <>
+              <Icon name="arrow-left" />
+              {back.label}
+            </>
+          ),
+        });
+  const showsBack = !backLeads && backLink !== undefined;
+  const hasWays = showsBack || action !== undefined || signsOut;
+  const lead = (
+    <>
+      {retries && (
+        <Button className={primary} onClick={onRetry}>
+          <Icon name="refresh-cw" />
+          {labels.retry}
+        </Button>
+      )}
+      {signsIn && (
+        <Button className={primary} onClick={onSignIn}>
+          {labels.signIn}
+        </Button>
+      )}
+      {backLeads && backLink}
+    </>
+  );
+  const leads = retries || signsIn || backLeads;
+  if (!leads && !hasWays) {
+    return undefined;
+  }
+  return (
+    <>
+      {leads && lead}
+      {hasWays && (
+        <div className="ui-problem__ways">
+          {showsBack && backLink}
+          {action}
+          {signsOut && (
+            <Button className="ui-problem__way" onClick={onSignOut}>
+              <Icon name="log-out" />
+              {labels.signOut ?? SPANISH.signOut}
+            </Button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * A whole page that could not be shown: Arbol's tree telling what happened (see {@link ProblemMark}), the words in
  * the serif, the steps, and the reference last and small. Centred in the space the page would fill, with no ground and
  * no box, so on a phone and on a computer it is the one thing on the screen. Each part rises after the one before it.
  */
@@ -252,7 +317,7 @@ function ProblemScene({
  * person came from (`back`), try again (`onRetry`, for `offline` and `server`), sign in again (`onSignIn`, for
  * `session`). A missing record reads as empty, not as an error; every other kind is announced as an alert.
  * `reference` is the code a person reads to support (a request's id), in mono. `full` is the whole page: a page or a
- * record that could not be opened, drawn as Arbol's mark with its last ring open (`ProblemMark`), centred where the
+ * record that could not be opened, drawn as Arbol's tree with one leaf telling the kind (`ProblemMark`), centred where the
  * page would be, with `onSignOut` as the quiet way out when trying again is not enough. Without `full`, it sits where
  * a list's rows would be.
  *
@@ -283,7 +348,7 @@ export function ProblemState({
 }: {
   /** What went wrong; see {@link problemKindOf}. */
   kind: ProblemKind;
-  /** The whole page, centred with Arbol's mark, instead of a block in a list. `false` by default. */
+  /** The whole page, centred with Arbol's tree, instead of a block in a list. `false` by default. */
   full?: boolean;
   /** Says it more precisely than the kind («No encontramos a este paciente»). The kind's words by default. */
   title?: ReactNode;
@@ -306,9 +371,10 @@ export function ProblemState({
   /** The words, for another language. Spanish (Colombia) by default. */
   labels?: ProblemStateLabels;
 }) {
-  const actions = problemActions({ kind, back, renderLink, onRetry, onSignIn, onSignOut, action, labels });
+  const input = { kind, back, renderLink, onRetry, onSignIn, onSignOut, action, labels };
 
   if (full) {
+    const actions = sceneActions(input);
     return (
       <div className={pageGutter}>
         <ProblemScene
@@ -323,6 +389,7 @@ export function ProblemState({
     );
   }
 
+  const actions = problemActions(input);
   const state = (
     <EmptyState
       tone={kind === 'notFound' ? 'empty' : 'error'}

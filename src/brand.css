@@ -1162,8 +1162,8 @@ mark.ui-hl {
   margin-top: 8px;
 }
 /*
- * A whole page that could not be shown (ProblemState full): Arbol's mark with its last ring telling what happened,
- * the words, the steps and the reference, centred where the page would be. No ground, no box.
+ * A whole page that could not be shown (ProblemState full): Arbol's tree with one leaf telling what happened, the
+ * words, the steps and the reference, centred where the page would be. No ground but the tree's, no box.
  */
 .ui-problem {
   display: grid;
@@ -1174,9 +1174,10 @@ mark.ui-hl {
   text-align: center;
 }
 .ui-problem .ui-problem-mark {
-  width: 96px;
-  height: 96px;
-  margin-bottom: 32px;
+  width: 164px;
+  height: auto;
+  margin-bottom: 36px;
+  overflow: visible;
 }
 .ui-problem__title {
   max-width: 20ch;
@@ -1193,15 +1194,78 @@ mark.ui-hl {
   line-height: 1.5;
   text-wrap: pretty;
 }
+/* Two levels: the step that helps alone, the ways out under it as quiet words. */
 .ui-problem__actions {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.ui-problem__primary {
+  min-width: 220px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 8px 24px -12px rgb(0 0 0 / 0.35);
+}
+.ui-problem__primary svg {
+  transition: rotate 400ms var(--ease);
+}
+.ui-problem__primary:hover svg {
+  rotate: 180deg;
+}
+.ui-problem__ways {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+}
+.ui-problem__ways > * + * {
+  position: relative;
+}
+.ui-problem__ways > * + *::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  translate: 0 -50%;
+  background: var(--hairline);
+  content: '';
+}
+.ui-problem__way {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 28px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+.ui-problem__way svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 150ms var(--ease);
+}
+.ui-problem__way:hover {
+  color: var(--ink);
+}
+.ui-problem__way:hover svg {
+  translate: -2px 0;
+}
+.ui-problem__way:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 .ui-problem__reference {
-  margin: 32px 0 0;
+  margin: 36px 0 0;
   color: var(--faint);
   font-size: 12px;
 }
@@ -1216,51 +1280,64 @@ mark.ui-hl {
     padding: 24px 0 48px;
   }
   .ui-problem .ui-problem-mark {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 26px;
+    width: 132px;
+    margin-bottom: 28px;
   }
   .ui-problem__title {
     font-size: 28px;
   }
-  /* On a phone the steps stack, the one that helps on top, each the width of a thumb's reach. */
+  /* On a phone the step that helps spans a thumb's reach; the ways out stay on one line under it. */
   .ui-problem__actions {
-    flex-direction: column;
-    align-items: stretch;
     width: min(100%, 320px);
+  }
+  .ui-problem__primary {
+    width: 100%;
   }
 }
 
-/* Arbol's woven rings (brand/arbol-mark-ink.svg); the fourth says what happened. */
-.ui-problem-mark__ring {
+/* Arbol's tree (ProblemMark): ink wood, ink leaves with an amber bloom, the leaf that tells the kind. */
+.ui-problem-mark__ground {
+  fill: var(--paper);
+}
+.ui-problem-mark__wood {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 10.5;
+  stroke-width: 3.5;
+  stroke-linecap: round;
   stroke-dasharray: 1 2;
   stroke-dashoffset: 0;
 }
-.ui-problem-mark[data-kind='server'] .ui-problem-mark__ring--4,
-.ui-problem-mark[data-kind='offline'] .ui-problem-mark__ring--4 {
-  stroke: var(--coral);
+.ui-problem-mark__leaf {
+  fill: var(--ink);
+  opacity: 0.88;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
-.ui-problem-mark[data-kind='server'] .ui-problem-mark__ring--4,
-.ui-problem-mark[data-kind='session'] .ui-problem-mark__ring--4 {
-  stroke-dashoffset: 0.3;
+.ui-problem-mark__leaf--bloom {
+  fill: var(--amber);
+  opacity: 1;
 }
-.ui-problem-mark[data-kind='session'] .ui-problem-mark__ring--4 {
+.ui-problem-mark__fall {
+  fill: var(--coral);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.ui-problem-mark__tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.ui-problem-mark[data-kind='session'] .ui-problem-mark__leaf,
+.ui-problem-mark[data-kind='forbidden'] .ui-problem-mark__leaf {
+  fill: var(--faint);
+  opacity: 0.55;
+}
+.ui-problem-mark[data-kind='forbidden'] .ui-problem-mark__wood {
   stroke: var(--faint);
 }
-.ui-problem-mark[data-kind='offline'] .ui-problem-mark__ring--4,
-.ui-problem-mark[data-kind='notFound'] .ui-problem-mark__ring--4 {
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.001 0.07;
-}
-.ui-problem-mark[data-kind='forbidden'] .ui-problem-mark__ring--4 {
-  stroke: var(--hairline);
-}
-.ui-problem-mark[data-kind='notFound'] .ui-problem-mark__ring--4 {
+.ui-problem-mark[data-kind='notFound'] .ui-problem-mark__wood {
   stroke: var(--faint);
+  stroke-width: 3;
+  stroke-dasharray: 0.001 0.025;
 }
 
 /* Facts: label and value on ruled rows. */

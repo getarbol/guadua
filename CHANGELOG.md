@@ -2,6 +2,16 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ProblemState full` draws Arbol's tree instead of the rings: the trunk and branches draw themselves, the leaves open
+  one after another (ink, with an amber bloom), and one leaf tells what happened: a coral leaf falls for a failure,
+  hangs flickering offline; the leaves rest pale for a session and for no access; only a dotted trace for what does
+  not exist. `ProblemMark` is the tree alone.
+- Its steps come in two levels so three never compete: the one that helps alone, large and in ink, and under it the
+  ways out (back, sign out) as quiet words with their icon, divided by a hairline. On a phone the first spans a
+  thumb's reach and the others stay on one line.
+
 ## 0.8.5 (2026-12-14)
 
 - `ProblemState full` is drawn anew, the same in every product: Arbol's woven rings arrive one after another and the
