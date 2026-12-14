@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.5 (2026-12-14)
 
 - `ProblemState full` is drawn anew, the same in every product: Arbol's woven rings arrive one after another and the
   fourth tells what happened (open in coral for a failure, coral dots offline, open in grey for a session, a hairline
