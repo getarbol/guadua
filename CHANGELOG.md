@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.9 (2026-12-14)
 
 - `InviteDialog` is wide: the roles on one side under each application's mark, and the people on the other. Each
   address becomes a row that says what sending does to it (invited, already a member, invitation waiting, not an
