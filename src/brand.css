@@ -1722,8 +1722,7 @@ mark.ui-hl {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 16px;
   align-items: start;
-  padding: 24px 22px 18px 26px;
-  border-bottom: 1px solid var(--hairline);
+  padding: 24px 22px 4px 26px;
 }
 .ui-dialog__title {
   font: 300 26px/1.12 var(--serif);
@@ -2419,7 +2418,7 @@ mark.ui-hl {
     background: var(--stone-200);
   }
   .ui-dialog__head {
-    padding: 26px 14px 16px 20px;
+    padding: 26px 14px 4px 20px;
   }
   .ui-dialog__body {
     padding: 20px 20px calc(24px + env(safe-area-inset-bottom));

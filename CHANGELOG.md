@@ -4,6 +4,14 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Dialogs and drawers have no rule under their head any more: the title sits on the same white as what follows it.
+  The rule above the foot stays, since the body scrolls under it.
+- `AccessPicker`: roles or permissions to give, under the application each opens, each row its control with what it
+  is for under it; past eight a search, and a group takes all or none of its own. Several at once, or one with
+  `multiple={false}`.
+- `InviteDialog` (`@arbol-ai/guadua/form`): people into an organization, their addresses as many as are pasted and
+  the roles they start with. `onSubmit` answers with the addresses it could not invite, which stay written.
+  `emailsIn` reads addresses as they are pasted.
 - Docs site: the header carries four tabs — Home, Components, Blocks and Chat — like docs.getarbol.com. Each catalog
   tab scopes its sidebar to that folder; Home keeps the idea, Start, Foundations, Brand, Patterns, For agents,
   Internals and the Changelog. Home lists the guide pages in card grids; Components, Blocks and Chat overviews do the

@@ -49,6 +49,8 @@ export type { ListStatesProps } from './blocks/list-page/list-page';
 export { useCursorPager } from './blocks/list-page/use-cursor-pager';
 export type { CursorPageInfo, CursorPager, CursorTarget } from './blocks/list-page/use-cursor-pager';
 export { GroupedRows } from './blocks/grouped-rows/grouped-rows';
+export { AccessPicker } from './blocks/access-picker/access-picker';
+export type { AccessGroup, AccessItem, AccessPickerLabels } from './blocks/access-picker/access-picker';
 export type { GroupedRowsLabels, RowGroup } from './blocks/grouped-rows/grouped-rows';
 export { ProblemState, problemKindOf } from './blocks/problem-state/problem-state';
 export { ProblemMark } from './blocks/problem-state/problem-mark';

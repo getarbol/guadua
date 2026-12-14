@@ -97,7 +97,7 @@ export {
 };
 export type { AlertDialogController, DialogController } from '@ui-sdk/react/dialog';
 
-/** The head of a dialog or a drawer: its title, its description and its X, on a hairline. */
+/** The head of a dialog or a drawer: its title, its description and its X. */
 export function DialogHeader({ className, children }: { className?: string; children: ReactNode }) {
   return <header className={joinClasses('ui-dialog__head', className)}>{children}</header>;
 }

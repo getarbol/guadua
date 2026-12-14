@@ -878,7 +878,7 @@ const pageCards = (section: Section, pages: Page[]) =>
     title="${prose(page.title).replaceAll('"', '\\"')}"
     description="${prose(firstSentence(page.description)).replaceAll('"', '\\"')}"
     href="/${section}/${page.slug}/"
-  />`,
+  />`
     )
     .join('\n');
 
@@ -889,7 +889,7 @@ const byCategory = (section: Section, categories: [string, Page[]][]) =>
 
 <CardGrid>
 ${pageCards(section, pages)}
-</CardGrid>`,
+</CardGrid>`
     )
     .join('\n\n');
 
@@ -1015,8 +1015,7 @@ export const generateComponentPages = () => {
 const checkBlocksIndex = (blocks: Page[]) => {
   const index = readFileSync(join(CONTENT, 'blocks/index.mdx'), 'utf8');
   const missing = blocks.filter(
-    (page) =>
-      !index.includes(`](/blocks/${page.slug}/)`) && !index.includes(`href="/blocks/${page.slug}/"`),
+    (page) => !index.includes(`](/blocks/${page.slug}/)`) && !index.includes(`href="/blocks/${page.slug}/"`)
   );
   if (missing.length > 0) {
     throw new Error(
