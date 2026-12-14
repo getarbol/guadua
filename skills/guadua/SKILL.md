@@ -1,6 +1,6 @@
 ---
 name: guadua
-description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when installing or configuring the package, building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
+description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when installing or configuring the package, setting a product up so agents must picture and review screens before finishing (guadua-shots, the guadua-ui-gate Stop hook), building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
 ---
 
 # Guadua
@@ -194,11 +194,94 @@ from inside (X, Escape, backdrop, swipe, `DialogActions`' «Cancelar») plays th
 - Narrative copy. Words say what is, formally: «No se pudo guardar. Inténtalo de nuevo.», «Sin API keys»,
   «Invitación enviada». No first person, no «en un momento», no explaining how to use the screen.
 
-## Check your work
+## Look before done
 
-Run the product's verify (it runs `guadua-check`), then look at the screen in a browser at 1440 and 390 px, light
-and dark, and open and close every dialog it touches. Compare with the component's page on the site; a difference
-you cannot name is a bug.
+A screen is done when someone has looked at it in every state, not when it compiles. Products that use Guadua set
+this up once, and every agent working there then has to look before it finishes.
+
+### Set up a product (once, in the same change)
+
+1. **Pictures.** Write `guadua.shots.mjs` at the project root: the dev server's address, a `setup` that answers the
+   screen's calls with invented data (no real account, no real person, nothing read from production), and each
+   screen with the states it can be in. Every list has at least `list`, `empty` and a long or crowded state; every
+   dialog has an `act` that opens it.
+
+   ```js
+   /** Screens for `npx guadua-shots`. Invented data only. */
+   export default {
+     url: 'http://localhost:5173',
+     ready: 'h1',
+     async setup(page, { state }) {
+       await page.route('**/api/v1/things**', (route) =>
+         route.fulfill({ json: { data: state === 'empty' ? [] : THINGS } })
+       );
+     },
+     screens: [
+       { name: 'things', path: '/things', states: ['list', 'empty', 'crowded'] },
+       {
+         name: 'things-new',
+         path: '/things',
+         states: ['form'],
+         act: async (page) => page.getByRole('button', { name: 'Nuevo' }).click(),
+       },
+     ],
+   };
+   ```
+
+   `npx guadua-shots` (Playwright installed, dev server running) pictures each state at 1440 px light and dark and
+   at 390 px, into `.guadua/shots/`, and measures text cut by its box, a page wider than the phone, sizes and
+   durations outside the system, controls without a name and console errors. Add `.guadua/` to `.gitignore`.
+
+2. **The hook.** In `.claude/settings.json`, so Claude Code cannot finish a change to a screen without fresh
+   pictures and without lines that leave Guadua:
+
+   ```json
+   {
+     "hooks": {
+       "Stop": [{ "hooks": [{ "type": "command", "command": "npx --no-install guadua-ui-gate" }] }]
+     }
+   }
+   ```
+
+   (`bunx --no-install guadua-ui-gate` in a Bun project.) It reads Git and files only. `GUADUA_UI_GATE=off` turns it
+   off for one session when a person asks.
+
+3. **The instructions**, in the project's `AGENTS.md` (or `CLAUDE.md`), for every agent, hook or not:
+
+   ```md
+   ## Interface
+
+   Screens are drawn with Guadua only (`@arbol-ai/guadua`; skill `guadua`). A missing piece is added to Guadua,
+   never drawn here. A change to a screen is done when: `npx guadua-shots` ran with no problem, you opened every
+   picture of the screens you touched, and a fresh agent reviewed them against the guadua skill's «Review a screen»
+   list. The pictures use invented data only; they are not tests and run only on your machine.
+   ```
+
+### Every change to a screen
+
+1. Run the dev server, then `npx guadua-shots --only=<screen>` while working and `npx guadua-shots` before finishing.
+2. Open every picture of what you touched. Compare light with dark and desk with phone.
+3. Ask a fresh agent, with only the pictures and this list (not your explanation), what looks broken, crowded, loud
+   or unclear. Fix what it finds, and picture again.
+4. Open and close every dialog in the browser: it arrives and leaves, never appears or vanishes in one frame.
+
+### Review a screen
+
+Premium, calm, soft: the page looks like a quiet document, not a dashboard.
+
+- **Nothing cut, nothing covered.** Every word whole; a hover or focus ring not clipped by its container.
+- **Aligned.** Columns start on one line; a row's parts share a baseline; descriptions sit right under their title,
+  never stretched to the height of a neighbour.
+- **One surface.** No card inside a card, no two tinted boxes stacked; hairlines between rows; a shadow only for
+  what floats.
+- **Quiet.** One primary action per view; pills only for a state; no tooltip for what a button already says; no
+  colour without a word.
+- **Every state.** Empty says what is missing and offers the action; loading is a skeleton in the final shape; an
+  error says what failed and lets the person retry; long names and many rows still fit; the phone has no sideways
+  scroll and its targets are at least 40 px.
+- **Copy.** Short, formal, says what is. No narrative, no first person, no explaining how to use the screen.
+- **Motion.** Only what the person did moves, at the system's durations.
+- **Guadua.** Every control, dialog, list, field and pill is Guadua's; nothing draws its own.
 
 ## Hard rules
 

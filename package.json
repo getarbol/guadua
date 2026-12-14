@@ -24,7 +24,9 @@
   },
   "bin": {
     "guadua-check": "scripts/check-ui-system.mjs",
-    "guadua-skills": "scripts/install-skills.mjs"
+    "guadua-shots": "scripts/ui-shots.mjs",
+    "guadua-skills": "scripts/install-skills.mjs",
+    "guadua-ui-gate": "scripts/ui-gate.mjs"
   },
   "workspaces": [
     "site"
@@ -38,7 +40,9 @@
     "CHANGELOG.md",
     "LICENSE",
     "scripts/install-skills.mjs",
-    "scripts/check-ui-system.mjs"
+    "scripts/check-ui-system.mjs",
+    "scripts/ui-shots.mjs",
+    "scripts/ui-gate.mjs"
   ],
   "type": "module",
   "sideEffects": [
@@ -157,6 +161,7 @@
     "@ui-sdk/react": "0.1.0-beta.20",
     "eve": "^1.9.0",
     "pdfjs-dist": "^6.5.438",
+    "playwright": ">=1.50.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
@@ -193,6 +198,9 @@
       "optional": true
     },
     "pdfjs-dist": {
+      "optional": true
+    },
+    "playwright": {
       "optional": true
     },
     "eve": {

@@ -2,6 +2,18 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `guadua-shots`: pictures the screens a product lists in `guadua.shots.mjs` in each state, at desk and phone width,
+  light and dark, with invented data, and measures text cut by its box, a page wider than the phone, sizes and
+  durations outside the system, controls without a name, failed calls and console errors.
+- `guadua-ui-gate`: a Stop hook for coding agents. A change to a screen cannot be called done without fresh pictures
+  and without lines that leave Guadua (another UI library, a bare native control, a browser dialog).
+- The skill's «Look before done» says how a product sets both up, the instructions its agents read, and the list a
+  screen is reviewed against.
+- Transitions and animations in `brand.css` use only the system's durations (100, 150, 250, 400 ms); 200, 220, 260,
+  300, 320, 340, 350 and 700 ms had slipped in.
+
 ## 0.8.16 (2026-12-14)
 
 - The tour draws its ring as a layer of its own around the target, 6 px outside it, and follows it while the page

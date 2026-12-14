@@ -286,7 +286,7 @@ mark.ui-hl {
   text-decoration-thickness: 1px;
   text-decoration-color: var(--line-2);
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color 0.15s;
 }
 .ui-link:hover {
   text-decoration-color: currentColor;
@@ -306,7 +306,7 @@ mark.ui-hl {
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color 0.15s;
 }
 .ui-rowlink:hover {
   text-decoration-color: currentColor;
@@ -331,8 +331,8 @@ mark.ui-hl {
     background-color 0.25s,
     color 0.25s,
     box-shadow 0.25s,
-    transform 0.35s var(--ease),
-    opacity 0.2s;
+    transform 0.4s var(--ease),
+    opacity 0.15s;
 }
 .ui-btn .ui-icon {
   width: 17px;
@@ -341,7 +341,7 @@ mark.ui-hl {
 .ui-btn .ui-arrow {
   width: 16px;
   height: 16px;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.4s var(--ease);
 }
 .ui-btn:hover .ui-arrow {
   transform: translateX(3px);
@@ -414,9 +414,9 @@ mark.ui-hl {
   color: var(--ink-2);
   cursor: pointer;
   transition:
-    background-color 0.2s,
-    color 0.2s,
-    transform 0.2s var(--ease);
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.15s var(--ease);
 }
 .ui-iconbtn:hover {
   background: var(--ghost);
@@ -488,7 +488,7 @@ mark.ui-hl {
   background: var(--ink);
   transform: scaleX(var(--value, 0));
   transform-origin: left;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.4s var(--ease);
 }
 .ui-progress--indeterminate > span {
   right: auto;
@@ -580,8 +580,8 @@ mark.ui-hl {
   color: var(--ink);
   font-size: 14.5px;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 .ui-input::placeholder {
   color: var(--faint);
@@ -697,8 +697,8 @@ mark.ui-hl {
   white-space: nowrap;
   scroll-snap-align: start;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color 0.15s,
+    color 0.15s;
 }
 .ui-seg button:hover {
   background: var(--ghost-hover);
@@ -757,7 +757,7 @@ mark.ui-hl {
   padding-top: 16px;
 }
 .ui-card--link {
-  transition: border-color 0.2s;
+  transition: border-color 0.15s;
 }
 .ui-card--link:hover {
   border-color: var(--ink);
@@ -782,7 +782,7 @@ mark.ui-hl {
   z-index: 1;
 }
 .ui-card--link .ui-arrow {
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.4s var(--ease);
 }
 .ui-card--link:hover .ui-arrow {
   transform: translateX(3px);
@@ -849,7 +849,7 @@ mark.ui-hl {
   font-weight: 500;
 }
 .ui-table tbody {
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 }
 [aria-busy='true'] > .ui-table tbody,
 [aria-busy='true'] > .ui-cells {
@@ -959,7 +959,7 @@ mark.ui-hl {
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color 0.15s;
 }
 .ui-stat__link::after {
   content: '';
@@ -971,8 +971,8 @@ mark.ui-hl {
   height: 15px;
   color: var(--muted);
   transition:
-    transform 0.35s var(--ease),
-    color 0.2s;
+    transform 0.4s var(--ease),
+    color 0.15s;
 }
 .ui-stat--link:hover .ui-stat__link {
   text-decoration-color: currentColor;
@@ -1033,8 +1033,8 @@ mark.ui-hl {
   height: 15px;
   color: var(--stone-300);
   transition:
-    transform 0.35s var(--ease),
-    color 0.2s;
+    transform 0.4s var(--ease),
+    color 0.15s;
 }
 .ui-breakdown li:hover .ui-breakdown__target .ui-icon,
 .ui-breakdown__target:focus-visible .ui-icon {
@@ -1367,7 +1367,7 @@ mark.ui-hl {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   margin: 0 1px 1px 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 }
 .ui-cell {
   min-width: 0;
@@ -1535,7 +1535,7 @@ mark.ui-hl {
   font: 500 15px/1 var(--sans);
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color 0.15s;
 }
 .ui-subnav > :first-child {
   padding-left: 0;
@@ -1551,7 +1551,7 @@ mark.ui-hl {
   background: var(--line-2);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.4s var(--ease);
 }
 .ui-subnav > :first-child::after {
   left: 0;
@@ -1622,8 +1622,8 @@ mark.ui-hl {
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
+    color 0.15s,
+    text-decoration-color 0.15s;
 }
 .ui-crumbs a:hover {
   color: var(--ink);
@@ -1899,12 +1899,12 @@ mark.ui-hl {
   font-size: 14.5px;
   font-weight: 500;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color 0.15s,
+    color 0.15s;
 }
 .shell-link .ui-icon {
   color: rgba(255, 255, 255, 0.6);
-  transition: color 0.2s;
+  transition: color 0.15s;
 }
 .shell-link:hover {
   background: rgba(255, 255, 255, 0.06);
@@ -2014,7 +2014,7 @@ mark.ui-hl {
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 }
 .shell-progress.is-active {
   opacity: 1;
@@ -2036,7 +2036,7 @@ mark.ui-hl {
     navigation: auto;
   }
   ::view-transition-group(*) {
-    animation-duration: 0.3s;
+    animation-duration: 0.25s;
     animation-timing-function: var(--ease);
   }
   /* Page changes: the shell holds still and the old page stays fully drawn while the new one dissolves over it,
@@ -2046,7 +2046,7 @@ mark.ui-hl {
     mix-blend-mode: normal;
   }
   ::view-transition-new(root) {
-    animation: ui-fade 0.16s ease both;
+    animation: ui-fade 0.15s ease both;
     mix-blend-mode: normal;
   }
   .ui-spinner {
@@ -2062,31 +2062,31 @@ mark.ui-hl {
   }
   .ui-toast,
   .ui-tray__item {
-    animation: ui-toast-in 0.32s var(--ease);
+    animation: ui-toast-in 0.25s var(--ease);
   }
   .ui-dialog[open] {
-    animation: ui-dialog-in 0.26s var(--ease);
+    animation: ui-dialog-in 0.25s var(--ease);
   }
   .ui-dialog--drawer[open] {
-    animation: ui-drawer-in 0.34s var(--ease);
+    animation: ui-drawer-in 0.4s var(--ease);
   }
   .ui-dialog--nav[open] {
-    animation: ui-nav-in 0.32s var(--ease);
+    animation: ui-nav-in 0.25s var(--ease);
   }
   .ui-dialog[open]::backdrop {
-    animation: ui-fade 0.26s ease;
+    animation: ui-fade 0.25s ease;
   }
   .ui-dialog[data-closing] {
-    animation: ui-dialog-out 0.2s var(--ease) forwards;
+    animation: ui-dialog-out 0.15s var(--ease) forwards;
   }
   .ui-dialog--drawer[data-closing] {
-    animation: ui-drawer-out 0.22s var(--ease) forwards;
+    animation: ui-drawer-out 0.25s var(--ease) forwards;
   }
   .ui-dialog--nav[data-closing] {
-    animation: ui-nav-out 0.22s var(--ease) forwards;
+    animation: ui-nav-out 0.25s var(--ease) forwards;
   }
   .ui-dialog[data-closing]::backdrop {
-    animation: ui-fade-out 0.22s ease forwards;
+    animation: ui-fade-out 0.25s ease forwards;
   }
 }
 @keyframes ui-spin {
@@ -2535,11 +2535,11 @@ mark.ui-hl {
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .ui-dialog--modal[open],
   .ui-dialog--drawer[open] {
-    animation: ui-sheet-in 0.34s var(--ease);
+    animation: ui-sheet-in 0.4s var(--ease);
   }
   .ui-dialog--modal[data-closing],
   .ui-dialog--drawer[data-closing] {
-    animation: ui-sheet-out 0.22s var(--ease) forwards;
+    animation: ui-sheet-out 0.25s var(--ease) forwards;
   }
 }
 @media (max-width: 480px) {
@@ -2784,7 +2784,7 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
 }
 @media (prefers-reduced-motion: no-preference) {
   .ui-hero-rise > * {
-    animation: ui-hero-rise 0.7s var(--ease) both;
+    animation: ui-hero-rise 0.4s var(--ease) both;
     animation-delay: 0.36s;
   }
   .ui-hero-rise > :nth-child(1) {
