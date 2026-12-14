@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.21 (2026-12-14)
 
 - On a screen of ordinary density (1×, most external monitors) serif titles are regular instead of light, and text
   keeps the system's own smoothing instead of the thinner grayscale one, so nothing reads blurred there.
