@@ -22,9 +22,9 @@ export interface FileViewerLabels {
 const LABELS: FileViewerLabels = {
   close: 'Cerrar',
   download: 'Descargar',
-  unavailable: 'No se pudo abrir el documento. Inténtalo de nuevo en un momento.',
-  downloadOnly: 'Este documento no se puede mostrar aquí. Descárgalo para abrirlo.',
-  loading: 'Abriendo el documento',
+  unavailable: 'No se pudo abrir el documento. Inténtalo de nuevo.',
+  downloadOnly: 'Vista previa no disponible. Descarga el documento.',
+  loading: 'Cargando documento',
   page: (name, page) => `${name}, página ${page}`,
 };
 

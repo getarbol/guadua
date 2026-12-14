@@ -14,7 +14,7 @@ export interface ApprovalRequest {
 export interface DescribeApprovalsOptions extends DescribeOptions {
   /** What each call is called, by its name without the connection's prefix: `{ updatePatient: 'Actualizar…' }`. */
   actions?: Readonly<Record<string, string>>;
-  /** What a call the product does not name is called. Default «Hacer un cambio». */
+  /** What a call the product does not name is called. Default «Cambio». */
   generic?: string;
   /** The connection's prefix taken off a name before it is looked up, such as `folium__`. */
   prefix?: string | RegExp;
@@ -33,7 +33,7 @@ export function describeApprovals(
   requests: readonly ApprovalRequest[],
   options: DescribeApprovalsOptions = {}
 ): PendingApproval[] {
-  const { actions = {}, generic = 'Hacer un cambio', prefix, preview, ...describe } = options;
+  const { actions = {}, generic = 'Cambio', prefix, preview, ...describe } = options;
   return requests.map((request) => {
     const operation = prefix ? request.name.replace(prefix, '') : request.name;
     const approval: PendingApproval = {

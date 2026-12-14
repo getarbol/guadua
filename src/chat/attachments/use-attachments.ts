@@ -12,8 +12,8 @@ export interface AttachmentRefusals {
 
 const SPANISH: AttachmentRefusals = {
   tooMany: (max) => `Hasta ${max} documentos por pregunta`,
-  type: (name) => `«${name}» no es un tipo de archivo que se pueda adjuntar`,
-  size: (name, megabytes) => `«${name}» pesa más de ${megabytes} MB`,
+  type: (name) => `«${name}»: tipo de archivo no admitido`,
+  size: (name, megabytes) => `«${name}» supera ${megabytes} MB`,
 };
 
 const TEN_MEGABYTES = 10 * 1024 * 1024;

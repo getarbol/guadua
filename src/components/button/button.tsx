@@ -26,7 +26,7 @@ export type ButtonProps = Omit<ComponentProps<typeof ButtonPart>, 'children'> & 
 export function Button({
   loading = false,
   loader = 'spinner',
-  workingLabel = 'Un momento…',
+  workingLabel = 'Procesando…',
   disabled,
   focusableWhenDisabled,
   children,

@@ -40,7 +40,7 @@ const SPANISH: SessionListLabels = {
   deviceName: (browser, system) => `${browser} en ${system}`,
   endDevice: (name) => `Cerrar sesión en ${name}`,
   endOthers: 'Cerrar las demás sesiones',
-  keepCurrent: 'Solo quedará abierta la sesión de este dispositivo.',
+  keepCurrent: 'Solo se mantiene la sesión de este dispositivo.',
   signOut: 'Cerrar sesión',
   cancel: 'Cancelar',
   failed: 'No se pudo cerrar la sesión.',

@@ -81,23 +81,23 @@ export type ChatErrorCode =
 
 /** What each code means to the person, in Spanish (Colombia). A product passes its own to `chatErrorText`. */
 export const CHAT_ERRORS_SPANISH: Record<ChatErrorCode, string> = {
-  ALREADY_DECIDED: 'Ese cambio ya tenía respuesta.',
-  CONVERSATION_ENDED: 'Esta conversación terminó. Empieza una nueva.',
+  ALREADY_DECIDED: 'El cambio ya fue resuelto.',
+  CONVERSATION_ENDED: 'Conversación finalizada. Inicia una nueva.',
   CONVERSATION_READ_ONLY: 'Esta conversación es solo de lectura.',
-  FORBIDDEN: 'No tienes permiso para hacer esto.',
-  INTERNAL_ERROR: 'Algo falló de nuestro lado. Inténtalo de nuevo.',
-  INVALID_REQUEST: 'No se pudo enviar. Revisa lo que escribiste.',
-  INVALID_RESPONSE: 'La respuesta llegó incompleta. Inténtalo de nuevo.',
-  LIBRARY_UNAVAILABLE: 'Los documentos no están disponibles ahora.',
-  MESSAGE_ALREADY_SENT: 'Ese mensaje ya se envió.',
-  NETWORK_ERROR: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.',
+  FORBIDDEN: 'Sin permiso para esta acción.',
+  INTERNAL_ERROR: 'Error interno. Inténtalo de nuevo.',
+  INVALID_REQUEST: 'No se pudo enviar. Revisa el mensaje.',
+  INVALID_RESPONSE: 'Respuesta incompleta. Inténtalo de nuevo.',
+  LIBRARY_UNAVAILABLE: 'Documentos no disponibles.',
+  MESSAGE_ALREADY_SENT: 'El mensaje ya se envió.',
+  NETWORK_ERROR: 'Sin conexión. Inténtalo de nuevo.',
   NOT_FOUND: 'No se encontró.',
   PAYLOAD_TOO_LARGE: 'El archivo es demasiado grande.',
   RUN_FAILED: 'No se pudo terminar la respuesta. Inténtalo de nuevo.',
-  RUN_IN_PROGRESS: 'Todavía está respondiendo en esta conversación.',
-  SERVICE_UNAVAILABLE: 'El asistente no está disponible ahora. Inténtalo en un momento.',
-  TOO_MANY_REQUESTS: 'Demasiadas solicitudes seguidas. Espera un momento.',
-  UNAUTHORIZED: 'Tu sesión expiró. Vuelve a iniciar sesión.',
+  RUN_IN_PROGRESS: 'Hay una respuesta en curso.',
+  SERVICE_UNAVAILABLE: 'Asistente no disponible. Inténtalo de nuevo.',
+  TOO_MANY_REQUESTS: 'Demasiadas solicitudes. Inténtalo más tarde.',
+  UNAUTHORIZED: 'Sesión expirada. Inicia sesión de nuevo.',
 };
 
 /** A call to the assistant's server that was refused: its HTTP status (0 when it never arrived) and its code. */

@@ -22,7 +22,7 @@ export type { ThreadMapColumn, ThreadMapLink, ThreadMapNode } from './thread-lay
 export interface ThreadMapLabels {
   /** What a name is linked to, for a screen reader. Default «Unido a {names}». */
   linkedTo: (names: string) => string;
-  /** A name nothing is linked to. Default «Sin nada que lo una». */
+  /** A name nothing is linked to. Default «Sin vínculos». */
   alone: string;
   /** Names the choice of column on a phone. Default «Ver». */
   view: string;
@@ -30,7 +30,7 @@ export interface ThreadMapLabels {
 
 const LABELS: ThreadMapLabels = {
   linkedTo: (names) => `Unido a ${names}`,
-  alone: 'Sin nada que lo una',
+  alone: 'Sin vínculos',
   view: 'Ver',
 };
 

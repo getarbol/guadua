@@ -41,7 +41,7 @@ const SPANISH: AppShellLabels = {
   menu: 'Menú',
   openMenu: 'Abrir el menú',
   search: 'Buscar',
-  loading: 'Abriendo la página…',
+  loading: 'Cargando la página…',
 };
 
 function readRail(key: string): boolean {

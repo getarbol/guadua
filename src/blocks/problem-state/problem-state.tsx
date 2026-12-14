@@ -121,18 +121,18 @@ export interface ProblemStateLabels {
 
 const SPANISH: ProblemStateLabels = {
   titles: {
-    notFound: 'No lo encontramos',
-    forbidden: 'No tienes acceso',
+    notFound: 'No se encontró',
+    forbidden: 'Acceso denegado',
     offline: 'Sin conexión',
-    session: 'Tu sesión terminó',
+    session: 'Sesión expirada',
     server: 'No se pudo cargar',
   },
   descriptions: {
-    notFound: 'No existe o ya no está en tu organización.',
-    forbidden: 'Tu rol no abre esta página. Un administrador de tu organización puede darte acceso.',
-    offline: 'Este dispositivo no tiene internet. Cuando vuelva, inténtalo de nuevo.',
-    session: 'Inicia sesión otra vez para seguir donde ibas.',
-    server: 'Algo falló de nuestro lado. Inténtalo de nuevo en un momento.',
+    notFound: 'No existe en tu organización.',
+    forbidden: 'Tu rol no tiene acceso a esta página. Solicítalo a un administrador.',
+    offline: 'Revisa la conexión e inténtalo de nuevo.',
+    session: 'Inicia sesión de nuevo para continuar.',
+    server: 'Error del servidor. Inténtalo de nuevo.',
   },
   retry: 'Intentar de nuevo',
   signIn: 'Iniciar sesión',

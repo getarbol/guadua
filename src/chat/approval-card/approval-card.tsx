@@ -35,9 +35,9 @@ export interface ApprovalLabels {
 
 /** The approval's words in Spanish (Colombia), its default. */
 export const APPROVAL_SPANISH: ApprovalLabels = {
-  region: 'Revisa el cambio antes de aplicarlo',
-  needs: 'Necesita tu aprobación',
-  many: (count) => `${count} cambios esperan tu aprobación`,
+  region: 'Cambio por aprobar',
+  needs: 'Por aprobar',
+  many: (count) => `${count} cambios por aprobar`,
   approve: 'Aprobar',
   decline: 'Rechazar',
   approveAll: 'Aprobar todos',
@@ -45,7 +45,7 @@ export const APPROVAL_SPANISH: ApprovalLabels = {
   show: 'Ver los datos',
   hide: 'Ocultar los datos',
   more: (count) => `Ver ${count} más`,
-  lost: 'La respuesta no llegó',
+  lost: 'Sin respuesta',
   andMore: (first, rest) => `${first} y ${rest} más`,
   approved: 'Aprobado',
   declined: 'Rechazado',

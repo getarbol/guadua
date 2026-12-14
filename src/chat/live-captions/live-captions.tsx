@@ -10,8 +10,8 @@ export interface LiveCaptionsLabels {
 }
 
 const SPANISH: LiveCaptionsLabels = {
-  region: 'Lo que se oye',
-  waiting: 'Los subtítulos aparecen cuando alguien habla.',
+  region: 'Subtítulos',
+  waiting: 'Esperando voz…',
 };
 
 /** The nearest ancestor that scrolls: the page's marked scroller first, then any element that scrolls on its own. */

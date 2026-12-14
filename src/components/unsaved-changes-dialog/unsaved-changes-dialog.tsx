@@ -21,7 +21,7 @@ const NOTHING: string[] = [];
 
 const LABELS: UnsavedChangesLabels = {
   title: '¿Guardar los cambios?',
-  description: 'Si sales sin guardar, se pierden.',
+  description: 'Se pierden al salir.',
   leave: 'Salir sin guardar',
   leaveAgent: 'Salir y perder los cambios sin guardar',
   stay: 'Seguir editando',

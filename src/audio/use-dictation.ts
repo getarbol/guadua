@@ -14,10 +14,10 @@ export interface DictationLabels {
 }
 
 const SPANISH: DictationLabels = {
-  failed: 'No se pudo escribir lo que dijiste',
-  silent: 'No se oyó nada',
+  failed: 'No se pudo transcribir el audio',
+  silent: 'Sin audio',
   denied: 'Sin permiso para el micrófono',
-  unsupported: 'Este navegador no graba audio',
+  unsupported: 'El navegador no admite audio',
 };
 
 const MEDIA_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm'];

@@ -345,6 +345,25 @@
     .ui-dialog-backdrop[data-slot$='dialog-backdrop'][data-ending-style] {
       animation: ui-fade-out 150ms ease forwards;
     }
+    /*
+     * A drawer arrives from its edge; leaving, ui-sdk's physics carry it back out (and follow a swipe), so only the
+     * way in is drawn here. Its backdrop fades both ways like a dialog's.
+     */
+    .ui-dialog[data-slot='drawer-content'][data-open][data-side='right'] {
+      animation: ui-drawer-in 400ms var(--ease);
+    }
+    .ui-dialog[data-slot='drawer-content'][data-open][data-side='left'] {
+      animation: ui-nav-in 400ms var(--ease);
+    }
+    .ui-dialog[data-slot='drawer-content'][data-open][data-side='bottom'] {
+      animation: ui-sheet-in 400ms var(--ease);
+    }
+    .ui-dialog-backdrop[data-slot='drawer-backdrop'][data-open] {
+      animation: ui-fade 250ms ease;
+    }
+    .ui-dialog-backdrop[data-slot='drawer-backdrop'][data-ending-style] {
+      animation: ui-fade-out 250ms ease forwards;
+    }
   }
   @media (max-width: 760px) {
     /* A sheet is as tall as what it holds, at the bottom edge; a question rises there too, though no swipe closes it. */

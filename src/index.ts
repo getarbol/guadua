@@ -289,6 +289,8 @@ export {
   DialogTitle,
   DialogTrigger,
   Modal,
+  useDialogLeave,
+  useCloseModal,
 } from './components/modal/modal';
 export type { AlertDialogController, DialogController } from './components/modal/modal';
 export {

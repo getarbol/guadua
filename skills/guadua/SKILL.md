@@ -141,6 +141,65 @@ paper: a product's colour lives in its icon and small details, always beside its
 - **Motion** is one of 100, 150, 250 or 400 ms on `ease-brand`; only what the person did moves.
 - **Icons** beside words say no size; alone they say one of 12, 14, 16, 18, 20, 22 and carry `aria-label`.
 
+## Before writing a screen
+
+Products drift from Guadua when a screen is written from memory. Every time:
+
+1. **Read the system** shipped beside this skill, in the installed version: `node_modules/@arbol-ai/guadua/docs/`
+   (`ui-system.md`, `design.md`, `forms.md`, `state.md`, `address.md`, `waiting.md`, `errors.md`).
+2. **Open the component's page** on https://guadua.getarbol.com (Markdown: add `index.md`) and copy its Code tab.
+   Its JSDoc in `node_modules/@arbol-ai/guadua/dist/**/*.d.ts` says why each prop exists.
+3. **Look at a product that already does it right**: Amate (`getarbol/project-arbol-amate`) is the reference.
+4. **If Guadua lacks the piece, add it to Guadua** (`getarbol/guadua`), publish, then use it. Never hand-roll a
+   table, a dialog frame, a pill or a ring with local classes in a product.
+
+## Which piece for what
+
+| Need                                   | Use                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| A list page (search, filters, rows)    | `ListPage`, `SearchField`, `FilterPopover`, `Table` / `GroupedRows`, `ListSkeleton`, `EmptyState` |
+| A record page                          | `RecordPage`, `RecordHeader`, `PropertyList`, `Section`                |
+| Settings                               | `SettingsPage`, `SettingRow`, `SettingToggle`                          |
+| A form                                 | `@arbol-ai/guadua/form` (`useAppForm`, its fields) in `FormDialog` or `Modal` + `DialogActions` |
+| A dialog / a side panel                | `Modal` (`variant="drawer"` for a form beside the page); a question: `ConfirmDialog`, `useAsk` |
+| A notice in the flow of a page         | a calm sentence (`text-ink-2`); `Notice` only for a state that needs a tone |
+| A label for an icon-only control       | `Tip`; a sentence about a concept: `Explain`; an «i» beside a word: `Hint` |
+| First steps of a page                  | `Tour`, `useTour`, `TourButton look="icon"`, `data-tour` / `tour` props |
+| Header places, account, preferences    | `HeaderNav`, `AccountMenu` or `MenuPreferences`, `MenuSub` for long lists |
+| A toast                                | `say()` with `<Toaster />` mounted once                                |
+| Something failed or is missing         | `ProblemState`                                                         |
+
+## Motion: dialogs and drawers
+
+`Modal` plays its way in and out by itself, including when the product closes it by no longer rendering it: a close
+from inside (X, Escape, backdrop, swipe, `DialogActions`' «Cancelar») plays the way out, then calls `onClose`. So:
+
+- Open with `{open && <Modal open … />}` or `open={…}`; close by setting state in `onClose`. Nothing else.
+- A product that composes its own dialog from the parts (`DialogRoot`, `DialogContent`, `DrawerRoot`) takes
+  `useDialogLeave(open, onClose)`: `open={leave.open}`, `onOpenChangeComplete={leave.finish}`, and `leave.start` where
+  it closed before. A button of its own inside a `Modal` closes through `useCloseModal()`.
+- Never write keyframes, `transition` or `animate-*` for a dialog, drawer, menu, popover or tooltip: theme.css draws
+  them. Check both ways in a browser: it must arrive and leave, never appear or vanish in one frame.
+
+## Mistakes products made (do not repeat)
+
+- Rounding a cell of a table head (or anything inside a row) on its own: the row's ends are rounded, never a cell.
+  A `data-tour` attribute never changes a shape.
+- A tooltip on a button that already says its word; long tooltips that hide what should be on the page.
+- A `Notice` pill for a plain fact, a black button inside a field, or rounded boxes stacked inside a dialog: one
+  surface, the radii of the recipes (`field`, `menuItem`), actions beside their label.
+- `text-snow` on an ink surface (it stays white in dark mode); use `text-white` on `bg-ink`.
+- The same value twice (a name that is the email, shown above the email).
+- A list of more than five choices inline in a menu: put it in a `MenuSub` that scrolls.
+- Narrative copy. Words say what is, formally: «No se pudo guardar. Inténtalo de nuevo.», «Sin API keys»,
+  «Invitación enviada». No first person, no «en un momento», no explaining how to use the screen.
+
+## Check your work
+
+Run the product's verify (it runs `guadua-check`), then look at the screen in a browser at 1440 and 390 px, light
+and dark, and open and close every dialog it touches. Compare with the component's page on the site; a difference
+you cannot name is a bug.
+
 ## Hard rules
 
 - Hairline cards and list rows; never a box inside a box; a shadow only for what floats.

@@ -2,6 +2,22 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `Modal` plays its way out before calling `onClose`, so a dialog closed by no longer rendering it (the usual way)
+  leaves instead of vanishing; `DialogActions`' «Cancelar» inside a `Modal` does the same. New `useDialogLeave` for a
+  dialog composed from the parts and `useCloseModal` for a button of a product's own inside a `Modal`.
+- A drawer slides in from its edge and its backdrop fades in and out; before it appeared in one frame.
+- `[data-tour]` no longer rounds the element it marks: a tour target inside a table head kept a round corner.
+- The skill says where the system lives in the installed package, which piece answers which need, how dialogs move,
+  and the mistakes products made.
+
+- The words components say on their own now read plain and formal: short nominal statuses («Pendiente de
+  aprobación», «Sin conversaciones», «Procesando…», «Cargando la página…»), errors as «No se pudo X. Inténtalo de
+  nuevo.», and no first person, reassurance or «en un momento» (`ProblemState`, `CHAT_SPANISH` and `CHAT_ENGLISH`,
+  `CHAT_ERRORS_SPANISH`, `FileViewerDialog`, `Button`, `InviteDialog`, `ApprovalCard`, `Tour`, `useDictation` and
+  others). Props and behaviour are unchanged.
+
 ## 0.8.13 (2026-12-14)
 
 - Let HeaderNav say what each place holds on a pause

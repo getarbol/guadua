@@ -28,7 +28,7 @@ function Dictate() {
         loading={dictation.state === 'writing'}
         onClick={listening ? dictation.stop : dictation.start}
       >
-        {listening ? `Terminar de hablar · ${dictation.seconds} s` : 'Dictar'}
+        {listening ? `Detener dictado · ${dictation.seconds} s` : 'Dictar'}
       </Button>
       {dictation.refusal && <p className="text-coral-ink text-[13px]">{dictation.refusal}</p>}
     </div>

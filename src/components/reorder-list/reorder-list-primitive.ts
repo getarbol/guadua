@@ -45,9 +45,9 @@ export function reorderMessageEs({ type, label, position, total }: ReorderMessag
     return `${label}, posición ${position} de ${total}.`;
   }
   if (type === 'drop') {
-    return `${label} quedó en la posición ${position} de ${total}.`;
+    return `${label}, en la posición ${position} de ${total}.`;
   }
-  return `${label} volvió a su lugar.`;
+  return `${label}, en su posición original.`;
 }
 
 export const reorderListPrimitive = definePrimitive({

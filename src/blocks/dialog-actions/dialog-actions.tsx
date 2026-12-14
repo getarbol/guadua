@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 
 import { Button } from '../../components/button/button';
+import { useCloseModal } from '../../components/modal/modal';
 import { button } from '../../components/recipes';
 
 /** The words {@link DialogActions} says on its own, in Spanish by default. */
@@ -78,6 +79,7 @@ export function DialogActions({
   /** The words it says on its own. Default: Spanish. */
   labels?: Partial<DialogActionsLabels>;
 }) {
+  const leaveDialog = useCloseModal();
   const words = { ...LABELS, ...labels };
   const submits = form !== undefined || onSubmit === undefined;
   return (
@@ -91,7 +93,17 @@ export function DialogActions({
         </p>
       )}
       {secondary !== undefined && <div className="me-auto flex">{secondary}</div>}
-      <Button className={button({ tone: 'ghost' })} disabled={pending} onClick={onCancel}>
+      <Button
+        className={button({ tone: 'ghost' })}
+        disabled={pending}
+        onClick={() => {
+          if (leaveDialog) {
+            leaveDialog(onCancel);
+            return;
+          }
+          onCancel();
+        }}
+      >
         {words.cancel}
       </Button>
       {submit ?? (

@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  * A thin gold line that grows along the foot of a bar while the next page or a new set of rows loads. Show it after a
  * moment (`useRefreshing`), so a fast answer shows nothing.
  */
-export function RefreshBar({ shown, label = 'Abriendo la página…' }: { shown: boolean; label?: string }) {
+export function RefreshBar({ shown, label = 'Cargando la página…' }: { shown: boolean; label?: string }) {
   if (!shown) {
     return null;
   }

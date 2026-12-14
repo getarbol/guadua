@@ -30,6 +30,7 @@ import {
   DrawerDescription,
   DrawerTitle,
 } from '@ui-sdk/react/drawer';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 
 import { useNarrowScreen } from '../../hooks/use-narrow-screen';
@@ -171,6 +172,86 @@ export function Frame({
   );
 }
 
+/** The longest way out a dialog draws (a sheet going down), with room to spare: past it, it closes anyway. */
+const LEAVE_LIMIT = 600;
+
+/**
+ * Closing a dialog plays its way out before the product hears of it. Most products open a dialog by rendering it and
+ * close it by no longer rendering it, which would remove it in the same frame; so a close asked from inside (the X,
+ * Escape, the backdrop, a swipe, a `DialogClose`) first closes the dialog here and calls `onClose` when the way out
+ * has finished, or after {@link LEAVE_LIMIT} if the browser never says so. A product that composes its own dialog
+ * from the parts uses it the same way: `open={leave.open}`, `onOpenChangeComplete={leave.finish}`, and `leave.start`
+ * wherever it closed before (`onOpenChange` to false, a «Cancelar»).
+ */
+export function useDialogLeave(open: boolean, onClose: () => void) {
+  const [leaving, setLeaving] = useState(false);
+  const closed = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const latest = useRef(onClose);
+  const instead = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    latest.current = onClose;
+  });
+  // A product may answer a close with a question of its own (unsaved work) and keep the dialog: it comes back.
+  const hand = () => {
+    const then = instead.current ?? latest.current;
+    instead.current = null;
+    then();
+    setTimeout(() => {
+      setLeaving(false);
+    }, 0);
+  };
+  const finish = (now: boolean) => {
+    if (now || !leaving || closed.current) {
+      return;
+    }
+    closed.current = true;
+    clearTimeout(timer.current);
+    hand();
+  };
+  useEffect(() => {
+    if (open) {
+      setLeaving(false);
+      closed.current = false;
+    }
+  }, [open]);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+    },
+    []
+  );
+  return {
+    open: open && !leaving,
+    start: (then?: () => void) => {
+      if (leaving) {
+        return;
+      }
+      instead.current = then ?? null;
+      setLeaving(true);
+      closed.current = false;
+      timer.current = setTimeout(() => {
+        if (!closed.current) {
+          closed.current = true;
+          hand();
+        }
+      }, LEAVE_LIMIT);
+    },
+    finish,
+  };
+}
+
+/**
+ * How a control inside a {@link Modal} closes it with its way out: «Cancelar» in {@link DialogActions} plays it, then
+ * runs what it was given. Outside a Modal there is none, and the control runs it at once.
+ */
+const LeaveContext = createContext<((then: () => void) => void) | null>(null);
+
+/** The way out of the dialog around this control, if it is a {@link Modal}: give it what to run once the dialog has left. */
+export function useCloseModal() {
+  return useContext(LeaveContext);
+}
+
 /**
  * Dialog on UI SDK: focus moves inside, Escape and the backdrop close it, focus returns to the control that opened
  * it, and it animates in and out. `drawer` is a form that creates or edits a record: a panel from the right edge, as
@@ -219,46 +300,58 @@ export function Modal({
 }) {
   const narrow = useNarrowScreen();
   const wide = size === 'wide' ? ' ui-dialog--wide' : '';
+  const leave = useDialogLeave(open, onClose);
   const onOpenChange = (next: boolean) => {
     if (!next && !busy) {
-      onClose();
+      leave.start();
     }
   };
   const frame = { title, description, footer, closeLabel, busy };
   if (variant === 'alert') {
     return (
-      <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialog open={leave.open} onOpenChange={onOpenChange} onOpenChangeComplete={leave.finish}>
         <AlertDialogBackdropPart className="ui-dialog-backdrop" />
         <AlertDialogContentPart
           className="ui-dialog ui-dialog--modal ui-dialog--alert"
           initialFocus={initialFocus}
         >
-          <Frame parts={ALERT_PARTS} {...frame} closable={false}>
-            {children}
-          </Frame>
+          <LeaveContext.Provider value={leave.start}>
+            <Frame parts={ALERT_PARTS} {...frame} closable={false}>
+              {children}
+            </Frame>
+          </LeaveContext.Provider>
         </AlertDialogContentPart>
       </AlertDialog>
     );
   }
   if (variant === 'modal' && !narrow) {
     return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={leave.open} onOpenChange={onOpenChange} onOpenChangeComplete={leave.finish}>
         <DialogBackdropPart className="ui-dialog-backdrop" />
         <DialogContentPart className={`ui-dialog ui-dialog--modal${wide}`} initialFocus={initialFocus}>
-          <Frame parts={DIALOG_PARTS} {...frame}>
-            {children}
-          </Frame>
+          <LeaveContext.Provider value={leave.start}>
+            <Frame parts={DIALOG_PARTS} {...frame}>
+              {children}
+            </Frame>
+          </LeaveContext.Provider>
         </DialogContentPart>
       </Dialog>
     );
   }
   return (
-    <Drawer open={open} onOpenChange={onOpenChange} side={narrow ? 'bottom' : 'right'}>
+    <Drawer
+      open={leave.open}
+      onOpenChange={onOpenChange}
+      onOpenChangeComplete={leave.finish}
+      side={narrow ? 'bottom' : 'right'}
+    >
       <DrawerBackdrop className="ui-dialog-backdrop" />
       <DrawerContent className={`ui-dialog ui-dialog--${variant}${wide}`} initialFocus={initialFocus}>
-        <Frame parts={DRAWER_PARTS} {...frame}>
-          {children}
-        </Frame>
+        <LeaveContext.Provider value={leave.start}>
+          <Frame parts={DRAWER_PARTS} {...frame}>
+            {children}
+          </Frame>
+        </LeaveContext.Provider>
       </DrawerContent>
     </Drawer>
   );

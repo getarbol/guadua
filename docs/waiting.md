@@ -59,7 +59,7 @@ after it moves. `Button` never does that:
   `animate-button-mark`.
 
 The button stops answering at once, and its spinner waits 150 ms before it shows, so a save that answers quickly never
-flashes it. A screen reader hears `workingLabel` («Un momento…»).
+flashes it. A screen reader hears `workingLabel` («Procesando…»).
 
 ## When it is done
 

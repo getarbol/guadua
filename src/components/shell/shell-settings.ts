@@ -8,7 +8,7 @@ export interface ShellSettings {
   loading: string;
 }
 
-const SPANISH: ShellSettings = { locale: 'es-CO', loading: 'Abriendo la página…' };
+const SPANISH: ShellSettings = { locale: 'es-CO', loading: 'Cargando la página…' };
 
 export const ShellSettingsContext = createContext<ShellSettings>(SPANISH);
 

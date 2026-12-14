@@ -2822,9 +2822,12 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   }
 }
 
-/* The part of a screen a first-steps bubble explains: a gold ring around it, while `data-tour-active` is on. */
+/*
+ * The part of a screen a first-steps bubble explains: a gold ring around it, while `data-tour-active` is on. The ring
+ * follows the part's own corners: a tour never changes the shape of what it points at (a table's head cell stays
+ * square inside its row).
+ */
 [data-tour] {
-  border-radius: 14px;
   outline: 2px solid transparent;
   outline-offset: 6px;
   transition: outline-color 250ms ease-out;

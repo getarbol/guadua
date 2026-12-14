@@ -38,9 +38,9 @@ export interface TourLabels {
 
 const LABELS: TourLabels = {
   step: (number, count) => `${number} de ${count}`,
-  skip: 'Saltar',
+  skip: 'Omitir',
   next: 'Siguiente',
-  done: 'Entendido',
+  done: 'Finalizar',
 };
 
 /** Ink in both modes, as a tip: a tour speaks over the page, never as part of it. */
@@ -108,7 +108,7 @@ export function useTour(key: string, { auto = true }: { auto?: boolean } = {}) {
 /**
  * A screen's first steps: a bubble in ink beside each part that needs a word, one after the other, the part ringed in
  * bloom while it is spoken of. Mark each part with `data-tour="<target>"`; a step whose part is not on screen is
- * left out. Escape, «Saltar» and the last «Entendido» close it, and `useTour` keeps that it was seen.
+ * left out. Escape, «Omitir» and the last «Finalizar» close it, and `useTour` keeps that it was seen.
  *
  * Only for what a screen cannot say by itself; a control that needs a name has a {@link Tip}, not a step.
  *
