@@ -4,6 +4,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `AccessGroup` takes a `title`: what `AccessPicker` and `InviteDialog` show in place of the group's name, such as
+  the product's drawn word from its logo. `name` still serves the search and screen readers.
 - The skill's review has named passes (`skills/guadua/references/passes.md`): polish, harden, clarify, adapt and
   calm, each with the pictures to look at, the Guadua rules it checks and what done means. «Review a screen» says
   which passes fit a change and how the reviewer ranks its findings.

@@ -25,6 +25,11 @@ export interface AccessGroup {
   name?: string;
   /** The application's mark, the product draws it (`ProductMark`). None for a system without one. */
   mark?: ReactNode;
+  /**
+   * What the heading shows in place of `name`, such as the product's drawn word from its logo. `name` still names the
+   * group for the search and for a screen reader, so the two must say the same.
+   */
+  title?: ReactNode;
   items: AccessItem[];
 }
 
@@ -89,7 +94,7 @@ function Heading({ group, aside }: { group: AccessGroup; aside?: ReactNode }) {
   return (
     <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium">
       {group.mark}
-      <span className="flex-1">{group.name}</span>
+      <span className="flex flex-1 items-center">{group.title ?? group.name}</span>
       {aside}
     </h3>
   );

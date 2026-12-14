@@ -336,7 +336,7 @@ function Chosen({
               {group.mark && (
                 <span className="grid size-5 shrink-0 place-items-center [&>*]:size-5!">{group.mark}</span>
               )}
-              {group.name}
+              {group.title ?? group.name}
             </span>
           )}
           <span className="flex flex-wrap gap-1.5">
