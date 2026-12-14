@@ -12,8 +12,11 @@ const MAX_BYTES = 15 * 1024 * 1024;
 /**
  * The PCM worklet, published beside this module. Bundlers (Vite, Rollup, webpack, esbuild) copy a file named this way
  * into the build; a product whose dev server pre-bundles Guadua passes `workletUrl` instead.
+ *
+ * Resolved only when recording starts (never at module load): Cloudflare Workers and other SSR hosts reject
+ * `new URL(…, import.meta.url)` for this relative asset while rendering docs.
  */
-const WORKLET_URL = new URL('pcm-capture.worklet.js', import.meta.url);
+const defaultWorkletUrl = (): URL => new URL('pcm-capture.worklet.js', import.meta.url);
 
 const MICROPHONE = { audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } } as const;
 
@@ -264,8 +267,9 @@ export function useAudioRecorder({
   maxSeconds = MAX_SECONDS,
   maxBytes = MAX_BYTES,
   bitsPerSecond = BITS_PER_SECOND,
-  workletUrl = WORKLET_URL,
+  workletUrl,
 }: AudioRecorderOptions = {}) {
+  const resolveWorkletUrl = () => workletUrl ?? defaultWorkletUrl();
   const [phase, setPhase] = useState<RecorderPhase>('idle');
   const [tabAudio, setTabAudio] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -476,7 +480,7 @@ export function useAudioRecorder({
         tabMeter = connectMeter(context, tabInput);
       }
 
-      const capture = await connectCapture(context, mix ?? input, workletUrl, (samples) =>
+      const capture = await connectCapture(context, mix ?? input, resolveWorkletUrl(), (samples) =>
         pcm.current?.(samples)
       );
       if (attempt.current !== mine) {
