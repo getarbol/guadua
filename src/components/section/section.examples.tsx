@@ -37,6 +37,7 @@ export const docs: ComponentDocs = {
         <Section
           layout="beside"
           title="Miembros"
+          description="Quienes entran a la organización, con su rol."
           action={<Button className={button({ size: 'sm' })}>Invitar</Button>}
         >
           <ul>

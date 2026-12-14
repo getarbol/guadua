@@ -11,6 +11,7 @@ import type { ReactNode } from 'react';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { button } from '../../components/recipes';
+import { Tip } from '../../components/tip/tip';
 import { useNarrowScreen } from '../../hooks/use-narrow-screen';
 
 /** One stop of a {@link Tour}: the part of the screen it points at, and what that part is for. */
@@ -232,13 +233,32 @@ export function Tour({
 export function TourButton({
   onClick,
   label = 'Cómo funciona',
+  look = 'words',
   className = '',
 }: {
   onClick: () => void;
-  /** Its words. Default: «Cómo funciona». */
+  /** Its words, or its name on a pause when it is only the mark. Default: «Cómo funciona». */
   label?: string;
+  /**
+   * `words` (default) where a person has to find it, the first screen of a product; `icon`, a quiet round mark beside a
+   * page's own action, where the steps already opened once by themselves and only someone coming back looks for them.
+   */
+  look?: 'words' | 'icon';
   className?: string;
 }) {
+  if (look === 'icon') {
+    return (
+      <Tip label={label} side="bottom">
+        <Button
+          aria-label={label}
+          className={`text-muted hover:text-ink hover:bg-paper focus-visible:outline-ink grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 max-lg:hidden ${className}`}
+          onClick={onClick}
+        >
+          <Icon name="info" size={18} />
+        </Button>
+      </Tip>
+    );
+  }
   return (
     <Button
       className={`${button({ tone: 'soft', size: 'sm' })} max-lg:hidden ${className}`}

@@ -46,7 +46,10 @@ function Screen() {
       >
         Nombre, correo o grupo
       </span>
-      <TourButton className="justify-self-start" onClick={tour.start} />
+      <span className="flex items-center gap-3 justify-self-start">
+        <TourButton onClick={tour.start} />
+        <TourButton look="icon" onClick={tour.start} />
+      </span>
       <Tour open={tour.open} onClose={tour.close} steps={STEPS} />
     </div>
   );

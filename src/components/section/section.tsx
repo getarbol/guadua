@@ -25,14 +25,23 @@ const BESIDE_HEADER =
  */
 export function Section({
   title,
+  description,
   count,
   action,
+  tour,
   layout = 'over',
   children,
   className = '',
 }: {
   /** The section's name, in sentence case. Without it the section is only its content. */
   title?: ReactNode;
+  /**
+   * What the section is, in a quiet line under its name: for a word a person meets once (single sign-on, a directory),
+   * said where it is read rather than behind an icon.
+   */
+  description?: ReactNode;
+  /** Its `data-tour`, for a step of the page's first steps (`Tour`). */
+  tour?: string;
   /** How many things it holds; hidden when 0 or absent. */
   count?: number;
   /** The section's one action (a button, a link). */
@@ -47,17 +56,25 @@ export function Section({
   return (
     <section className={`grid ${beside ? BESIDE : 'gap-3.5'} ${className}`}>
       {title !== undefined && (
-        <header className={beside ? BESIDE_HEADER : 'flex min-h-9 items-center justify-between gap-4'}>
-          <h2
-            className={`title-serif flex min-w-0 items-center gap-2.5 leading-[1.15] tracking-[-0.02em] ${beside ? 'text-[28px]' : 'text-[22px]'}`}
-          >
-            <span className={beside ? '' : 'truncate'}>{title}</span>
-            {count !== undefined && count > 0 && (
-              <span className="bg-paper-2 text-ink inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-2 text-[13px] leading-none tracking-normal">
-                {new Intl.NumberFormat(locale).format(count)}
-              </span>
+        <header
+          data-tour={tour}
+          className={beside ? BESIDE_HEADER : 'flex min-h-9 items-center justify-between gap-4'}
+        >
+          <div className={`grid min-w-0 gap-1.5 ${beside ? '' : 'flex-1'}`}>
+            <h2
+              className={`title-serif flex min-w-0 items-center gap-2.5 leading-[1.15] tracking-[-0.02em] ${beside ? 'text-[28px]' : 'text-[22px]'}`}
+            >
+              <span className={beside ? '' : 'truncate'}>{title}</span>
+              {count !== undefined && count > 0 && (
+                <span className="bg-paper-2 text-ink inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-2 text-[13px] leading-none tracking-normal">
+                  {new Intl.NumberFormat(locale).format(count)}
+                </span>
+              )}
+            </h2>
+            {description && (
+              <p className="text-muted m-0 max-w-[40ch] text-[14px] leading-[1.5]">{description}</p>
             )}
-          </h2>
+          </div>
           {action}
         </header>
       )}
