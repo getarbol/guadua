@@ -143,8 +143,9 @@ export function MenuPreference({ preference }: { preference: AccountPreference }
     <MenuSub>
       <MenuSubTrigger className={menuItem}>
         <Icon name={preference.icon} />
-        <span className="min-w-0 flex-1 truncate">{preference.label}</span>
-        <span className="text-muted truncate" lang={current?.lang}>
+        {/* The row's name stays whole; its value gives way first in a narrow menu. */}
+        <span className="shrink-0">{preference.label}</span>
+        <span className="text-muted min-w-0 flex-1 truncate text-right" lang={current?.lang}>
           {current?.label}
         </span>
         <Icon name="chevron-right" className="text-faint" />

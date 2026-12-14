@@ -502,9 +502,23 @@
       translate: 0 -3px;
     }
   }
+  @keyframes state-halo {
+    0%,
+    100% {
+      scale: 0.92;
+      opacity: 0.55;
+    }
+    50% {
+      scale: 1.12;
+      opacity: 0.2;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .ui-state__icon {
       animation: state-float 3.6s ease-in-out infinite;
+    }
+    .ui-state--page .ui-state__icon::before {
+      animation: state-halo 3.6s ease-in-out infinite;
     }
     .ui-state {
       animation: page-in 400ms var(--ease) both;

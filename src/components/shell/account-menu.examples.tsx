@@ -67,7 +67,7 @@ const AccountExample = () => {
             options: [
               { value: 'light', label: 'Claro' },
               { value: 'dark', label: 'Oscuro' },
-              { value: 'system', label: 'Como el sistema' },
+              { value: 'system', label: 'Sistema' },
             ],
             onChange: setLook,
           },

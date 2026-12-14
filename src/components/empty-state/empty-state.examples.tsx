@@ -35,6 +35,18 @@ export const docs: ComponentDocs = {
       ),
     },
     {
+      title: 'A whole page',
+      render: () => (
+        <EmptyState
+          page
+          tone="error"
+          icon="circle-alert"
+          title="No se pudo leer"
+          actions={<Button className={button()}>Intentar de nuevo</Button>}
+        />
+      ),
+    },
+    {
       title: 'Compact',
       render: () => <EmptyState compact icon="search" title="Nada coincide con «Gómez»" />,
     },

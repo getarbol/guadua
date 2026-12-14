@@ -2,6 +2,15 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `EmptyState` takes `page`: a whole page that could not load or has nothing yet, centred in the free space with no
+  ground, its mark larger in a circle that floats while a soft halo breathes around it; both hold still under reduced motion.
+- `HeaderNav`: a product's places in its own header, in a row beside its mark, with a paper pill that slides to the
+  place you open and the gold dot under it.
+- A preference's row keeps its name whole and lets its value give way in a narrow menu. `MenuPreferences` names the
+  device's choice «Sistema».
+
 ## 0.8.3 (2026-12-14)
 
 - Dark mode. `data-theme="dark"` on `<html>` turns the palette over: a warm near-black, ivory ink, depth from light,

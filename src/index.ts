@@ -20,6 +20,8 @@ export { plainLink } from './components/shell/nav-link';
 export type { NavItem, NavLinkProps, RenderLink } from './components/shell/nav-link';
 export { PhoneHeader, PhoneTitle } from './components/shell/phone-header';
 export { AccountMenu, MenuPreference, initialsOf } from './components/shell/account-menu';
+export { HeaderNav } from './components/shell/header-nav';
+export type { HeaderNavItem } from './components/shell/header-nav';
 export { MenuPreferences } from './blocks/menu-preferences/menu-preferences';
 export type { AppearanceLabels } from './blocks/menu-preferences/menu-preferences';
 export type {

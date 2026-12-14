@@ -21,7 +21,7 @@ const APPEARANCE: AppearanceLabels = {
   appearance: 'Apariencia',
   light: 'Claro',
   dark: 'Oscuro',
-  system: 'Como el sistema',
+  system: 'Sistema',
 };
 
 /**

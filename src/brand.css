@@ -1161,6 +1161,47 @@ mark.ui-hl {
   gap: 8px;
   margin-top: 8px;
 }
+/* A whole page: centred in the free space, no ground, the mark larger with a halo around it. */
+.ui-state--page {
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(48px, 14vh, 140px) 20px;
+  background: transparent;
+  text-align: center;
+}
+.ui-state--page .ui-state__icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  background: var(--paper);
+}
+.ui-state--page .ui-state__icon::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: var(--paper);
+  opacity: 0.55;
+}
+.ui-state--page.ui-state--error .ui-state__icon,
+.ui-state--page.ui-state--error .ui-state__icon::before {
+  background: var(--coral-soft);
+}
+.ui-state--page .ui-state__icon > * {
+  position: relative;
+}
+.ui-state--page h3 {
+  font-size: 28px;
+}
+.ui-state--page .ui-state__text {
+  max-width: 44ch;
+  color: var(--muted);
+}
+.ui-state--page .ui-state__actions {
+  justify-content: center;
+  margin-top: 14px;
+}
 
 /* Facts: label and value on ruled rows. */
 .ui-facts {
