@@ -12,6 +12,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - `InviteDialog` (`@arbol-ai/guadua/form`): people into an organization, their addresses as many as are pasted and
   the roles they start with. `onSubmit` answers with the addresses it could not invite, which stay written.
   `emailsIn` reads addresses as they are pasted.
+- `useAudioRecorder` no longer resolves its PCM worklet URL at module load, so SSR (the docs Worker included) can
+  import it without `TypeError: Invalid URL string`. The default URL is built only when recording starts.
 - Docs site: the header carries four tabs — Home, Components, Blocks and Chat — like docs.getarbol.com. Each catalog
   tab scopes its sidebar to that folder; Home keeps the idea, Start, Foundations, Brand, Patterns, For agents,
   Internals and the Changelog. Home lists the guide pages in card grids; Components, Blocks and Chat overviews do the
