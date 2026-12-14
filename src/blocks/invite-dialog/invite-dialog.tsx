@@ -33,7 +33,7 @@ export function emailsIn(text: string): string[] {
 
 /**
  * Someone the organization already knows by their address: a member, or someone whose invitation still waits
- * (`invitedUntil`). {@link InviteDialog} says so beside the address instead of inviting them again.
+ * (`invitedUntil`, or `invited`). {@link InviteDialog} says so beside the address instead of inviting them again.
  */
 export interface KnownPerson {
   email: string;
@@ -41,6 +41,8 @@ export interface KnownPerson {
   name?: string | null;
   /** Until when their invitation waits; none for a member. */
   invitedUntil?: string | Date | null;
+  /** Their invitation waits, when the product does not know until when. */
+  invited?: boolean;
 }
 
 /** What {@link InviteDialog} sends: who is new, which members get more, and what they get. */
@@ -78,6 +80,8 @@ export interface InviteDialogLabels extends AccessPickerLabels {
   isMember: string;
   /** Beside someone whose invitation still waits, with until when. */
   invitedUntil: (until: Date) => string;
+  /** Beside someone whose invitation still waits, when until when is not known. */
+  invited: string;
   /** Beside what is not an address. */
   notEmail: string;
   /** The button that takes an address out of the list. */
@@ -121,6 +125,7 @@ const LABELS: InviteDialogLabels = {
   willAdd: 'Ya está · se le suman los roles',
   isMember: 'Ya está en la organización',
   invitedUntil: (until) => `Invitación hasta el ${DAY.format(until)}`,
+  invited: 'Invitación pendiente',
   notEmail: 'No es un correo',
   remove: (email) => `Quitar ${email}`,
   summary: (reached, left) => {
@@ -146,7 +151,7 @@ function statusOf(email: string, known: KnownPerson[]): { status: Status; who?: 
   if (!who) {
     return { status: 'new' };
   }
-  return { status: who.invitedUntil ? 'invited' : 'member', who };
+  return { status: who.invitedUntil || who.invited ? 'invited' : 'member', who };
 }
 
 /** What sending does to those written: who is new, which members get more, what is not an address, who stays. */
@@ -192,9 +197,11 @@ function PersonRow({
             {members === 'add' ? labels.willAdd : labels.isMember}
           </span>
         )}
-        {status === 'invited' && who?.invitedUntil && (
+        {status === 'invited' && (
           <span className="text-[12px]">
-            <span className={pendingPill}>{labels.invitedUntil(new Date(who.invitedUntil))}</span>
+            <span className={pendingPill}>
+              {who?.invitedUntil ? labels.invitedUntil(new Date(who.invitedUntil)) : labels.invited}
+            </span>
           </span>
         )}
         {status === 'invalid' && <span className="text-coral-ink text-[12px]">{labels.notEmail}</span>}
