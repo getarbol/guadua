@@ -9,6 +9,7 @@ import { plainLink } from '../../components/shell/nav-link';
 import type { RenderLink } from '../../components/shell/nav-link';
 import type { PageBack } from '../../components/shell/page-heading';
 import { pageGutter } from '../page/page';
+import { ProblemMark } from './problem-mark';
 
 /**
  * Why a page or a list could not be shown, which decides what the person reads and can do:
@@ -114,6 +115,8 @@ export interface ProblemStateLabels {
   signIn: string;
   /** What comes before `reference`: «Referencia». */
   reference: string;
+  /** The quiet way out of a whole page that failed: «Cerrar sesión». */
+  signOut?: string;
 }
 
 const SPANISH: ProblemStateLabels = {
@@ -134,6 +137,7 @@ const SPANISH: ProblemStateLabels = {
   retry: 'Intentar de nuevo',
   signIn: 'Iniciar sesión',
   reference: 'Referencia',
+  signOut: 'Cerrar sesión',
 };
 
 const ICONS: Record<ProblemKind, IconName> = {
@@ -151,6 +155,7 @@ function problemActions({
   renderLink,
   onRetry,
   onSignIn,
+  onSignOut,
   action,
   labels,
 }: {
@@ -159,12 +164,15 @@ function problemActions({
   renderLink: RenderLink;
   onRetry: (() => void) | undefined;
   onSignIn: (() => void) | undefined;
+  onSignOut: (() => void) | undefined;
   action: ReactNode;
   labels: ProblemStateLabels;
 }): ReactElement | undefined {
   const retries = onRetry !== undefined && (kind === 'offline' || kind === 'server');
   const signsIn = onSignIn !== undefined && kind === 'session';
-  const hasActions = back !== undefined || retries || signsIn || action !== undefined;
+  // Signing in again already leaves; elsewhere signing out is the way out of a page that keeps failing.
+  const signsOut = onSignOut !== undefined && kind !== 'session';
+  const hasActions = back !== undefined || retries || signsIn || signsOut || action !== undefined;
   if (!hasActions) {
     return undefined;
   }
@@ -195,7 +203,47 @@ function problemActions({
           ),
         })}
       {action}
+      {signsOut && (
+        <Button className={button({ tone: 'ghost' })} onClick={onSignOut}>
+          {labels.signOut ?? SPANISH.signOut}
+        </Button>
+      )}
     </>
+  );
+}
+
+/**
+ * A whole page that could not be shown: Arbol's mark telling what happened (see {@link ProblemMark}), the words in
+ * the serif, the steps, and the reference last and small. Centred in the space the page would fill, with no ground and
+ * no box, so on a phone and on a computer it is the one thing on the screen. Each part rises after the one before it.
+ */
+function ProblemScene({
+  kind,
+  title,
+  description,
+  actions,
+  reference,
+  labels,
+}: {
+  kind: ProblemKind;
+  title: ReactNode;
+  description: ReactNode;
+  actions: ReactElement | undefined;
+  reference: string | undefined;
+  labels: ProblemStateLabels;
+}) {
+  return (
+    <section className="ui-problem" data-kind={kind} role={kind === 'notFound' ? undefined : 'alert'}>
+      <ProblemMark kind={kind} />
+      <h1 className="ui-problem__title">{title}</h1>
+      {description && <p className="ui-problem__text">{description}</p>}
+      {actions && <div className="ui-problem__actions">{actions}</div>}
+      {reference !== undefined && (
+        <p className="ui-problem__reference">
+          {labels.reference} <code className="select-all">{reference}</code>
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -203,8 +251,10 @@ function problemActions({
  * Why a page or a list could not be shown, in words that fit the kind, with the one step that helps: back to where the
  * person came from (`back`), try again (`onRetry`, for `offline` and `server`), sign in again (`onSignIn`, for
  * `session`). A missing record reads as empty, not as an error; every other kind is announced as an alert.
- * `reference` is the code a person reads to support (a request's id), in mono. `full` draws it as the whole page, in
- * the page's gutter, for a record that could not be opened; without it, it sits where a list's rows would be.
+ * `reference` is the code a person reads to support (a request's id), in mono. `full` is the whole page: a page or a
+ * record that could not be opened, drawn as Arbol's mark with its last ring open (`ProblemMark`), centred where the
+ * page would be, with `onSignOut` as the quiet way out when trying again is not enough. Without `full`, it sits where
+ * a list's rows would be.
  *
  * Read the kind from what was thrown or answered with {@link problemKindOf}.
  *
@@ -226,13 +276,14 @@ export function ProblemState({
   renderLink = plainLink,
   onRetry,
   onSignIn,
+  onSignOut,
   reference,
   action,
   labels = SPANISH,
 }: {
   /** What went wrong; see {@link problemKindOf}. */
   kind: ProblemKind;
-  /** The whole page, in the page's gutter, instead of a block in a list. `false` by default. */
+  /** The whole page, centred with Arbol's mark, instead of a block in a list. `false` by default. */
   full?: boolean;
   /** Says it more precisely than the kind («No encontramos a este paciente»). The kind's words by default. */
   title?: ReactNode;
@@ -246,6 +297,8 @@ export function ProblemState({
   onRetry?: () => void;
   /** Signs in again; its button shows for `session`. None by default. */
   onSignIn?: () => void;
+  /** Signs out; a quiet button after the others, for every kind but `session`. None by default. */
+  onSignOut?: () => void;
   /** A code the person can read to support (a request's id), in mono. None by default. */
   reference?: string;
   /** Another action, after the others. None by default. */
@@ -253,7 +306,22 @@ export function ProblemState({
   /** The words, for another language. Spanish (Colombia) by default. */
   labels?: ProblemStateLabels;
 }) {
-  const actions = problemActions({ kind, back, renderLink, onRetry, onSignIn, action, labels });
+  const actions = problemActions({ kind, back, renderLink, onRetry, onSignIn, onSignOut, action, labels });
+
+  if (full) {
+    return (
+      <div className={pageGutter}>
+        <ProblemScene
+          kind={kind}
+          title={title ?? labels.titles[kind]}
+          description={description ?? labels.descriptions[kind]}
+          actions={actions}
+          reference={reference}
+          labels={labels}
+        />
+      </div>
+    );
+  }
 
   const state = (
     <EmptyState
@@ -271,8 +339,5 @@ export function ProblemState({
     </EmptyState>
   );
 
-  if (!full) {
-    return state;
-  }
-  return <div className={`${pageGutter} pt-6 pb-12 lg:pt-10`}>{state}</div>;
+  return state;
 }

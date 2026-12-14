@@ -496,29 +496,88 @@
     }
   }
 
+  /*
+   * A whole page that could not be shown: Arbol's rings weave in one after another, then the fourth tells what
+   * happened. A failure reaches for its end and falls short; offline dots come and go; a session waits, barely moving.
+   * The words rise after the mark. Without motion the mark is drawn whole and still.
+   */
+  @keyframes problem-ring-in {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes problem-reach {
+    50% {
+      stroke-dashoffset: 0.14;
+    }
+  }
+  @keyframes problem-wait {
+    50% {
+      stroke-dashoffset: 0.24;
+    }
+  }
+  @keyframes problem-signal {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes problem-rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-problem-mark__ring {
+      animation: problem-ring-in 400ms var(--ease) backwards;
+    }
+    .ui-problem-mark__ring--2 {
+      animation-delay: 100ms;
+    }
+    .ui-problem-mark__ring--3 {
+      animation-delay: 200ms;
+    }
+    .ui-problem-mark__ring--4 {
+      animation-delay: 300ms;
+    }
+    .ui-problem-mark[data-kind='server'] .ui-problem-mark__ring--4 {
+      animation:
+        problem-ring-in 400ms var(--ease) 300ms backwards,
+        problem-reach 3.6s var(--ease) 1s infinite;
+    }
+    .ui-problem-mark[data-kind='session'] .ui-problem-mark__ring--4 {
+      animation:
+        problem-ring-in 400ms var(--ease) 300ms backwards,
+        problem-wait 3.6s ease-in-out 1s infinite;
+    }
+    .ui-problem-mark[data-kind='offline'] .ui-problem-mark__ring--4 {
+      animation:
+        problem-ring-in 400ms var(--ease) 300ms backwards,
+        problem-signal 2.4s ease-in-out 1s infinite;
+    }
+    .ui-problem > :not(.ui-problem-mark) {
+      animation: problem-rise 400ms var(--ease) 250ms backwards;
+    }
+    .ui-problem > .ui-problem__text {
+      animation-delay: 320ms;
+    }
+    .ui-problem > .ui-problem__actions {
+      animation-delay: 400ms;
+    }
+    .ui-problem > .ui-problem__reference {
+      animation-delay: 480ms;
+    }
+  }
+
   /* An empty or failed list: its icon floats, slowly, so the page reads as waiting for you rather than broken. */
   @keyframes state-float {
     50% {
       translate: 0 -3px;
     }
   }
-  @keyframes state-halo {
-    0%,
-    100% {
-      scale: 0.92;
-      opacity: 0.55;
-    }
-    50% {
-      scale: 1.12;
-      opacity: 0.2;
-    }
-  }
   @media (prefers-reduced-motion: no-preference) {
     .ui-state__icon {
       animation: state-float 3.6s ease-in-out infinite;
-    }
-    .ui-state--page .ui-state__icon::before {
-      animation: state-halo 3.6s ease-in-out infinite;
     }
     .ui-state {
       animation: page-in 400ms var(--ease) both;

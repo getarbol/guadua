@@ -76,5 +76,5 @@ flashes it. A screen reader hears `workingLabel` («Un momento…»).
 - Never show a skeleton for a layout you do not know, nor a spinner as a page placeholder.
 - Every indicator waits before it appears and, once shown, stays long enough to be read.
 - Every motion is wrapped in `prefers-reduced-motion`.
-- A failure is never shown as an empty list: a list that cannot be read says so (`EmptyState tone="error"`). When the whole page
-  depends on that read, it says so with `page`: centred in the free space, its mark floating inside a breathing halo.
+- A failure is never shown as an empty list: a list that cannot be read says so (`EmptyState tone="error"`); what
+  each failure says and where it shows is [Errors](errors.md).

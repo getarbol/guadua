@@ -36,8 +36,45 @@ export const docs: ComponentDocs = {
       render: () => <ProblemState kind="server" onRetry={() => undefined} reference="req_01JF8Z2K7Q" />,
     },
     {
-      title: 'The whole page',
-      description: "`full`: in the page's gutter, for a record that could not be opened.",
+      title: 'A whole page that failed',
+      description:
+        "`full`: Arbol's mark weaves in and its last ring reaches for its end in coral without closing. Try again first, the way home, and signing out last.",
+      render: () => (
+        <ProblemState
+          full
+          kind="server"
+          onRetry={() => undefined}
+          back={{ href: '#', label: 'Ir al inicio' }}
+          onSignOut={() => undefined}
+          reference="WORKOS_UNAVAILABLE"
+        />
+      ),
+    },
+    {
+      title: 'A whole page, offline',
+      description: 'The last ring in coral dots that come and go until the connection is back.',
+      render: () => <ProblemState full kind="offline" onRetry={() => undefined} />,
+    },
+    {
+      title: 'A whole page, the session ended',
+      description: 'The last ring open in grey, waiting for the person to sign in again.',
+      render: () => <ProblemState full kind="session" onSignIn={() => undefined} />,
+    },
+    {
+      title: 'A whole page, no access',
+      description: 'Every ring closed, the last as a hairline: it is there, out of reach.',
+      render: () => (
+        <ProblemState
+          full
+          kind="forbidden"
+          back={{ href: '#', label: 'Ir al inicio' }}
+          onSignOut={() => undefined}
+        />
+      ),
+    },
+    {
+      title: 'A record that does not exist',
+      description: 'Only the trace of the last ring.',
       render: () => <ProblemState full kind="notFound" back={{ href: '#', label: 'Volver a consultas' }} />,
     },
   ],

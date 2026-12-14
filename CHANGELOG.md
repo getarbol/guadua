@@ -2,6 +2,16 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ProblemState full` is drawn anew, the same in every product: Arbol's woven rings arrive one after another and the
+  fourth tells what happened (open in coral for a failure, coral dots offline, open in grey for a session, a hairline
+  for no access, a trace for what does not exist), then the words, the steps and the reference rise. Centred where
+  the page would be; on a phone the steps stack. `ProblemMark` is the mark alone.
+- `ProblemState` takes `onSignOut`, a quiet last step for a page that keeps failing, and `labels.signOut`.
+- `EmptyState` no longer takes `page` (0.8.4): a whole page that failed is `ProblemState full`.
+- docs/errors.md: the kinds, what each says and offers, where a failure shows, and how TanStack Router and Query own it.
+
 ## 0.8.4 (2026-12-14)
 
 - `EmptyState` takes `page`: a whole page that could not load or has nothing yet, centred in the free space with no

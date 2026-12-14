@@ -51,6 +51,7 @@ export type { CursorPageInfo, CursorPager, CursorTarget } from './blocks/list-pa
 export { GroupedRows } from './blocks/grouped-rows/grouped-rows';
 export type { GroupedRowsLabels, RowGroup } from './blocks/grouped-rows/grouped-rows';
 export { ProblemState, problemKindOf } from './blocks/problem-state/problem-state';
+export { ProblemMark } from './blocks/problem-state/problem-mark';
 export type { ProblemKind, ProblemStateLabels } from './blocks/problem-state/problem-state';
 export { PhoneActionBar } from './blocks/phone-action-bar/phone-action-bar';
 export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/shell/page-skeleton';

@@ -1131,6 +1131,14 @@ const DOC_PAGES: (DocPage & { source: string })[] = [
     order: 3,
   },
   {
+    source: 'docs/errors.md',
+    path: 'patterns/errors',
+    title: 'Errors',
+    description:
+      'What a failure says and where it shows: the five kinds, the steps each offers, the whole page drawn with Arbol’s mark, and how TanStack Router and Query own it.',
+    order: 5,
+  },
+  {
     source: 'docs/address.md',
     path: 'patterns/address',
     title: 'The address',

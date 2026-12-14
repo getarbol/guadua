@@ -109,6 +109,32 @@ function Patients() {
 }
 ```
 
+## Router: a page that fails
+
+A page reads what it cannot exist without in its loader with `ensureQueryData`, which throws; the route's
+`errorComponent` draws the failure in the page's place with `ProblemState full`, under the product's header. Trying
+again resets Query's failed reads and runs the loaders once more. The kinds, the steps and the rest are in
+[Errors](/patterns/errors/).
+
+```tsx
+import { useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { createFileRoute, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { ProblemState, problemKindOf } from '@arbol-ai/guadua';
+
+export const Route = createFileRoute('/_app/patients')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(patientsQuery(defaultSearch)),
+  errorComponent: PageError,
+  component: PatientsPage,
+});
+
+function PageError({ error }: ErrorComponentProps) {
+  const router = useRouter();
+  const reads = useQueryErrorResetBoundary();
+  useEffect(() => reads.reset(), [reads]);
+  return <ProblemState full kind={problemKindOf(error)} onRetry={() => void router.invalidate()} />;
+}
+```
+
 ## Query: a list that dims while it refreshes
 
 One `queryOptions` per read: the loader warms it, the page reads it. A new search keeps the previous rows on screen,
