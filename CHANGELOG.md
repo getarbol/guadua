@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.3 (2026-12-14)
 
 - Dark mode. `data-theme="dark"` on `<html>` turns the palette over: a warm near-black, ivory ink, depth from light,
   gold unchanged; print stays light (docs/ui-system.md, «Dark»). It is never applied on its own: `applyTheme()` in
