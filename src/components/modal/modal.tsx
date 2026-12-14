@@ -189,6 +189,7 @@ export function Modal({
   closeLabel = 'Cerrar',
   initialFocus,
   busy = false,
+  size = 'default',
 }: {
   open: boolean;
   onClose: () => void;
@@ -210,8 +211,14 @@ export function Modal({
    * finishes in view, and its answer, or its failure, is read where it was asked.
    */
   busy?: boolean;
+  /**
+   * `wide` holds two columns that scroll on their own, such as roles beside the people who get them: as wide as the
+   * screen allows up to 1080 px, and one height on a computer. On a phone it is the same sheet. Default `default`.
+   */
+  size?: 'default' | 'wide';
 }) {
   const narrow = useNarrowScreen();
+  const wide = size === 'wide' ? ' ui-dialog--wide' : '';
   const onOpenChange = (next: boolean) => {
     if (!next && !busy) {
       onClose();
@@ -237,7 +244,7 @@ export function Modal({
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogBackdropPart className="ui-dialog-backdrop" />
-        <DialogContentPart className="ui-dialog ui-dialog--modal" initialFocus={initialFocus}>
+        <DialogContentPart className={`ui-dialog ui-dialog--modal${wide}`} initialFocus={initialFocus}>
           <Frame parts={DIALOG_PARTS} {...frame}>
             {children}
           </Frame>
@@ -248,7 +255,7 @@ export function Modal({
   return (
     <Drawer open={open} onOpenChange={onOpenChange} side={narrow ? 'bottom' : 'right'}>
       <DrawerBackdrop className="ui-dialog-backdrop" />
-      <DrawerContent className={`ui-dialog ui-dialog--${variant}`} initialFocus={initialFocus}>
+      <DrawerContent className={`ui-dialog ui-dialog--${variant}${wide}`} initialFocus={initialFocus}>
         <Frame parts={DRAWER_PARTS} {...frame}>
           {children}
         </Frame>

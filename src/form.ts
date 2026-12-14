@@ -26,4 +26,4 @@ export { FormDialog, FormSheet } from './blocks/form-dialog/form-dialog';
 export type { DialogForm, FormDialogProps } from './blocks/form-dialog/form-dialog';
 export { FormSaveBar } from './blocks/save-bar/form-save-bar';
 export { InviteDialog, emailsIn } from './blocks/invite-dialog/invite-dialog';
-export type { Invitation, InviteDialogLabels } from './blocks/invite-dialog/invite-dialog';
+export type { Invitation, InviteDialogLabels, KnownPerson } from './blocks/invite-dialog/invite-dialog';
