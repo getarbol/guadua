@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.15 (2026-12-14)
 
 - `Modal` plays its way out before calling `onClose`, so a dialog closed by no longer rendering it (the usual way)
   leaves instead of vanishing; `DialogActions`' «Cancelar» inside a `Modal` does the same. New `useDialogLeave` for a
