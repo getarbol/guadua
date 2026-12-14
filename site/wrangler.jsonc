@@ -11,5 +11,8 @@
   "assets": {
     "not_found_handling": "none",
   },
+  // Empty block so Workers Builds / `wrangler preview` can publish a branch Preview
+  // without copying production routes. Compatibility, assets and placement stay above.
+  "previews": {},
   "observability": { "enabled": true },
 }
