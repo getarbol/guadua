@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.20 (2026-12-14)
 
 - `AccessGroup` takes a `title`: what `AccessPicker` and `InviteDialog` show in place of the group's name, such as
   the product's drawn word from its logo. `name` still serves the search and screen readers.
