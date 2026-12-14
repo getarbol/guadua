@@ -58,15 +58,31 @@ export interface StepReading {
   detail?: string | undefined;
 }
 
-/** A chart an answer draws from numbers it was given: a bar for each label, or a line through them. */
+/** One labelled number of a chart. */
+export interface ChatChartPoint {
+  label: string;
+  value: number;
+  /** The number it is compared with, on a line that compares: the same day of the week before. */
+  versus?: number | undefined;
+}
+
+/**
+ * A chart an answer draws from numbers it was given: a bar for each label, a line through them, or, as a `breakdown`,
+ * a row for each label with its figure, for names too long to stand under a bar or more of them than fit.
+ */
 export interface ChatChartData {
-  kind: 'bar' | 'line';
+  kind: 'bar' | 'line' | 'breakdown';
   /** What it shows, as its caption. */
   title: string;
   /** The values' unit: «mmHg». */
   unit?: string | undefined;
-  /** The points, oldest or first to the left. */
-  points: readonly { label: string; value: number }[];
+  /** The points, oldest or first to the left; the rows of a breakdown, from the top. */
+  points: readonly ChatChartPoint[];
+  /**
+   * A line that compares: what its points count and what their `versus` counts, each written at the end of its line,
+   * «Esta semana» and «Semana pasada». Without them the points' `versus` is not drawn.
+   */
+  names?: { value: string; versus: string } | undefined;
 }
 
 /** A place an answer offers to open: «Abrir la consulta». */
@@ -87,6 +103,8 @@ export interface ChatTurn {
   followUps?: readonly string[] | undefined;
   /** A chart it drew. */
   chart?: ChatChartData | undefined;
+  /** The charts it drew when they are several, after `chart`, in the order it gave them. */
+  charts?: readonly ChatChartData[] | undefined;
   /** Places it offers to open. */
   links?: readonly ChatLink[] | undefined;
 }

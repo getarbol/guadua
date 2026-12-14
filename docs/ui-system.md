@@ -418,9 +418,11 @@ figure with its unit, when it was taken, and how much it changed since the measu
 
 ### Arbi's charts
 
-Folium's `src/features/arbi/arbi-chart.tsx` (recharts), when Arbi answers with a series. The same rules at a larger size:
-ticks at 12 px muted, a hairline grid across only, no axis lines, the line in ink-2 or the bars in faint with the
-latest in ink, and no animation.
+`ChatChart` and `ChatCharts` (recharts), when Arbi answers with figures. The same rules at a larger size: ticks at 12
+px muted, a dotted hairline grid across only, no axis lines, the line in `chart-primary` over its flat wash, the bars
+in `chart-primary-quiet` with the latest in `chart-primary`, and no animation. A `breakdown` is a row per name with
+its figure and a bar (`BreakdownList`), for names too long to stand under a bar. Several charts of one answer stand two
+abreast where the answer is wide enough, one under another on a phone.
 
 Under the pointer the value is said in the same tip and the same words as the trend («139 mmHg · 18 jun»). The tip
 stands at the top of the plot, beside the pointer's column, so it never covers the marks it names. A line's point
@@ -447,19 +449,41 @@ the applications they open and the systems those use. A table of crosses holds t
 - **Fifteen names a column at most.** Three hundred people are a dozen teams; a person is looked for, not drawn.
 - **Under 640 px of its own width it is a list**, one column at a time, with the same links in words.
 
+### Chart colour
+
+A chart wears its product's colour, the one of its icon (`brand/README.md`): data is the one place a screen shows
+it beyond the mark, so a person knows at a glance whose figures they read. A product sets one variable,
+`--chart-primary`, and everything else follows. Guadua's own is Añil.
+
+| Token                 | Light                 | Dark                 | Contrast on the page (light · dark) | Use                                         |
+| --------------------- | --------------------- | -------------------- | ----------------------------------- | ------------------------------------------- |
+| `chart-primary`       | `#3d4a86` (Añil)      | `#9aa6e0`            | 8.3 · 7.8                           | The line, the latest bar, a breakdown's bar |
+| `chart-primary-quiet` | primary 68 % on white | primary 62 % on page | 3.5 · 3.4                           | The other bars                              |
+| `chart-primary-soft`  | primary 9 %           | primary 12 %         |                                     | The wash under a line, a bar's track        |
+| `chart-secondary`     | `#948b76`             | `#8a8574`            | 3.4 · 5.0                           | What a line is compared with, dashed        |
+
+Manglar sets `#2a6170` (Estero, 6.9) and `#7fb8c6` in dark (8.4). A product's dark value is its colour lifted until it
+holds 4.5 on the dark page.
+
+- **Primary and secondary are never two series of one kind.** The secondary is what the primary is compared with
+  (the week before, another site), warm against the primary's cool, dashed against its solid line, so it reads
+  without colour too, and its name is written at its end.
+- **The wash under a line is flat**, never a gradient: it says where the values stand without a second mark.
+- Gold, green, amber and coral never stand for data: they keep their meanings ("Colour").
+
 ### Any new chart
 
 1. Write the question it answers in one sentence. If a number answers it, show the number.
-2. One ink. The latest or the chosen mark is ink, the rest ink-2 or faint; a second series is a second line of the
-   same ink with its name written at its end, never a legend to match by colour.
+2. One colour, the product's (`chart-primary`). The latest or the chosen mark is the full colour, the rest quiet; what
+   it is compared with is `chart-secondary`, dashed, with its name written at its end, never a legend to match by
+   colour.
 3. Label directly: the value on the mark or at the end of the line, the unit in the title or beside the figure.
    What the pointer asks about a mark is answered in Folium's tip (`tooltipLook`, `src/components/tip/tooltip-styles.ts`): the
-   value, its unit and, quieter, when (`tooltipAside`), on one line. The mark under the pointer is ink-2, so the
-   latest stays the only ink. A chart never draws a tip of its own.
+   value, its unit and, quieter, when (`tooltipAside`), on one line. A chart never draws a tip of its own.
 4. Start a bar at zero. A line may start where the values do, and then it says its scale.
 5. Text in a chart follows the scale: 12 px for ticks and labels, never smaller.
 6. A mark that carries meaning has a contrast of 3 to 1 or more.
-7. No pie, no second axis, no gradient, no three dimensions, no animation.
+7. No pie, no second axis, no gradient, no three dimensions, no animation, no shadow under a mark.
 
 Datawrapper's guide to type in charts, the New South Wales and London data-design guides and Butterick's "Grids of
 numbers" say the same with more examples.

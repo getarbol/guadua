@@ -9,6 +9,7 @@ import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { SpeakingBars } from '../../components/level-meter/level-meter';
 import { AnswerSources, AnswerText, SiteIcon } from '../answer-text/answer-text';
+import { turnCharts } from '../chart/turn-charts';
 import { ChatFace, useChatSettings } from '../chat-context';
 import { ChatTurnDetails } from '../follow-ups/chat-follow-ups';
 import type { ChatLabels } from '../labels';
@@ -191,7 +192,7 @@ function panelFor(onPanel: (() => void) | undefined, turn: ChatMessage['turn']) 
  */
 function answerState(message: ChatMessage, done: boolean, waiting: ReactNode, awaiting: boolean) {
   // A turn that only asked for approval has nothing to say yet: one quiet line points at the card below.
-  const blank = done && !message.text && !message.turn?.chart && !waiting;
+  const blank = done && !message.text && turnCharts(message.turn).length === 0 && !waiting;
   if (!blank) {
     return 'answer';
   }

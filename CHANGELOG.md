@@ -2,6 +2,18 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Charts wear their product's colour: a product sets `--chart-primary` (its icon's colour) and the quiet bars, the
+  wash under a line and the dark values follow; `--chart-secondary` is what a line is compared with. Guadua's own is
+  Añil. Tailwind gets `chart-primary`, `chart-primary-quiet`, `chart-primary-soft` and `chart-secondary`.
+- `ChatChart` draws a `breakdown` (a row per name with its figure, through `BreakdownList`) and a line that compares:
+  each point's `versus` as a dashed secondary line, with both `names` written at the lines' ends and in the tip.
+  Figures are written in the chat's locale, and a skeleton of the plot's size holds its place while recharts loads.
+- `ChatCharts` draws an answer's several charts, two abreast where the answer is wide enough. `ChatTurn.charts`
+  carries them, and `eveTurnOf` reads a presentation's `charts` or `plots` and merges an answer's presentation calls.
+- `BreakdownList`'s bars are `chart-primary` on its soft track.
+
 ## 0.8.20 (2026-12-14)
 
 - `AccessGroup` takes a `title`: what `AccessPicker` and `InviteDialog` show in place of the group's name, such as

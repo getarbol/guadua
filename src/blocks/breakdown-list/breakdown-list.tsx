@@ -57,8 +57,11 @@ function RowContent({
         </span>
       </span>
       {/* The bar is a second reading of the figure, which is the data: a screen reader hears the figure. */}
-      <span aria-hidden="true" className="bg-paper-2 mt-1.5 block h-1.5 overflow-hidden rounded-full">
-        <span className="bg-ink-2 block h-full rounded-full" style={{ width: `${width * 100}%` }} />
+      <span
+        aria-hidden="true"
+        className="bg-chart-primary-soft mt-1.5 block h-1.5 overflow-hidden rounded-full"
+      >
+        <span className="bg-chart-primary block h-full rounded-full" style={{ width: `${width * 100}%` }} />
       </span>
     </>
   );

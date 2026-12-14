@@ -45,6 +45,8 @@ export interface ChatLabels {
   readingAloud: string;
   followUps: string;
   loadingChart: string;
+  /** A chart whose values are all zero or missing. */
+  emptyChart: string;
 
   // The composer
   question: string;
@@ -238,6 +240,7 @@ export const CHAT_SPANISH: ChatLabels = {
   readingAloud: 'Leyendo en voz alta',
   followUps: 'Preguntas sugeridas',
   loadingChart: 'Cargando gráfico…',
+  emptyChart: 'Sin datos',
 
   question: 'Pregúntale a Arbi',
   placeholder: 'Pregúntale a Arbi',
@@ -435,6 +438,7 @@ export const CHAT_ENGLISH: ChatLabels = {
   readingAloud: 'Reading aloud',
   followUps: 'Suggested questions',
   loadingChart: 'Loading chart…',
+  emptyChart: 'No data',
 
   question: 'Ask Arbi',
   placeholder: 'Ask Arbi',

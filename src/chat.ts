@@ -40,6 +40,7 @@ export type {
   ChatApproval,
   ChatBranch,
   ChatChartData,
+  ChatChartPoint,
   ChatConversation,
   ChatDocument,
   ChatFile,
@@ -83,7 +84,7 @@ export {
   WritingDots,
 } from './chat/working/chat-working';
 export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-ups';
-export { ChatChart } from './chat/chart/chat-chart';
+export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
 export {
   StepsPanel,
   chatPanelGroups,

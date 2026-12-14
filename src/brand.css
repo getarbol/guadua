@@ -58,6 +58,13 @@
   --bar: 0px;
   --dock: 0px;
   --control: 40px;
+  /* Charts. A product sets `--chart-primary` to its own colour (brand/README.md) and nothing else: the quiet marks,
+     the soft fill and the dark values follow from it. The secondary is what a line is compared with, warm so it
+     never reads as a second series of the same thing. Every mark holds 3 to 1 on its page (docs/ui-system.md). */
+  --chart-primary: #3d4a86;
+  --chart-secondary: #948b76;
+  --chart-primary-quiet: color-mix(in oklab, var(--chart-primary) 68%, var(--white));
+  --chart-primary-soft: color-mix(in oklab, var(--chart-primary) 9%, transparent);
 }
 
 /* Dark: chosen by the product with `data-theme="dark"` on <html> (a person's choice, or the system's when they chose
@@ -97,6 +104,11 @@
     --backdrop: rgba(0, 0, 0, 0.62);
     --lift: 0 0 0 1px rgba(243, 241, 235, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
     --lift-dialog: 0 0 0 1px rgba(243, 241, 235, 0.07), 0 60px 120px -40px rgba(0, 0, 0, 0.85);
+    /* A product's dark chart colour is its colour lifted to read on the dark page; it sets this one too. */
+    --chart-primary: #9aa6e0;
+    --chart-secondary: #8a8574;
+    --chart-primary-quiet: color-mix(in oklab, var(--chart-primary) 62%, var(--white));
+    --chart-primary-soft: color-mix(in oklab, var(--chart-primary) 12%, transparent);
   }
 }
 
