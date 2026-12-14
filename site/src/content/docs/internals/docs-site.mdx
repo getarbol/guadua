@@ -8,6 +8,13 @@ sidebar:
 The site is a Bun workspace under `site/`: Nimbus on Astro, Cloudflare Workers adapter, Worker name
 `project-arbol-guadua`, domain `guadua.getarbol.com`.
 
+## Header tabs
+
+The header always shows **Home**, **Components**, **Blocks** and **Chat** (`src/lib/sections.ts`).
+`[...slug].astro` cuts Nimbus's full sidebar to the open tab (`src/lib/navigation.ts`): catalogs keep only their
+folder; Home keeps Start, Foundations, Brand, Patterns, For agents, Internals and the Changelog. The home page
+states the idea; each catalog's overview is a card grid that links into the live pages.
+
 ## Generated (gitignored — never edit)
 
 `site/src/lib/component-pages.ts` runs from `astro.config.ts` on every Astro command and writes:

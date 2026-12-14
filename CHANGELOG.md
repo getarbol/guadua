@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Docs site: the header carries four tabs — Home, Components, Blocks and Chat — like docs.getarbol.com. Each catalog
+  tab scopes its sidebar to that folder; Home keeps the idea, Start, Foundations, Brand, Patterns, For agents,
+  Internals and the Changelog. Components and Chat overviews use card grids; Blocks lists every screen and block the
+  same way, with live renders on each page.
+
 ## 0.8.6 (2026-12-14)
 
 - `ProblemState full` draws Arbol's tree instead of the rings: the trunk and branches draw themselves, the leaves open
