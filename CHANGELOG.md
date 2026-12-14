@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.12 (2026-12-14)
 
 - `ActionMenu`'s «…» names itself on a pause, through `Tip`, as `SectionMenu` already did.
 
