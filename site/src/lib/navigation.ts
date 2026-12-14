@@ -44,11 +44,12 @@ function matchesSection(item: SidebarItem, section: SectionId): boolean {
 /** The sidebar of the tab `path` is in. */
 export function sectionSidebar(tree: SidebarItem[], path: string): SidebarItem[] {
   const section = sectionOf(path);
-  const tab = tree.find((item) => matchesSection(item, section));
-  if (!tab) {
-    // Home: keep every guide-shaped top level (and the bare home link).
+  // Home is several top-level groups (Start, Foundations, …), not one folder.
+  if (section === '') {
     return tree.filter((item) => matchesSection(item, ''));
   }
+  const tab = tree.find((item) => matchesSection(item, section));
+  if (!tab) return [];
   return tab.type === 'group' ? [...landing(tab), ...tab.children] : [tab];
 }
 
@@ -64,9 +65,13 @@ export function sectionBreadcrumbs(crumbs: Breadcrumb[], path: string): Breadcru
     label: section === 'components' ? 'Components' : section === 'blocks' ? 'Blocks' : 'Chat',
     href: `/${section}/`,
   };
+  const tabHref = trim(tab.href);
   const rest = crumbs.filter((crumb) => {
     const href = crumb.href ? trim(crumb.href) : null;
-    return href !== '/' && href !== trim(tab.href);
+    if (href === '/' || href === tabHref) return false;
+    // Nimbus also emits the folder group with the same label and no useful href.
+    if (!href && crumb.label === tab.label) return false;
+    return true;
   });
   return [home, tab, ...rest];
 }
