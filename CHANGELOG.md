@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.7 (2026-12-14)
 
 - Dialogs and drawers have no rule under their head any more: the title sits on the same white as what follows it.
   The rule above the foot stays, since the body scrolls under it.
