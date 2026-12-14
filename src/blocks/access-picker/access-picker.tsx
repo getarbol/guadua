@@ -155,7 +155,8 @@ export function AccessPicker(props: Props) {
       label={labels.search}
       placeholder={labels.searchAmong(total)}
       clearLabel={labels.clear}
-      className="mb-2"
+      // Above the first heading: the band it lays over what scrolls under it would cover the field's edge.
+      className="relative z-[2] mb-2"
     />
   );
   const empty = found.length === 0 && (

@@ -2,6 +2,10 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `AccessPicker`: the search field stays above the first group's heading, whose band no longer covers its edge.
+
 ## 0.8.10 (2026-12-14)
 
 - `InviteDialog`'s `known` takes `invited: true` for an invitation whose end the product does not know: «Invitación
