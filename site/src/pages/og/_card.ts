@@ -13,7 +13,7 @@
 import { createCardRenderer, type CardNode, type CardTypography } from '@cloudflare/nimbus-docs/og';
 import { root } from 'astro:config/server';
 
-import { logo } from '@/components/logo';
+import { logo, type LogoStroke } from '@/components/logo';
 
 // The starter's light theme (src/styles/globals.css), in hex for Satori.
 const FOREGROUND = '#171717';
@@ -58,13 +58,37 @@ const el = (
   props: { style, children },
 });
 
+// Guadua's logo, stroked with the text colour: the canes, then «guadua».
+const stroke = (s: LogoStroke, width: number): CardNode => {
+  const { tag, cap, cane: _cane, ...shape } = s;
+  return {
+    type: tag,
+    props: {
+      ...shape,
+      fill: 'none',
+      stroke: FOREGROUND,
+      strokeWidth: width,
+      strokeLinecap: cap,
+      strokeLinejoin: 'round',
+    },
+  };
+};
 const Logo = (height: number): CardNode => ({
   type: 'svg',
   props: {
     width: Math.round((height * logo.width) / logo.height),
     height,
-    viewBox: `0 0 ${logo.width} ${logo.height}`,
-    children: logo.paths.map((d) => ({ type: 'path', props: { d, fill: FOREGROUND } })),
+    viewBox: logo.viewBox,
+    children: [
+      {
+        type: 'g',
+        props: { transform: logo.markAt, children: logo.mark.map((s) => stroke(s, logo.markStroke)) },
+      },
+      {
+        type: 'g',
+        props: { transform: logo.wordAt, children: logo.word.map((s) => stroke(s, logo.wordStroke)) },
+      },
+    ],
   },
 });
 
@@ -85,7 +109,7 @@ async function card({
     'div',
     { width: WIDTH, height: HEIGHT, display: 'flex', position: 'relative', background: BACKGROUND },
     [
-      el('div', { position: 'absolute', left: LEFT, top: 72, display: 'flex' }, Logo(32)),
+      el('div', { position: 'absolute', left: LEFT, top: 72, display: 'flex' }, Logo(40)),
       el('div', {
         position: 'absolute',
         left: LEFT,

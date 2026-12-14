@@ -103,6 +103,29 @@ The **left sidebar** lists only the open tab's pages (A to Z inside a catalog). 
 Use the **header** to jump between catalogs and Home. Component and block pages show each example under **Preview**
 (live render) and **Code** (pasteable import). Prefer the page's Markdown / "Copy page" when implementing.
 
+## Arbol's product family (brand)
+
+Each product of Arbol has its own logo, icon, colour and motion, shipped as SVG in `@arbol-ai/guadua/brand/*` and at
+https://guadua.getarbol.com/brand/ (`brand/family.json` holds the same table as data). Draw a product's logo from
+these files; never redraw one, never pair a product's name with a generic icon.
+
+| Product | What it is                           | Mark                          | Icon      | Text on white | Soft fill | Waiting     |
+| ------- | ------------------------------------ | ----------------------------- | --------- | ------------- | --------- | ----------- |
+| Arbol   | The brand and the platform           | Four woven rings              | `#121210` | `#121210`     | `#f6f5f1` | Cargando    |
+| Amate   | The consultation's note (was Folium) | A leaf with its midrib        | `#a3b55e` | `#626c3b`     | `#f2f5e8` | Escribiendo |
+| Caoba   | The schedule (was Agenda)            | A board with two growth rings | `#3d5c46` | `#3d5c46`     | `#e4e8e5` | Agendando   |
+| Saman   | Talks with each patient (was Raíz)   | The wide crown                | `#5c4033` | `#5c4033`     | `#e8e4e2` | Llamando    |
+| Ambar   | Governance                           | A drop of resin               | `#e0a21a` | `#8a5d06`     | `#fcf1d6` | Revisando   |
+| Manglar | Keeps what each source sends         | Crown over arched roots       | `#2a6170` | `#2a6170`     | `#e1e9eb` | Consultando |
+| Guadua  | The interface (this package)         | Two canes crossed (the roof's scissor) | `#3d4a86` | `#3d4a86`     | `#e4e6ee` | Cargando    |
+| Nido    | The account (was Account)            | A person in a nest            | `#6b4870` | `#6b4870`     | `#eae5eb` | Entrando    |
+
+Files per product `<key>` and tone (`ink` on light, `white` on dark): `<key>-logo-<tone>.svg`, `<key>-logo-animated-<tone>.svg`
+(draws itself every 4.8 s), `<key>-mark-<tone>.svg`, `<key>-mark-loading-<tone>.svg` (the waiting gesture) and
+`<key>-icon.svg` (the mark on the product's colour; ink on Amate and Ambar, white on the rest). The motion is CSS inside
+each SVG and stops under reduced motion. Names are written without accents (arbol, saman, ambar). Screens stay ink on
+paper: a product's colour lives in its icon and small details, always beside its name.
+
 ## Pick, do not invent
 
 - **The frame is the shell.** `AppShell` with `Sidebar`, `AccountMenu` and `CommandPalette`; links through the

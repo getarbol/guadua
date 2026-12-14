@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- The site wears Guadua's own brand: its logo (the crossed canes and «guadua») in the header, the drawer and the social
+  cards, drawing itself on the first page of a visit (still under reduced motion), and its icon on Añil as the favicon.
+- The agent skill lists Arbol's product family (logos, colours, waiting words and files in `brand/`), so an agent
+  draws a product's logo from the kit instead of inventing one.
+
 ## 0.8.8 (2026-12-14)
 
 - `AccessPicker` and `InviteDialog` take `oneEach`: at most one of each group, such as one role per application.

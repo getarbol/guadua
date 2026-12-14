@@ -45,13 +45,10 @@ const resolveSectionHref = (href: string): string =>
   <div class="mx-auto flex items-center justify-between gap-3 h-14 px-4 lg:px-6">
     <div class="flex items-center gap-3 min-w-0">
       <slot name="brand">
-        {/* Arbol's logo, then the library's name, as docs.getarbol.com draws its
-            own: 26px tall keeps the logo at the brand's 96px minimum width. */}
+        {/* Guadua's own logo, the canes and «guadua», from the family kit. */}
         <a href={homeHref} class="flex shrink-0 items-center gap-3 text-foreground no-underline transition-opacity hover:opacity-70">
           <Logo class="h-[26px] w-auto shrink-0" />
           <span class="sr-only">{config.title}</span>
-          <span aria-hidden="true" class="h-5 w-px bg-border"></span>
-          <span aria-hidden="true" class="font-serif text-[1.3125rem] leading-none font-light tracking-[-0.02em]">Guadua</span>
         </a>
       </slot>
 

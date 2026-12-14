@@ -1,10 +1,58 @@
 ---
 /* The site's logo, inline so it takes the text colour in light and dark. The
    drawing lives in logo.ts, which the social cards read too. */
-import { logo } from "./logo";
+import { logo, type LogoStroke } from "./logo";
 
 interface Props { class?: string }
 // Callers give it a whole-pixel box and the drawing centres inside.
-const { class: cls = "h-5 w-8" } = Astro.props;
+const { class: cls = "h-5 w-auto" } = Astro.props;
+
+const attrs = (s: LogoStroke) => {
+  const { tag: _tag, cap, cane: _cane, ...shape } = s;
+  return { ...shape, "stroke-linecap": cap };
+};
+const canes = [1, 2] as const;
 ---
-<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${logo.width} ${logo.height}`} class={cls} aria-hidden="true">{logo.paths.map((d) => <path d={d} fill="currentColor" />)}</svg>
+{/* The first page a visitor opens in a session draws the logo, as every logo of
+    the family draws itself: one cane, the other, then the name. Later pages
+    show it still. The class goes on <html> before the logo paints. */}
+<script is:inline>
+  try {
+    if (!sessionStorage.getItem("guadua-logo-drawn")) {
+      document.documentElement.classList.add("logo-draw");
+      sessionStorage.setItem("guadua-logo-drawn", "1");
+    }
+  } catch {}
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={logo.viewBox} class={`guadua-logo ${cls}`} aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+  <g transform={logo.markAt} stroke-width={logo.markStroke}>
+    {canes.map((cane) => (
+      <g class={`guadua-logo-cane guadua-logo-cane-${cane}`}>
+        {logo.mark.filter((s) => s.cane === cane).map((s) => <path {...attrs(s)} pathLength="1" />)}
+      </g>
+    ))}
+  </g>
+  <g transform={logo.wordAt} stroke-width={logo.wordStroke}>
+    {/* Its own group, so the slide's transform does not replace the placement. */}
+    <g class="guadua-logo-word">
+      {logo.word.map((s) => (s.tag === "ellipse" ? <ellipse {...attrs(s)} /> : <path {...attrs(s)} />))}
+    </g>
+  </g>
+</svg>
+
+<style is:global>
+  @keyframes guadua-logo-cane { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes guadua-logo-word { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-draw .guadua-logo-cane path {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      animation: guadua-logo-cane 400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+    }
+    .logo-draw .guadua-logo-cane-2 path { animation-delay: 250ms; }
+    .logo-draw .guadua-logo-word {
+      transform-box: fill-box;
+      animation: guadua-logo-word 400ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+    }
+  }
+</style>
