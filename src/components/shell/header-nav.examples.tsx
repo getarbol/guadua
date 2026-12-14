@@ -6,6 +6,15 @@ import type { RenderLink } from './nav-link';
 
 const PLACES = ['Inicio', 'Equipo', 'Integraciones', 'Llaves de API', 'Organización'];
 
+/** What each place holds, said on a pause over its word. */
+const HINTS: Record<string, string> = {
+  Inicio: 'Tus aplicaciones',
+  Equipo: 'Quién entra y con qué rol',
+  Integraciones: 'Los sistemas conectados',
+  'Llaves de API': 'Para que otro sistema entre',
+  Organización: 'Nombre, dominios e inicio de sesión',
+};
+
 function Places() {
   const [here, setHere] = useState('Equipo');
   // The example has no router: a press only moves the place you are on.
@@ -25,7 +34,12 @@ function Places() {
     <div className="pb-3">
       <HeaderNav
         renderLink={link}
-        items={PLACES.map((place) => ({ href: `#${place}`, label: place, current: place === here }))}
+        items={PLACES.map((place) => ({
+          href: `#${place}`,
+          label: place,
+          current: place === here,
+          hint: HINTS[place],
+        }))}
       />
     </div>
   );
