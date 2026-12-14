@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## 0.8.14 (2026-12-14)
+
+- Merge remote-tracking branch 'origin/main' into claude/keen-fermat-85qejt
+- Give Section a quiet description and TourButton a quiet icon
+
 ## 0.8.13 (2026-12-14)
 
 - Let HeaderNav say what each place holds on a pause
