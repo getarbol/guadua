@@ -27,6 +27,7 @@ import type { IconName } from '../icon/icons';
 import { MenuLink } from '../menu-link';
 import { styledPart } from '../parts';
 import { iconButton, menuItem, menuSeparator, menuSurface } from '../recipes';
+import { Tip } from '../tip/tip';
 
 /*
  * The parts of a menu, wearing ActionMenu's look, for a menu the ready-made one does not draw (checkable rows, a
@@ -120,13 +121,16 @@ export function ActionMenu({
 }) {
   return (
     <MenuRoot>
-      <MenuTrigger
-        className={trigger === undefined ? iconButton : undefined}
-        aria-label={label}
-        render={trigger}
-      >
-        {trigger === undefined && <Icon name="ellipsis" size={18} />}
-      </MenuTrigger>
+      {trigger === undefined ? (
+        // The «…» says nothing by itself: its name shows on a pause, as every icon's does.
+        <Tip label={label} side="top">
+          <MenuTrigger className={iconButton} aria-label={label}>
+            <Icon name="ellipsis" size={18} />
+          </MenuTrigger>
+        </Tip>
+      ) : (
+        <MenuTrigger aria-label={label} render={trigger} />
+      )}
       <MenuContentPart align={align} sideOffset={6} className={menuSurface} style={{ width }}>
         {actions.map((action) => (
           <ActionRow key={action.value} action={action} />

@@ -4,6 +4,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `ActionMenu`'s «…» names itself on a pause, through `Tip`, as `SectionMenu` already did.
+
+- `Tour` and `useTour`: a screen's first steps, as Amate's template editor has them. A bubble in ink beside each part
+  marked `data-tour`, one after the other, the part ringed in bloom; a part not on screen is skipped. It opens by
+  itself once in each browser, on a computer, and `start` opens it again from a «Cómo funciona».
+  `TourButton` is that button, and `Tabs` and `SearchField` take `tour` for their `data-tour`.
 - The site wears Guadua's own brand: its logo (the crossed canes and «guadua») in the header, the drawer and the social
   cards, drawing itself on the first page of a visit (still under reduced motion), and its icon on Añil as the favicon.
 - The agent skill lists Arbol's product family (logos, colours, waiting words and files in `brand/`), so an agent

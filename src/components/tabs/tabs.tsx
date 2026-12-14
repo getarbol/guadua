@@ -114,6 +114,7 @@ export function Tabs({
   stickyTop = 0,
   listClassName = '',
   panelClassName,
+  tour,
   children,
 }: {
   value: string;
@@ -130,6 +131,8 @@ export function Tabs({
   stickyTop?: number;
   listClassName?: string;
   panelClassName?: string;
+  /** The `data-tour` of its line, for a `Tour` step that speaks of the sections. */
+  tour?: string;
   /** The shown section's content. */
   children?: ReactNode;
 }) {
@@ -149,6 +152,7 @@ export function Tabs({
     >
       <TabsListPart
         aria-label={label}
+        data-tour={tour}
         style={listStyle}
         className={
           pill

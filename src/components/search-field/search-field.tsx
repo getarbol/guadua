@@ -13,6 +13,7 @@ export function SearchField({
   placeholder,
   clearLabel,
   className = '',
+  tour,
 }: {
   box: SearchText;
 
@@ -20,6 +21,8 @@ export function SearchField({
   placeholder: string;
   clearLabel: string;
   className?: string;
+  /** Its `data-tour`, for a `Tour` step that speaks of the search. */
+  tour?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const clear = () => {
@@ -27,7 +30,7 @@ export function SearchField({
     input.current?.focus();
   };
   return (
-    <label className={`relative block ${className}`}>
+    <label className={`relative block ${className}`} data-tour={tour}>
       <span className="sr-only">{label}</span>
       <Icon
         name="search"
