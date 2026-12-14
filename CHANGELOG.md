@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.6 (2026-12-14)
 
 - `ProblemState full` draws Arbol's tree instead of the rings: the trunk and branches draw themselves, the leaves open
   one after another (ink, with an amber bloom), and one leaf tells what happened: a coral leaf falls for a failure,
