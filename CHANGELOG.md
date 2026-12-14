@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.4 (2026-12-14)
 
 - `EmptyState` takes `page`: a whole page that could not load or has nothing yet, centred in the free space with no
   ground, its mark larger in a circle that floats while a soft halo breathes around it; both hold still under reduced motion.
