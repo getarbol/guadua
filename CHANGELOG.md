@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- On a touch screen a `Modal` (a sheet from the bottom on a phone) closed in the instant it opened: the tap that
+  opened it ended on the sheet and read as a swipe down. A swipe or a press outside in the first half second is now
+  that tap, and the sheet stays.
+- `guadua-shots` pictures finished animations, so a drawing that is still arriving never looks broken.
+
 ## 0.8.17 (2026-12-14)
 
 - `guadua-shots`: pictures the screens a product lists in `guadua.shots.mjs` in each state, at desk and phone width,
