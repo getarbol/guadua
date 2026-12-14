@@ -54,6 +54,14 @@
   --color-coral: var(--coral);
   --color-coral-ink: var(--coral-ink);
   --color-coral-soft: var(--coral-soft);
+  /* `white` is the ground a thing sits on, so a card, a field or a sticky header inside a dialog takes the dialog's.
+     `snow` is the white that never changes; `raised`, `shell` and `block` are brand.css's roles. */
+  --color-white: var(--white);
+  --color-snow: var(--snow);
+  --color-raised: var(--raised);
+  --color-shell: var(--shell);
+  --color-block: var(--block);
+  --color-backdrop: var(--backdrop);
 
   --font-sans: var(--sans);
   --font-serif: var(--serif);
@@ -64,6 +72,20 @@
   --shadow-lift: var(--lift);
   --shadow-float: 0 12px 26px -14px rgba(18, 18, 16, 0.55);
   --shadow-dialog: var(--lift-dialog);
+}
+
+/* `dark:` follows the product's choice on <html>, never the system on its own: see brand.css, «Dark». */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* A ground that stays dark in both modes (the sidebar, a toast, a tooltip): white inside it stays white. */
+@utility on-shell {
+  --white: var(--snow);
+}
+
+/* What floats above the page (a menu, a popover, a dialog): its own ground, one step lighter in dark, and every
+   `bg-white` inside it, a sticky header or a field, takes it. In light it is white, as before. */
+@utility raised {
+  --white: var(--raised);
 }
 
 @theme {
@@ -307,7 +329,7 @@
   }
   .ui-dialog-backdrop {
     inset: 0;
-    background: rgba(18, 18, 16, 0.36);
+    background: var(--backdrop);
   }
   @media (prefers-reduced-motion: no-preference) {
     .ui-dialog[data-slot$='dialog-content'][data-open] {
@@ -651,14 +673,14 @@
       box-shadow 250ms var(--ease);
   }
   .md-field:focus-within {
-    background: #fff;
+    background: var(--white);
     box-shadow:
       inset 0 0 0 1px var(--line-2),
       0 0 0 3px color-mix(in srgb, var(--bloom-pale) 60%, transparent);
   }
   .md-field-card {
     border-radius: 12px;
-    background: #fff;
+    background: var(--white);
     box-shadow: inset 0 0 0 1px var(--hairline);
   }
   .md-field-card:hover:not(:focus-within) {
@@ -667,7 +689,7 @@
   /* A card that names itself, drawn as a page's other cards: the same corner and edge. */
   .md-field-inline {
     border-radius: 16px;
-    background: #fff;
+    background: var(--white);
     box-shadow: inset 0 0 0 1px var(--line-2);
   }
   .md-field-inline .md-caption {

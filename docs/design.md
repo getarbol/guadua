@@ -25,6 +25,10 @@ durations. A new screen starts there.
   only for codes. Eleven sizes and no half steps ([ui-system.md](ui-system.md), "Type").
 - Cards are a hairline inside the edge. Lists are hairlines between rows. Never a box inside a box.
 - Flat by default. Depth comes from paper tone and soft ink shadow when something must lift (a dialog).
+- Dark is the same room at night, not another room: warm near-black, never `#000`; ivory, never pure white; each
+  level a step lighter instead of a shadow, with a ring of light on what floats; the gold unchanged and still rare.
+  It comes from roles (`white`, `raised`, `shell`, `block`), so a screen built from them needs no dark of its own
+  ([ui-system.md](ui-system.md), "Dark").
 - Motion is intentional and scarce: a page cross-fade between real frames, a tab indicator that moves with the link.
   A search change does not animate the page away. Four durations, 100, 150, 250 and 400 ms
   ([ui-system.md](ui-system.md), "Motion").

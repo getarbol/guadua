@@ -2,6 +2,21 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Dark mode. `data-theme="dark"` on `<html>` turns the palette over: a warm near-black, ivory ink, depth from light,
+  gold unchanged; print stays light (docs/ui-system.md, «Dark»). It is never applied on its own: `applyTheme()` in
+  the entry before the first render, and `useTheme()` for the person's choice (light, dark or the device's), kept in
+  `localStorage`.
+- New roles, the same in light: `raised` (dialogs, menus, popovers and the `raised` utility, which their `bg-white`
+  inside follows), `snow` (white that never changes), `shell` (the sidebar), `block` (a toast, a tooltip, the bulk
+  bar) with the `on-shell` utility, and `backdrop`. `bg-white` now names the ground a thing sits on. A `dark:` variant
+  follows `data-theme`.
+- `AccountMenu` takes `preferences`: a row with its current value that opens its options beside it (language, light
+  or dark), so a menu stays one row long with ten languages. `MenuPreference` draws one in any menu.
+- `moon` icon.
+- The drawer's backdrop under the sidebar in a phone uses `backdrop` in dark.
+
 ## 0.8.2 (2026-12-13)
 
 - Documentation site: Vite+ 1.10 toolchain, Nimbus 0.20.2 (latest) with starter/registry sync (shortcuts, switch,

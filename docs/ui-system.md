@@ -185,6 +185,42 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 - Text is at least 4.5 to 1 against its ground and a mark that carries meaning at least 3 to 1 (WCAG 1.4.3 and
   1.4.11).
 
+### Dark
+
+Dark is the same palette turned over, not a second design: a warm near-black for the paper and ivory for the ink.
+A product turns it on with `data-theme="dark"` on `<html>` (`applyTheme`, `useTheme`), from the person's choice or,
+when they made none, their device's; brand.css never applies it on its own, so a product shows it only once it has
+looked at its screens in it. Print stays light.
+
+| Token       | Light     | Dark       | Dark contrast: page · raised · paper | Why                                                       |
+| ----------- | --------- | ---------- | ------------------------------------ | --------------------------------------------------------- |
+| `ink`       | `#121210` | `#f3f1eb`  | 16.3 · 15.4 · 13.9                   | Ivory, not white: pure white on near-black glares         |
+| `ink-2`     | `#3b3a36` | `#d9d6cd`  | 12.7 · 12.0 · 10.8                   |                                                           |
+| `muted`     | `#5f5e59` | `#a8a59c`  | 7.5 · 7.1 · 6.4                      |                                                           |
+| `faint`     | `#75746e` | `#918e85`  | 5.6 · 5.3 · 4.8                      | Holds 4.5 on paper too, which light does not              |
+| `white`     | `#ffffff` | `#141412`  | page                                 | Warm near-black, the ink's own hue; never `#000`          |
+| `raised`    | `#ffffff` | `#1b1a17`  | dialogs, menus, popovers             | One step of light: in dark a shadow does not show         |
+| `paper`     | `#f6f5f1` | `#24231f`  | a card Folium wrote, a hover         | One step more                                             |
+| `hairline`  | `#e8e6e0` | `#2a2925`  |                                      |                                                           |
+| `line`      | ink 9 %   | ivory 10 % |                                      |                                                           |
+| `bloom`     | `#f4b938` | `#f4b938`  | 10.4 · 9.8 · 8.9                     | Unchanged; it shines more in dark, so it is used no more  |
+| `amber-ink` | `#8a5d06` | `#f2c35c`  | 9.3 on its soft (`#2d2412`)          | Inks lighten, soft grounds turn into deep tints           |
+| `coral-ink` | `#c8391b` | `#ff8f73`  | 7.3 on its soft (`#33190f`)          |                                                           |
+| `shell`     | `#121210` | `#0d0d0b`  |                                      | The sidebar: a step below the page, so it still frames it |
+| `block`     | `#121210` | `#2a2925`  |                                      | A toast, a tooltip, the bulk bar: dark in both modes      |
+| `backdrop`  | ink 36 %  | black 62 % |                                      | Behind a dialog; ink 36 % barely dims a dark page         |
+
+- **Roles, not colours.** `ink` is the text and the one main button, so in dark the button turns ivory with dark
+  words, and stays the one solid block on the screen. What must stay dark in both modes is not ink: the sidebar is
+  `shell` and what floats in ink is `block`, each with the `on-shell` utility, inside which white stays white.
+- **`white` is the ground a thing sits on.** A dialog, a menu and a popover say `raised` (the utility, or `.ui-dialog`),
+  which sets their own `white`, so a card, a field or a sticky header inside them takes their ground without knowing
+  where it is. `snow` is the white that never changes: under someone else's logo, a photograph, a printed page.
+- **Depth comes from light.** Each level is a step lighter (page, raised, paper), and what floats carries a 1 px ring
+  of ivory at 6 to 7 % with a black shadow (`--lift`, `--lift-dialog`).
+- `dark:` in a class follows `data-theme`, never the device alone. A component reaches for it only where a role
+  cannot say it (a switch's thumb, a backdrop with its own strength).
+
 ## Icons
 
 ![An icon beside words at each text size, and alone at each of its six sizes](ui-system/icons.png)

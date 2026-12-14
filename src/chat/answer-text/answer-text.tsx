@@ -304,7 +304,7 @@ export function Citation({ href, label }: { href: string; label: string }) {
       <HoverCardContent
         side="top"
         sideOffset={8}
-        className="shadow-dialog z-50 w-[300px] origin-[var(--transform-origin)] rounded-2xl bg-white p-3.5 transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+        className="raised shadow-dialog z-50 w-[300px] origin-[var(--transform-origin)] rounded-2xl bg-white p-3.5 transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
       >
         <a href={href} target="_blank" rel="noopener noreferrer" className="block no-underline">
           <span className="text-muted flex items-center gap-1.5 text-[12px]">

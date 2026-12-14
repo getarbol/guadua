@@ -96,8 +96,8 @@ export function CommandPalette({
   });
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogBackdrop className="bg-ink/30 fixed inset-0 backdrop-blur-[2px] transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-      <DialogContent className="shadow-dialog text-ink ease-brand fixed inset-x-0 top-[max(16px,11vh)] bottom-auto m-0 mx-auto flex max-h-[min(560px,78vh)] w-[min(640px,calc(100%-24px))] flex-col overflow-hidden rounded-[22px] border-0 bg-white p-0 transition-[opacity,scale,translate] duration-250 data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity">
+      <DialogBackdrop className="bg-ink/30 fixed inset-0 backdrop-blur-[2px] transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:bg-black/55" />
+      <DialogContent className="raised shadow-dialog text-ink ease-brand fixed inset-x-0 top-[max(16px,11vh)] bottom-auto m-0 mx-auto flex max-h-[min(560px,78vh)] w-[min(640px,calc(100%-24px))] flex-col overflow-hidden rounded-[22px] border-0 bg-white p-0 transition-[opacity,scale,translate] duration-250 data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity">
         <DialogTitle className="sr-only">{labels.title}</DialogTitle>
         <Palette
           sections={sections}

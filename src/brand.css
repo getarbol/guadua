@@ -45,10 +45,59 @@
   --radius-xl: 28px;
   --lift: 0 1px 2px rgba(18, 18, 16, 0.05), 0 24px 48px -30px rgba(18, 18, 16, 0.22);
   --lift-dialog: 0 2px 6px rgba(18, 18, 16, 0.06), 0 60px 120px -50px rgba(18, 18, 16, 0.5);
+  /* Roles that are one colour in light and part ways in dark (docs/ui-system.md, «Dark»). `--white` is the ground of
+     whatever a thing sits on: the page, or a dialog or menu, which set it to `--raised`. `--snow` is white that
+     never changes: on the shell, on a photograph, under someone else's logo. `--shell` is the sidebar's ground and
+     `--block` the ground of what floats in ink (a toast, a tooltip, the bulk bar): both stay dark in both modes. */
+  --raised: #ffffff;
+  --snow: #ffffff;
+  --shell: #121210;
+  --block: #121210;
+  --backdrop: rgba(18, 18, 16, 0.36);
   --side: 252px;
   --bar: 0px;
   --dock: 0px;
   --control: 40px;
+}
+
+/* Dark: chosen by the product with `data-theme="dark"` on <html> (a person's choice, or the system's when they chose
+   none); never applied on its own, so a product shows it only once it has looked at its screens in it. A warm
+   near-black, not black, and ivory, not white: Arbol's paper turned over. Depth comes from light, not shadow: the
+   page, then what is raised, then paper, one step lighter each, and what floats carries a 1px ring of light. Gold
+   does not change. Print stays light. Contrasts are in docs/ui-system.md. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #f3f1eb;
+    --ink-2: #d9d6cd;
+    --muted: #a8a59c;
+    --faint: #918e85;
+    --hover-ink: #ffffff;
+    --white: #141412;
+    --raised: #1b1a17;
+    --paper: #24231f;
+    --paper-2: #282723;
+    --hairline: #2a2925;
+    --line: rgba(243, 241, 235, 0.1);
+    --line-2: rgba(243, 241, 235, 0.2);
+    --ghost: #24231f;
+    --ghost-hover: #2e2d29;
+    --stone-50: #1b1a17;
+    --stone-100: #22211d;
+    --stone-200: #2e2c27;
+    --stone-300: #4a473f;
+    --bloom-pale: #4a3a12;
+    --amber-ink: #f2c35c;
+    --amber-soft: #2d2412;
+    --coral: #f26a48;
+    --coral-ink: #ff8f73;
+    --coral-soft: #33190f;
+    --shell: #0d0d0b;
+    --block: #2a2925;
+    --backdrop: rgba(0, 0, 0, 0.62);
+    --lift: 0 0 0 1px rgba(243, 241, 235, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+    --lift-dialog: 0 0 0 1px rgba(243, 241, 235, 0.07), 0 60px 120px -40px rgba(0, 0, 0, 0.85);
+  }
 }
 
 /* Base. The page never shows a gap: on desktop the canvas behind the page repeats the ink column,
@@ -539,7 +588,7 @@ mark.ui-hl {
 }
 .ui-input:hover,
 .ui-select:hover {
-  border-color: rgba(18, 18, 16, 0.3);
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
 }
 .ui-input:focus-visible,
 .ui-select:focus-visible {
@@ -1223,7 +1272,8 @@ mark.ui-hl {
   min-height: 44px;
   padding: 10px 18px 10px 16px;
   border-radius: 999px;
-  background: var(--ink);
+  --white: var(--snow);
+  background: var(--block);
   color: var(--white);
   box-shadow: var(--lift);
   font-size: 14px;
@@ -1476,6 +1526,7 @@ mark.ui-hl {
   padding: 0;
   border: 0;
   border-radius: 22px;
+  --white: var(--raised);
   background: var(--white);
   color: var(--ink);
   box-shadow: var(--lift-dialog);
@@ -1486,7 +1537,7 @@ mark.ui-hl {
   flex-direction: column;
 }
 .ui-dialog::backdrop {
-  background: rgba(18, 18, 16, 0.36);
+  background: var(--backdrop);
 }
 .ui-dialog__head {
   display: grid;
@@ -1540,7 +1591,8 @@ mark.ui-hl {
   max-height: 100dvh;
   margin: 0 auto 0 0;
   border-radius: 0 22px 22px 0;
-  background: var(--ink);
+  --white: var(--snow);
+  background: var(--shell);
   color: var(--white);
 }
 .ui-dialog--nav .ui-dialog__head {
@@ -1579,7 +1631,8 @@ mark.ui-hl {
   width: var(--side);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--ink);
+  --white: var(--snow);
+  background: var(--shell);
   color: var(--white);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
@@ -1587,7 +1640,7 @@ mark.ui-hl {
 }
 @media (min-width: 1001px) {
   html {
-    background: linear-gradient(90deg, var(--ink) var(--side), var(--white) var(--side));
+    background: linear-gradient(90deg, var(--shell) var(--side), var(--white) var(--side));
   }
 }
 .shell-side-inner {
@@ -2027,7 +2080,7 @@ mark.ui-hl {
     height: calc(var(--dock) + env(safe-area-inset-bottom));
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     border-top: 1px solid var(--hairline);
-    background: rgba(255, 255, 255, 0.94);
+    background: color-mix(in srgb, var(--white) 94%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     backdrop-filter: blur(18px) saturate(1.4);
     view-transition-name: shell-dock;

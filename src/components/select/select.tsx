@@ -31,7 +31,7 @@ import { field, menuSeparator } from '../recipes';
 export type Option = { value: string; label: string };
 
 export const optionList =
-  'm-0 max-h-[min(320px,var(--available-height))] min-w-(--anchor-width) overflow-y-auto rounded-2xl border-0 bg-white p-1.5 text-ink shadow-dialog ring-1 ring-line outline-none';
+  'raised m-0 max-h-[min(320px,var(--available-height))] min-w-(--anchor-width) overflow-y-auto rounded-2xl border-0 bg-white p-1.5 text-ink shadow-dialog ring-1 ring-line outline-none';
 
 export const optionRow =
   'flex min-h-10 items-center gap-2.5 rounded-[10px] px-3 py-2 text-[15px] leading-[1.3] outline-none transition-colors duration-100 data-disabled:cursor-default data-disabled:opacity-45 data-highlighted:bg-paper data-selected:font-medium';

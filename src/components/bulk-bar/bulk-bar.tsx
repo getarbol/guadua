@@ -53,7 +53,7 @@ export function BulkBar({
     <div
       aria-hidden={!open}
       inert={!open}
-      className={`bg-ink shadow-dialog absolute inset-x-3 bottom-3 z-10 flex items-center gap-0.5 rounded-[14px] py-1.5 pr-1.5 pl-2 text-white transition-transform duration-400 ease-(--ease) ${open ? 'translate-y-0' : 'translate-y-[140%]'}`}
+      className={`on-shell bg-block shadow-dialog absolute inset-x-3 bottom-3 z-10 flex items-center gap-0.5 rounded-[14px] py-1.5 pr-1.5 pl-2 text-white transition-transform duration-400 ease-(--ease) ${open ? 'translate-y-0' : 'translate-y-[140%]'}`}
     >
       <span
         className="mr-auto grid h-6 min-w-6 place-items-center rounded-full bg-white/15 px-2 text-[13px]"

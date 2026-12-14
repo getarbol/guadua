@@ -1,6 +1,6 @@
 /** How a tip looks, wherever it is placed: also by a chart that places its own. */
 export const tooltipLook =
-  'bg-ink m-0 overflow-visible rounded-[10px] border-0 px-3 py-[7px] text-[14px] leading-[1.35] font-medium whitespace-nowrap text-white antialiased shadow-[inset_0_1px_0_rgb(255_255_255/0.09),0_10px_28px_-8px_rgb(18_18_16/0.42),0_2px_6px_rgb(18_18_16/0.16)]';
+  'on-shell bg-block m-0 overflow-visible rounded-[10px] border-0 px-3 py-[7px] text-[14px] leading-[1.35] font-medium whitespace-nowrap text-white antialiased shadow-[inset_0_1px_0_rgb(255_255_255/0.09),0_10px_28px_-8px_rgb(18_18_16/0.42),0_2px_6px_rgb(18_18_16/0.16)]';
 
 export const tooltipBubble = `${tooltipLook} origin-(--transform-origin) duration-150 ease-brand data-ending-style:duration-100 data-ending-style:opacity-0 data-ending-style:scale-[0.96] data-starting-style:opacity-0 data-starting-style:scale-[0.94] data-instant:transition-none motion-reduce:transition-opacity`;
 

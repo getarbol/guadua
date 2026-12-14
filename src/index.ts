@@ -19,8 +19,14 @@ export type { SidebarLabels } from './components/shell/sidebar';
 export { plainLink } from './components/shell/nav-link';
 export type { NavItem, NavLinkProps, RenderLink } from './components/shell/nav-link';
 export { PhoneHeader, PhoneTitle } from './components/shell/phone-header';
-export { AccountMenu, initialsOf } from './components/shell/account-menu';
-export type { AccountAction, AccountOrganization, AccountPerson } from './components/shell/account-menu';
+export { AccountMenu, MenuPreference, initialsOf } from './components/shell/account-menu';
+export type {
+  AccountAction,
+  AccountOrganization,
+  AccountPerson,
+  AccountPreference,
+  AccountPreferenceOption,
+} from './components/shell/account-menu';
 export { CommandPalette } from './components/shell/command-palette';
 export type { CommandEntry, CommandPaletteLabels, CommandSection } from './components/shell/command-palette';
 export {
@@ -492,6 +498,8 @@ export { useNarrowerThan } from './hooks/use-narrower-than';
 export { useOnline } from './hooks/use-online';
 export { useNarrowScreen } from './hooks/use-narrow-screen';
 export { useRefreshing } from './hooks/use-refreshing';
+export { applyTheme, readThemeChoice, resolveTheme, useTheme } from './hooks/use-theme';
+export type { Theme, ThemeChoice } from './hooks/use-theme';
 export { useScrolledPast } from './hooks/use-scrolled-past';
 export { useWideScreen } from './hooks/use-wide-screen';
 

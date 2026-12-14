@@ -770,7 +770,7 @@ function FieldMenu({
     <div
       role="listbox"
       aria-label={title}
-      className="shadow-dialog absolute inset-x-2 bottom-[calc(100%+8px)] z-20 origin-bottom-left rounded-2xl bg-white p-1.5 motion-safe:animate-[ui-enter_250ms_var(--ease)]"
+      className="raised shadow-dialog absolute inset-x-2 bottom-[calc(100%+8px)] z-20 origin-bottom-left rounded-2xl bg-white p-1.5 motion-safe:animate-[ui-enter_250ms_var(--ease)]"
     >
       <p className="text-faint px-2.5 pt-1 pb-1.5 text-[12px]">{title}</p>
       {items.length === 0 && <p className="text-faint px-2.5 py-2 text-[14px]">{empty}</p>}

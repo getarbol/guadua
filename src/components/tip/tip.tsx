@@ -35,7 +35,7 @@ export const TooltipContent = styledPart(
 /** The bubble's point toward its trigger. */
 export const TooltipArrow = styledPart(
   TooltipArrowPart,
-  `bg-ink size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`
+  `bg-block size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`
 );
 
 /** Unstyled, as ui-sdk ships them: the trigger is the product's element, in `render`. */
@@ -73,7 +73,7 @@ export function Tip({
         className={`${tooltipBubble} ${tooltipGrow} ${tooltipEnter}`}
       >
         {label}
-        <TooltipArrowPart className={`bg-ink size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
+        <TooltipArrowPart className={`bg-block size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
       </TooltipContentPart>
     </Tooltip>
   );
@@ -112,7 +112,7 @@ export function TipGroupBubble({
         {(state) => (
           <>
             {state.payload}
-            <TooltipArrowPart className={`bg-ink size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
+            <TooltipArrowPart className={`bg-block size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
           </>
         )}
       </TooltipContentPart>

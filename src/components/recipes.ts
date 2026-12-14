@@ -53,7 +53,7 @@ export const fieldLabel = 'mb-1.5 block text-[13px] font-medium text-ink-2';
  * the page and says only its width where it is used (`min-w-[200px]`).
  */
 export const menuSurface =
-  'z-50 origin-(--transform-origin) rounded-2xl bg-white p-1.5 text-ink shadow-dialog outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity';
+  'raised z-50 origin-(--transform-origin) rounded-2xl bg-white p-1.5 text-ink shadow-dialog outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity';
 
 /** A menu's row: as tall as a control, 40 px with a pointer and 44 px under a finger. Its icon takes its colour. */
 export const menuItem =
@@ -114,7 +114,7 @@ export const checkboxControl =
  * and the room of a card; it grows from its trigger in 150 ms, as a menu does. Its width is said where it is used.
  */
 export const popoverSurface =
-  'z-50 max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-4 text-ink shadow-dialog ring-1 ring-line outline-none transition-[opacity,scale,translate] duration-150 ease-brand data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-opacity';
+  'raised z-50 max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-4 text-ink shadow-dialog ring-1 ring-line outline-none transition-[opacity,scale,translate] duration-150 ease-brand data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-opacity';
 
 /** A popover's or a hover card's name: medium 15 px, the weight that names a thing. */
 export const popoverTitle = 'm-0 text-[15px] leading-[1.3] font-medium text-ink';
@@ -128,7 +128,7 @@ export const popoverArrow =
 
 /** A card that shows what a link or a name stands for while the pointer rests on it: never the only way to it. */
 export const hoverCardSurface =
-  'z-50 w-[300px] max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-3.5 text-ink shadow-dialog outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity';
+  'raised z-50 w-[300px] max-w-[calc(100vw-24px)] origin-(--transform-origin) rounded-2xl bg-white p-3.5 text-ink shadow-dialog outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity';
 
 /** A collapsible's panel: it opens to the height of what it holds in 250 ms and folds the same way. */
 export const collapsiblePanel =

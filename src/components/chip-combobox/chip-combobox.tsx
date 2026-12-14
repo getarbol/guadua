@@ -31,7 +31,7 @@ export interface ChipComboboxLabels {
 
 /** The list's card: a white card of 18 px corners with the search at its top, growing from the chip. */
 const POPUP =
-  'z-50 m-0 origin-(--transform-origin) rounded-[18px] border-0 bg-white p-3 text-left text-ink shadow-dialog ring-1 ring-line outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity';
+  'raised z-50 m-0 origin-(--transform-origin) rounded-[18px] border-0 bg-white p-3 text-left text-ink shadow-dialog ring-1 ring-line outline-none transition-[opacity,scale] duration-150 ease-brand data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-opacity';
 
 const LABELS_ES: ChipComboboxLabels = {
   search: 'Buscar',

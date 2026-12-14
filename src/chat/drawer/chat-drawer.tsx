@@ -48,7 +48,7 @@ export function ChatDrawer({
     <aside
       aria-label={words.assistant}
       inert={!open}
-      className={`ease-brand fixed inset-y-0 right-0 z-40 flex w-full flex-col bg-white shadow-[inset_1px_0_0_var(--color-hairline),var(--shadow-dialog)] transition-[translate,opacity] duration-400 motion-reduce:transition-none sm:w-[420px] ${
+      className={`raised ease-brand fixed inset-y-0 right-0 z-40 flex w-full flex-col bg-white shadow-[inset_1px_0_0_var(--color-hairline),var(--shadow-dialog)] transition-[translate,opacity] duration-400 motion-reduce:transition-none sm:w-[420px] ${
         open ? '' : 'pointer-events-none translate-x-full opacity-0'
       }`}
     >

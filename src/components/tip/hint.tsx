@@ -32,7 +32,7 @@ export function Hint({
         className={`${tooltipBubble} ${tooltipGrow} ${tooltipEnter} ${tooltipSentence}`}
       >
         {children}
-        <TooltipArrow className={`bg-ink size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
+        <TooltipArrow className={`bg-block size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
       </TooltipContent>
     </Tooltip>
   );
@@ -56,7 +56,7 @@ export function Explain({
         className={`${tooltipBubble} ${tooltipGrow} ${tooltipEnter} ${tooltipSentence}`}
       >
         {text}
-        <TooltipArrow className={`bg-ink size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
+        <TooltipArrow className={`bg-block size-2.5 rotate-45 rounded-[2px] ${tooltipArrow}`} />
       </TooltipContent>
     </Tooltip>
   );

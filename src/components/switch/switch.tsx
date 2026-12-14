@@ -11,7 +11,7 @@ const TRACK =
   'bg-sand data-checked:bg-ink focus-visible:outline-ink relative shrink-0 rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:opacity-45';
 
 const THUMB =
-  'ease-brand absolute top-[3px] left-[3px] rounded-full bg-white shadow-sm transition-transform duration-250';
+  'ease-brand absolute top-[3px] left-[3px] rounded-full bg-white shadow-sm transition-transform dark:bg-ink-2 dark:data-checked:bg-white duration-250';
 
 const TRACK_SIZE = { md: 'h-6 w-10', sm: 'h-5 w-[34px]' };
 const THUMB_SIZE = {

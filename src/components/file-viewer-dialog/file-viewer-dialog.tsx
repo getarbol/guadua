@@ -156,7 +156,7 @@ export function FileViewerDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-      <DialogContent className="ease-brand fixed inset-0 z-50 flex flex-col transition-[opacity,scale] duration-250 outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-[0.98] data-starting-style:opacity-0">
+      <DialogContent className="on-shell ease-brand fixed inset-0 z-50 flex flex-col transition-[opacity,scale] duration-250 outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-[0.98] data-starting-style:opacity-0">
         <header className="flex h-14 shrink-0 items-center gap-2 px-3 text-white sm:px-5">
           <Icon name={image ? 'file' : 'file-text'} className="shrink-0 text-white/70" />
           <DialogTitle className="min-w-0 flex-1 truncate text-[15px] font-medium">{shown.name}</DialogTitle>

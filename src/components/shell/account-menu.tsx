@@ -8,6 +8,9 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
   MenuTrigger,
 } from '@ui-sdk/react/menu';
 import type { ReactNode } from 'react';
@@ -93,7 +96,7 @@ function OrganizationMark({ organization, on }: { organization: AccountOrganizat
   const inset = on === 'ink' ? 'p-px' : 'p-0.5';
   let tone = 'bg-paper text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]';
   if (logo !== undefined) {
-    tone = 'bg-white text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]';
+    tone = 'bg-snow text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]';
   } else if (on === 'ink') {
     tone = 'bg-white/16 text-white';
   }
@@ -109,11 +112,75 @@ function OrganizationMark({ organization, on }: { organization: AccountOrganizat
   );
 }
 
+/** One option of a preference: its value, and its name as the person reads it («English» in English). */
+export interface AccountPreferenceOption {
+  value: string;
+  label: string;
+  /** The option's own language, when its name is in one (`en` for «English»). */
+  lang?: string;
+}
+
+/**
+ * A setting the person changes from the menu, such as the language or light and dark: one row with its current value
+ * that opens its options beside it, so the menu stays as short with two languages as with ten.
+ */
+export interface AccountPreference {
+  value: string;
+  label: string;
+  icon: IconName;
+  current: string;
+  options: AccountPreferenceOption[];
+  onChange: (value: string) => void;
+}
+
+/**
+ * A preference's row and the options it opens, for any menu: the account menu draws its `preferences` with it, and a
+ * product whose account menu is its own puts it inside that.
+ */
+export function MenuPreference({ preference }: { preference: AccountPreference }) {
+  const current = preference.options.find((option) => option.value === preference.current);
+  return (
+    <MenuSub>
+      <MenuSubTrigger className={menuItem}>
+        <Icon name={preference.icon} />
+        <span className="min-w-0 flex-1 truncate">{preference.label}</span>
+        <span className="text-muted truncate" lang={current?.lang}>
+          {current?.label}
+        </span>
+        <Icon name="chevron-right" className="text-faint" />
+      </MenuSubTrigger>
+      <MenuSubContent sideOffset={6} alignOffset={-6} className={`${menuSurface} w-[220px]`}>
+        <MenuRadioGroup
+          aria-label={preference.label}
+          value={preference.current}
+          onValueChange={(value: string) => {
+            if (value !== preference.current) {
+              preference.onChange(value);
+            }
+          }}
+        >
+          {preference.options.map((option) => (
+            <MenuRadioItem key={option.value} value={option.value} className={menuItem}>
+              <span className="min-w-0 flex-1 truncate" lang={option.lang}>
+                {option.label}
+              </span>
+              <MenuItemIndicator className="shrink-0">
+                <Icon name="check" />
+              </MenuItemIndicator>
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuSubContent>
+    </MenuSub>
+  );
+}
+
 /**
  * Who is signed in and where, at the foot of the sidebar: their photo or initials, their name, and their organization
  * with its logo. Pressed, it opens a menu as wide as it, above it (beside the rail when folded): the email, the
- * organizations to enter when there are several (the one being entered spins), then the product's actions, such as the
- * account's page and signing out. The product owns all of it; the menu only draws it.
+ * organizations to enter when there are several (the one being entered spins), the person's preferences (language,
+ * light or dark), each a row that opens its options, then the product's actions, such as the account's page and
+ * signing out. The product owns all of it; the menu only draws it.
  */
 export function AccountMenu({
   person,
@@ -122,6 +189,7 @@ export function AccountMenu({
   entering = null,
   onEnter,
   actions,
+  preferences,
   rail = false,
   extra,
   organizationsLabel = 'Organizaciones',
@@ -134,6 +202,8 @@ export function AccountMenu({
   entering?: string | null;
   onEnter?: (organizationId: string) => void;
   actions: AccountAction[];
+  /** Rows that open their options beside the menu: the language, light or dark. */
+  preferences?: AccountPreference[];
   rail?: boolean;
   /** Rows between the organizations and the actions («Ver todas»). */
   extra?: ReactNode;
@@ -217,6 +287,15 @@ export function AccountMenu({
           </>
         )}
         {extra}
+
+        {preferences !== undefined && preferences.length > 0 && (
+          <>
+            <MenuSeparator className={menuSeparator} />
+            {preferences.map((preference) => (
+              <MenuPreference key={preference.value} preference={preference} />
+            ))}
+          </>
+        )}
 
         <MenuSeparator className={menuSeparator} />
         {actions.map((action) => (

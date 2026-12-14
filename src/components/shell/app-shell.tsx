@@ -177,7 +177,7 @@ export function AppShell({
       </a>
       {sidebar && (
         <aside
-          className="bg-ink fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-x-hidden overflow-y-auto overscroll-contain text-white lg:block"
+          className="on-shell bg-shell fixed inset-y-0 left-0 z-30 hidden w-(--side) overflow-x-hidden overflow-y-auto overscroll-contain text-white lg:block"
           aria-label={labels.menu}
         >
           {sidebar({ rail: folded, onToggleRail: toggleRail, onSearch })}
@@ -213,10 +213,10 @@ export function AppShell({
           }}
           side="left"
         >
-          <DrawerBackdrop className="bg-ink/40 inset-0 lg:hidden" />
+          <DrawerBackdrop className="bg-ink/40 dark:bg-backdrop inset-0 lg:hidden" />
           <DrawerContent
             aria-label={labels.menu}
-            className="bg-ink mr-auto h-full w-[min(320px,86%)] overflow-y-auto text-white lg:hidden"
+            className="on-shell bg-shell mr-auto h-full w-[min(320px,86%)] overflow-y-auto text-white lg:hidden"
           >
             {sidebar({
               rail: false,
