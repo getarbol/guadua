@@ -1,44 +1,26 @@
 ---
 title: Guadua
-description: "@arbol-ai/guadua: Arbol's calm, legible interface. The React components and CSS Folium is drawn with, on ui-sdk and Tailwind CSS v4, with the rules and reasons behind every size, colour and duration."
+description: "@arbol-ai/guadua: Arbol's calm, legible interface. The idea behind every size, colour and duration, and why Folium's screens read in glances for a full shift."
 sidebar:
   label: Overview
 ---
 
-Guadua is the interface [Arbol](https://www.getarbol.com) draws its products with. It was born in Folium, the
-clinical workspace a doctor keeps open through a consultation, read in glances for eight or ten hours. So the letters
-are larger and fewer, a number looks the same everywhere and carries its unit, colour always travels with a word, and
+Guadua is the interface [Arbol](https://www.getarbol.com) draws its products with. It was born in Folium, the clinical
+workspace a doctor keeps open through a consultation — read in glances for eight or ten hours. So the letters are
+larger and fewer, a number looks the same everywhere and carries its unit, colour always travels with a word, and
 nothing moves unless the person did something.
 
-- **The package**, `@arbol-ai/guadua`: React components on [ui-sdk](https://ui-sdk.dev) for behaviour (keyboard,
-  focus, screen readers, touch) and Arbol's classes on [Tailwind CSS v4](https://tailwindcss.com) for look, the
-  [blocks](/blocks/) a page is made of, and the assistant's [chat](/chat/). MIT.
-- **[The system](/foundations/)**: eleven sizes, four faces, four durations, what each colour means, and the study
-  behind each rule.
+## The idea
 
-<CardGrid>
-  <Card title="Start" href="/start/" icon="ph:rocket-launch">
-    Install, set up the stylesheet, draw a first screen, and find every export in the package map.
-  </Card>
-  <Card title="Foundations" href="/foundations/" icon="ph:ruler">
-    The eleven sizes, four faces, four durations and what each colour means, with the study behind each rule.
-  </Card>
-  <Card title="Components" href="/components/" icon="ph:squares-four">
-    Every component live, with the code to paste, its props and its keyboard.
-  </Card>
-  <Card title="Blocks" href="/blocks/" icon="ph:layout">
-    The parts of a page every product draws the same way, exported, and whole screens put together from them.
-  </Card>
-  <Card title="Chat" href="/chat/" icon="ph:chat-circle-dots">
-    The assistant's conversation, piece by piece, and its glue to an eve agent.
-  </Card>
-  <Card title="Patterns" href="/patterns/" icon="ph:flow-arrow">
-    Forms, waiting, state, the address, TanStack, motion, and text.
-  </Card>
-  <Card title="For agents" href="/for-agents/" icon="ph:robot">
-    The skill, discovery, Markdown, llms.txt and the MCP server.
-  </Card>
-</CardGrid>
+A product should feel like one place: the same list, the same record, the same settings, the same assistant. Guadua
+holds that place in one package. Behaviour comes from [ui-sdk](https://ui-sdk.dev) (keyboard, focus, screen readers,
+touch). Look comes from Arbol's classes on [Tailwind CSS v4](https://tailwindcss.com). The rules behind every size,
+colour, face and duration live in [Foundations](/foundations/) — eleven sizes, four faces, four durations, and the
+study that earned each one.
+
+Presentation only: no API calls, routes, permissions or product copy. A product passes its own text through props and
+keeps its state, data and URLs. Guadua replaces Epidermis for new screens; [Arbol UI](https://epidermis.getarbol.com)
+remains the library of Raíz, Agenda and Account.
 
 ## Five promises
 
@@ -51,6 +33,151 @@ nothing moves unless the person did something.
    green, and no colour for up or down. See [Colour](/foundations/colour/).
 5. **Ask before what cannot be undone.** A quiet control opens the question; the one solid coral button answers it.
 
-Presentation only: no API calls, routes, permissions or product copy. A product passes its own text through props and
-keeps its state, data and URLs. Guadua replaces Epidermis for new screens; [Arbol UI](https://epidermis.getarbol.com)
-remains the library of Raíz, Agenda and Account.
+## Finding your way
+
+The **header** switches area: Home (this tab), [Components](/components/), [Blocks](/blocks/) and [Chat](/chat/). The
+**sidebar** lists only the open tab's pages — Start, Foundations and the other guides stay here on Home; each catalog
+tab has its own rail. On a component or block page, every example has **Preview** (live) and **Code** (to paste).
+
+Agents: prefer [/llms.txt](/llms.txt), section [/llms-full.txt](/llms-full.txt) indexes, and each page's Markdown over
+scraping HTML. The [skill](/for-agents/skill/) covers install and setup.
+
+## Start
+
+Install, wire the stylesheet, draw a first screen, then use the package map.
+
+<CardGrid>
+  <LinkCard
+    title="Installation"
+    description="Install the package with its peers, optional entries, and the agent skill."
+    href="/start/installation/"
+  />
+  <LinkCard
+    title="Setup"
+    description="The stylesheet and the toaster: what an app does once before its first screen."
+    href="/start/setup/"
+  />
+  <LinkCard
+    title="Your first screen"
+    description="A page from top to bottom: title, actions, cards, lists, forms and states."
+    href="/start/first-screen/"
+  />
+  <LinkCard
+    title="Package map"
+    description="Type-first map of every public entry and where to find live examples."
+    href="/start/package-map/"
+  />
+</CardGrid>
+
+## Foundations
+
+<CardGrid>
+  <LinkCard
+    title="The interface system"
+    description="Eleven sizes, four faces, four durations, and what each colour means."
+    href="/foundations/"
+  />
+  <LinkCard
+    title="Design principles"
+    description="What premium and soft means, and how a change to the look is proposed."
+    href="/foundations/design/"
+  />
+  <LinkCard title="Type" description="The eleven text sizes and four faces, each with one job." href="/foundations/type/" />
+  <LinkCard
+    title="Colour"
+    description="Ink, gold, amber, coral — colour always travels with a word."
+    href="/foundations/colour/"
+  />
+  <LinkCard title="Icons" description="One drawing for every icon, and the sizes it may take." href="/foundations/icons/" />
+  <LinkCard
+    title="Motion"
+    description="Four durations on one curve; only what the person did moves."
+    href="/foundations/motion/"
+  />
+</CardGrid>
+
+## Catalogs
+
+Open these from the header when you need a live control, a whole screen, or the assistant's pieces.
+
+<CardGrid>
+  <Card title="Components" href="/components/" icon="ph:squares-four">
+    Every control live: buttons, fields, menus, tables — Preview and Code on each page.
+  </Card>
+  <Card title="Blocks" href="/blocks/" icon="ph:layout">
+    Page parts every product draws the same way, and whole screens put together from them.
+  </Card>
+  <Card title="Chat" href="/chat/" icon="ph:chat-circle-dots">
+    The assistant's conversation, piece by piece, and its glue to an eve agent.
+  </Card>
+</CardGrid>
+
+## Patterns
+
+<CardGrid>
+  <LinkCard
+    title="Forms"
+    description="When a field says what is wrong, the keyboard, the send, and asking first."
+    href="/patterns/forms/"
+  />
+  <LinkCard
+    title="Waiting"
+    description="Which signal each wait gets: gold line, skeleton, spinner that keeps its size."
+    href="/patterns/waiting/"
+  />
+  <LinkCard
+    title="Where state lives"
+    description="One owner for every piece of state: address, Query, Form, component."
+    href="/patterns/state/"
+  />
+  <LinkCard
+    title="Errors"
+    description="The five kinds of failure, the steps each offers, and the whole page mark."
+    href="/patterns/errors/"
+  />
+  <LinkCard
+    title="The address"
+    description="What a reload, Back or a shared link keeps in typed search params."
+    href="/patterns/address/"
+  />
+  <LinkCard
+    title="With TanStack"
+    description="Links, transitions, searches in the address, lists that dim while they refresh."
+    href="/patterns/tanstack/"
+  />
+  <LinkCard
+    title="Animations"
+    description="Four durations and one curve, what moves and what never does."
+    href="/patterns/animations/"
+  />
+  <LinkCard
+    title="Text and languages"
+    description="Product copy, Guadua's own words, and how numbers and dates are written."
+    href="/patterns/text-and-languages/"
+  />
+</CardGrid>
+
+## For agents
+
+<CardGrid>
+  <LinkCard
+    title="Start here"
+    description="Skill, discovery, Markdown, MCP, and how coding agents should build screens."
+    href="/for-agents/"
+  />
+  <LinkCard
+    title="The skill"
+    description="Install and link the guadua skill into the project that uses the package."
+    href="/for-agents/skill/"
+  />
+  <LinkCard
+    title="Discovery"
+    description="llms.txt, well-known manifests, skills, MCP, and Markdown at every page URL."
+    href="/for-agents/discovery/"
+  />
+  <LinkCard
+    title="MCP"
+    description="The read-only docs MCP at /mcp: list_pages and get_page."
+    href="/for-agents/mcp/"
+  />
+</CardGrid>

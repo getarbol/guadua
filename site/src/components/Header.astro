@@ -1,6 +1,5 @@
 ---
 import Logo from "./Logo.astro";
-import type { SidebarSection } from "@cloudflare/nimbus-docs/types";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 import { Button } from "./ui/button";
 import { LinkButton } from "./ui/link-button";
@@ -8,7 +7,8 @@ import { ThemeToggle } from "./ui/theme-toggle";
 import SearchTrigger from "./ui/search/SearchTrigger.astro";
 import { ShortcutsToggle } from "./ui/shortcuts";
 import { config } from "virtual:nimbus/config";
-import { getCollectionUrl, getSidebarSections, stripBase, withBase } from "@cloudflare/nimbus-docs/runtime";
+import { stripBase, withBase } from "@cloudflare/nimbus-docs/runtime";
+import { SECTIONS, sectionOf } from "@/lib/sections";
 
 interface Props {
   /** Astro collection id for the current page, forwarded from DocsLayout. */
@@ -21,41 +21,21 @@ interface Props {
    * shouldn't show a button that opens an empty dialog. Default `true`.
    */
   showSidebar?: boolean;
-  sections?: SidebarSection[];
 }
 
-// `entryId` is part of Props as a forward-compat hook (the version-switcher
-// recipe reads it) but the base Header doesn't use it — leave it off the
-// destructure to avoid an unused-var warning.
-const { collection, showSidebar = true, sections: sectionsProp } = Astro.props;
+// `entryId` / `collection` stay on Props for DocsLayout forwarding.
+const { showSidebar = true } = Astro.props;
 
-// Normalize trailing slash so isActive matches sidebar hrefs.
 const currentSlug = stripBase(Astro.url.pathname, import.meta.env.BASE_URL).replace(/\/$/, "") || "/";
-const sidebarSections =
-  sectionsProp ?? (await getSidebarSections(currentSlug, { collection }));
-// An API reference beside the docs isn't in the docs sidebar, so the docs and
-// each reference become the tabs. A reference served at the root is the site.
-const apiHrefs = (
-  await Promise.all((config.api ?? []).map(async (entry) => ({ entry, href: await getCollectionUrl(entry.collection) })))
-).filter(({ href }) => href !== "/");
-// The reference the page is in: the longest mount that is the path or a folder of it.
-const mountOf = (href: string) => href.replace(/\/$/, "");
-const activeApi = apiHrefs
-  .filter(({ href }) => currentSlug === mountOf(href) || currentSlug.startsWith(`${mountOf(href)}/`))
-  .sort((a, b) => b.href.length - a.href.length)[0];
-const sections =
-  sidebarSections.length >= 2 || sectionsProp || apiHrefs.length === 0
-    ? sidebarSections
-    : [
-        // A page outside every collection (the 404) is in neither tab.
-        { label: "Docs", href: "/", isActive: activeApi === undefined && collection !== undefined },
-        ...apiHrefs.map((api) => ({
-          label: apiHrefs.length === 1 ? "API reference" : (api.entry.label ?? api.entry.collection),
-          href: api.href,
-          isActive: api === activeApi,
-        })),
-      ];
-const showSections = sections.length >= 2;
+// Changelog lives under Home; catalogs own their folders.
+const current = currentSlug === "/changelog" || currentSlug.startsWith("/changelog/")
+  ? ""
+  : sectionOf(currentSlug);
+const sections = SECTIONS.map((section) => ({
+  label: section.label,
+  href: section.href,
+  isActive: section.id === current,
+}));
 const homeHref = withBase("/", import.meta.env.BASE_URL);
 const resolveSectionHref = (href: string): string =>
   withBase(href, import.meta.env.BASE_URL);
@@ -75,24 +55,22 @@ const resolveSectionHref = (href: string): string =>
         </a>
       </slot>
 
-      {showSections && (
-        <nav aria-label="Sections" class="hidden md:flex items-center gap-1 ms-4 ps-4 border-s border-border h-6 min-w-0 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {sections.map((section) => (
-            <a
-              href={resolveSectionHref(section.href)}
-              aria-current={section.isActive ? "page" : undefined}
-              class:list={[
-                "px-2 py-1 rounded-md text-[0.8125rem] leading-4 font-medium no-underline transition-colors shrink-0 whitespace-nowrap",
-                section.isActive
-                  ? "text-foreground bg-accent"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
-              ]}
-            >
-              {section.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <nav aria-label="Sections" class="hidden md:flex items-center gap-1 ms-4 ps-4 border-s border-border h-6 min-w-0 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {sections.map((section) => (
+          <a
+            href={resolveSectionHref(section.href)}
+            aria-current={section.isActive ? "page" : undefined}
+            class:list={[
+              "px-2 py-1 rounded-md text-[0.8125rem] leading-4 font-medium no-underline transition-colors shrink-0 whitespace-nowrap",
+              section.isActive
+                ? "text-foreground bg-accent"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
+            ]}
+          >
+            {section.label}
+          </a>
+        ))}
+      </nav>
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
@@ -127,23 +105,20 @@ const resolveSectionHref = (href: string): string =>
       )}
     </div>
   </div>
-  {/* Phones: the tabs on a row of their own under the bar. */}
-  {showSections && (
-    <nav aria-label="Sections" data-nb-header-tabs class="md:hidden flex items-center gap-1 h-10 px-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {sections.map((section) => (
-        <a
-          href={resolveSectionHref(section.href)}
-          aria-current={section.isActive ? "page" : undefined}
-          class:list={[
-            "px-2 py-1 rounded-md text-[0.8125rem] leading-4 font-medium no-underline transition-colors shrink-0 whitespace-nowrap",
-            section.isActive
-              ? "text-foreground bg-accent"
-              : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
-          ]}
-        >
-          {section.label}
-        </a>
-      ))}
-    </nav>
-  )}
+  <nav aria-label="Sections" data-nb-header-tabs class="md:hidden flex items-center gap-1 h-10 px-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {sections.map((section) => (
+      <a
+        href={resolveSectionHref(section.href)}
+        aria-current={section.isActive ? "page" : undefined}
+        class:list={[
+          "px-2 py-1 rounded-md text-[0.8125rem] leading-4 font-medium no-underline transition-colors shrink-0 whitespace-nowrap",
+          section.isActive
+            ? "text-foreground bg-accent"
+            : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
+        ]}
+      >
+        {section.label}
+      </a>
+    ))}
+  </nav>
 </header>

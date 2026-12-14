@@ -1,12 +1,13 @@
 ---
 title: The skill
-description: 'The guadua agent skill: what it teaches, where it is published, and how to install it in a product.'
+description: 'The guadua agent skill: install, project setup, docs navigation, and the rules every screen keeps.'
 sidebar:
   order: 1
 ---
 
-`guadua` teaches an agent the rules every screen keeps: the scale, the faces, what each colour means, the four
-durations, the recipes and the components, and how a change to the look is proposed.
+`guadua` teaches an agent how to install and configure `@arbol-ai/guadua`, how to read this documentation site, and
+the rules every screen keeps: the scale, the faces, what each colour means, the four durations, the recipes and the
+components, and how a change to the look is proposed.
 
 ## Install with the package
 
@@ -15,11 +16,12 @@ pointing into `node_modules`, so it always matches the installed version). Bun r
 only when the app trusts it: list `@arbol-ai/guadua` in `trustedDependencies`, or link it by hand:
 
 ```bash
-bunx guadua-skills
+npx guadua-skills
+# or: bunx guadua-skills
 ```
 
-The link is never made in CI, and never replaces a folder a person made. Details:
-[Installation](/start/installation/#the-agent-skill).
+The link is never made in CI, and never replaces a folder a person made. Package install itself:
+[Installation](/start/installation/). Stylesheet and toaster: [Setup](/start/setup/).
 
 ## Published on this site
 
@@ -29,9 +31,14 @@ site. The source of truth is `skills/guadua/SKILL.md` in the repository (copied 
 
 ## What it tells an agent to do
 
-1. Read `docs/design.md` then `docs/ui-system.md` (or [Foundations](/foundations/) on this site).
-2. Use the shell, components and recipes; do not invent a size, colour, icon size or duration.
-3. Keep Spanish sentence-case defaults; put product copy in props.
-4. Propose look changes as a new row in `docs/ui-system.md` with reason and proof.
+1. Install with the pinned ui-sdk peers (`0.1.0-beta.20`), then import `theme.css` under `@layer ui-sdk` and mount
+   `<Toaster />` when the app uses `say()`.
+2. Read this site's [Home](/) for the idea; use the **header** for Components / Blocks / Chat and the **sidebar** for
+   pages inside the open tab. On each component or block page, use **Preview** and **Code**.
+3. Prefer [/llms.txt](/llms.txt), section [/llms-full.txt](/llms-full.txt) indexes, and page Markdown over HTML.
+4. Use the shell, components, blocks, chat and recipes; do not invent a size, colour, icon size or duration — read
+   [Foundations](/foundations/) and the [package map](/start/package-map/).
+5. Keep Spanish sentence-case defaults on component-owned words; put product copy in props.
+6. Propose look changes as a new row in `docs/ui-system.md` with reason and proof; refuse others with `guadua-check`.
 
-Full prose of the skill is short on purpose: load the system docs next, then the component page you need.
+Full prose of the skill stays short on purpose: load Foundations next, then the component or block page you need.

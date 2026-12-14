@@ -11,6 +11,9 @@ and again: the frame and gutter of every page, a list with its toolbar and its s
 settings. Blocks are exported like components, from the same entries, so two products drawn with Guadua have the
 same list, the same record and the same settings, and a fix in one reaches every product with the next version.
 
+Open a card for the live render on that block's page, the code to paste and its props. The header's **Blocks** tab
+keeps this catalog; the sidebar lists every page A to Z.
+
 ```tsx
 import { ListPage, ListToolbar, Page } from '@arbol-ai/guadua';
 import { ProblemState, RecordHeader, RecordPage } from '@arbol-ai/guadua';
@@ -22,57 +25,158 @@ through the product's router (`renderLink`), and every word a product says is a 
 
 ## Whole screens
 
-Each screen below is put together from blocks and components, with the code a product writes, as
-[Amate](https://www.getarbol.com) (Folium) writes it. Start from the nearest one.
+Each screen is put together from blocks and components, with the code a product writes, as
+[Amate](https://www.getarbol.com) (Folium) writes it.
 
-| Screen                                            | What it is                                                                             |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [App shell](/blocks/screens/app-shell/)           | The frame of a signed-in product: sidebar, account, ⌘K, the phone's bar, outlines.     |
-| [List page](/blocks/screens/list-page/)           | A title with its count and one action, a toolbar, rows, a pager, and every list state. |
-| [Record page](/blocks/screens/record-page/)       | One thing: its head and facts, its sections on tabs, an aside, and its questions.      |
-| [Settings page](/blocks/screens/settings-page/)   | Sections on a tab line, rows of settings, and a bar that saves what is typed.          |
-| [Form in a dialog](/blocks/screens/form-dialog/)  | A short task in a dialog, a longer one in a sheet: fields, the refusal, the send.      |
-| [Problem states](/blocks/screens/problem-states/) | Why a page or a list could not be shown, and the one step that helps.                  |
-| [Document page](/blocks/screens/document-page/)   | A page of written text: a paper card, its editor, and its outline while it loads.      |
-| [Chat](/blocks/screens/chat/)                     | The assistant's own page: the history, the conversation, the composer, an eve agent.   |
+<CardGrid>
+  <LinkCard
+    title="App shell"
+    description="The frame of a signed-in product: sidebar, account, ⌘K, the phone's bar, outlines."
+    href="/blocks/screens/app-shell/"
+  />
+  <LinkCard
+    title="List page"
+    description="A title with its count and one action, a toolbar, rows, a pager, and every list state."
+    href="/blocks/screens/list-page/"
+  />
+  <LinkCard
+    title="Record page"
+    description="One thing: its head and facts, its sections on tabs, an aside, and its questions."
+    href="/blocks/screens/record-page/"
+  />
+  <LinkCard
+    title="Settings page"
+    description="Sections on a tab line, rows of settings, and a bar that saves what is typed."
+    href="/blocks/screens/settings-page/"
+  />
+  <LinkCard
+    title="Form in a dialog"
+    description="A short task in a dialog, a longer one in a sheet: fields, the refusal, the send."
+    href="/blocks/screens/form-dialog/"
+  />
+  <LinkCard
+    title="Problem states"
+    description="Why a page or a list could not be shown, and the one step that helps."
+    href="/blocks/screens/problem-states/"
+  />
+  <LinkCard
+    title="Document page"
+    description="A page of written text: a paper card, its editor, and its outline while it loads."
+    href="/blocks/screens/document-page/"
+  />
+  <LinkCard
+    title="Chat"
+    description="The assistant's own page: the history, the conversation, the composer, an eve agent."
+    href="/blocks/screens/chat/"
+  />
+</CardGrid>
 
-## The blocks
+## Pages
 
-### Pages
+<CardGrid>
+  <LinkCard
+    title="Page"
+    description="The frame every page sits in: the gutter, the room under the phone's bar, the width."
+    href="/blocks/page/"
+  />
+  <LinkCard
+    title="ListPage"
+    description="A list page whole, with ListToolbar, ListStates and useCursorPager."
+    href="/blocks/list-page/"
+  />
+  <LinkCard
+    title="RecordPage"
+    description="A record's head, its sections on a sticky tab line, and an aside from 1280 px."
+    href="/blocks/record-page/"
+  />
+  <LinkCard
+    title="RecordHeader"
+    description="A record's name, state, facts and actions, with a sticky bar on scroll."
+    href="/blocks/record-header/"
+  />
+  <LinkCard
+    title="SettingsPage"
+    description="Settings: the title, sections as links on a tab line, the shown section."
+    href="/blocks/settings-page/"
+  />
+  <LinkCard
+    title="ProblemState"
+    description="Not found, no access, offline, session ended or a failure, with the one step that helps."
+    href="/blocks/problem-state/"
+  />
+  <LinkCard
+    title="PhoneActionBar"
+    description="The main action fixed at the foot of a phone's screen."
+    href="/blocks/phone-action-bar/"
+  />
+</CardGrid>
 
-| Block                                       | What it is                                                                               |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Page](/blocks/page/)                       | The frame every page sits in: the gutter, the room under the phone's bar, the width.     |
-| [ListPage](/blocks/list-page/)              | A list page whole, with `ListToolbar`, `ListStates` and `useCursorPager`.                |
-| [RecordPage](/blocks/record-page/)          | A record's head, its sections on a sticky tab line, and an aside from 1280 px.           |
-| [RecordHeader](/blocks/record-header/)      | A record's name, state, facts and actions, with a sticky bar on scroll.                  |
-| [SettingsPage](/blocks/settings-page/)      | Settings: the title, sections as links on a tab line, the shown section.                 |
-| [ProblemState](/blocks/problem-state/)      | Not found, no access, offline, session ended or a failure, with the one step that helps. |
-| [PhoneActionBar](/blocks/phone-action-bar/) | The main action fixed at the foot of a phone's screen.                                   |
+The page's title is [`PageHeading`](/components/page-heading/), a component of the shell.
 
-The page's title is [`PageHeading`](/components/page-heading/), a component of the shell: the serif title with its
-count, its secondary actions and its one main action, a way back, and the phone bar's action.
+## Rows and forms
 
-### Rows and forms
+<CardGrid>
+  <LinkCard
+    title="GroupedRows"
+    description="A list cut into named groups inside one card, such as a day's consultations."
+    href="/blocks/grouped-rows/"
+  />
+  <LinkCard
+    title="PropertyList"
+    description="A record's labels and values as one dl: stacked, inline or in a row."
+    href="/blocks/property-list/"
+  />
+  <LinkCard
+    title="SessionList"
+    description="Signed-in devices, the current one first, and confirmation before ending sessions."
+    href="/blocks/session-list/"
+  />
+  <LinkCard
+    title="LanguageSetting"
+    description="A choice between languages, each named in its own language."
+    href="/blocks/language-setting/"
+  />
+  <LinkCard
+    title="MenuPreferences"
+    description="The language and light or dark in an account menu, each a row that opens its options."
+    href="/blocks/menu-preferences/"
+  />
+  <LinkCard
+    title="SettingRow"
+    description="One setting with its name, a fact about it and its control; SettingToggle for on/off."
+    href="/blocks/setting-row/"
+  />
+  <LinkCard
+    title="SaveBar"
+    description="The foot of a form that is a page, floating while something is unsaved or refused."
+    href="/blocks/save-bar/"
+  />
+  <LinkCard
+    title="FormDialog"
+    description="A useAppForm form in a dialog or, as FormSheet, a sheet from the right."
+    href="/blocks/form-dialog/"
+  />
+  <LinkCard
+    title="DialogActions"
+    description="The foot of a dialog with a form: the refusal, Cancelar and the send."
+    href="/blocks/dialog-actions/"
+  />
+</CardGrid>
 
-| Block                                        | What it is                                                                                                    |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [GroupedRows](/blocks/grouped-rows/)         | A list cut into named groups inside one card, such as a day's consultations.                                  |
-| [PropertyList](/blocks/property-list/)       | A record's labels and values as one `<dl>`: stacked, inline or in a row.                                      |
-| [SessionList](/blocks/session-list/)         | Signed-in devices, the current one first, and confirmation before ending an individual session or the others. |
-| [LanguageSetting](/blocks/language-setting/) | A choice between languages, each named in its own language.                                                   |
-| [MenuPreferences](/blocks/menu-preferences/) | The language and light or dark in an account menu, each a row that opens its options beside it.               |
-| [SettingRow](/blocks/setting-row/)           | One setting with its name, a fact about it and its control; `SettingToggle` for on/off.                       |
-| [SaveBar](/blocks/save-bar/)                 | The foot of a form that is a page, floating while something is unsaved or refused.                            |
-| [FormDialog](/blocks/form-dialog/)           | A `useAppForm` form in a dialog or, as `FormSheet`, a sheet from the right.                                   |
-| [DialogActions](/blocks/dialog-actions/)     | The foot of a dialog with a form: the refusal, «Cancelar» and the send.                                       |
+## Figures
 
-### Figures
+<CardGrid>
+  <LinkCard
+    title="Stat"
+    description="One figure with its unit, its trend and its change, never coloured; StatGrid."
+    href="/blocks/stat/"
+  />
+  <LinkCard
+    title="BreakdownList"
+    description="A whole split into its parts, as meters in one ink."
+    href="/blocks/breakdown-list/"
+  />
+</CardGrid>
 
-| Block                                    | What it is                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------------- |
-| [Stat](/blocks/stat/)                    | One figure with its unit, its trend and its change, never coloured; `StatGrid`. |
-| [BreakdownList](/blocks/breakdown-list/) | A whole split into its parts, as meters in one ink.                             |
-
-The assistant's conversation has its own section: [Chat](/chat/). The rules every block keeps are in
+The assistant's conversation has its own header tab: [Chat](/chat/). The rules every block keeps are in
 [Foundations](/foundations/) and [Patterns](/patterns/forms/).

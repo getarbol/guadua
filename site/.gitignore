@@ -33,6 +33,7 @@ src/content/docs/patterns/forms.md
 src/content/docs/patterns/waiting.md
 src/content/docs/patterns/state.md
 src/content/docs/patterns/address.md
+src/content/docs/patterns/errors.md
 src/content/docs/system/
 public/ui-system/
 src/generated/
