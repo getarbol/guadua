@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.17 (2026-12-14)
 
 - `guadua-shots`: pictures the screens a product lists in `guadua.shots.mjs` in each state, at desk and phone width,
   light and dark, with invented data, and measures text cut by its box, a page wider than the phone, sizes and
