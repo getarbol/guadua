@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.18 (2026-12-14)
 
 - On a touch screen a `Modal` (a sheet from the bottom on a phone) closed in the instant it opened: the tap that
   opened it ended on the sheet and read as a swipe down. A swipe or a press outside in the first half second is now
