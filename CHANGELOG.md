@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- The tour draws its ring as a layer of its own around the target, 6 px outside it, and follows it while the page
+  moves: an outline on a table head cell was clipped and sat off its column.
+- `AccessPicker`: a group's heading no longer paints over the last row of the group above; that row's description
+  and its hover were cut.
+
 ## 0.8.15 (2026-12-14)
 
 - `Modal` plays its way out before calling `onClose`, so a dialog closed by no longer rendering it (the usual way)

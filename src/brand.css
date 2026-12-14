@@ -2823,20 +2823,6 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
 }
 
 /*
- * The part of a screen a first-steps bubble explains: a gold ring around it, while `data-tour-active` is on. The ring
- * follows the part's own corners: a tour never changes the shape of what it points at (a table's head cell stays
- * square inside its row).
- */
-[data-tour] {
-  outline: 2px solid transparent;
-  outline-offset: 6px;
-  transition: outline-color 250ms ease-out;
-}
-[data-tour][data-tour-active] {
-  outline-color: var(--bloom);
-}
-
-/*
  * The Markdown editor filling its part and scrolling inside it (`md-fill` around a docked editor). Lines scrolled past
  * either edge fade instead of being cut through: each edge fades only while there is text past it, so the first line
  * is never dimmed at rest. Where the scroll cannot drive it, the edges stay sharp. `md-lines` makes each Enter a new

@@ -7,6 +7,7 @@ import {
 } from '@ui-sdk/react/popover';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
@@ -105,6 +106,62 @@ export function useTour(key: string, { auto = true }: { auto?: boolean } = {}) {
   };
 }
 
+/** Room between the part and its ring, and the ring's corners: the same as a card's. */
+const RING_GAP = 6;
+
+interface Box {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * The ring around the part a step speaks of, drawn above the page rather than on the part: a cell of a table, a sticky
+ * head or a box that clips would cut or reshape an outline of the part's own. It follows the part while the page
+ * scrolls or moves, and glides from one part to the next.
+ */
+function Ring({ target }: { target: string }) {
+  const [box, setBox] = useState<Box | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    let last = '';
+    const measure = () => {
+      const element = document.querySelector<HTMLElement>(`[data-tour="${target}"]`);
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        const next = {
+          top: rect.top - RING_GAP,
+          left: rect.left - RING_GAP,
+          width: rect.width + RING_GAP * 2,
+          height: rect.height + RING_GAP * 2,
+        };
+        const key = `${next.top}|${next.left}|${next.width}|${next.height}`;
+        if (key !== last) {
+          last = key;
+          setBox(next);
+        }
+      }
+      frame = requestAnimationFrame(measure);
+    };
+    measure();
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
+  if (!box) {
+    return null;
+  }
+  return createPortal(
+    <div
+      aria-hidden="true"
+      className="border-bloom pointer-events-none fixed z-[60] rounded-[14px] border-2 transition-[top,left,width,height] duration-250 ease-out motion-reduce:transition-none"
+      style={box}
+    />,
+    document.body
+  );
+}
+
 /**
  * A screen's first steps: a bubble in ink beside each part that needs a word, one after the other, the part ringed in
  * bloom while it is spoken of. Mark each part with `data-tour="<target>"`; a step whose part is not on screen is
@@ -154,7 +211,7 @@ export function Tour({
       return;
     }
     target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    // brand.css rings `[data-tour][data-tour-active]` in bloom.
+    // Marked for a product's own styles; the ring itself is {@link Ring}, drawn above the page.
     target.dataset.tourActive = '';
     return () => {
       delete target.dataset.tourActive;
@@ -165,61 +222,64 @@ export function Tour({
     return null;
   }
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        if (!next) {
-          onClose();
-        }
-      }}
-    >
-      <PopoverContent
-        anchor={`[data-tour="${step.target}"]`}
-        side={step.side ?? 'bottom'}
-        align="start"
-        sideOffset={16}
-        collisionPadding={16}
-        className={PANEL}
+    <>
+      {open && <Ring target={step.target} />}
+      <Popover
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) {
+            onClose();
+          }
+        }}
       >
-        <PopoverArrow className={ARROW} />
-        {here.length > 1 && (
-          <p className="m-0 text-[12px] tracking-[0.14em] text-white/50 uppercase">
-            {labels.step(index + 1, here.length)}
-          </p>
-        )}
-        <PopoverTitle className="title-serif m-0 mt-1.5 text-[22px] leading-[1.2] font-normal text-white">
-          {step.title}
-        </PopoverTitle>
-        <PopoverDescription className="m-0 mt-2 text-[15px] leading-[1.5] text-white/80">
-          {step.text}
-        </PopoverDescription>
-        <div className="mt-5 flex items-center justify-between gap-3">
-          {last ? (
-            <span />
-          ) : (
-            <Button
-              className="cursor-pointer rounded-full text-[14px] text-white/60 transition-colors duration-150 hover:text-white"
-              onClick={onClose}
-            >
-              {labels.skip}
-            </Button>
+        <PopoverContent
+          anchor={`[data-tour="${step.target}"]`}
+          side={step.side ?? 'bottom'}
+          align="start"
+          sideOffset={16}
+          collisionPadding={16}
+          className={PANEL}
+        >
+          <PopoverArrow className={ARROW} />
+          {here.length > 1 && (
+            <p className="m-0 text-[12px] tracking-[0.14em] text-white/50 uppercase">
+              {labels.step(index + 1, here.length)}
+            </p>
           )}
-          <Button
-            className={NEXT}
-            onClick={() => {
-              if (last) {
-                onClose();
-                return;
-              }
-              setIndex(index + 1);
-            }}
-          >
-            {last ? labels.done : labels.next}
-            {!last && <Icon name="arrow-right" />}
-          </Button>
-        </div>
-      </PopoverContent>
-    </Popover>
+          <PopoverTitle className="title-serif m-0 mt-1.5 text-[22px] leading-[1.2] font-normal text-white">
+            {step.title}
+          </PopoverTitle>
+          <PopoverDescription className="m-0 mt-2 text-[15px] leading-[1.5] text-white/80">
+            {step.text}
+          </PopoverDescription>
+          <div className="mt-5 flex items-center justify-between gap-3">
+            {last ? (
+              <span />
+            ) : (
+              <Button
+                className="cursor-pointer rounded-full text-[14px] text-white/60 transition-colors duration-150 hover:text-white"
+                onClick={onClose}
+              >
+                {labels.skip}
+              </Button>
+            )}
+            <Button
+              className={NEXT}
+              onClick={() => {
+                if (last) {
+                  onClose();
+                  return;
+                }
+                setIndex(index + 1);
+              }}
+            >
+              {last ? labels.done : labels.next}
+              {!last && <Icon name="arrow-right" />}
+            </Button>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </>
   );
 }
 

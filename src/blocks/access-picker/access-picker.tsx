@@ -87,7 +87,7 @@ function Words({ item }: { item: AccessItem }) {
 
 function Heading({ group, aside }: { group: AccessGroup; aside?: ReactNode }) {
   return (
-    <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium shadow-[0_-24px_0_var(--color-raised)]">
+    <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium">
       {group.mark}
       <span className="flex-1">{group.name}</span>
       {aside}
@@ -178,7 +178,7 @@ export function AccessPicker(props: Props) {
           }}
         >
           {found.map((group) => (
-            <section key={group.key} aria-label={group.name} className="pt-1">
+            <section key={group.key} aria-label={group.name} className="pt-1 pb-2">
               {group.name && <Heading group={group} />}
               {group.items.map((item) => (
                 <label key={item.value} className={`${ROW} ${item.value === value ? 'bg-paper/60' : ''}`}>
