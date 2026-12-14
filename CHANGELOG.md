@@ -2,9 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## 0.8.7 (2026-12-14)
+## Unreleased
 
 - `AccessPicker` and `InviteDialog` take `oneEach`: at most one of each group, such as one role per application.
+- A group's heading in `AccessPicker` covers the rows that scroll under it.
+
+## 0.8.7 (2026-12-14)
+
 - Dialogs and drawers have no rule under their head any more: the title sits on the same white as what follows it.
   The rule above the foot stays, since the body scrolls under it.
 - `AccessPicker`: roles or permissions to give, under the application each opens, each row its control with what it
