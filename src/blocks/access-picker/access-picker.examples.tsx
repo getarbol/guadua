@@ -69,6 +69,11 @@ function Permissions() {
   return <AccessPicker label="Permisos" groups={PERMISSIONS} value={chosen} onChange={setChosen} />;
 }
 
+function OnePerApplication() {
+  const [chosen, setChosen] = useState<string[]>([]);
+  return <AccessPicker label="Roles" groups={PERMISSIONS} oneEach value={chosen} onChange={setChosen} />;
+}
+
 function One() {
   const [chosen, setChosen] = useState('front-desk');
   return <AccessPicker label="Rol" groups={ROLES} multiple={false} value={chosen} onChange={setChosen} />;
@@ -82,6 +87,7 @@ export const docs: ComponentDocs = {
   examples: [
     { title: 'Roles of an organization', render: () => <Roles /> },
     { title: 'Permissions under their applications', render: () => <Permissions /> },
+    { title: 'One of each application', render: () => <OnePerApplication /> },
     { title: 'One role', render: () => <One /> },
   ],
 };

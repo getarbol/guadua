@@ -87,7 +87,7 @@ function Words({ item }: { item: AccessItem }) {
 
 function Heading({ group, aside }: { group: AccessGroup; aside?: ReactNode }) {
   return (
-    <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium">
+    <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium shadow-[0_-24px_0_var(--color-raised)]">
       {group.mark}
       <span className="flex-1">{group.name}</span>
       {aside}
@@ -106,6 +106,11 @@ type Props = {
   | {
       /** Several at once (the default): each is a checkbox, and a group takes all or none of its own. */
       multiple?: true;
+      /**
+       * At most one of each group, such as one role per application: ticking one leaves the group's other, and its
+       * heading offers only to leave it. Default `false`.
+       */
+      oneEach?: boolean;
       value: string[];
       onChange: (value: string[]) => void;
     }
@@ -121,7 +126,8 @@ type Props = {
  * Roles or permissions to give, under the application each opens: what Nido's API keys, Nido's invitations and
  * Finca's people all ask for. Each row is its control's label, with what it is for under it; no box and no rule
  * between rows. With many, a search finds one by its name, its purpose, its code or its application, and the heading
- * of each group stays in view while its rows scroll by. Several at once, or one with `multiple={false}`.
+ * of each group stays in view while its rows scroll by. Several at once, one of each group with `oneEach` (a role per
+ * application), or one in all with `multiple={false}`.
  *
  * @example
  * <AccessPicker label="Roles" groups={[{ key: 'roles', items: roles.map(({ slug, name, description }) =>
@@ -190,7 +196,7 @@ export function AccessPicker(props: Props) {
   }
 
   const chosen = props.value;
-  const { onChange } = props;
+  const { onChange, oneEach = false } = props;
   return (
     <div className="grid" role="group" aria-label={label}>
       {search}
@@ -198,7 +204,21 @@ export function AccessPicker(props: Props) {
         const values = group.items.map((item) => item.value);
         const on = values.filter((one) => chosen.includes(one)).length;
         const isWhole = on === values.length;
-        const toggle = (
+        const rest = chosen.filter((one) => !values.includes(one));
+        const leave = on > 0 && (
+          <button
+            type="button"
+            className={LINK}
+            onClick={() => {
+              onChange(rest);
+            }}
+          >
+            {labels.none}
+          </button>
+        );
+        const toggle = oneEach ? (
+          leave
+        ) : (
           <>
             <span className="text-muted text-[13px] font-normal">
               {on} / {values.length}
@@ -207,7 +227,6 @@ export function AccessPicker(props: Props) {
               type="button"
               className={LINK}
               onClick={() => {
-                const rest = chosen.filter((one) => !values.includes(one));
                 onChange(isWhole ? rest : [...rest, ...values]);
               }}
             >
@@ -226,7 +245,8 @@ export function AccessPicker(props: Props) {
                     <Checkbox
                       checked={isOn}
                       onCheckedChange={(next) => {
-                        onChange(next ? [...chosen, item.value] : chosen.filter((one) => one !== item.value));
+                        const others = oneEach ? rest : chosen.filter((one) => one !== item.value);
+                        onChange(next ? [...others, item.value] : chosen.filter((one) => one !== item.value));
                       }}
                       className={`${ROW} ${isOn ? 'bg-paper/60' : ''}`}
                     >

@@ -73,11 +73,13 @@ function AccessField({
   label,
   groups,
   multiple,
+  oneEach,
   labels,
 }: {
   label: string;
   groups: AccessGroup[];
   multiple: boolean;
+  oneEach: boolean;
   labels: AccessPickerLabels;
 }) {
   const field = useFieldContext<string[]>();
@@ -96,6 +98,7 @@ function AccessField({
           label={label}
           labels={labels}
           groups={groups}
+          oneEach={oneEach}
           value={field.state.value}
           onChange={field.handleChange}
         />
@@ -135,6 +138,7 @@ export function InviteDialog({
   onClose,
   groups,
   multiple = true,
+  oneEach = false,
   defaultAccess = NOTHING,
   onSubmit,
   pending = false,
@@ -150,6 +154,8 @@ export function InviteDialog({
   groups: AccessGroup[];
   /** Several roles (the default), or one. */
   multiple?: boolean;
+  /** At most one role of each group, such as one per application. */
+  oneEach?: boolean;
   /** What is chosen on opening, such as the role that only lets someone in. */
   defaultAccess?: string[];
   /** Invites them; answers with the addresses that could not be, which stay written: none when all were. */
@@ -209,7 +215,15 @@ export function InviteDialog({
         )}
       </form.AppField>
       <form.AppField name="access" validators={{ onChange: checkAccess, onSubmit: checkAccess }}>
-        {() => <AccessField label={labels.access} groups={groups} multiple={multiple} labels={labels} />}
+        {() => (
+          <AccessField
+            label={labels.access}
+            groups={groups}
+            multiple={multiple}
+            oneEach={oneEach}
+            labels={labels}
+          />
+        )}
       </form.AppField>
     </FormDialog>
   );
