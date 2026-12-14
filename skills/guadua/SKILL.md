@@ -290,6 +290,11 @@ Premium, calm, soft: the page looks like a quiet document, not a dashboard.
 - **Motion.** Only what the person did moves, at the system's durations.
 - **Guadua.** Every control, dialog, list, field and pill is Guadua's; nothing draws its own.
 
+To go deeper, name the passes that fit the change when you ask the fresh agent to review:
+[references/passes.md](references/passes.md) defines polish, harden, clarify, adapt and calm, each with what to look
+at and the rules it checks. A new list: harden and polish. A copy change: clarify. Any screen: adapt on the phone
+pictures. The reviewer reports findings ranked, each with its picture and the rule it breaks.
+
 ## Hard rules
 
 - Hairline cards and list rows; never a box inside a box; a shadow only for what floats.

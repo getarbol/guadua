@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- The skill's review has named passes (`skills/guadua/references/passes.md`): polish, harden, clarify, adapt and
+  calm, each with the pictures to look at, the Guadua rules it checks and what done means. «Review a screen» says
+  which passes fit a change and how the reviewer ranks its findings.
+
 ## 0.8.19 (2026-12-14)
 
 - `guadua-ui-gate --edit`: a hook after each edit. It reads the lines the edit added to that file and answers at once
