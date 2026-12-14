@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 /**
- * A Stop hook for coding agents: an agent that changed a screen may not finish until it has looked at it. It reads
- * what changed (uncommitted files and commits not yet pushed) and, when a screen is among them:
+ * Hooks for coding agents, so a screen leaves Guadua's system neither while it is written nor when it is called done.
  *
- * - refuses lines that leave Guadua: another UI library, a bare native control, `window.confirm`, `tabular-nums`;
+ * `guadua-ui-gate --edit` runs after each edit (Claude Code's PostToolUse on Edit|Write|MultiEdit). It reads the
+ * lines the change added to that one file and answers at once, in a fraction of a second, when one leaves Guadua.
+ *
+ * `guadua-ui-gate` runs when the agent stops (Stop). It reads what changed (uncommitted files and commits not yet
+ * pushed) and, when a screen is among them:
+ *
+ * - refuses lines that leave Guadua: another UI library, a bare native control, `window.confirm`, `tabular-nums`,
+ *   motion of its own, a text size or a duration outside the system;
  * - asks for pictures newer than the change (`npx guadua-shots`), without a measured problem.
  *
- * Claude Code runs it from `.claude/settings.json` (see the guadua skill, «Look before done»). It answers in the
- * hook protocol: nothing to let the agent stop, or `{"decision":"block","reason":…}` to send it back to work. A
- * second stop in a row is let through (`stop_hook_active`), so an agent never loops; the reason already said what
- * is missing. It reads files and Git only, never the network.
+ * Both answer in the hook protocol: nothing to let the agent go on, or `{"decision":"block","reason":…}` to send it
+ * back to work. A second stop in a row is let through (`stop_hook_active`), so an agent never loops; the reason
+ * already said what is missing. It reads files and Git only, never the network. `GUADUA_UI_GATE=off` turns it off.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -17,6 +22,7 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const input = readInput();
+const afterEdit = process.argv.includes('--edit');
 if (input.stop_hook_active === true || process.env.GUADUA_UI_GATE === 'off') {
   process.exit(0);
 }
@@ -34,6 +40,31 @@ const LEAVES_GUADUA = [
   [/tabular-nums/u, 'tabular-nums (numbers share one face)'],
   [/@keyframes|animate-\[/u, 'motion of its own (theme.css draws it)'],
 ];
+/** The sizes and durations of docs/ui-system.md, as check-ui-system.mjs knows them. */
+const SIZES = new Set([12, 13, 14, 15, 16, 18, 22, 28, 36, 44, 54]);
+const DURATIONS = new Set([100, 150, 250, 400]);
+const DRAWN_LETTERS = new Set(drawnLetters());
+
+if (afterEdit) {
+  const path = String(input.tool_input?.file_path ?? '');
+  const file = path.startsWith(`${root}/`) ? path.slice(root.length + 1) : path;
+  if (file === '' || !UI.test(file) || NOT_UI.test(file)) {
+    process.exit(0);
+  }
+  const found = offendingLines(file);
+  if (found.length > 0) {
+    process.stdout.write(
+      JSON.stringify({
+        decision: 'block',
+        reason: `This edit leaves Guadua's system. Fix it now:\n${found
+          .slice(0, 12)
+          .map((line) => `- ${line}`)
+          .join('\n')}`,
+      })
+    );
+  }
+  process.exit(0);
+}
 
 const changed = changedFiles().filter((file) => UI.test(file) && !NOT_UI.test(file));
 if (changed.length === 0) {
@@ -41,16 +72,7 @@ if (changed.length === 0) {
 }
 
 const reasons = [];
-const offending = [];
-for (const file of changed) {
-  for (const line of addedLines(file)) {
-    for (const [pattern, what] of LEAVES_GUADUA) {
-      if (pattern.test(line)) {
-        offending.push(`${file}: ${what}: ${line.trim().slice(0, 90)}`);
-      }
-    }
-  }
-}
+const offending = changed.flatMap((file) => offendingLines(file));
 if (offending.length > 0) {
   reasons.push(
     `These lines leave Guadua:\n${offending
@@ -93,6 +115,51 @@ if (reasons.length > 0) {
       reason: `Changed screens: ${changed.slice(0, 8).join(', ')}\n\n${reasons.join('\n\n')}`,
     })
   );
+}
+
+/**
+ * The lines a change added to a file that leave Guadua, each with what it does wrong.
+ * @param {string} file The file, from the project's root.
+ * @returns {string[]} One entry per offending line.
+ */
+function offendingLines(file) {
+  const found = [];
+  for (const line of addedLines(file)) {
+    const quote = line.trim().slice(0, 90);
+    for (const [pattern, what] of LEAVES_GUADUA) {
+      if (pattern.test(line)) {
+        found.push(`${file}: ${what}: ${quote}`);
+      }
+    }
+    for (const match of line.matchAll(/text-\[(\d+(?:\.\d+)?)px\]|font-size:\s*(\d+(?:\.\d+)?)px/gu)) {
+      const size = Number(match[1] ?? match[2]);
+      if (!SIZES.has(size) && !DRAWN_LETTERS.has(`${file}:${size}`)) {
+        found.push(
+          `${file}: ${match[0]} is not a size of the scale (12 13 14 15 16 18 22 28 36 44 54): ${quote}`
+        );
+      }
+    }
+    for (const match of line.matchAll(/\bduration-(?:\[(\d+)ms\]|(\d+))(?![\w-])/gu)) {
+      if (!DURATIONS.has(Number(match[1] ?? match[2]))) {
+        found.push(`${file}: ${match[0]} is not one of the four durations (100 150 250 400): ${quote}`);
+      }
+    }
+  }
+  return found;
+}
+
+/**
+ * The product's drawn letters (`guaduaCheck.drawnLetters` in package.json), which may be smaller than the scale.
+ * @returns {string[]} Entries as `file:size`.
+ */
+function drawnLetters() {
+  try {
+    const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'));
+    const list = manifest?.guaduaCheck?.drawnLetters;
+    return Array.isArray(list) ? list.filter((item) => typeof item === 'string') : [];
+  } catch {
+    return [];
+  }
 }
 
 function readInput() {

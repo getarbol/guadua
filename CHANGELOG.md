@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `guadua-ui-gate --edit`: a hook after each edit. It reads the lines the edit added to that file and answers at once
+  when one leaves Guadua, so an agent fixes it while it writes instead of at the end. Both modes now also refuse a text
+  size or duration outside the system.
+
 ## 0.8.18 (2026-12-14)
 
 - On a touch screen a `Modal` (a sheet from the bottom on a phone) closed in the instant it opened: the tap that

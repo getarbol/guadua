@@ -1,6 +1,6 @@
 ---
 name: guadua
-description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when installing or configuring the package, setting a product up so agents must picture and review screens before finishing (guadua-shots, the guadua-ui-gate Stop hook), building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
+description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when installing or configuring the package, setting a product up so agents must picture and review screens before finishing (guadua-shots, the guadua-ui-gate hooks after each edit and at the end), building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
 ---
 
 # Guadua
@@ -232,18 +232,25 @@ this up once, and every agent working there then has to look before it finishes.
    at 390 px, into `.guadua/shots/`, and measures text cut by its box, a page wider than the phone, sizes and
    durations outside the system, controls without a name and console errors. Add `.guadua/` to `.gitignore`.
 
-2. **The hook.** In `.claude/settings.json`, so Claude Code cannot finish a change to a screen without fresh
-   pictures and without lines that leave Guadua:
+2. **The hooks.** In `.claude/settings.json`: after each edit, a check of that file in a fraction of a second; at the
+   end, Claude Code cannot finish a change to a screen without fresh pictures and without lines that leave Guadua:
 
    ```json
    {
      "hooks": {
+       "PostToolUse": [
+         {
+           "matcher": "Edit|Write|MultiEdit",
+           "hooks": [{ "type": "command", "command": "npx --no-install guadua-ui-gate --edit", "timeout": 10 }]
+         }
+       ],
        "Stop": [{ "hooks": [{ "type": "command", "command": "npx --no-install guadua-ui-gate" }] }]
      }
    }
    ```
 
-   (`bunx --no-install guadua-ui-gate` in a Bun project.) It reads Git and files only. `GUADUA_UI_GATE=off` turns it
+   (`bunx --no-install` in a Bun project.) Both refuse another UI library, a bare native control, a browser dialog,
+   `tabular-nums`, motion of its own, and a text size or duration outside the system. They read Git and files only. `GUADUA_UI_GATE=off` turns it
    off for one session when a person asks.
 
 3. **The instructions**, in the project's `AGENTS.md` (or `CLAUDE.md`), for every agent, hook or not:
