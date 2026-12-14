@@ -14,6 +14,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   follows `data-theme`.
 - `AccountMenu` takes `preferences`: a row with its current value that opens its options beside it (language, light
   or dark), so a menu stays one row long with ten languages. `MenuPreference` draws one in any menu.
+- `MenuPreferences`: the language and light or dark rows together, for any account menu. Light or dark needs
+  nothing from the product.
 - `moon` icon.
 - The drawer's backdrop under the sidebar in a phone uses `backdrop` in dark.
 
