@@ -55,7 +55,7 @@ export const docs: ComponentDocs = {
   title: 'Band bullets',
   category: 'Charts',
   description:
-    'Many lines measured against one agreed band: a dot per line on a track, the band as a green wash, 100 % as a dashed rule, and each line’s state written beside it, never only coloured (within in ink, under in amber, over in coral). Lines with too little data keep their place and say why. Born in Ámbar.',
+    'Many lines measured against one agreed band: a dot per line on a track, the band as a green wash, 100 % as a dashed rule, and each line’s state written beside it, never only coloured (within in ink, under in amber, over in coral). Lines with too little data keep their place and say why. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: ejecución por grupo de servicios',

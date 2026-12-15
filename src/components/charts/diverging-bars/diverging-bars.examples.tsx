@@ -16,7 +16,7 @@ export const docs: ComponentDocs = {
   title: 'Diverging bars',
   category: 'Charts',
   description:
-    'How much each group differs from a reference, to the left when less and to the right when more, around one line. The groups the reading is about are in the series colour and the rest are quiet. Each bar says its difference in words. Born in Ámbar (attendance by age against the population).',
+    'How much each group differs from a reference, to the left when less and to the right when more, around one line. The groups the reading is about are in the series colour and the rest are quiet. Each bar says its difference in words. Born in Ambar (attendance by age against the population).',
   examples: [
     {
       title: 'Ejemplo: uso por edad frente a la población',

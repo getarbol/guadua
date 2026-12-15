@@ -21,7 +21,7 @@ export const docs: ComponentDocs = {
   title: 'Mirror bars',
   category: 'Charts',
   description:
-    'Two series mirrored around their names on one scale, each figure at its bar’s end: a population by age, women to the left and men to the right. Born in Ámbar.',
+    'Two series mirrored around their names on one scale, each figure at its bar’s end: a population by age, women to the left and men to the right. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: atendidos por edad y sexo',

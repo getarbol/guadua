@@ -453,7 +453,7 @@ the applications they open and the systems those use. A table of crosses holds t
 
 ### Drawn charts
 
-Hand-drawn SVG charts for a board that compares what happened with what was agreed, born in Ámbar's PGP board and
+Hand-drawn SVG charts for a board that compares what happened with what was agreed, born in Ambar's PGP board and
 kept here so every product draws them alike (`src/components/charts/`). They share one scale (`niceScale`,
 `plotScale`), one way to measure their room (`useMeasuredWidth`), one keyboard (`steppedIndex`: a chart is one stop,
 the arrows walk it, Home and End go to its ends, and a screen reader hears each step's words through a live line),
@@ -476,15 +476,18 @@ and Guadua's tip (`useTipGroup`).
   writes «Bajo la banda» or «Sobre la banda» beside its figure, and one with too little data says so in its place.
 - **Today is gold.** The rule for today and the hatch of what is still to come say where the reading stops; gold
   marks a moment, never a value.
-- **A product may set its series colour.** `chart-primary` and `chart-secondary` are the brand's ink; a product
-  that needs a second colour for a second population sets them on its own board, and the band and the states keep
-  their meaning.
+- **A product sets its tone, not its colours.** A board puts `data-chart-tone="green"` on its container rather than
+  overriding the tokens, so Ambar and Manglar draw alike; the band and the states keep their meaning in every tone.
+- **An answer asks for them by kind.** `ChatChart` draws `rank`, `periods`, `cumulative`, `band`, `diverging`,
+  `mirror` and `tiles` with these components, from the same points an answer gives a bar or a line (`label`,
+  `value`, `versus`, with `projected` and `highlight` where they apply, the chart's `band` and a small multiple's
+  `groups`), under the legend of their shapes; the report lists them in its table and its CSV like any other.
 
 ### Chart colour
 
 Charts are ink on white, as Arbol's brand says (getarbol.com/design.md, «Documents and reports»): hairline grids,
 labels on the data instead of a legend, one series in gold only when it is what Arbol did and coral only for what is
-critical. A product's own colour lives in its icon, never in its data.
+critical. A product's own colour lives in its icon; its data takes a chart tone, never the product's colour itself.
 
 | Token                 | Is                   | Contrast on white · dark page | Use                                                                         |
 | --------------------- | -------------------- | ----------------------------- | --------------------------------------------------------------------------- |
@@ -500,7 +503,11 @@ critical. A product's own colour lives in its icon, never in its data.
 | `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
 
 A chart's `tone` («arbol» or «critical», `data-chart-tone`) turns the three primaries gold (`bloom-deep`, `bloom`) or
-coral (`coral-ink`, `coral`, `coral-soft`). Gold under 3 to 1 is allowed here only because every figure is written
+coral (`coral-ink`, `coral`, `coral-soft`). The `green` tone draws a data product's series in teal (`#0e9ab4`, 3.3 on
+white and 5.5 on the dark page) with its comparison in green (`#5e9410`, 3.7 · 5.0): Ambar's board and Manglar's
+answers wear it, by the owner's decision of 15 December 2026, beside the agreed band's green. Set on a board's or a
+conversation's container, it reaches every chart inside; a chart's own `arbol` or `critical` still wins. Every series
+of the chart wears it, so it never says good or bad, and the figures stay ink. Gold under 3 to 1 is allowed here only because every figure is written
 on the chart: the colour says whose work it is, the words say the value.
 
 - **Soft, not loud.** Bars with round tops, a dotted hairline grid, a flat wash under a line (never a gradient), the

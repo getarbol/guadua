@@ -29,7 +29,7 @@ const FILL: Record<NonNullable<RankBar['tone']>, string> = {
  * Horizontal bars from zero on one scale, each with its value written after it: the largest first for a ranking, or
  * a few named amounts side by side (an income under two payment models and its cost). On a wide column the label
  * stands to the left, on a narrow one over its bar. Every row is a stop for the keyboard and opens the same tip as the
- * pointer. Born in Ámbar's PGP board.
+ * pointer. Born in Ambar's PGP board.
  *
  * @example
  * <RankBars label="Diez servicios más usados" rows={top} />

@@ -24,7 +24,7 @@ export const docs: ComponentDocs = {
   title: 'Period bars',
   category: 'Charts',
   description:
-    'One measure per period against what was expected: a bar per period, the expected value as an ink rule with a white halo, the range an agreement allows as a green wash, and the periods still to come hatched after a gold rule that marks today. Walk the periods with the arrow keys; each says its figure and its expected value. Born in Ámbar.',
+    'One measure per period against what was expected: a bar per period, the expected value as an ink rule with a white halo, the range an agreement allows as a green wash, and the periods still to come hatched after a gold rule that marks today. Walk the periods with the arrow keys; each says its figure and its expected value. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: atenciones por mes con su banda',

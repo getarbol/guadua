@@ -32,7 +32,7 @@ export const docs: ComponentDocs = {
   title: 'Cumulative line',
   category: 'Charts',
   description:
-    'A running total against its target: the line in the series colour, the target as a dashed ink line, and the range an agreement allows as a green wedge that widens with it. The last value is written at its end; the arrow keys walk the periods. Born in Ámbar.',
+    'A running total against its target: the line in the series colour, the target as a dashed ink line, and the range an agreement allows as a green wedge that widens with it. The last value is written at its end; the arrow keys walk the periods. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: atenciones acumuladas del año',

@@ -1,4 +1,4 @@
-import type { ChatChartData } from '../types';
+import type { ChatChartData, ChatChartPoint } from '../types';
 
 /** One row of a chart's table: its label, its figure and, when it compares, the other figure and the gap. */
 export interface ReportRow {
@@ -13,23 +13,51 @@ export interface ReportRow {
   share: number | undefined;
 }
 
+/** Kinds whose figures never add up: a reading through time, a running total, percentages and differences. */
+const NEVER_SUMS: ReadonlySet<ChatChartData['kind']> = new Set([
+  'line',
+  'cumulative',
+  'band',
+  'diverging',
+  'tiles',
+]);
+
 /** Whether a chart's figures add up to a meaningful whole: counts do, a percentage or a reading never does. */
 export function sumsUp(chart: ChatChartData): boolean {
-  if (chart.kind === 'line') {
+  if (NEVER_SUMS.has(chart.kind)) {
     return false;
   }
   return chart.unit?.trim() !== '%';
 }
 
+/**
+ * The points a chart's table lists. A `tiles` chart lists a row per subject: its last figure against its first, so
+ * the gap and the change say how far each one moved.
+ */
+export function tablePoints(chart: ChatChartData): ChatChartPoint[] {
+  if (chart.kind !== 'tiles') {
+    return [...chart.points];
+  }
+  return (chart.groups ?? []).flatMap((group) => {
+    const [first] = group.points;
+    const last = group.points.at(-1);
+    if (first === undefined || last === undefined) {
+      return [];
+    }
+    return [{ label: group.title, value: last.value, versus: first.value }];
+  });
+}
+
 /** Whether any point of the chart carries a figure to compare with. */
 export function compares(chart: ChatChartData): boolean {
-  return chart.points.some((point) => point.versus !== undefined);
+  return tablePoints(chart).some((point) => point.versus !== undefined);
 }
 
 /** The rows of a chart's table, in the chart's order. */
 export function reportRows(chart: ChatChartData): ReportRow[] {
-  const whole = sumsUp(chart) ? chart.points.reduce((sum, point) => sum + point.value, 0) : 0;
-  return chart.points.map((point) => {
+  const points = tablePoints(chart);
+  const whole = sumsUp(chart) ? points.reduce((sum, point) => sum + point.value, 0) : 0;
+  return points.map((point) => {
     const { versus } = point;
     const difference = versus === undefined ? undefined : point.value - versus;
     const change =
@@ -74,6 +102,14 @@ export function reportCsv(
   for (const chart of charts) {
     for (const point of chart.points) {
       lines.push([chart.title, point.label, point.value, point.versus].map(csvField).join(','));
+    }
+    // A small multiple's figures are its subjects', each line named by its subject and its period.
+    for (const group of chart.groups ?? []) {
+      for (const point of group.points) {
+        lines.push(
+          [chart.title, `${group.title} · ${point.label}`, point.value, undefined].map(csvField).join(',')
+        );
+      }
     }
   }
   return `﻿${lines.join('\r\n')}\r\n`;

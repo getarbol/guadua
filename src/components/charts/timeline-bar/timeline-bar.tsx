@@ -8,7 +8,7 @@ function monthNumber(month: string): number {
 /**
  * A span of months on one line, from its first month to today: each month with data is a block in the series'
  * colour, the months being read are outlined in ink, and today is a gold rule. The words under it say where it
- * starts, what its parts are and where it ends; the whole bar has one accessible name. Born in Ámbar's PGP board (a
+ * starts, what its parts are and where it ends; the whole bar has one accessible name. Born in Ambar's PGP board (a
  * contract's validity).
  *
  * @example

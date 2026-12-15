@@ -58,7 +58,7 @@ function barPath(left: number, width: number, top: number, bottom: number): stri
  * short rule across it, and, with a `band`, the agreed band as a soft green strip from expected × floor to expected
  * × ceiling behind the bar. Projected buckets are hatched and a dashed gold rule marks where the projection starts.
  * The plot is one stop for the keyboard: arrows walk the buckets, the tip follows, and a screen reader hears each
- * bucket's words. Born in Ámbar's PGP board.
+ * bucket's words. Born in Ambar's PGP board.
  *
  * @example
  * <PeriodBars label="Ejecución por mes" points={months} band={{ floor: 90, ceiling: 110 }} />

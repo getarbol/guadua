@@ -4,6 +4,7 @@ import { BreakdownList } from '../../blocks/breakdown-list/breakdown-list';
 import { Skeleton } from '../../components/skeleton/skeleton';
 import { useChatSettings } from '../chat-context';
 import type { ChatChartData } from '../types';
+import { DrawnChart, isDrawn } from './drawn-chart';
 
 const ChartPlot = lazy(async () => await import('./chart-figure'));
 
@@ -16,8 +17,10 @@ const TALL_PLOT_HEIGHT = 320;
  * A chart an answer draws from numbers it was given: bars for labels, or a line through time, the latest point in ink
  * and the rest quieter, with the value under the pointer named in Guadua's tip. A line that compares draws what it is
  * compared with as a second, quieter line, each with its name at its end. A `breakdown` is a row for each label with
- * its figure and a bar, for names too long to stand under a bar. recharts loads with the first bar or line, never
- * with the chat: a product that draws one installs `recharts` (an optional peer).
+ * its figure and a bar, for names too long to stand under a bar. The kinds that compare against what was expected or
+ * agreed (`rank`, `periods`, `cumulative`, `band`, `diverging`, `mirror`, `tiles`) are Guadua's drawn charts and need
+ * no recharts. recharts loads with the first bar or line, never with the chat: a product that draws one installs
+ * `recharts` (an optional peer).
  *
  * @example
  * <ChatChart chart={{ kind: 'line', title: 'Presión sistólica', unit: 'mmHg', points }} />
@@ -36,6 +39,17 @@ export function ChatChart({
 }) {
   const { labels, locale } = useChatSettings();
   const unit = chart.unit?.trim();
+  if (isDrawn(chart)) {
+    return (
+      <figure className="min-w-0" data-chart-tone={chart.tone}>
+        <figcaption className={bare ? 'sr-only' : 'text-ink mb-3 text-[14px] font-medium'}>
+          {chart.title}
+          {unit && <span className="text-muted font-normal"> · {unit}</span>}
+        </figcaption>
+        <DrawnChart chart={chart} locale={locale} words={labels} />
+      </figure>
+    );
+  }
   if (chart.kind === 'breakdown') {
     return (
       <figure className="min-w-0" data-chart-tone={chart.tone}>

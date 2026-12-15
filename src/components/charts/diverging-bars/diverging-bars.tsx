@@ -37,7 +37,7 @@ function signedPercent(value: number | null): string {
  * Bars that grow left or right of a middle rule: how far each row stands from what it is compared with (a
  * population's share against the country's, a site against the average). The middle means equal; the scale is
  * symmetric and round. Rows with `emphasis` are drawn in the series' colour, the rest quiet. Every row is a stop for
- * the keyboard with its words. Born in Ámbar's PGP board.
+ * the keyboard with its words. Born in Ambar's PGP board.
  *
  * @example
  * <DivergingBars label="Diferencia con el país" rows={ages} />

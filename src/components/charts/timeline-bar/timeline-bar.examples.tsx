@@ -11,7 +11,7 @@ export const docs: ComponentDocs = {
   title: 'Timeline bar',
   category: 'Charts',
   description:
-    'A span of months on one line, from its first month to today: the months with data in the series colour, the months being read outlined in ink and today as a gold rule. Born in Ámbar (a contract’s validity).',
+    'A span of months on one line, from its first month to today: the months with data in the series colour, the months being read outlined in ink and today as a gold rule. Born in Ambar (a contract’s validity).',
   examples: [
     {
       title: 'Ejemplo: vigencia de un contrato',

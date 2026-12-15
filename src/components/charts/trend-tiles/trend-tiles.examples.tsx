@@ -30,7 +30,7 @@ export const docs: ComponentDocs = {
   title: 'Trend tiles',
   category: 'Charts',
   description:
-    'Small multiples of one measure over the same periods: a tile per subject with its change written large and a bar per period, the latest in the series colour and the rest quiet. The sign says the direction; no colour does. Two tiles abreast on a narrow column, up to four on a wide one. Born in Ámbar.',
+    'Small multiples of one measure over the same periods: a tile per subject with its change written large and a bar per period, the latest in the series colour and the rest quiet. The sign says the direction; no colour does. Two tiles abreast on a narrow column, up to four on a wide one. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: diagnósticos por trimestre',

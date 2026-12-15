@@ -36,7 +36,7 @@ function scaleTop(rows: readonly BandBullet[], floor: number, ceiling: number | 
  * Each row's execution as a dot on a track from 0 %, against the agreed band (a soft green strip from the floor to
  * the ceiling) and 100 % (a dashed ink rule). The dot takes the colour of its standing (ink within, amber under,
  * coral over, stone too small to judge), always read with its word. Every row is a stop for the keyboard and opens
- * the same tip as the pointer. On a narrow column the label stands over its track. Born in Ámbar's PGP board.
+ * the same tip as the pointer. On a narrow column the label stands over its track. Born in Ambar's PGP board.
  *
  * @example
  * <BandBullets rows={activities} floor={90} ceiling={110} label="Ejecución por actividad" />

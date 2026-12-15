@@ -1,7 +1,7 @@
 /**
  * What the drawn charts share: a scale of round steps from zero, the width a chart draws in, the keys that walk a
  * chart's marks and the colour of a mark's standing against a band. No chart keeps anything between renders but its
- * own measured width and the mark it points at. Born in Ámbar's PGP board.
+ * own measured width and the mark it points at. Born in Ambar's PGP board.
  */
 import { useCallback, useState } from 'react';
 import type { KeyboardEvent, RefCallback } from 'react';

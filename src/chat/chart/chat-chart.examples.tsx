@@ -1,5 +1,107 @@
 import type { ComponentDocs } from '../../docs/component-docs';
+import type { ChatChartData } from '../types';
 import { ChatChart, ChatCharts } from './chat-chart';
+
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DONE = [812, 905, 870, 948, 1012, 964, 1040, 998, 1075, 1120];
+
+/** Ambar's comparisons, as an answer asks for them: invented figures. */
+const COMPARISONS: ChatChartData[] = [
+  {
+    kind: 'periods',
+    title: 'Atenciones por mes frente a lo esperado (Ejemplo)',
+    unit: 'atenciones',
+    names: { value: 'Atenciones', versus: 'Esperado' },
+    band: { floor: 90, ceiling: 110 },
+    points: MONTHS.map((label, index) => ({
+      label,
+      value: DONE[index] ?? 980,
+      versus: 950,
+      projected: index >= DONE.length,
+    })),
+  },
+  {
+    kind: 'cumulative',
+    title: 'Acumulado del año frente a la meta (Ejemplo)',
+    unit: 'atenciones',
+    names: { value: 'Acumulado', versus: 'Meta' },
+    band: { floor: 90, ceiling: 110 },
+    points: DONE.map((_, index) => ({
+      label: MONTHS[index] ?? '',
+      value: DONE.slice(0, index + 1).reduce((sum, value) => sum + value, 0),
+      versus: 950 * (index + 1),
+    })),
+  },
+  {
+    kind: 'band',
+    title: 'Ejecución por grupo de servicios (Ejemplo)',
+    unit: '%',
+    band: { floor: 90, ceiling: 110 },
+    points: [
+      { label: 'Consulta externa', value: 102 },
+      { label: 'Laboratorio clínico', value: 81 },
+      { label: 'Imágenes diagnósticas', value: 124 },
+      { label: 'Terapias', value: 95 },
+    ],
+  },
+  {
+    kind: 'rank',
+    title: 'Servicios más usados (Ejemplo)',
+    unit: 'atenciones',
+    points: [
+      { label: 'Consulta de medicina general', value: 1840 },
+      { label: 'Hemograma completo', value: 1210 },
+      { label: 'Glucosa en ayunas', value: 980 },
+      { label: 'Consulta de odontología', value: 760 },
+    ],
+  },
+  {
+    kind: 'diverging',
+    title: 'Uso por edad frente a la población (Ejemplo)',
+    unit: '%',
+    points: [
+      { label: '0–14', value: -6 },
+      { label: '15–44', value: -11 },
+      { label: '45–59', value: 7 },
+      { label: '60 y más', value: 24, highlight: true },
+    ],
+  },
+  {
+    kind: 'mirror',
+    title: 'Atendidos por edad y sexo (Ejemplo)',
+    unit: 'personas',
+    names: { value: 'Mujeres', versus: 'Hombres' },
+    points: [
+      { label: '60 y más', value: 640, versus: 512 },
+      { label: '45–59', value: 690, versus: 512 },
+      { label: '15–44', value: 1050, versus: 640 },
+      { label: '0–14', value: 400, versus: 430 },
+    ],
+  },
+  {
+    kind: 'tiles',
+    title: 'Diagnósticos por trimestre (Ejemplo)',
+    unit: 'personas',
+    points: [],
+    groups: [
+      {
+        title: 'Hipertensión',
+        detail: 'I10',
+        points: [410, 450, 470, 520].map((value, index) => ({ label: `T${index + 1}`, value })),
+      },
+      {
+        title: 'Diabetes tipo 2',
+        detail: 'E11',
+        points: [180, 190, 205, 230].map((value, index) => ({ label: `T${index + 1}`, value })),
+      },
+      {
+        title: 'Enfermedad renal crónica',
+        detail: 'N18',
+        points: [42, 51, 77, 88].map((value, index) => ({ label: `T${index + 1}`, value })),
+      },
+    ],
+  },
+];
 
 export const docs: ComponentDocs = {
   title: 'ChatChart',
@@ -147,6 +249,16 @@ export const docs: ComponentDocs = {
             },
           ]}
         />
+      ),
+    },
+    {
+      title: 'Comparisons, in the green tone',
+      description:
+        'The kinds drawn by Guadua itself (periods, cumulative, band, rank, diverging, mirror, tiles), inside a container with data-chart-tone="green", as Ambar and Manglar draw them.',
+      render: () => (
+        <div data-chart-tone="green">
+          <ChatCharts charts={COMPARISONS} />
+        </div>
       ),
     },
   ],

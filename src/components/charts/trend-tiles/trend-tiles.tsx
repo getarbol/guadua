@@ -83,7 +83,7 @@ function Tile({ tile }: { tile: TrendTile }) {
 /**
  * Small multiples of one measure over the same periods: a tile per subject (a diagnosis, a site), its change written
  * large, and a bar per period with the latest in the series' colour and the rest quiet. Two tiles abreast on a narrow
- * column, three or four on a wide one. Each bar is a stop for the keyboard with its words. Born in Ámbar's PGP board.
+ * column, three or four on a wide one. Each bar is a stop for the keyboard with its words. Born in Ambar's PGP board.
  *
  * @example
  * <TrendTiles label="Diagnósticos por trimestre" tiles={conditions} />

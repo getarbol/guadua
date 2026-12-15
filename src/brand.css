@@ -2913,6 +2913,16 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   --chart-primary-soft: color-mix(in oklab, var(--bloom) 14%, transparent);
 }
 
+/* A data product's series in teal and green (Ambar and Manglar, by the owner's decision of 15 December 2026): the
+   look of Ambar's board, which sits beside Manglar's estero and the agreed band's green. Every series of the chart
+   wears it, so it never says good or bad; the figures stay ink, and gold and coral keep their meaning. */
+[data-chart-tone='green'] {
+  --chart-primary: #0e9ab4;
+  --chart-primary-quiet: color-mix(in oklab, #0e9ab4 52%, var(--white));
+  --chart-primary-soft: color-mix(in oklab, #0e9ab4 12%, transparent);
+  --chart-secondary: #5e9410;
+}
+
 [data-chart-tone='critical'] {
   --chart-primary: var(--coral-ink);
   --chart-primary-quiet: var(--coral);

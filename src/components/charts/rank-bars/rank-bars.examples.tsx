@@ -14,7 +14,7 @@ export const docs: ComponentDocs = {
   title: 'Rank bars',
   category: 'Charts',
   description:
-    'The largest items of a list, ordered, each with its figure at the end of its bar. A muted bar is one outside what is being measured (a service outside the agreement), named in words beside the chart. The label sits above the bar on a narrow column and beside it on a wide one. Born in Ámbar.',
+    'The largest items of a list, ordered, each with its figure at the end of its bar. A muted bar is one outside what is being measured (a service outside the agreement), named in words beside the chart. The label sits above the bar on a narrow column and beside it on a wide one. Born in Ambar.',
   examples: [
     {
       title: 'Ejemplo: los servicios más usados',

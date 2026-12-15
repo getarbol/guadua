@@ -76,7 +76,7 @@ function highestOf(point: CumulativePoint): number {
  * What has accumulated against where it should be: the measured line in the series' colour up to the last measured
  * step, its value written at its end; the target as a dashed ink line to the end of the period; and the agreed band
  * as a soft green wedge around the target. The plot is one stop for the keyboard: arrows walk the steps, the tip and a
- * cursor follow, and a screen reader hears each step's words. Born in Ámbar's PGP board.
+ * cursor follow, and a screen reader hears each step's words. Born in Ambar's PGP board.
  *
  * @example
  * <CumulativeLine label="Ejecución acumulada del mes" points={days} />

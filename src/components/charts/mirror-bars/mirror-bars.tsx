@@ -12,7 +12,7 @@ export interface MirrorBar {
  * Two series mirrored around their names, on one scale: the left one in the series' colour growing left, the right one
  * in the comparison's growing right, each figure at its bar's end (a population by age, women and men). Both names
  * stand over the chart with their marks. The whole chart has one accessible name, and each row reads its two figures.
- * Born in Ámbar's PGP board.
+ * Born in Ambar's PGP board.
  *
  * @example
  * <MirrorBars label="Atendidos por edad y sexo" names={{ left: 'Mujeres', right: 'Hombres' }} rows={ages} />

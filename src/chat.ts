@@ -39,7 +39,9 @@ export type { ChatSettings, ResolvedChatSettings } from './chat/chat-context';
 export type {
   ChatApproval,
   ChatBranch,
+  ChatChartBand,
   ChatChartData,
+  ChatChartGroup,
   ChatChartPoint,
   ChatConversation,
   ChatDocument,

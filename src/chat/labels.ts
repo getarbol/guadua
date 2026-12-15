@@ -68,6 +68,17 @@ export interface ChatLabels {
   reportTotal: string;
   /** The latest figure of a line, at the head of its section. */
   reportLatest: string;
+  /** A line's state against its agreed band, written beside its figure. */
+  bandWithin: string;
+  bandUnder: string;
+  bandOver: string;
+  /** The two sides of a diverging chart. */
+  divergingLess: string;
+  divergingMore: string;
+  /** The legend of a comparison: its name, the agreed band with its range, and the periods still to come. */
+  chartLegend: string;
+  chartBand: (floor: number, ceiling: number | null) => string;
+  chartProjected: string;
   /** Against what a total or a figure is compared: «frente a Semana pasada». */
   reportAgainst: (name: string) => string;
 
@@ -277,6 +288,15 @@ export const CHAT_SPANISH: ChatLabels = {
   reportShare: 'Del total',
   reportTotal: 'Total',
   reportLatest: 'Último',
+  bandWithin: 'En banda',
+  bandUnder: 'Bajo la banda',
+  bandOver: 'Sobre la banda',
+  divergingLess: 'Menos',
+  divergingMore: 'Más',
+  chartLegend: 'Leyenda',
+  chartBand: (floor, ceiling) =>
+    ceiling === null ? `Banda desde ${floor} %` : `Banda ${floor} %–${ceiling} %`,
+  chartProjected: 'Proyectado',
   reportAgainst: (name) => `frente a ${name}`,
 
   question: 'Pregúntale a Arbi',
@@ -489,6 +509,14 @@ export const CHAT_ENGLISH: ChatLabels = {
   reportShare: 'Of total',
   reportTotal: 'Total',
   reportLatest: 'Latest',
+  bandWithin: 'Within the band',
+  bandUnder: 'Under the band',
+  bandOver: 'Over the band',
+  divergingLess: 'Less',
+  divergingMore: 'More',
+  chartLegend: 'Legend',
+  chartBand: (floor, ceiling) => (ceiling === null ? `Band from ${floor} %` : `Band ${floor}–${ceiling} %`),
+  chartProjected: 'Projected',
   reportAgainst: (name) => `against ${name}`,
 
   question: 'Ask Arbi',
