@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import type { IconSize } from '../../components/icon/icon';
+import { ChatDiagram } from '../diagram/chat-diagram';
 
 /** The words an answer says on its own: the copy button of a code block, before and after it copies. */
 export interface AnswerTextLabels {
@@ -161,12 +162,18 @@ function markdownComponents(labels: AnswerTextLabels): Components {
       ) : (
         <code className="bg-paper rounded-md px-1.5 py-0.5 font-mono text-[14px]">{children}</code>
       ),
-    pre: ({ children }) => (
-      <div className="group/code bg-paper relative my-4 rounded-xl">
-        <CopyBlock text={textOf(children)} labels={labels} />
-        <pre className="overflow-x-auto p-4 pe-12 font-mono text-[13px] leading-[1.6]">{children}</pre>
-      </div>
-    ),
+    pre: ({ children }) => {
+      const diagram = diagramSource(children);
+      if (diagram !== undefined) {
+        return <AnswerDiagram source={diagram} />;
+      }
+      return (
+        <div className="group/code bg-paper relative my-4 rounded-xl">
+          <CopyBlock text={textOf(children)} labels={labels} />
+          <pre className="overflow-x-auto p-4 pe-12 font-mono text-[13px] leading-[1.6]">{children}</pre>
+        </div>
+      );
+    },
     table: ({ children }) => (
       <div className="-mx-1 my-5 [scrollbar-width:thin] [scrollbar-color:var(--color-line-2)_transparent] overflow-x-auto px-1 pb-1">
         <table className="w-full min-w-max border-collapse text-[14px] leading-[1.5]">{children}</table>
@@ -187,6 +194,26 @@ function markdownComponents(labels: AnswerTextLabels): Components {
   };
 }
 
+/** Whether the answer is still arriving, so a diagram waits for its whole text before it is drawn. */
+const AnswerStreaming = createContext(false);
+
+/** A ```mermaid block's text, when the code block is one. */
+function diagramSource(children: ReactNode): string | undefined {
+  if (!isValidElement<{ className?: string; children?: ReactNode }>(children)) {
+    return undefined;
+  }
+  if (children.props.className !== 'language-mermaid') {
+    return undefined;
+  }
+  return textOf(children.props.children).trim();
+}
+
+/** A diagram inside an answer: drawn once the answer has finished arriving. */
+function AnswerDiagram({ source }: { source: string }) {
+  const streaming = useContext(AnswerStreaming);
+  return <ChatDiagram source={source} whole={!streaming} />;
+}
+
 const SPANISH_COMPONENTS = markdownComponents(SPANISH);
 
 /** Only web addresses become links: `javascript:` and every other scheme a model might write is dropped. */
@@ -200,7 +227,8 @@ const ENTERING =
 
 /**
  * An assistant's answer, written in Markdown (with GitHub's tables and lists), as a person reads it: headings scaled to
- * the 15 px text, code blocks with a copy button, and every link a quiet citation pill named after its site. While
+ * the 15 px text, code blocks with a copy button, a ```mermaid block drawn as a diagram (`ChatDiagram`), and every link
+ * a quiet citation pill named after its site. While
  * `streaming`, the text flows in a few words at a time and each new paragraph fades in once. Raw HTML and images in the
  * text are never drawn, and only `http(s)` links are kept: the text comes from a model.
  *
@@ -237,15 +265,17 @@ export function AnswerText({
         streaming ? ENTERING : ''
       }`}
     >
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        skipHtml
-        disallowedElements={['img']}
-        urlTransform={webOnly}
-        components={components}
-      >
-        {shown}
-      </ReactMarkdown>
+      <AnswerStreaming.Provider value={streaming}>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          skipHtml
+          disallowedElements={['img']}
+          urlTransform={webOnly}
+          components={components}
+        >
+          {shown}
+        </ReactMarkdown>
+      </AnswerStreaming.Provider>
     </div>
   );
 }

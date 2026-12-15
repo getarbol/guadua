@@ -179,7 +179,9 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
   on in the sidebar, Arbi at work, a ring around what a first step explains. A patient's measure is the patient's
   fact, so its marks are ink.
 - **No green.** Folium does not say a value is good. Nothing here knows the target for this patient, and a green
-  number would be a clinical opinion nobody signed.
+  number would be a clinical opinion nobody signed. One exception, because there the target is signed: the band an
+  agreement allows (a contract's 90 % to 110 %) is a pale green wash behind a chart (`chart-band`). It is the band,
+  never a mark, a figure or a word, and its range is always written beside it.
 - **No colour for direction.** A pressure that rises is bad and a haemoglobin that rises may be good. A change is
   written with its sign.
 - Text is at least 4.5 to 1 against its ground and a mark that carries meaning at least 3 to 1 (WCAG 1.4.3 and
@@ -418,9 +420,11 @@ figure with its unit, when it was taken, and how much it changed since the measu
 
 ### Arbi's charts
 
-Folium's `src/features/arbi/arbi-chart.tsx` (recharts), when Arbi answers with a series. The same rules at a larger size:
-ticks at 12 px muted, a hairline grid across only, no axis lines, the line in ink-2 or the bars in faint with the
-latest in ink, and no animation.
+`ChatChart` and `ChatCharts` (recharts), when Arbi answers with figures. The same rules at a larger size: ticks at 12
+px muted, a dotted hairline grid across only, no axis lines, the line in ink over its flat wash, the bars in quiet
+ink with the latest in ink and each figure over its bar, and no animation. A `breakdown` is a row per name with
+its figure and a bar (`BreakdownList`), for names too long to stand under a bar. Several charts of one answer stand two
+abreast where the answer is wide enough, one under another on a phone.
 
 Under the pointer the value is said in the same tip and the same words as the trend («139 mmHg · 18 jun»). The tip
 stands at the top of the plot, beside the pointer's column, so it never covers the marks it names. A line's point
@@ -447,19 +451,104 @@ the applications they open and the systems those use. A table of crosses holds t
 - **Fifteen names a column at most.** Three hundred people are a dozen teams; a person is looked for, not drawn.
 - **Under 640 px of its own width it is a list**, one column at a time, with the same links in words.
 
+### Drawn charts
+
+Hand-drawn SVG charts for a board that compares what happened with what was agreed, born in Ambar's PGP board and
+kept here so every product draws them alike (`src/components/charts/`). They share one scale (`niceScale`,
+`plotScale`), one way to measure their room (`useMeasuredWidth`), one keyboard (`steppedIndex`: a chart is one stop,
+the arrows walk it, Home and End go to its ends, and a screen reader hears each step's words through a live line),
+and Guadua's tip (`useTipGroup`).
+
+| Component        | Answers                                             | Draws                                                                                                                                    |
+| ---------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `PeriodBars`     | How each period went against what was expected      | A bar per period, the expected value as an ink rule with a white halo, the band, the periods to come hatched after a gold rule for today |
+| `CumulativeLine` | Where the running total stands against its target   | The total as a line, the target dashed in ink, the band as a wedge that widens with it, the last figure at its end                       |
+| `BandBullets`    | Which lines are inside the agreed band              | A dot per line on one track, the band, 100 % dashed, and each line's state in words                                                      |
+| `RankBars`       | Which items weigh most                              | Ordered bars with their figure at the end; a muted bar is outside what is measured                                                       |
+| `DivergingBars`  | How much each group differs from a reference        | Bars left for less and right for more around one line; the groups the reading is about in ink, the rest quiet                            |
+| `MirrorBars`     | How two series share one set of groups              | Two series mirrored around their names on one scale, each figure at its bar's end                                                        |
+| `TrendTiles`     | How many subjects moved over the same periods       | A tile per subject: its change written large and a small bar per period, the latest in ink                                               |
+| `TimelineBar`    | Which months a span covers and which are being read | The months with data in ink, the ones being read outlined, today as a gold rule                                                          |
+| `ChartLegend`    | What each shape means                               | A small copy of each mark beside its word                                                                                                |
+
+- **Shapes, then words.** A rule, a dashed target, the band, a hatch and a dot are told apart by shape; `ChartLegend`
+  names them where the data cannot carry the name. A state is never only a colour: a line of `BandBullets` out of its band
+  writes «Bajo la banda» or «Sobre la banda» beside its figure, and one with too little data says so in its place.
+- **Today is gold.** The rule for today and the hatch of what is still to come say where the reading stops; gold
+  marks a moment, never a value.
+- **A product sets its tone, not its colours.** A board puts `data-chart-tone="green"` on its container rather than
+  overriding the tokens, so Ambar and Manglar draw alike; the band and the states keep their meaning in every tone.
+- **An answer asks for them by kind.** `ChatChart` draws `rank`, `periods`, `cumulative`, `band`, `diverging`,
+  `mirror` and `tiles` with these components, from the same points an answer gives a bar or a line (`label`,
+  `value`, `versus`, with `projected` and `highlight` where they apply, the chart's `band` and a small multiple's
+  `groups`), under the legend of their shapes; the report lists them in its table and its CSV like any other.
+
+### Chart colour
+
+Charts are ink on white, as Arbol's brand says (getarbol.com/design.md, «Documents and reports»): hairline grids,
+labels on the data instead of a legend, one series in gold only when it is what Arbol did and coral only for what is
+critical. A product's own colour lives in its icon; its data takes a chart tone, never the product's colour itself.
+
+| Token                 | Is                   | Contrast on white · dark page | Use                                                                         |
+| --------------------- | -------------------- | ----------------------------- | --------------------------------------------------------------------------- |
+| `chart-primary`       | `ink`                | 18.8 · 16.3                   | The line, the latest bar, a breakdown's bar                                 |
+| `chart-primary-quiet` | ink 46 % on the page | 3.4 · 3.6                     | The other bars                                                              |
+| `chart-primary-soft`  | ink 4 %              |                               | The wash under a line, a bar's track                                        |
+| `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                                                |
+| `chart-band`          | green 16 %           | a wash, under the marks       | The range a signed agreement allows                                         |
+| `chart-band-edge`     | `#a9cf62`            |                               | The edge of the band's swatch in a legend                                   |
+| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «En banda»                                     |
+| `chart-status-under`  | `amber-ink`          | 5.8 · 11.2                    | Under its band, with its word                                               |
+| `chart-status-over`   | `coral`              | 3.5 · 6.1                     | Over its band, with its word                                                |
+| `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
+
+A chart's `tone` («arbol» or «critical», `data-chart-tone`) turns the three primaries gold (`bloom-deep`, `bloom`) or
+coral (`coral-ink`, `coral`, `coral-soft`). The `green` tone draws a data product's series in teal (`#0e9ab4`, 3.3 on
+white and 5.5 on the dark page) with its comparison in green (`#5e9410`, 3.7 · 5.0): Ambar's board and Manglar's
+answers wear it, by the owner's decision of 15 December 2026, beside the agreed band's green. Set on a board's or a
+conversation's container, it reaches every chart inside; a chart's own `arbol` or `critical` still wins. Every series
+of the chart wears it, so it never says good or bad, and the figures stay ink. Gold under 3 to 1 is allowed here only because every figure is written
+on the chart: the colour says whose work it is, the words say the value.
+
+- **Soft, not loud.** Bars with round tops, a dotted hairline grid, a flat wash under a line (never a gradient), the
+  comparison dashed. Nothing animates.
+- **Each bar says its figure over it**, 12 px, the latest in ink and the rest muted; a breakdown writes it at the
+  row's end; a line names itself at its end.
+
+### Reports
+
+An answer's charts open as a report over the whole screen (`ChatReport`, from the «Abrir informe» button under
+them), as an artifact opens beside a conversation: the page is `paper`, each chart a white card drawn by its
+hairline, its title at 18 px, the figure that sums it up at 28 px (the total of what adds up, the latest point of
+a line) with its change in words beside it, the plot taller (320 px), and a table of every point under it: the
+figure, what it is compared with, the gap and the change, signed with a true minus and never coloured, and a
+breakdown's share of the whole. A percentage or a reading never shows a total. The report saves its figures as one
+tidy CSV (a line per point, with its chart) and prints, or saves as a PDF, alone: the print sheet leaves the page,
+the bar and the buttons off the paper and keeps each chart whole on its page.
+
+### Diagrams
+
+An answer draws a process, a flow or a sequence as a diagram: `AnswerText` turns every ```mermaid block into
+`ChatDiagram`. It wears the same ink as a chart: white boxes edged by a hairline (`stone-300`), words in `ink` at
+13–14 px in the interface face, arrows in `ink-2`, no fill colour, no gradient, no shadow. Mermaid runs in its
+strict mode (no script, no HTML labels, no link that runs code) and loads with the first diagram, so a page without
+one never downloads it. A diagram keeps its drawn size and scrolls sideways where the column is narrower: shrunk
+to fit a phone, its words fall below 12 px. While an answer is still being written its diagram is a skeleton; text
+Mermaid cannot read stays visible as its text, with one quiet line that says so.
+
 ### Any new chart
 
 1. Write the question it answers in one sentence. If a number answers it, show the number.
-2. One ink. The latest or the chosen mark is ink, the rest ink-2 or faint; a second series is a second line of the
-   same ink with its name written at its end, never a legend to match by colour.
+2. One ink. The latest or the chosen mark is `chart-primary`, the rest quiet; what it is compared with is
+   `chart-secondary`, dashed, with its name written at its end, never a legend to match by colour. Gold only for
+   what Arbol did, coral only for what is critical.
 3. Label directly: the value on the mark or at the end of the line, the unit in the title or beside the figure.
    What the pointer asks about a mark is answered in Folium's tip (`tooltipLook`, `src/components/tip/tooltip-styles.ts`): the
-   value, its unit and, quieter, when (`tooltipAside`), on one line. The mark under the pointer is ink-2, so the
-   latest stays the only ink. A chart never draws a tip of its own.
+   value, its unit and, quieter, when (`tooltipAside`), on one line. A chart never draws a tip of its own.
 4. Start a bar at zero. A line may start where the values do, and then it says its scale.
 5. Text in a chart follows the scale: 12 px for ticks and labels, never smaller.
 6. A mark that carries meaning has a contrast of 3 to 1 or more.
-7. No pie, no second axis, no gradient, no three dimensions, no animation.
+7. No pie, no second axis, no gradient, no three dimensions, no animation, no shadow under a mark.
 
 Datawrapper's guide to type in charts, the New South Wales and London data-design guides and Butterick's "Grids of
 numbers" say the same with more examples.
@@ -499,7 +588,7 @@ Before, Folium had about thirty durations between 90 ms and 1.8 s, chosen one at
 - A text size, a duration or a colour outside these tables.
 - Monospace for a number, a date or a document. A light figure under 28 px. Funnel's digits in a serif title.
 - `tabular-nums`.
-- Gold as text, as data or as a fill. Green. Colour without a word.
+- Gold as text, as data or as a fill. Green, but the wash of an agreed band. Colour without a word.
 - A shadow on a card, a gradient, a box inside a box.
 - A menu with a row or a surface of its own.
 - Capitals for a sentence or a button. Centred text longer than two lines.

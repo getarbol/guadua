@@ -2,6 +2,54 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Drawn charts, from Ambar's PGP board, for any board that compares what happened with what was agreed:
+  `PeriodBars`, `CumulativeLine`, `BandBullets`, `RankBars`, `DivergingBars`, `MirrorBars`, `TrendTiles`,
+  `TimelineBar` and `ChartLegend`, with their shared scale and keyboard (`niceScale`, `plotScale`, `steppedIndex`,
+  `useMeasuredWidth`, `chartNumber`, `chartPercent`). Each is one keyboard stop the arrows walk, with Guadua's tip
+  and a live line for a screen reader. Tailwind gets `chart-band` (the one green: the band a signed agreement
+  allows, a wash and never a mark), `chart-band-edge` and the states `chart-status-within`, `-under`, `-over` and
+  `-small`.
+- `ChatChart` draws Ambar's comparisons when an answer asks for them by kind: `rank`, `periods` (against what was
+  expected, with the agreed `band` and the periods to come `projected`), `cumulative` (against a target), `band`,
+  `diverging` (with `highlight`), `mirror` and `tiles` (`groups`), each under the legend of its shapes and in the
+  report's table and CSV. They need no recharts. `eveTurnOf` reads them from a presentation.
+- `ChatDiagram` draws under a page policy that allows only its own styles (`style-src 'self'`): Mermaid's rules leave
+  the SVG and reach the page as a constructed stylesheet, scoped to the diagram, instead of showing black boxes.
+- A report prints in its container's chart tone; its table drops «Diferencia» on a phone so it no longer scrolls
+  sideways there, lists a projected period with its word and leaves it out of the total.
+- `arbol` and `critical` set `chart-secondary` too, so a comparison inside a green board stays grey.
+- `DivergingBars` writes a difference to one decimal (−2,4 %); `BandBullets` keeps its words over the 100 % rule.
+- `ui-state` titles and text are on the scale: 22 px, 18 px when compact, and 14 px.
+- `MirrorBars` takes a `quiet` row (both bars grey, its figures left to the tip) and a row's `tip`, which makes the row
+  a keyboard stop, as the other charts' rows are.
+- `Table` lines a column of figures up on the right on a computer: `{ title, align: 'end' }` in `head` and
+  `align="end"` on its cells. `TableHead` is exported.
+- A field's one column may shrink, so an input or a select keeps to a narrow field instead of spilling over its
+  neighbour (it did only inside `form-grid`).
+- The `green` chart tone (`data-chart-tone="green"` or a chart's `tone: 'green'`) draws a data product's series in
+  teal with its comparison in green, as Ambar's board and Manglar's answers do.
+- Charts follow the brand (getarbol.com/design.md): ink on white, softer (round bars, a dotted grid, a flat wash
+  under a line, the comparison dashed) and each bar's figure written over it. A chart's `tone` draws in gold what
+  Arbol did (`arbol`) or in coral what is critical (`critical`). Tailwind gets `chart-primary`,
+  `chart-primary-quiet`, `chart-primary-soft` and `chart-secondary`.
+- `ChatChart` draws a `breakdown` (a row per name with its figure, through `BreakdownList`) and a line that compares:
+  each point's `versus` as a dashed secondary line, with both `names` written at the lines' ends and in the tip.
+  Figures are written in the chat's locale, and a skeleton of the plot's size holds its place while recharts loads.
+- `ChatCharts` draws an answer's several charts, two abreast where the answer is wide enough. `ChatTurn.charts`
+  carries them, and `eveTurnOf` reads a presentation's `charts` or `plots` and merges an answer's presentation calls.
+- `ChatReport` opens an answer's charts as a report over the whole screen: each chart larger, the figure that sums it
+  up, and a table that compares every point (the gap and the change, never coloured, and a breakdown's share). It
+  saves the figures as a CSV and prints, or saves as a PDF, alone. `ChatChartsReport` is what an answer now draws: its
+  charts with «Abrir informe» and «CSV» under them. `ChatChart` takes `tall` and `bare`; an odd last chart of several
+  stands across both columns. New words in `ChatLabels` (`openReport`, `report`, `reportCsv`…) and the `maximize-2` icon.
+- On a phone the assistant's face heads its answer instead of standing beside it, so the words take the whole width.
+- `ChatDiagram` draws Mermaid text in the brand's ink, in light and dark, in Mermaid's strict mode; `AnswerText` draws
+  every ```mermaid block with it (a skeleton while the answer streams, the text itself when it cannot be drawn). It
+  keeps its drawn size and scrolls sideways on a phone. `mermaid` is a new optional peer, loaded with the first diagram.
+- `BreakdownList`'s bars are `chart-primary` on its soft track, so a chart's tone reaches them.
+
 ## 0.8.27 (2026-12-15)
 
 - `ProblemState` shows `reference` only for `server` and `offline`: a code under «Sin acceso» or «No se encontró» only

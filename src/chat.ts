@@ -39,7 +39,10 @@ export type { ChatSettings, ResolvedChatSettings } from './chat/chat-context';
 export type {
   ChatApproval,
   ChatBranch,
+  ChatChartBand,
   ChatChartData,
+  ChatChartGroup,
+  ChatChartPoint,
   ChatConversation,
   ChatDocument,
   ChatFile,
@@ -83,7 +86,10 @@ export {
   WritingDots,
 } from './chat/working/chat-working';
 export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-ups';
-export { ChatChart } from './chat/chart/chat-chart';
+export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
+export { ChatDiagram } from './chat/diagram/chat-diagram';
+export { ChatChartsReport, ChatReport } from './chat/report/chat-report';
+export type { ChatDiagramLabels } from './chat/diagram/chat-diagram';
 export {
   StepsPanel,
   chatPanelGroups,

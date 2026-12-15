@@ -54,6 +54,16 @@
   --color-coral: var(--coral);
   --color-coral-ink: var(--coral-ink);
   --color-coral-soft: var(--coral-soft);
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-primary-quiet: var(--chart-primary-quiet);
+  --color-chart-primary-soft: var(--chart-primary-soft);
+  --color-chart-secondary: var(--chart-secondary);
+  --color-chart-band: var(--chart-band);
+  --color-chart-band-edge: var(--chart-band-edge);
+  --color-chart-status-within: var(--chart-status-within);
+  --color-chart-status-under: var(--chart-status-under);
+  --color-chart-status-over: var(--chart-status-over);
+  --color-chart-status-small: var(--chart-status-small);
   /* `white` is the ground a thing sits on, so a card, a field or a sticky header inside a dialog takes the dialog's.
      `snow` is the white that never changes; `raised`, `shell` and `block` are brand.css's roles. */
   --color-white: var(--white);
@@ -255,8 +265,9 @@
   .form-grid .is-wide {
     grid-column: 1 / -1;
   }
-  /* A select is as wide as its longest option, which is wider than a column: keep it to its own. */
-  .form-grid .ui-field {
+  /* An input or a select is as wide as its own size, which can be wider than the field it sits in (a setting beside two
+     others, a column of a form): the field's one column may shrink, so the control keeps to the field. */
+  .ui-field {
     grid-template-columns: minmax(0, 1fr);
   }
   .form-grid .ui-select {

@@ -58,15 +58,85 @@ export interface StepReading {
   detail?: string | undefined;
 }
 
-/** A chart an answer draws from numbers it was given: a bar for each label, or a line through them. */
+/** One labelled number of a chart. */
+export interface ChatChartPoint {
+  label: string;
+  value: number;
+  /**
+   * The number it is compared with: on a line that compares, the same day of the week before; on `periods`, what was
+   * expected; on `cumulative`, the target; on `mirror`, the right-hand series.
+   */
+  versus?: number | undefined;
+  /** On `periods`, a period still to come, drawn hatched. */
+  projected?: boolean | undefined;
+  /** On `diverging`, a group the reading is about, drawn in the series' colour while the rest stay quiet. */
+  highlight?: boolean | undefined;
+}
+
+/** A band an agreement allows, as percentages of what was expected: 90 and 110. A null ceiling has no top. */
+export interface ChatChartBand {
+  floor: number;
+  ceiling: number | null;
+}
+
+/** One small multiple of a `tiles` chart: a subject and its points over the same periods as the others. */
+export interface ChatChartGroup {
+  title: string;
+  /** Quieter, after the title: its codes. */
+  detail?: string | undefined;
+  points: readonly ChatChartPoint[];
+}
+
+/**
+ * A chart an answer draws from numbers it was given: a bar for each label, a line through them, or, as a `breakdown`,
+ * a row for each label with its figure, for names too long to stand under a bar or more of them than fit. The other
+ * kinds are Guadua's drawn charts, for comparing against what was expected or agreed:
+ *
+ * - `rank`: the items that weigh most, ordered, each with its figure (`RankBars`).
+ * - `periods`: a bar per period against its expected value (`versus`), with the agreed `band` and the periods to
+ *   come `projected` (`PeriodBars`).
+ * - `cumulative`: a running total against its target (`versus`), the `band` widening with it (`CumulativeLine`).
+ * - `band`: each line's percentage of what was expected against the agreed `band`, with its state in words
+ *   (`BandBullets`).
+ * - `diverging`: how far each group stands from a reference, in percentage points, the `highlight`ed ones in colour
+ *   (`DivergingBars`).
+ * - `mirror`: two series per label, mirrored, named by `names` (`MirrorBars`).
+ * - `tiles`: the same measure for several subjects over the same periods, a small multiple each (`groups`,
+ *   `TrendTiles`).
+ */
 export interface ChatChartData {
-  kind: 'bar' | 'line';
+  kind:
+    | 'bar'
+    | 'line'
+    | 'breakdown'
+    | 'rank'
+    | 'periods'
+    | 'cumulative'
+    | 'band'
+    | 'diverging'
+    | 'mirror'
+    | 'tiles';
   /** What it shows, as its caption. */
   title: string;
   /** The values' unit: «mmHg». */
   unit?: string | undefined;
-  /** The points, oldest or first to the left. */
-  points: readonly { label: string; value: number }[];
+  /** The points, oldest or first to the left; the rows of a breakdown, from the top. */
+  points: readonly ChatChartPoint[];
+  /**
+   * A line that compares: what its points count and what their `versus` counts, each written at the end of its line,
+   * «Esta semana» and «Semana pasada». Without them the points' `versus` is not drawn.
+   */
+  names?: { value: string; versus: string } | undefined;
+  /** On `periods`, `cumulative` and `band`: the band an agreement allows. `band` without it reads 90 to 110. */
+  band?: ChatChartBand | undefined;
+  /** On `tiles`: the subjects, each with its points. */
+  groups?: readonly ChatChartGroup[] | undefined;
+  /**
+   * The two series the brand colours (getarbol.com/design.md): `arbol` draws in gold what Arbol did, such as the
+   * calls its agents made; `critical` draws in coral what cannot wait. `green` draws a data product's series in
+   * teal and green (Ambar, Manglar). Without it the chart takes its container's tone, ink by default.
+   */
+  tone?: 'arbol' | 'critical' | 'green' | undefined;
 }
 
 /** A place an answer offers to open: «Abrir la consulta». */
@@ -87,6 +157,8 @@ export interface ChatTurn {
   followUps?: readonly string[] | undefined;
   /** A chart it drew. */
   chart?: ChatChartData | undefined;
+  /** The charts it drew when they are several, after `chart`, in the order it gave them. */
+  charts?: readonly ChatChartData[] | undefined;
   /** Places it offers to open. */
   links?: readonly ChatLink[] | undefined;
 }

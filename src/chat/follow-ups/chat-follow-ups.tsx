@@ -1,9 +1,10 @@
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { chip } from '../../components/recipes';
-import { ChatChart } from '../chart/chat-chart';
+import { turnCharts } from '../chart/turn-charts';
 import { useChatSettings } from '../chat-context';
 import type { ChatLabels } from '../labels';
+import { ChatChartsReport } from '../report/chat-report';
 import { useStepTitle } from '../steps/steps-panel';
 import type { ChatTurn } from '../types';
 import { ChatWorking } from '../working/chat-working';
@@ -59,7 +60,7 @@ export function ChatFollowUps({
 
 /**
  * What an answer carries besides its text: while it is written, the step the assistant is on (which opens the side
- * panel); then its chart, the pages it points at and, under the latest answer, the questions it expects next.
+ * panel); then its charts, the pages it points at and, under the latest answer, the questions it expects next.
  * `ChatAnswer` draws it from the message's `turn`; a product draws it itself only beside an answer of its own.
  *
  * @example
@@ -104,7 +105,7 @@ export function ChatTurnDetails({
             <ChatWorking label={titleOf(active)} />
           </p>
         ))}
-      {turn.chart && <ChatChart chart={turn.chart} />}
+      <ChatChartsReport charts={turnCharts(turn)} />
       {links && links.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {links.map((link) => (

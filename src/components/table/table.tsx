@@ -2,6 +2,12 @@ import type { ReactNode } from 'react';
 
 import { tableRowHover } from '../recipes';
 
+/** A column's head: its name, and `align: 'end'` for a column of figures, which line up on their right edge. */
+export interface TableHead {
+  title: string;
+  align?: 'start' | 'end';
+}
+
 /**
  * A table of records that reads on a phone too. On a computer: a head on paper with rounded ends, set apart from the
  * rows, cells of 15 px
@@ -11,8 +17,19 @@ import { tableRowHover } from '../recipes';
  *   <Table head={['Fecha', 'Medicamento', 'Dosis']}>
  *     <TableRow><TableCell label="Medicamento" lead>Losartán</TableCell>…</TableRow>
  *   </Table>
+ *
+ * A column of figures ends on the right on a computer: `{ title: 'Servicios', align: 'end' }` in `head` and
+ * `align="end"` on its cells. On a phone every value stands after its label, as before.
  */
-export function Table({ head, label, children }: { head: string[]; label?: string; children: ReactNode }) {
+export function Table({
+  head,
+  label,
+  children,
+}: {
+  head: readonly (string | TableHead)[];
+  label?: string;
+  children: ReactNode;
+}) {
   return (
     <table
       aria-label={label}
@@ -20,15 +37,20 @@ export function Table({ head, label, children }: { head: string[]; label?: strin
     >
       <thead className="max-lg:hidden">
         <tr>
-          {head.map((title) => (
-            <th
-              key={title}
-              scope="col"
-              className="bg-paper text-muted h-10 px-3 text-[13px] font-medium whitespace-nowrap first:rounded-l-xl first:pl-4 last:rounded-r-xl"
-            >
-              {title}
-            </th>
-          ))}
+          {head.map((entry) => {
+            const column = typeof entry === 'string' ? { title: entry } : entry;
+            return (
+              <th
+                key={column.title}
+                scope="col"
+                className={`bg-paper text-muted h-10 px-3 text-[13px] font-medium whitespace-nowrap first:rounded-l-xl first:pl-4 last:rounded-r-xl ${
+                  column.align === 'end' ? 'text-right' : ''
+                }`}
+              >
+                {column.title}
+              </th>
+            );
+          })}
         </tr>
         {/* A row on paper under the pointer would touch the head's paper and read as one piece with it. */}
         <tr aria-hidden="true">
@@ -56,19 +78,22 @@ export function TableRow({ children, link = false }: { children: ReactNode; link
 
 /**
  * A cell. `label` is its column's name, said before it on a phone. `lead` is the row's title (on a phone it comes
- * first, larger); `figures` sets a number in Funnel Display at 16 px; `nowrap` keeps a date on one line.
+ * first, larger); `figures` sets a number in Funnel Display at 16 px; `nowrap` keeps a date on one line; `align="end"`
+ * lines a figure up on the right on a computer, under its head's `align: 'end'`.
  */
 export function TableCell({
   label,
   lead = false,
   figures = false,
   nowrap = false,
+  align = 'start',
   children,
 }: {
   label: string;
   lead?: boolean;
   figures?: boolean;
   nowrap?: boolean;
+  align?: 'start' | 'end';
   children: ReactNode;
 }) {
   const desk =
@@ -89,7 +114,7 @@ export function TableCell({
         figures
           ? 'figures text-ink text-[16px] font-normal max-lg:before:font-sans lg:whitespace-nowrap'
           : 'text-ink-2'
-      } ${nowrap ? 'lg:whitespace-nowrap' : ''}`}
+      } ${nowrap ? 'lg:whitespace-nowrap' : ''} ${align === 'end' ? 'lg:text-right' : ''}`}
     >
       {children}
     </td>

@@ -45,6 +45,42 @@ export interface ChatLabels {
   readingAloud: string;
   followUps: string;
   loadingChart: string;
+  /** A chart whose values are all zero or missing. */
+  emptyChart: string;
+  /** Opens an answer's charts as a report of their own, larger, with their tables. */
+  openReport: string;
+  /** The report's title when it holds several charts. */
+  report: string;
+  /** Saves every chart's figures as a CSV file. */
+  reportCsv: string;
+  /** Prints the report, or saves it as a PDF. */
+  reportPdf: string;
+  /** The columns of a chart's table and of the CSV: the chart, the label, its figure, what it is compared with. */
+  reportChart: string;
+  reportLabel: string;
+  reportValue: string;
+  reportVersus: string;
+  /** The gap between a figure and what it is compared with, and that gap as a share. */
+  reportDifference: string;
+  reportChange: string;
+  /** A row's part of the whole, in a breakdown. */
+  reportShare: string;
+  reportTotal: string;
+  /** The latest figure of a line, at the head of its section. */
+  reportLatest: string;
+  /** A line's state against its agreed band, written beside its figure. */
+  bandWithin: string;
+  bandUnder: string;
+  bandOver: string;
+  /** The two sides of a diverging chart. */
+  divergingLess: string;
+  divergingMore: string;
+  /** The legend of a comparison: its name, the agreed band with its range, and the periods still to come. */
+  chartLegend: string;
+  chartBand: (floor: number, ceiling: number | null) => string;
+  chartProjected: string;
+  /** Against what a total or a figure is compared: «frente a Semana pasada». */
+  reportAgainst: (name: string) => string;
 
   // The composer
   question: string;
@@ -238,6 +274,30 @@ export const CHAT_SPANISH: ChatLabels = {
   readingAloud: 'Leyendo en voz alta',
   followUps: 'Preguntas sugeridas',
   loadingChart: 'Cargando gráfico…',
+  emptyChart: 'Sin datos',
+  openReport: 'Abrir informe',
+  report: 'Informe',
+  reportCsv: 'CSV',
+  reportPdf: 'PDF',
+  reportChart: 'Gráfico',
+  reportLabel: 'Dato',
+  reportValue: 'Valor',
+  reportVersus: 'Comparación',
+  reportDifference: 'Diferencia',
+  reportChange: 'Cambio',
+  reportShare: 'Del total',
+  reportTotal: 'Total',
+  reportLatest: 'Último',
+  bandWithin: 'En banda',
+  bandUnder: 'Bajo la banda',
+  bandOver: 'Sobre la banda',
+  divergingLess: 'Menos',
+  divergingMore: 'Más',
+  chartLegend: 'Leyenda',
+  chartBand: (floor, ceiling) =>
+    ceiling === null ? `Banda desde ${floor} %` : `Banda ${floor} %–${ceiling} %`,
+  chartProjected: 'Proyectado',
+  reportAgainst: (name) => `frente a ${name}`,
 
   question: 'Pregúntale a Arbi',
   placeholder: 'Pregúntale a Arbi',
@@ -435,6 +495,29 @@ export const CHAT_ENGLISH: ChatLabels = {
   readingAloud: 'Reading aloud',
   followUps: 'Suggested questions',
   loadingChart: 'Loading chart…',
+  emptyChart: 'No data',
+  openReport: 'Open report',
+  report: 'Report',
+  reportCsv: 'CSV',
+  reportPdf: 'PDF',
+  reportChart: 'Chart',
+  reportLabel: 'Label',
+  reportValue: 'Value',
+  reportVersus: 'Compared with',
+  reportDifference: 'Difference',
+  reportChange: 'Change',
+  reportShare: 'Of total',
+  reportTotal: 'Total',
+  reportLatest: 'Latest',
+  bandWithin: 'Within the band',
+  bandUnder: 'Under the band',
+  bandOver: 'Over the band',
+  divergingLess: 'Less',
+  divergingMore: 'More',
+  chartLegend: 'Legend',
+  chartBand: (floor, ceiling) => (ceiling === null ? `Band from ${floor} %` : `Band ${floor}–${ceiling} %`),
+  chartProjected: 'Projected',
+  reportAgainst: (name) => `against ${name}`,
 
   question: 'Ask Arbi',
   placeholder: 'Ask Arbi',
