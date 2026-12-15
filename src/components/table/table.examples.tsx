@@ -104,6 +104,12 @@ export const docs: ComponentDocs = {
     'A real `table` with a header row; on a phone each row becomes a block whose cells keep their `label`, so a value is never read without its name. A row that is a link has one link, the whole row its target. A sortable head is a button inside the `th`, whose `aria-sort` says the order the rows are in; the name of the button says what pressing it asks for (`labels.sortBy`, Spanish by default).',
   examples: [
     {
+      title: 'Loading',
+      render: () => (
+        <Table label="Pacientes" head={['Paciente', 'Documento', 'Estado', 'Última cita']} loading={4} />
+      ),
+    },
+    {
       title: 'A list that grows as it scrolls',
       description:
         "`stickyHead` keeps the head in sight, `more` asks for the next page as the end comes into view, and `backToTop` (off by default) brings a round button that takes the page back to the table's start once it has scrolled well down.",

@@ -6,6 +6,7 @@ import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
 import { MoreRows } from '../more-rows/more-rows';
 import { tableHeadRow, tableRowHover } from '../recipes';
+import { Skeleton } from '../skeleton/skeleton';
 
 /**
  * A column's head: its name, `align: 'end'` for a column of figures, which line up on their right edge, and `sortKey`
@@ -65,6 +66,7 @@ export function Table({
   more,
   backToTop = false,
   rise = true,
+  loading,
   labels = TABLE_LABELS,
   children,
 }: {
@@ -96,9 +98,14 @@ export function Table({
    * rises on its own. Off for a table whose rows are redrawn while the person reads it.
    */
   rise?: boolean;
+  /**
+   * The rows are on their way: this many rows of the table's own rows and cells, a line in each, under the head that is
+   * already known, so the first rows land where the outline stood. The first column is the row's title (`lead`).
+   */
+  loading?: number;
   /** The words a sortable head says to a screen reader; Spanish by default. */
   labels?: TableLabels;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const sticky = stickyFirstColumn
     ? 'lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--color-hairline)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
@@ -152,7 +159,12 @@ export function Table({
           <td colSpan={head.length} className="h-1.5 p-0" />
         </tr>
       </thead>
-      <tbody className={`max-lg:block ${rise ? 'rows-rise' : ''}`}>{children}</tbody>
+      <tbody
+        className={`max-lg:block ${rise && loading === undefined ? 'rows-rise' : ''}`}
+        aria-busy={loading === undefined ? undefined : true}
+      >
+        {loading === undefined ? children : <LoadingRows rows={loading} head={head} />}
+      </tbody>
     </table>
   );
   const remaining =
@@ -166,6 +178,28 @@ export function Table({
       {back && <BackToTop target={start} label={back.label} screens={back.screens} />}
     </div>
   );
+}
+
+/** Widths of the outline's lines, so its rows read as different rows. */
+const LINE_WIDTHS = ['72%', '58%', '84%', '64%', '76%', '52%'];
+
+/** A table's rows while they are read: its own rows and cells, a line where each cell's words go. */
+function LoadingRows({ rows, head }: { rows: number; head: readonly (string | TableHead)[] }) {
+  const titles = head.map((entry) => (typeof entry === 'string' ? entry : entry.title));
+  return Array.from({ length: rows }, (_, row) => (
+    <TableRow key={row}>
+      {titles.map((title, column) => (
+        <TableCell key={title} label={title} lead={column === 0}>
+          <span className="flex h-[1lh] items-center" aria-hidden="true">
+            <Skeleton
+              width={LINE_WIDTHS[(row + column) % LINE_WIDTHS.length] ?? '60%'}
+              height={column === 0 ? 12 : 10}
+            />
+          </span>
+        </TableCell>
+      ))}
+    </TableRow>
+  ));
 }
 
 /** The way back's settings: none when it is off, its defaults for `true`. */

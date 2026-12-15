@@ -4,6 +4,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `Table` takes `loading` (a number of rows): its own rows and cells with a line in each, under its head, instead
+  of `SkeletonRows` in cells that lacked the table's room.
 - `Stat` takes `loading`: its name stays and a line holds the figure's room at the figure's height.
 - `BreakdownList`'s `loading` draws its rows as they will stand, named from `items` when it has them, with the
   bar's empty track, instead of three tall blocks that looked like nothing it shows.
