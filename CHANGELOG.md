@@ -2,6 +2,14 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `BackToTop`: the way back to the start of a long list, as in a document. A round ink button at the lower right
+  shows once the page has scrolled a screen and a half; pressed, the page glides back to the list's start (it jumps
+  with reduced motion) and the focus goes there. Opt-in.
+- `Table` grows as it scrolls with `more` (`shown`, `total` or `hasMore`, `onReach`: the next page is asked for as the
+  end comes into view) and takes `backToTop` (off by default; `true` or `{ label, screens }`).
+
 ## 0.8.30 (2026-12-15)
 
 - `tableHeadRow()` and `Table`'s `stickyHead` (`'top'` or `'under-toolbar'`): a list's head that stays in sight while
