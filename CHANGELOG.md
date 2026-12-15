@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- Text and serif titles look as they did before 0.8.21 on every screen: the regular titles and the system's own
+  smoothing on screens of ordinary density are gone.
+
 ## 0.8.21 (2026-12-14)
 
 - On a screen of ordinary density (1×, most external monitors) serif titles are regular instead of light, and text

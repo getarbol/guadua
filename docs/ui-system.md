@@ -146,9 +146,7 @@ own that enlarges the page was tried and left out; see "The study".
 ### Weight, spacing and line
 
 - **400** for text, **500** for what leads a row or names a thing (a field's label too), **300** for serif titles
-  and for figures of 28 px or more. On a screen of ordinary density (1×, most external monitors) a serif title is
-  **400** and text is drawn with the system's own smoothing: a light stroke there is under one device pixel and
-  reads blurred. **600** only inside written text (a bold word or a heading in Arbi's answer or
+  and for figures of 28 px or more. **600** only inside written text (a bold word or a heading in Arbi's answer or
   in the editor), where bold must stand out from medium.
 - Letter spacing is zero, with two exceptions: serif titles tighten (−0.02 em, −0.03 em from 36 px) and an eyebrow in
   capitals opens (0.14 em at 12 px).

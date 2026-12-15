@@ -129,10 +129,6 @@
   font-family: var(--font-serif);
   font-weight: 300;
   letter-spacing: -0.025em;
-  /* On a screen of ordinary density a light stroke is under one device pixel and blurs: regular there. */
-  @media (max-resolution: 1.5dppx) {
-    font-weight: 400;
-  }
 }
 
 /*

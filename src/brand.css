@@ -132,14 +132,6 @@ body {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-/* A screen of ordinary density (one device pixel per CSS pixel, most external monitors): grayscale smoothing thins
-   every stroke below a pixel and the text reads blurred, so the system's own smoothing draws it. */
-@media (max-resolution: 1.5dppx) {
-  body {
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
-  }
-}
 body:has(dialog[open]) {
   overflow: hidden;
 }
