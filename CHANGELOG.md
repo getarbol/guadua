@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.23 (2026-12-15)
 
 - `Table` keeps a small gap under its head, so a row on paper under the pointer no longer touches the head's paper,
   and that row's ends round like the head's.
