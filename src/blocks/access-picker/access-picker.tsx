@@ -90,9 +90,17 @@ function Words({ item }: { item: AccessItem }) {
   );
 }
 
+/** A group: it clips only up and down, so its heading's band stays inside it and a row's ring still shows at the sides. */
+const SECTION = 'overflow-y-clip pt-1';
+
+/**
+ * A group's heading, held at the top while its rows scroll by. A scroller with padding at its top (a dialog's body)
+ * holds it that far down, and the rows going up would show in that band; the heading's own band reaches up over it.
+ * Its section clips what it draws (`SECTION`), so it never covers the group above, nor the search.
+ */
 function Heading({ group, aside }: { group: AccessGroup; aside?: ReactNode }) {
   return (
-    <h3 className="text-ink bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium">
+    <h3 className="text-ink bg-raised before:bg-raised sticky top-0 z-[1] m-0 flex h-11 items-center gap-2.5 px-3 text-[15px] font-medium before:absolute before:inset-x-0 before:bottom-full before:h-12">
       {group.mark}
       <span className="flex flex-1 items-center">{group.title ?? group.name}</span>
       {aside}
@@ -183,7 +191,7 @@ export function AccessPicker(props: Props) {
           }}
         >
           {found.map((group) => (
-            <section key={group.key} aria-label={group.name} className="pt-1 pb-2">
+            <section key={group.key} aria-label={group.name} className={`${SECTION} pb-2`}>
               {group.name && <Heading group={group} />}
               {group.items.map((item) => (
                 <label key={item.value} className={`${ROW} ${item.value === value ? 'bg-paper/60' : ''}`}>
@@ -241,7 +249,7 @@ export function AccessPicker(props: Props) {
           </>
         );
         return (
-          <section key={group.key} aria-label={group.name} className="pt-1">
+          <section key={group.key} aria-label={group.name} className={SECTION}>
             {group.name && <Heading group={group} aside={toggle} />}
             <ul className="m-0 grid list-none gap-0.5 p-0 pb-2">
               {group.items.map((item) => {
