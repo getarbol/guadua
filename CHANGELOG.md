@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.32 (2026-12-15)
 
 - `logoWaitPhase(periodMs)`: a waiting `ui-logo` that takes over from another (the sign-in's opening screen, then the
   first page's) goes on where that one was instead of starting over; the wait loop now reads `--wait-phase` as its
