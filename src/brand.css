@@ -2979,6 +2979,57 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   }
 }
 
+/* A line of tabs wider than its frame fades at the edge that hides more, so a cut name reads as «there is more this
+   way». The fade follows the scroll and is absent at each end, and absent when every tab fits; the bottom hairline
+   stays whole. Without scroll-driven animations the line simply scrolls, as before. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  .ui-tab-line {
+    mask-image:
+      linear-gradient(black, black),
+      linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-start),
+        black calc(100% - var(--fade-end)),
+        transparent
+      );
+    mask-size:
+      100% 1px,
+      100% 100%;
+    mask-position:
+      bottom,
+      0 0;
+    mask-repeat: no-repeat;
+    animation:
+      ui-tab-fade-start linear both,
+      ui-tab-fade-end linear both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range:
+      0 32px,
+      calc(100% - 32px) 100%;
+  }
+}
+@keyframes ui-tab-fade-start {
+  to {
+    --fade-start: 40px;
+  }
+}
+@keyframes ui-tab-fade-end {
+  from {
+    --fade-end: 40px;
+  }
+}
+
 /* The two series the brand colours. Gold marks what Arbol did (the calls its agents made, the appointments they
    booked), coral what is critical. Their figures are always written on the chart, so the colour is never the only
    way to read them. */

@@ -62,7 +62,7 @@ export function TabsList({
   const base =
     variant === 'pill'
       ? 'bg-paper-2 relative inline-flex gap-0.5 rounded-full p-[3px]'
-      : 'no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)]';
+      : 'ui-tab-line no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)]';
   return <TabsListPart {...props} className={composeClassName(base, className)} />;
 }
 
@@ -157,7 +157,7 @@ export function Tabs({
         className={
           pill
             ? `${pillGround} relative inline-flex gap-0.5 rounded-full p-[3px] ${listClassName}`
-            : `no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)] ${held} ${listClassName}`
+            : `ui-tab-line no-scrollbar relative flex gap-0.5 overflow-x-auto bg-white shadow-[inset_0_-1px_0_var(--color-hairline)] ${held} ${listClassName}`
         }
       >
         {items.map((item) => (

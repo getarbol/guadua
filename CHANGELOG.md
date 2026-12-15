@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- A line of tabs wider than its frame fades at the edge that hides more tabs, following the scroll, so a cut name
+  reads as more to see. Every tab that fits, and each end of the scroll, shows no fade; the hairline stays whole.
+
 ## 0.8.35 (2026-12-15)
 
 - A skeleton has its own ground (`--skel`). In the dark it stands a step above the page, where `stone-100` was
