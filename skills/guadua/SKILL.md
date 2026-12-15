@@ -35,6 +35,7 @@ Optional peers only when you import that entry:
 | `@arbol-ai/guadua/markdown`             | the six `@tiptap/*` packages Guadua lists                  |
 | `@arbol-ai/guadua/chat`                 | `react-markdown`, `remark-gfm`                            |
 | `@arbol-ai/guadua/chat` + charts        | `recharts`                                                |
+| `@arbol-ai/guadua/chat` + diagrams      | `mermaid`                                                 |
 | `@arbol-ai/guadua/chat/eve`             | `eve`                                                     |
 | `@arbol-ai/guadua/pdf`                  | `pdfjs-dist`                                              |
 

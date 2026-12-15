@@ -471,6 +471,16 @@ on the chart: the colour says whose work it is, the words say the value.
 - **Each bar says its figure over it**, 12 px, the latest in ink and the rest muted; a breakdown writes it at the
   row's end; a line names itself at its end.
 
+### Diagrams
+
+An answer draws a process, a flow or a sequence as a diagram: `AnswerText` turns every ```mermaid block into
+`ChatDiagram`. It wears the same ink as a chart: white boxes edged by a hairline (`stone-300`), words in `ink` at
+13–14 px in the interface face, arrows in `ink-2`, no fill colour, no gradient, no shadow. Mermaid runs in its
+strict mode (no script, no HTML labels, no link that runs code) and loads with the first diagram, so a page without
+one never downloads it. A diagram keeps its drawn size and scrolls sideways where the column is narrower: shrunk
+to fit a phone, its words fall below 12 px. While an answer is still being written its diagram is a skeleton; text
+Mermaid cannot read stays visible as its text, with one quiet line that says so.
+
 ### Any new chart
 
 1. Write the question it answers in one sentence. If a number answers it, show the number.

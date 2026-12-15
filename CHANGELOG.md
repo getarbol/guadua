@@ -13,6 +13,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   Figures are written in the chat's locale, and a skeleton of the plot's size holds its place while recharts loads.
 - `ChatCharts` draws an answer's several charts, two abreast where the answer is wide enough. `ChatTurn.charts`
   carries them, and `eveTurnOf` reads a presentation's `charts` or `plots` and merges an answer's presentation calls.
+- `ChatDiagram` draws Mermaid text in the brand's ink, in light and dark, in Mermaid's strict mode; `AnswerText` draws
+  every ```mermaid block with it (a skeleton while the answer streams, the text itself when it cannot be drawn). It
+  keeps its drawn size and scrolls sideways on a phone. `mermaid` is a new optional peer, loaded with the first diagram.
 - `BreakdownList`'s bars are `chart-primary` on its soft track, so a chart's tone reaches them.
 
 ## 0.8.20 (2026-12-14)

@@ -135,6 +135,7 @@
     "@ui-sdk/react": "0.1.0-beta.20",
     "@vitejs/plugin-react": "6.3.0",
     "eve": "1.9.0",
+    "mermaid": "11.17.2",
     "pdfjs-dist": "6.5.438",
     "publint": "0.3.25",
     "react": "19.3.1",
@@ -160,6 +161,7 @@
     "@ui-sdk/core": "0.1.0-beta.20",
     "@ui-sdk/react": "0.1.0-beta.20",
     "eve": "^1.9.0",
+    "mermaid": "^11.6.0",
     "pdfjs-dist": "^6.5.438",
     "playwright": ">=1.50.0",
     "react": "^19.0.0",
@@ -191,10 +193,10 @@
     "@tiptap/starter-kit": {
       "optional": true
     },
-    "react-markdown": {
+    "eve": {
       "optional": true
     },
-    "remark-gfm": {
+    "mermaid": {
       "optional": true
     },
     "pdfjs-dist": {
@@ -203,10 +205,13 @@
     "playwright": {
       "optional": true
     },
-    "eve": {
+    "react-markdown": {
       "optional": true
     },
     "recharts": {
+      "optional": true
+    },
+    "remark-gfm": {
       "optional": true
     }
   },

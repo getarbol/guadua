@@ -85,6 +85,8 @@ export {
 } from './chat/working/chat-working';
 export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-ups';
 export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
+export { ChatDiagram } from './chat/diagram/chat-diagram';
+export type { ChatDiagramLabels } from './chat/diagram/chat-diagram';
 export {
   StepsPanel,
   chatPanelGroups,
