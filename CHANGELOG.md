@@ -6,6 +6,7 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `Table`'s rows rise into place one after another as they arrive (`rows-rise`), as every list's do; `rise={false}`
   keeps them still.
+- A skeleton's shine follows the theme (`--skel-shine`): in the dark it no longer sweeps near-white across the page.
 
 ## 0.8.32 (2026-12-15)
 
