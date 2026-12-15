@@ -1161,17 +1161,17 @@ mark.ui-hl {
 }
 .ui-state h3 {
   margin-top: 6px;
-  font: 300 24px/1.15 var(--serif);
+  font: 300 22px/1.15 var(--serif);
   letter-spacing: -0.015em;
 }
 .ui-state--compact h3 {
   margin-top: 0;
-  font-size: 19px;
+  font-size: 18px;
 }
 .ui-state__text {
   max-width: 60ch;
   color: var(--ink-2);
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .ui-state__actions {
   display: flex;
@@ -2988,6 +2988,7 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   --chart-primary: var(--bloom-deep);
   --chart-primary-quiet: var(--bloom);
   --chart-primary-soft: color-mix(in oklab, var(--bloom) 14%, transparent);
+  --chart-secondary: var(--faint);
 }
 
 /* A data product's series in teal and green (Ambar and Manglar, by the owner's decision of 15 December 2026): the
@@ -3004,6 +3005,7 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   --chart-primary: var(--coral-ink);
   --chart-primary-quiet: var(--coral);
   --chart-primary-soft: var(--coral-soft);
+  --chart-secondary: var(--faint);
 }
 
 /* A report prints as it is shown, alone: a copy of it goes to the end of the body to be printed (the dialog is drawn

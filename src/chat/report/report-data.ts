@@ -11,6 +11,8 @@ export interface ReportRow {
   change: number | undefined;
   /** The row's share of the whole, for a breakdown. */
   share: number | undefined;
+  /** A period still to come: listed, but out of the total. */
+  projected: boolean;
 }
 
 /** Kinds whose figures never add up: a reading through time, a running total, percentages and differences. */
@@ -63,17 +65,27 @@ export function reportRows(chart: ChatChartData): ReportRow[] {
     const change =
       versus === undefined || versus === 0 ? undefined : (point.value - versus) / Math.abs(versus);
     const share = chart.kind === 'breakdown' && whole > 0 ? point.value / whole : undefined;
-    return { label: point.label, value: point.value, versus, difference, change, share };
+    return {
+      label: point.label,
+      value: point.value,
+      versus,
+      difference,
+      change,
+      share,
+      projected: point.projected === true,
+    };
   });
 }
 
 /** The sum of the chart's figures and of what they compare with; only asked of a chart that `sumsUp`. */
 export function reportTotal(chart: ChatChartData): { value: number; versus: number | undefined } {
-  const value = chart.points.reduce((sum, point) => sum + point.value, 0);
+  // A period still to come is a projection, not a figure: the total adds what happened.
+  const counted = chart.points.filter((point) => point.projected !== true);
+  const value = counted.reduce((sum, point) => sum + point.value, 0);
   if (!compares(chart)) {
     return { value, versus: undefined };
   }
-  const versus = chart.points.reduce((sum, point) => sum + (point.versus ?? 0), 0);
+  const versus = counted.reduce((sum, point) => sum + (point.versus ?? 0), 0);
   return { value, versus };
 }
 

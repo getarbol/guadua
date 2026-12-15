@@ -21,16 +21,16 @@ export interface DivergingBarsLabels {
 
 const LABELS: DivergingBarsLabels = { less: 'Menos', more: 'Más' };
 
-/** A signed difference in percentage points, rounded: «+3 %», «−12 %», «0 %». */
+/** A signed difference in percentage points, to one decimal: «+3 %», «−2,4 %», «0 %». */
 function signedPercent(value: number | null): string {
   if (value === null) {
     return '—';
   }
-  const magnitude = Math.round(Math.abs(value));
+  const magnitude = Math.round(Math.abs(value) * 10) / 10;
   if (magnitude === 0) {
     return '0 %';
   }
-  return `${value > 0 ? '+' : '−'}${magnitude.toLocaleString('es-CO')} %`;
+  return `${value > 0 ? '+' : '−'}${magnitude.toLocaleString('es-CO', { maximumFractionDigits: 1 })} %`;
 }
 
 /**

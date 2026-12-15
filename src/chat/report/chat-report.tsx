@@ -93,6 +93,12 @@ function printReport(report: HTMLElement | null) {
     return;
   }
   copy.classList.add('ui-report-print');
+  // The copy leaves the page's tree, so it carries the tone its charts took from the container they were in.
+  const holder = report.closest<HTMLElement>('[data-chart-tone]');
+  const tone = holder?.dataset.chartTone;
+  if (tone && copy.dataset.chartTone === undefined) {
+    copy.dataset.chartTone = tone;
+  }
   renameIds(copy);
   fitPlots(copy);
   document.body.append(copy);
@@ -328,7 +334,7 @@ function ReportTable({ chart, words }: { chart: ChatChartData; words: ChatLabels
   const cell = 'h-10 px-3 text-[14px] first:ps-0 last:pe-0';
   return (
     <div className="-mx-4 mt-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <table className="w-full min-w-[420px] border-collapse">
+      <table className="w-full border-collapse">
         <thead>
           <tr className="shadow-[inset_0_-1px_0_var(--color-hairline)]">
             <th scope="col" className={`${head} text-left`}>
@@ -342,7 +348,7 @@ function ReportTable({ chart, words }: { chart: ChatChartData; words: ChatLabels
                 <th scope="col" className={`${head} text-right`}>
                   {chart.names?.versus ?? words.reportVersus}
                 </th>
-                <th scope="col" className={`${head} text-right`}>
+                <th scope="col" className={`${head} hidden text-right sm:table-cell`}>
                   {words.reportDifference}
                 </th>
                 <th scope="col" className={`${head} text-right`}>
@@ -366,12 +372,13 @@ function ReportTable({ chart, words }: { chart: ChatChartData; words: ChatLabels
             >
               <th scope="row" className={`${cell} text-ink text-left font-normal`}>
                 {row.label}
+                {row.projected && <span className="text-muted"> · {words.chartProjected}</span>}
               </th>
               <td className={`${cell} text-ink text-right`}>{written(row.value)}</td>
               {comparing && (
                 <>
                   <td className={`${cell} text-muted text-right`}>{written(row.versus)}</td>
-                  <td className={`${cell} text-ink-2 text-right`}>
+                  <td className={`${cell} text-ink-2 hidden text-right sm:table-cell`}>
                     {row.difference === undefined ? '—' : signed(row.difference, locale)}
                   </td>
                   <td className={`${cell} text-ink-2 text-right`}>
@@ -397,7 +404,7 @@ function ReportTable({ chart, words }: { chart: ChatChartData; words: ChatLabels
               {comparing && (
                 <>
                   <td className={`${cell} text-muted text-right`}>{written(total.versus)}</td>
-                  <td className={`${cell} text-ink-2 text-right`}>
+                  <td className={`${cell} text-ink-2 hidden text-right sm:table-cell`}>
                     {total.versus === undefined ? '—' : signed(total.value - total.versus, locale)}
                   </td>
                   <td className={`${cell} text-ink-2 text-right`}>

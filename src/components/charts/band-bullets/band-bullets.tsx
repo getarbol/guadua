@@ -117,7 +117,7 @@ export function BandBullets({
                   >
                     <span className="bg-white">{row.label}</span>
                     {row.status === 'within' || row.percent === null ? null : (
-                      <span className="text-muted text-[12px] font-normal @[640px]:hidden">
+                      <span className="text-muted bg-white text-[12px] font-normal @[640px]:hidden">
                         {' '}
                         · {row.statusText}
                       </span>
@@ -149,7 +149,7 @@ export function BandBullets({
                         style={{ left: at(row.percent) }}
                       />
                       <span
-                        className="text-ink absolute top-1/2 -translate-y-1/2 bg-white/90 text-[12px] font-semibold whitespace-nowrap"
+                        className="text-ink absolute top-1/2 -translate-y-1/2 bg-white text-[12px] font-semibold whitespace-nowrap"
                         style={{ left: `min(calc(${at(row.percent)} + 12px), calc(100% + 8px))` }}
                       >
                         {shown}

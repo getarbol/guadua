@@ -93,7 +93,35 @@ function brandTheme() {
   };
 }
 
-type Drawn = { status: 'drawing' } | { status: 'drawn'; svg: string } | { status: 'failed' };
+type Drawn = { status: 'drawing' } | { status: 'drawn'; svg: string; css: string } | { status: 'failed' };
+
+/** Mermaid's `<style>` elements inside an SVG. */
+const STYLE_ELEMENT = /<style[^>]*>([\s\S]*?)<\/style>/gu;
+
+/**
+ * Mermaid writes its look as a `<style>` inside the SVG, which a page whose policy allows only its own styles
+ * (`style-src 'self'`) refuses, leaving black boxes. The rules leave the SVG and reach the page as a constructed
+ * stylesheet, which that policy allows; they are scoped to the diagram's id, so they touch nothing else.
+ */
+function splitStyles(svg: string): { svg: string; css: string } {
+  const rules = [...svg.matchAll(STYLE_ELEMENT)].map((match) => match[1] ?? '');
+  return { svg: svg.replaceAll(STYLE_ELEMENT, ''), css: rules.join('\n') };
+}
+
+/** Adopts a diagram's rules while it is shown, and drops them when it leaves or is drawn again. */
+function useDiagramStyles(css: string | undefined) {
+  useEffect(() => {
+    if (!css) {
+      return;
+    }
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((adopted) => adopted !== sheet);
+    };
+  }, [css]);
+}
 
 /** One drawing at a time: Mermaid keeps its settings in one place, so two diagrams drawn at once would share them. */
 let queue: Promise<unknown> = Promise.resolve();
@@ -114,7 +142,7 @@ async function draw(id: string, source: string): Promise<Drawn> {
   });
   try {
     const { svg } = await mermaid.render(id, source);
-    return { status: 'drawn', svg };
+    return { status: 'drawn', ...splitStyles(svg) };
   } catch {
     return { status: 'failed' };
   }
@@ -154,6 +182,7 @@ export function ChatDiagram({
   const id = `diagram-${useId().replaceAll(':', '')}`;
   const theme = usePageTheme();
   const [drawn, setDrawn] = useState<Drawn>({ status: 'drawing' });
+  useDiagramStyles(drawn.status === 'drawn' ? drawn.css : undefined);
 
   useEffect(() => {
     if (!whole) {

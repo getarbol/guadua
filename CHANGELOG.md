@@ -15,6 +15,13 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   expected, with the agreed `band` and the periods to come `projected`), `cumulative` (against a target), `band`,
   `diverging` (with `highlight`), `mirror` and `tiles` (`groups`), each under the legend of its shapes and in the
   report's table and CSV. They need no recharts. `eveTurnOf` reads them from a presentation.
+- `ChatDiagram` draws under a page policy that allows only its own styles (`style-src 'self'`): Mermaid's rules leave
+  the SVG and reach the page as a constructed stylesheet, scoped to the diagram, instead of showing black boxes.
+- A report prints in its container's chart tone; its table drops «Diferencia» on a phone so it no longer scrolls
+  sideways there, lists a projected period with its word and leaves it out of the total.
+- `arbol` and `critical` set `chart-secondary` too, so a comparison inside a green board stays grey.
+- `DivergingBars` writes a difference to one decimal (−2,4 %); `BandBullets` keeps its words over the 100 % rule.
+- `ui-state` titles and text are on the scale: 22 px, 18 px when compact, and 14 px.
 - The `green` chart tone (`data-chart-tone="green"` or a chart's `tone: 'green'`) draws a data product's series in
   teal with its comparison in green, as Ambar's board and Manglar's answers do.
 - Charts follow the brand (getarbol.com/design.md): ink on white, softer (round bars, a dotted grid, a flat wash
