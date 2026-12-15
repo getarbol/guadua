@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.29 (2026-12-15)
 
 - `Table` orders its rows from a head: a column with `sortKey` in `head` becomes a button with `aria-sort` on its
   `th`, and the product holds the order (`sort: { key, direction }`) and sorts its rows on `onSortChange`. The
