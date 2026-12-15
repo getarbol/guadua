@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.35 (2026-12-15)
 
 - A skeleton has its own ground (`--skel`). In the dark it stands a step above the page, where `stone-100` was
   so close to it that what was on its way barely showed.
