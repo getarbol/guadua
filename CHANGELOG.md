@@ -37,6 +37,43 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   keeps its drawn size and scrolls sideways on a phone. `mermaid` is a new optional peer, loaded with the first diagram.
 - `BreakdownList`'s bars are `chart-primary` on its soft track, so a chart's tone reaches them.
 
+## 0.8.27 (2026-12-15)
+
+- `ProblemState` shows `reference` only for `server` and `offline`: a code under «Sin acceso» or «No se encontró» only
+  confused.
+
+## 0.8.26 (2026-12-15)
+
+- `ProblemState` says less: a title of two or three words and one short line («Sin acceso» · «Pide acceso a un
+  administrador.»). Its words are exported as `PROBLEM_LABELS_ES` and `PROBLEM_LABELS_EN`, so a product read in English
+  passes the English set instead of writing its own.
+
+## 0.8.25 (2026-12-15)
+
+- The sidebar's home link is a `ui-logo-host`, so a product's `ui-logo` draws again under the pointer there.
+
+## 0.8.24 (2026-12-15)
+
+- `ui-logo`: a product's logo draws itself on arrival, draws a stroke again under the pointer of its host
+  (`ui-logo-host`) and loops while it waits, from data attributes on its strokes and the product's own rhythm in custom
+  properties. Products no longer keep their own copy of these keyframes.
+- `ui-reveal-late`: a loading screen stays hidden for its first 300 ms, so a fast load never flashes it.
+
+## 0.8.23 (2026-12-15)
+
+- `Table` keeps a small gap under its head, so a row on paper under the pointer no longer touches the head's paper,
+  and that row's ends round like the head's.
+
+## 0.8.22 (2026-12-15)
+
+- Text and serif titles look as they did before 0.8.21 on every screen: the regular titles and the system's own
+  smoothing on screens of ordinary density are gone.
+
+## 0.8.21 (2026-12-14)
+
+- On a screen of ordinary density (1×, most external monitors) serif titles are regular instead of light, and text
+  keeps the system's own smoothing instead of the thinner grayscale one, so nothing reads blurred there.
+
 ## 0.8.20 (2026-12-14)
 
 - `AccessGroup` takes a `title`: what `AccessPicker` and `InviteDialog` show in place of the group's name, such as

@@ -22,6 +22,12 @@ export const docs: ComponentDocs = {
     'Four durations (100, 150, 250 and 400 ms) on one curve, fast at first and long to settle. Only what the person did moves, leaving is one step shorter than arriving, and reduced motion stops all of it. Press each example to see it again.',
   examples: [
     {
+      title: 'A logo drawing itself: ui-logo',
+      description:
+        'Any product mark drawn in strokes of length 1 (`pathLength="1"`). `data-motion="arrive"` draws each `data-draw` stroke once, in the product\'s order (`--draw-time`, `--draw-after`); `data-redraw` draws again under the pointer on a `ui-logo-host`; `data-motion="wait"` loops the `data-wait` strokes while something loads, as on a button\'s `loader`. `ui-reveal-late` keeps a loading screen hidden for its first 300 ms.',
+      render: () => <LogoExample />,
+    },
+    {
       title: 'A list arriving: rows-rise',
       description:
         'Put `rows-rise` on a list: its first rows rise into place 20 ms apart, so a page of records reads as one movement from the top. Use it when a list first arrives, never when a search refines it.',
@@ -129,3 +135,50 @@ const RefreshExample = () => {
     </div>
   );
 };
+
+/** An invented mark: a line, an arc under it and a dot above, drawn in that order. */
+function ExampleMark({ motion }: { motion: 'arrive' | 'wait' }) {
+  const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 10, strokeLinecap: 'round' } as const;
+  return (
+    <svg viewBox="0 0 100 100" className="ui-logo size-16" data-motion={motion} aria-hidden="true">
+      <path pathLength={1} data-draw d="M14,52 H86" {...stroke} />
+      <path
+        pathLength={1}
+        data-draw
+        data-redraw
+        d="M20,52 A30,32 0 0 0 80,52"
+        className="[--draw-after:0.25s] [--draw-time:0.6s]"
+        {...stroke}
+      />
+      <path
+        pathLength={1}
+        data-draw
+        data-wait
+        d="M50,14 a11,11 0 1 1 0,22 a11,11 0 1 1 0,-22"
+        className="[--draw-after:0.7s]"
+        {...stroke}
+      />
+    </svg>
+  );
+}
+
+function LogoExample() {
+  const [round, setRound] = useState(0);
+  return (
+    <div className="flex flex-wrap items-center gap-10">
+      <button
+        type="button"
+        className="ui-logo-host text-ink"
+        onClick={() => {
+          setRound((n) => n + 1);
+        }}
+      >
+        <ExampleMark key={round} motion="arrive" />
+        <span className="sr-only">Dibujar de nuevo</span>
+      </button>
+      <span className="text-muted">
+        <ExampleMark motion="wait" />
+      </span>
+    </div>
+  );
+}

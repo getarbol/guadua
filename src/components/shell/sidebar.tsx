@@ -79,7 +79,7 @@ export function Sidebar({
   renderLink = plainLink,
   labels = SPANISH,
 }: {
-  /** The product's logo, about 24 px tall, in white (`currentColor`). */
+  /** The product's logo, about 24 px tall, in white (`currentColor`). Its link is a `ui-logo-host`: a `ui-logo` inside it draws its `data-redraw` strokes again under the pointer. */
   logo: ReactNode;
   /** The product's mark, shown in the folded rail where the logo was. */
   mark?: ReactNode;
@@ -108,7 +108,7 @@ export function Sidebar({
       <div className="relative flex h-10 items-center pl-2.5">
         {renderLink({
           href: homeHref,
-          className: `flex text-white transition-opacity ease-brand motion-reduce:transition-none ${
+          className: `ui-logo-host flex text-white transition-opacity ease-brand motion-reduce:transition-none ${
             rail ? 'pointer-events-none opacity-0 duration-100' : 'opacity-100 delay-100 duration-150'
           }`,
           'aria-label': labels.home,

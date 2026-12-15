@@ -104,7 +104,7 @@ export const rowHover =
   'transition-[background-color,border-color,border-radius] duration-150 hover:rounded-lg hover:border-transparent hover:bg-paper [&:has(+:hover)]:border-transparent';
 
 export const tableRowHover =
-  '[&>td]:transition-[background-color,border-color,border-radius] [&>td]:duration-150 hover:[&>td]:border-transparent hover:[&>td]:bg-paper hover:[&>td:first-child]:rounded-l-lg hover:[&>td:last-child]:rounded-r-lg [&:has(+tr:hover)>td]:border-transparent';
+  '[&>td]:transition-[background-color,border-color,border-radius] [&>td]:duration-150 hover:[&>td]:border-transparent hover:[&>td]:bg-paper hover:[&>td:first-child]:rounded-l-xl hover:[&>td:last-child]:rounded-r-xl [&:has(+tr:hover)>td]:border-transparent';
 
 export const checkboxControl =
   'data-checked:bg-ink focus-visible:outline-ink grid size-[18px] shrink-0 place-items-center rounded-[4px] bg-white text-white shadow-[inset_0_0_0_1.5px_var(--color-line-2)] transition-[background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:shadow-none';

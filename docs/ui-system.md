@@ -574,7 +574,8 @@ Four durations and one curve (`--ease`, `cubic-bezier(0.22, 1, 0.36, 1)`: fast a
   transition with no duration class takes Tailwind's 150 ms; in `theme.css`, the same four numbers.
 
 A **scene** has its own clock: a drawing that writes itself or a loop that says «working». They are few, and this
-is the list: Folium's logo drawing itself; the icons of a consultation's page; Arbi's dots, orbit and shimmer, and a
+is the list: a product's logo drawing itself, waiting and drawing again under the pointer (`ui-logo` in
+`brand.css`, with each product's rhythm); the icons of a consultation's page; Arbi's dots, orbit and shimmer, and a
 skeleton's band of light; the sheets of a consultation changing places; on the page that starts a consultation, the
 greeting rising, the glow that breathes and the ring around its button; the bars of an answer read aloud; an empty
 state's drawing floating; the leaf on a button that creates something; the bar of a page that loads; and the undo
