@@ -7,6 +7,12 @@ const MEDICINES = [
   { since: '4 dic 2025', name: 'Metformina', dose: '850 mg', every: 'Con el almuerzo' },
 ];
 
+const SERVICES = [
+  { name: 'Consulta de medicina general', done: '26.495', share: '51 %' },
+  { name: 'Consulta de control', done: '6.294', share: '12 %' },
+  { name: 'Electrocardiograma', done: '5.389', share: '10 %' },
+];
+
 export const docs: ComponentDocs = {
   title: 'Table',
   category: 'Data',
@@ -32,6 +38,30 @@ export const docs: ComponentDocs = {
                 {medicine.dose}
               </TableCell>
               <TableCell label="Frecuencia">{medicine.every}</TableCell>
+            </TableRow>
+          ))}
+        </Table>
+      ),
+    },
+    {
+      title: 'Columns of figures',
+      description: 'A column of figures ends on the right on a computer, its head with it.',
+      render: () => (
+        <Table
+          head={['Servicio', { title: 'Servicios', align: 'end' }, { title: '% del total', align: 'end' }]}
+          label="Servicios del periodo"
+        >
+          {SERVICES.map((service) => (
+            <TableRow key={service.name}>
+              <TableCell label="Servicio" lead>
+                {service.name}
+              </TableCell>
+              <TableCell label="Servicios" figures align="end">
+                {service.done}
+              </TableCell>
+              <TableCell label="% del total" figures align="end">
+                {service.share}
+              </TableCell>
             </TableRow>
           ))}
         </Table>

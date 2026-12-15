@@ -265,8 +265,9 @@
   .form-grid .is-wide {
     grid-column: 1 / -1;
   }
-  /* A select is as wide as its longest option, which is wider than a column: keep it to its own. */
-  .form-grid .ui-field {
+  /* An input or a select is as wide as its own size, which can be wider than the field it sits in (a setting beside two
+     others, a column of a form): the field's one column may shrink, so the control keeps to the field. */
+  .ui-field {
     grid-template-columns: minmax(0, 1fr);
   }
   .form-grid .ui-select {

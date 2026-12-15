@@ -22,6 +22,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - `arbol` and `critical` set `chart-secondary` too, so a comparison inside a green board stays grey.
 - `DivergingBars` writes a difference to one decimal (−2,4 %); `BandBullets` keeps its words over the 100 % rule.
 - `ui-state` titles and text are on the scale: 22 px, 18 px when compact, and 14 px.
+- `MirrorBars` takes a `quiet` row (both bars grey, its figures left to the tip) and a row's `tip`, which makes the row
+  a keyboard stop, as the other charts' rows are.
+- `Table` lines a column of figures up on the right on a computer: `{ title, align: 'end' }` in `head` and
+  `align="end"` on its cells. `TableHead` is exported.
+- A field's one column may shrink, so an input or a select keeps to a narrow field instead of spilling over its
+  neighbour (it did only inside `form-grid`).
 - The `green` chart tone (`data-chart-tone="green"` or a chart's `tone: 'green'`) draws a data product's series in
   teal with its comparison in green, as Ambar's board and Manglar's answers do.
 - Charts follow the brand (getarbol.com/design.md): ink on white, softer (round bars, a dotted grid, a flat wash
