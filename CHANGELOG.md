@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `AccessPicker`: in a dialog, the rows of a group no longer show above its heading as they scroll by. The dialog's
+  body holds a sticky heading below its own top padding, and that band let the rows through. `InviteDialog` under
+  1024 px, whose roles scroll in the dialog's body, had it too.
+
 ## 0.8.36 (2026-12-15)
 
 - A line of tabs wider than its frame fades at the edge that hides more tabs, following the scroll, so a cut name
