@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.36 (2026-12-15)
 
 - A line of tabs wider than its frame fades at the edge that hides more tabs, following the scroll, so a cut name
   reads as more to see. Every tab that fits, and each end of the scroll, shows no fade; the hairline stays whole.
