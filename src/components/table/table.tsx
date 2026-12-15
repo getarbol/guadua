@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import { tableRowHover } from '../recipes';
 
 /**
- * A table of records that reads on a phone too. On a computer: a head on paper with rounded ends, cells of 15 px
+ * A table of records that reads on a phone too. On a computer: a head on paper with rounded ends, set apart from the
+ * rows, cells of 15 px
  * divided by hairlines, the whole row on paper under the pointer. Under 1024 px each row becomes a block: its lead cell
  * first, as the row's title, then every other cell under its own label, so nothing scrolls sideways.
  *
@@ -28,6 +29,11 @@ export function Table({ head, label, children }: { head: string[]; label?: strin
               {title}
             </th>
           ))}
+        </tr>
+        {/* A row on paper under the pointer would touch the head's paper and read as one piece with it. */}
+        <tr aria-hidden="true">
+          {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- an empty spacer, hidden from readers */}
+          <td colSpan={head.length} className="h-1.5 p-0" />
         </tr>
       </thead>
       <tbody className="max-lg:block">{children}</tbody>

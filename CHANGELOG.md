@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `Table` keeps a small gap under its head, so a row on paper under the pointer no longer touches the head's paper,
+  and that row's ends round like the head's.
+
 ## 0.8.22 (2026-12-15)
 
 - Text and serif titles look as they did before 0.8.21 on every screen: the regular titles and the system's own
