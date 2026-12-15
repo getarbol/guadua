@@ -15,21 +15,25 @@ or its `cause`; a stable code (`FORBIDDEN`, `…_NOT_FOUND`, `NETWORK_ERROR`); a
 TanStack Router's `notFound()`; a `fetch` that never left. A product maps its own codes first and lets it read the
 rest.
 
-| Kind        | When                                                     | What it says                                          | Steps, in order                          |
-| ----------- | -------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- |
-| `server`    | A 5xx, a service that did not answer, anything unknown   | It could not open, and nothing saved changed          | Try again · Go home · Sign out           |
-| `offline`   | The browser says it has no connection, or `fetch` failed | This device is not online                             | Try again · Go home · Sign out           |
-| `session`   | A 401, a refresh that failed, `login_required`           | The session ended; sign in to pick up where you were  | Sign in (returning to the same address)  |
-| `forbidden` | A 403, or a route whose permission the person lacks      | This page is not theirs to open, and who can grant it | Go home · Sign out                       |
-| `notFound`  | A 404, `…_NOT_FOUND`, `notFound()`                       | It does not exist here                                | Back to the list it belongs to (or home) |
+| Kind        | When                                                     | What it says                                         | Steps, in order                          |
+| ----------- | -------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------- |
+| `server`    | A 5xx, a service that did not answer, anything unknown   | «No se pudo cargar» · «Inténtalo de nuevo.»          | Try again · Go home · Sign out           |
+| `offline`   | The browser says it has no connection, or `fetch` failed | «Sin conexión» · «Revisa tu conexión.»               | Try again · Go home · Sign out           |
+| `session`   | A 401, a refresh that failed, `login_required`           | «Tu sesión terminó» · «Inicia sesión de nuevo.»      | Sign in (returning to the same address)  |
+| `forbidden` | A 403, or a route whose permission the person lacks      | «Sin acceso» · «Pide acceso a un administrador.»     | Go home · Sign out                       |
+| `notFound`  | A 404, `…_NOT_FOUND`, `notFound()`                       | «No se encontró» · «No existe en esta organización.» | Back to the list it belongs to (or home) |
 
 - **Try again** is the one `ink` step when it is offered; otherwise the way back is.
 - **Go home** is offered on every page but home itself.
 - **Sign out** is the last, quiet step (`ghost`): the way out when trying again is not enough, never on `session`.
 - **The reference** is the code support asks for (`WORKOS_UNAVAILABLE`, a request id), small, in mono, last. Never a
   stack, a message from a library, a URL or anything a person typed.
-- **The words** say what is, never blame, never «Oops». The title is the fact («No se pudo abrir esta página»); the
-  sentence under it is what it means for the person («Nada de lo guardado cambió»). Never a status number as a title.
+- **The words are few and the same everywhere.** A title of two or three words and one short line with the step that
+  helps: «Sin acceso» · «Pide acceso a un administrador.», «No se pudo cargar» · «Inténtalo de nuevo.». They are
+  `ProblemState`'s own (`PROBLEM_LABELS_ES`, `PROBLEM_LABELS_EN` for English): a product passes them as they are and
+  writes its own only to name what is missing («Sin acceso a esta organización»), never to explain the system, list
+  cases («Si perteneces a varias organizaciones…»), blame or say «Oops». Never a status number or a code in the
+  title or the line («Error 500 (INTERNAL_ERROR)»): a code goes in `reference`.
 
 ## Where it shows
 

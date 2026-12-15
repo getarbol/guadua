@@ -119,26 +119,55 @@ export interface ProblemStateLabels {
   signOut?: string;
 }
 
-const SPANISH: ProblemStateLabels = {
+/**
+ * The words a problem says by default: a title of two or three words and one short line with the step that helps,
+ * never a status code, an error's name or an explanation of the system. The code a person reads to support goes in
+ * `reference`, small and last.
+ */
+export const PROBLEM_LABELS_ES: ProblemStateLabels = {
   titles: {
     notFound: 'No se encontró',
-    forbidden: 'Acceso denegado',
+    forbidden: 'Sin acceso',
     offline: 'Sin conexión',
-    session: 'Sesión expirada',
+    session: 'Tu sesión terminó',
     server: 'No se pudo cargar',
   },
   descriptions: {
-    notFound: 'No existe en tu organización.',
-    forbidden: 'Tu rol no tiene acceso a esta página. Solicítalo a un administrador.',
-    offline: 'Revisa la conexión e inténtalo de nuevo.',
-    session: 'Inicia sesión de nuevo para continuar.',
-    server: 'Error del servidor. Inténtalo de nuevo.',
+    notFound: 'No existe en esta organización.',
+    forbidden: 'Pide acceso a un administrador.',
+    offline: 'Revisa tu conexión.',
+    session: 'Inicia sesión de nuevo.',
+    server: 'Inténtalo de nuevo.',
   },
   retry: 'Intentar de nuevo',
   signIn: 'Iniciar sesión',
   reference: 'Referencia',
   signOut: 'Cerrar sesión',
 };
+
+/** The same words in English, for a product read in English. */
+export const PROBLEM_LABELS_EN: ProblemStateLabels = {
+  titles: {
+    notFound: 'Not found',
+    forbidden: 'No access',
+    offline: 'Offline',
+    session: 'Your session ended',
+    server: "Couldn't load",
+  },
+  descriptions: {
+    notFound: "It doesn't exist in this organization.",
+    forbidden: 'Ask an administrator for access.',
+    offline: 'Check your connection.',
+    session: 'Sign in again.',
+    server: 'Try again.',
+  },
+  retry: 'Try again',
+  signIn: 'Sign in',
+  reference: 'Reference',
+  signOut: 'Sign out',
+};
+
+const SPANISH = PROBLEM_LABELS_ES;
 
 const ICONS: Record<ProblemKind, IconName> = {
   notFound: 'search',

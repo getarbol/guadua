@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ProblemState` says less: a title of two or three words and one short line («Sin acceso» · «Pide acceso a un
+  administrador.»). Its words are exported as `PROBLEM_LABELS_ES` and `PROBLEM_LABELS_EN`, so a product read in English
+  passes the English set instead of writing its own.
+
 ## 0.8.25 (2026-12-15)
 
 - The sidebar's home link is a `ui-logo-host`, so a product's `ui-logo` draws again under the pointer there.

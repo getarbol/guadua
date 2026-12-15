@@ -54,7 +54,12 @@ export { Tour, TourButton, useTour } from './blocks/tour/tour';
 export type { TourLabels, TourStep } from './blocks/tour/tour';
 export type { AccessGroup, AccessItem, AccessPickerLabels } from './blocks/access-picker/access-picker';
 export type { GroupedRowsLabels, RowGroup } from './blocks/grouped-rows/grouped-rows';
-export { ProblemState, problemKindOf } from './blocks/problem-state/problem-state';
+export {
+  PROBLEM_LABELS_EN,
+  PROBLEM_LABELS_ES,
+  ProblemState,
+  problemKindOf,
+} from './blocks/problem-state/problem-state';
 export { ProblemMark } from './blocks/problem-state/problem-mark';
 export type { ProblemKind, ProblemStateLabels } from './blocks/problem-state/problem-state';
 export { PhoneActionBar } from './blocks/phone-action-bar/phone-action-bar';
