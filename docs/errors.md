@@ -26,7 +26,8 @@ rest.
 - **Try again** is the one `ink` step when it is offered; otherwise the way back is.
 - **Go home** is offered on every page but home itself.
 - **Sign out** is the last, quiet step (`ghost`): the way out when trying again is not enough, never on `session`.
-- **The reference** is the code support asks for (`WORKOS_UNAVAILABLE`, a request id), small, in mono, last. Never a
+- **The reference** is the code support asks for (`WORKOS_UNAVAILABLE`, a request id), small, in mono, last, and only on
+  `server` and `offline`: `ProblemState` leaves it out of the other kinds. Never a
   stack, a message from a library, a URL or anything a person typed.
 - **The words are few and the same everywhere.** A title of two or three words and one short line with the step that
   helps: «Sin acceso» · «Pide acceso a un administrador.», «No se pudo cargar» · «Inténtalo de nuevo.». They are

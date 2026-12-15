@@ -169,6 +169,14 @@ export const PROBLEM_LABELS_EN: ProblemStateLabels = {
 
 const SPANISH = PROBLEM_LABELS_ES;
 
+/**
+ * Only a failure support can look into carries its code: a page the person may not open, a record that is not there or
+ * a session that ended says all there is, and a code beside it («INTERNAL_ERROR» under «Sin acceso») only confuses.
+ */
+function referenceFor(kind: ProblemKind, reference: string | undefined): string | undefined {
+  return kind === 'server' || kind === 'offline' ? reference : undefined;
+}
+
 const ICONS: Record<ProblemKind, IconName> = {
   notFound: 'search',
   forbidden: 'lock',
@@ -411,7 +419,7 @@ export function ProblemState({
           title={title ?? labels.titles[kind]}
           description={description ?? labels.descriptions[kind]}
           actions={actions}
-          reference={reference}
+          reference={referenceFor(kind, reference)}
           labels={labels}
         />
       </div>
@@ -427,7 +435,7 @@ export function ProblemState({
       actions={actions}
     >
       {description ?? labels.descriptions[kind]}
-      {reference !== undefined && (
+      {referenceFor(kind, reference) !== undefined && (
         <span className="text-muted mt-2 block text-[13px]">
           {labels.reference}: <code className="font-mono text-[13px] select-all">{reference}</code>
         </span>
