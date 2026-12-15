@@ -5,6 +5,7 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
+  LabelList,
   Rectangle,
   ResponsiveContainer,
   Tooltip,
@@ -94,12 +95,7 @@ export default function ChartPlot({ chart, locale }: { chart: ChatChartData; loc
                 connectNulls
                 dot={false}
                 activeDot={false}
-                label={lineName(
-                  versusEnd,
-                  names.versus,
-                  valueOver ? 'under' : 'over',
-                  'var(--chart-secondary)'
-                )}
+                label={lineName(versusEnd, names.versus, valueOver ? 'under' : 'over', 'var(--color-muted)')}
               />
             )}
             {/* A flat wash under the line, never a gradient: it says where the values stand without a second mark. */}
@@ -122,13 +118,13 @@ export default function ChartPlot({ chart, locale }: { chart: ChatChartData; loc
               activeDot={activeLineDot(latest)}
               label={
                 names
-                  ? lineName(latest, names.value, valueOver ? 'over' : 'under', 'var(--chart-primary)')
+                  ? lineName(latest, names.value, valueOver ? 'over' : 'under', 'var(--color-ink-2)')
                   : false
               }
             />
           </ComposedChart>
         ) : (
-          <BarChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }} accessibilityLayer>
+          <BarChart data={points} margin={{ top: 22, right: 12, left: 0, bottom: 0 }} accessibilityLayer>
             <CartesianGrid stroke="var(--color-hairline)" strokeDasharray="2 4" vertical={false} />
             <XAxis dataKey="label" tick={TICK} axisLine={false} tickLine={false} tickMargin={8} />
             <YAxis tick={TICK} axisLine={false} tickLine={false} width="auto" tickFormatter={written} />
@@ -144,7 +140,10 @@ export default function ChartPlot({ chart, locale }: { chart: ChatChartData; loc
               isAnimationActive={false}
               shape={barShape(latest, 'var(--chart-primary-quiet)')}
               activeBar={barShape(latest, 'var(--chart-primary)')}
-            />
+            >
+              {/* The brand labels the data instead of asking for a legend: each bar says its figure over it. */}
+              <LabelList dataKey="value" position="top" offset={6} content={barFigure(latest, written)} />
+            </Bar>
           </BarChart>
         )}
       </ResponsiveContainer>
@@ -202,6 +201,37 @@ function lineName(end: number, name: string, side: 'over' | 'under', fill: strin
     return (
       <text key="name" x={x} y={y} fontSize={12} fill={fill}>
         {name}
+      </text>
+    );
+  };
+}
+
+/** A bar's figure over it, in the tick's size: the latest in ink, the others muted. */
+function barFigure(latest: number, written: (value: number) => string) {
+  return function BarFigure(label: {
+    x?: number | string;
+    y?: number | string;
+    width?: number | string;
+    value?: unknown;
+    index?: number;
+  }) {
+    if (typeof label.value !== 'number') {
+      return <g key={label.index} />;
+    }
+    const x = Number(label.x ?? 0) + Number(label.width ?? 0) / 2;
+    const y = Number(label.y ?? 0) - 7;
+    const isLatest = label.index === latest;
+    return (
+      <text
+        key={label.index}
+        x={x}
+        y={y}
+        textAnchor="middle"
+        fontSize={12}
+        fontWeight={isLatest ? 500 : 400}
+        fill={isLatest ? 'var(--color-ink)' : 'var(--color-muted)'}
+      >
+        {written(label.value)}
       </text>
     );
   };

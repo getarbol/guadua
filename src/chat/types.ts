@@ -83,6 +83,11 @@ export interface ChatChartData {
    * «Esta semana» and «Semana pasada». Without them the points' `versus` is not drawn.
    */
   names?: { value: string; versus: string } | undefined;
+  /**
+   * The two series the brand colours (getarbol.com/design.md): `arbol` draws in gold what Arbol did, such as the
+   * calls its agents made; `critical` draws in coral what cannot wait. Without it the chart is ink, as most are.
+   */
+  tone?: 'arbol' | 'critical' | undefined;
 }
 
 /** A place an answer offers to open: «Abrir la consulta». */

@@ -30,7 +30,7 @@ export function ChatChart({
   const unit = chart.unit?.trim();
   if (chart.kind === 'breakdown') {
     return (
-      <figure className="min-w-0">
+      <figure className="min-w-0" data-chart-tone={chart.tone}>
         <figcaption className="text-ink mb-2 text-[14px] font-medium">
           {chart.title}
           {/* A row has no pointer to ask its unit, so the caption says it. */}
@@ -51,7 +51,7 @@ export function ChatChart({
     );
   }
   return (
-    <figure className="min-w-0">
+    <figure className="min-w-0" data-chart-tone={chart.tone}>
       <figcaption className="text-ink mb-3 text-[14px] font-medium">{chart.title}</figcaption>
       <Suspense
         fallback={

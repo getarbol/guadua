@@ -4,15 +4,16 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
-- Charts wear their product's colour: a product sets `--chart-primary` (its icon's colour) and the quiet bars, the
-  wash under a line and the dark values follow; `--chart-secondary` is what a line is compared with. Guadua's own is
-  Añil. Tailwind gets `chart-primary`, `chart-primary-quiet`, `chart-primary-soft` and `chart-secondary`.
+- Charts follow the brand (getarbol.com/design.md): ink on white, softer (round bars, a dotted grid, a flat wash
+  under a line, the comparison dashed) and each bar's figure written over it. A chart's `tone` draws in gold what
+  Arbol did (`arbol`) or in coral what is critical (`critical`). Tailwind gets `chart-primary`,
+  `chart-primary-quiet`, `chart-primary-soft` and `chart-secondary`.
 - `ChatChart` draws a `breakdown` (a row per name with its figure, through `BreakdownList`) and a line that compares:
   each point's `versus` as a dashed secondary line, with both `names` written at the lines' ends and in the tip.
   Figures are written in the chat's locale, and a skeleton of the plot's size holds its place while recharts loads.
 - `ChatCharts` draws an answer's several charts, two abreast where the answer is wide enough. `ChatTurn.charts`
   carries them, and `eveTurnOf` reads a presentation's `charts` or `plots` and merges an answer's presentation calls.
-- `BreakdownList`'s bars are `chart-primary` on its soft track.
+- `BreakdownList`'s bars are `chart-primary` on its soft track, so a chart's tone reaches them.
 
 ## 0.8.20 (2026-12-14)
 

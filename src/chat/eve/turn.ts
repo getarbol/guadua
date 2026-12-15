@@ -112,7 +112,7 @@ function chartOf(value: unknown): ChatChartData | undefined {
     return undefined;
   }
   const record: Record<string, unknown> = { ...value };
-  const { kind, title, unit, points, names } = record;
+  const { kind, title, unit, points, names, tone } = record;
   if (!isChartKind(kind) || typeof title !== 'string' || !Array.isArray(points)) {
     return undefined;
   }
@@ -122,6 +122,7 @@ function chartOf(value: unknown): ChatChartData | undefined {
     unit: typeof unit === 'string' ? unit : undefined,
     points: pointsOf(points),
     names: namesOf(names),
+    tone: tone === 'arbol' || tone === 'critical' ? tone : undefined,
   };
 }
 

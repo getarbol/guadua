@@ -64,6 +64,27 @@ export const docs: ComponentDocs = {
       ),
     },
     {
+      title: 'What Arbol did',
+      description:
+        'tone="arbol" draws in gold what Arbol did, and tone="critical" in coral what cannot wait: the two series the brand colours. Every other chart is ink.',
+      render: () => (
+        <ChatChart
+          chart={{
+            kind: 'bar',
+            title: 'Citas que agendó Arbol por semana (Ejemplo)',
+            unit: 'citas',
+            tone: 'arbol',
+            points: [
+              { label: '17 nov', value: 112 },
+              { label: '24 nov', value: 128 },
+              { label: '1 dic', value: 121 },
+              { label: '8 dic', value: 146 },
+            ],
+          }}
+        />
+      ),
+    },
+    {
       title: 'A breakdown',
       description:
         'A row for each name with its figure and a bar, for names too long to stand under a bar or more of them than fit. It needs no recharts.',

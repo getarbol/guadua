@@ -419,8 +419,8 @@ figure with its unit, when it was taken, and how much it changed since the measu
 ### Arbi's charts
 
 `ChatChart` and `ChatCharts` (recharts), when Arbi answers with figures. The same rules at a larger size: ticks at 12
-px muted, a dotted hairline grid across only, no axis lines, the line in `chart-primary` over its flat wash, the bars
-in `chart-primary-quiet` with the latest in `chart-primary`, and no animation. A `breakdown` is a row per name with
+px muted, a dotted hairline grid across only, no axis lines, the line in ink over its flat wash, the bars in quiet
+ink with the latest in ink and each figure over its bar, and no animation. A `breakdown` is a row per name with
 its figure and a bar (`BreakdownList`), for names too long to stand under a bar. Several charts of one answer stand two
 abreast where the answer is wide enough, one under another on a phone.
 
@@ -451,32 +451,32 @@ the applications they open and the systems those use. A table of crosses holds t
 
 ### Chart colour
 
-A chart wears its product's colour, the one of its icon (`brand/README.md`): data is the one place a screen shows
-it beyond the mark, so a person knows at a glance whose figures they read. A product sets one variable,
-`--chart-primary`, and everything else follows. Guadua's own is Añil.
+Charts are ink on white, as Arbol's brand says (getarbol.com/design.md, «Documents and reports»): hairline grids,
+labels on the data instead of a legend, one series in gold only when it is what Arbol did and coral only for what is
+critical. A product's own colour lives in its icon, never in its data.
 
-| Token                 | Light                 | Dark                 | Contrast on the page (light · dark) | Use                                         |
-| --------------------- | --------------------- | -------------------- | ----------------------------------- | ------------------------------------------- |
-| `chart-primary`       | `#3d4a86` (Añil)      | `#9aa6e0`            | 8.3 · 7.8                           | The line, the latest bar, a breakdown's bar |
-| `chart-primary-quiet` | primary 68 % on white | primary 62 % on page | 3.5 · 3.4                           | The other bars                              |
-| `chart-primary-soft`  | primary 9 %           | primary 12 %         |                                     | The wash under a line, a bar's track        |
-| `chart-secondary`     | `#948b76`             | `#8a8574`            | 3.4 · 5.0                           | What a line is compared with, dashed        |
+| Token                 | Is                   | Contrast on white · dark page | Use                                         |
+| --------------------- | -------------------- | ----------------------------- | ------------------------------------------- |
+| `chart-primary`       | `ink`                | 18.8 · 16.3                   | The line, the latest bar, a breakdown's bar |
+| `chart-primary-quiet` | ink 46 % on the page | 3.4 · 3.6                     | The other bars                              |
+| `chart-primary-soft`  | ink 4 %              |                               | The wash under a line, a bar's track        |
+| `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                |
 
-Manglar sets `#2a6170` (Estero, 6.9) and `#7fb8c6` in dark (8.4). A product's dark value is its colour lifted until it
-holds 4.5 on the dark page.
+A chart's `tone` («arbol» or «critical», `data-chart-tone`) turns the three primaries gold (`bloom-deep`, `bloom`) or
+coral (`coral-ink`, `coral`, `coral-soft`). Gold under 3 to 1 is allowed here only because every figure is written
+on the chart: the colour says whose work it is, the words say the value.
 
-- **Primary and secondary are never two series of one kind.** The secondary is what the primary is compared with
-  (the week before, another site), warm against the primary's cool, dashed against its solid line, so it reads
-  without colour too, and its name is written at its end.
-- **The wash under a line is flat**, never a gradient: it says where the values stand without a second mark.
-- Gold, green, amber and coral never stand for data: they keep their meanings ("Colour").
+- **Soft, not loud.** Bars with round tops, a dotted hairline grid, a flat wash under a line (never a gradient), the
+  comparison dashed. Nothing animates.
+- **Each bar says its figure over it**, 12 px, the latest in ink and the rest muted; a breakdown writes it at the
+  row's end; a line names itself at its end.
 
 ### Any new chart
 
 1. Write the question it answers in one sentence. If a number answers it, show the number.
-2. One colour, the product's (`chart-primary`). The latest or the chosen mark is the full colour, the rest quiet; what
-   it is compared with is `chart-secondary`, dashed, with its name written at its end, never a legend to match by
-   colour.
+2. One ink. The latest or the chosen mark is `chart-primary`, the rest quiet; what it is compared with is
+   `chart-secondary`, dashed, with its name written at its end, never a legend to match by colour. Gold only for
+   what Arbol did, coral only for what is critical.
 3. Label directly: the value on the mark or at the end of the line, the unit in the title or beside the figure.
    What the pointer asks about a mark is answered in Folium's tip (`tooltipLook`, `src/components/tip/tooltip-styles.ts`): the
    value, its unit and, quieter, when (`tooltipAside`), on one line. A chart never draws a tip of its own.

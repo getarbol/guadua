@@ -58,13 +58,14 @@
   --bar: 0px;
   --dock: 0px;
   --control: 40px;
-  /* Charts. A product sets `--chart-primary` to its own colour (brand/README.md) and nothing else: the quiet marks,
-     the soft fill and the dark values follow from it. The secondary is what a line is compared with, warm so it
-     never reads as a second series of the same thing. Every mark holds 3 to 1 on its page (docs/ui-system.md). */
-  --chart-primary: #3d4a86;
-  --chart-secondary: #948b76;
-  --chart-primary-quiet: color-mix(in oklab, var(--chart-primary) 68%, var(--white));
-  --chart-primary-soft: color-mix(in oklab, var(--chart-primary) 9%, transparent);
+  /* Charts are ink on white (getarbol.com/design.md, «Documents and reports»): the full ink for the line and the
+     latest mark, a quiet ink for the other bars, a wash of ink under a line, faint for what a line is compared with.
+     A chart's tone changes them for the two series the brand colours: gold for what Arbol did, coral for what is
+     critical ([data-chart-tone]). They are roles of the palette, so dark follows on its own. */
+  --chart-primary: var(--ink);
+  --chart-primary-quiet: color-mix(in oklab, var(--ink) 46%, var(--white));
+  --chart-primary-soft: color-mix(in oklab, var(--ink) 4%, transparent);
+  --chart-secondary: var(--faint);
 }
 
 /* Dark: chosen by the product with `data-theme="dark"` on <html> (a person's choice, or the system's when they chose
@@ -104,11 +105,6 @@
     --backdrop: rgba(0, 0, 0, 0.62);
     --lift: 0 0 0 1px rgba(243, 241, 235, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
     --lift-dialog: 0 0 0 1px rgba(243, 241, 235, 0.07), 0 60px 120px -40px rgba(0, 0, 0, 0.85);
-    /* A product's dark chart colour is its colour lifted to read on the dark page; it sets this one too. */
-    --chart-primary: #9aa6e0;
-    --chart-secondary: #8a8574;
-    --chart-primary-quiet: color-mix(in oklab, var(--chart-primary) 62%, var(--white));
-    --chart-primary-soft: color-mix(in oklab, var(--chart-primary) 12%, transparent);
   }
 }
 
@@ -2896,4 +2892,19 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   from {
     --fade-bottom: 14px;
   }
+}
+
+/* The two series the brand colours. Gold marks what Arbol did (the calls its agents made, the appointments they
+   booked), coral what is critical. Their figures are always written on the chart, so the colour is never the only
+   way to read them. */
+[data-chart-tone='arbol'] {
+  --chart-primary: var(--bloom-deep);
+  --chart-primary-quiet: var(--bloom);
+  --chart-primary-soft: color-mix(in oklab, var(--bloom) 14%, transparent);
+}
+
+[data-chart-tone='critical'] {
+  --chart-primary: var(--coral-ink);
+  --chart-primary-quiet: var(--coral);
+  --chart-primary-soft: var(--coral-soft);
 }
