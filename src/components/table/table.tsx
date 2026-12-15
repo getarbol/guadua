@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
-import { tableRowHover } from '../recipes';
+import { tableHeadRow, tableRowHover } from '../recipes';
 
 /**
  * A column's head: its name, `align: 'end'` for a column of figures, which line up on their right edge, and `sortKey`
@@ -58,6 +58,7 @@ export function Table({
   sort,
   onSortChange,
   stickyFirstColumn = false,
+  stickyHead,
   labels = TABLE_LABELS,
   children,
 }: {
@@ -69,6 +70,11 @@ export function Table({
   onSortChange?: (sort: TableSort) => void;
   /** On a computer, the table scrolls sideways in its frame and its first column stays in place. */
   stickyFirstColumn?: boolean;
+  /**
+   * The head stays in sight while the page scrolls: at the top, or `under-toolbar` below a sticky `ListToolbar`.
+   * Ignored with `stickyFirstColumn`, whose frame scrolls instead of the page.
+   */
+  stickyHead?: 'top' | 'under-toolbar';
   /** The words a sortable head says to a screen reader; Spanish by default. */
   labels?: TableLabels;
   children: ReactNode;
@@ -76,13 +82,18 @@ export function Table({
   const sticky = stickyFirstColumn
     ? 'lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--color-hairline)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
     : '';
+  const held = stickyHead !== undefined && !stickyFirstColumn;
+  const headRow = held ? tableHeadRow({ underToolbar: stickyHead === 'under-toolbar' }) : '';
+  const headCell = held
+    ? ''
+    : 'bg-paper text-muted h-10 px-3 text-[13px] font-medium whitespace-nowrap first:rounded-l-xl first:pl-4 last:rounded-r-xl';
   const table = (
     <table
       aria-label={label}
       className={`w-full border-separate border-spacing-0 text-left text-[15px] max-lg:block ${sticky}`}
     >
       <thead className="max-lg:hidden">
-        <tr>
+        <tr className={headRow}>
           {head.map((entry) => {
             const column: TableHead = typeof entry === 'string' ? { title: entry } : entry;
             const { sortKey } = column;
@@ -94,9 +105,7 @@ export function Table({
                 key={column.title}
                 scope="col"
                 aria-sort={sortable ? (current ?? 'none') : undefined}
-                className={`bg-paper text-muted h-10 px-3 text-[13px] font-medium whitespace-nowrap first:rounded-l-xl first:pl-4 last:rounded-r-xl ${
-                  end ? 'text-right' : ''
-                }`}
+                className={`${headCell} ${end ? 'text-right' : ''}`}
               >
                 {sortable ? (
                   <SortButton

@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `tableHeadRow()` and `Table`'s `stickyHead` (`'top'` or `'under-toolbar'`): a list's head that stays in sight while
+  the page scrolls. Its cells are white with the paper pill drawn under the words, so rows passing beneath never show
+  through the pill's rounded ends, and it holds at the top unless a sticky `ListToolbar` is above it.
+
 ## 0.8.29 (2026-12-15)
 
 - `Table` orders its rows from a head: a column with `sortKey` in `head` becomes a button with `aria-sort` on its

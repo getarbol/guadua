@@ -103,6 +103,17 @@ export const segmentPill = `${INDICATOR_MOTION} top-(--segmented-control-indicat
 export const rowHover =
   'transition-[background-color,border-color,border-radius] duration-150 hover:rounded-lg hover:border-transparent hover:bg-paper [&:has(+:hover)]:border-transparent';
 
+/**
+ * The head row of a list's table that stays in sight while the page scrolls. Its cells are white with the paper pill
+ * drawn under their words, so a row passing beneath never shows through the pill's rounded ends; `underToolbar` holds
+ * it below a sticky `ListToolbar` (68 px on a computer), otherwise it holds at the top. Use it on the `<tr>` of a
+ * `<thead>` hidden on a phone, where each row reads as a block. Not inside a frame that scrolls sideways.
+ */
+export function tableHeadRow({ underToolbar = false }: { underToolbar?: boolean } = {}): string {
+  const top = underToolbar ? '[&>th]:top-[68px]' : '[&>th]:top-0';
+  return `${top} [&>th]:sticky [&>th]:z-[3] [&>th]:h-10 [&>th]:bg-white [&>th]:px-3 [&>th]:text-[13px] [&>th]:font-medium [&>th]:text-muted [&>th]:whitespace-nowrap [&>th]:before:absolute [&>th]:before:inset-0 [&>th]:before:-z-1 [&>th]:before:bg-paper [&>th:first-child]:pl-4 [&>th:first-child]:before:rounded-l-xl [&>th:last-child]:before:rounded-r-xl`;
+}
+
 export const tableRowHover =
   '[&>td]:transition-[background-color,border-color,border-radius] [&>td]:duration-150 hover:[&>td]:border-transparent hover:[&>td]:bg-paper hover:[&>td:first-child]:rounded-l-xl hover:[&>td:last-child]:rounded-r-xl [&:has(+tr:hover)>td]:border-transparent';
 

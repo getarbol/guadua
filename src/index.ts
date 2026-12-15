@@ -512,6 +512,7 @@ export {
   tabLineInset,
   tabPill,
   tabPillTab,
+  tableHeadRow,
   tableRowHover,
   tag,
   textLink,
