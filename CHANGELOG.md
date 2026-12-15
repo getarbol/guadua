@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ui-logo`: a product's logo draws itself on arrival, draws a stroke again under the pointer of its host
+  (`ui-logo-host`) and loops while it waits, from data attributes on its strokes and the product's own rhythm in custom
+  properties. Products no longer keep their own copy of these keyframes.
+- `ui-reveal-late`: a loading screen stays hidden for its first 300 ms, so a fast load never flashes it.
+
 ## 0.8.23 (2026-12-15)
 
 - `Table` keeps a small gap under its head, so a row on paper under the pointer no longer touches the head's paper,

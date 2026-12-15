@@ -2810,6 +2810,83 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   }
 }
 
+/*
+ * A product's logo drawing itself, the family's motion kit (https://guadua.getarbol.com/brand/motion/), for any inline
+ * SVG. Each stroke has a length of 1 (`pathLength="1"`) and a dash of 1 with a gap of 2, so an offset just past 1 hides
+ * it, round ends included, 0 draws it and just past -1 sends it out by its far end. The product says which stroke does
+ * what, and its own rhythm in custom properties:
+ *
+ *   <svg class="ui-logo" data-motion="arrive">          arrive: plays once; wait: loops what says «working»
+ *     <path pathLength="1" data-draw style="--draw-time: 0.4s; --draw-after: 0.25s" />
+ *     <path pathLength="1" data-draw data-redraw data-wait />
+ *     <g data-word />                                    the word slides in beside the mark (--word-after)
+ *   </svg>
+ *
+ * `data-redraw` draws a stroke again while the pointer or the focus is on the logo's host (`ui-logo-host`): a link
+ * home, a row that opens the product. `data-wait` draws, holds and leaves, again, while the logo waits; every other
+ * stroke stays drawn.
+ */
+.ui-logo [pathLength] {
+  stroke-dasharray: 1 2;
+}
+@keyframes ui-logo-draw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+@keyframes ui-logo-redraw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+@keyframes ui-logo-word {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+@keyframes ui-logo-wait {
+  0% {
+    stroke-dashoffset: 1.02;
+    animation-timing-function: var(--ease);
+  }
+  32%,
+  66% {
+    stroke-dashoffset: 0;
+    animation-timing-function: ease-in;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: -1.02;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-logo[data-motion='arrive'] [data-draw] {
+    animation: ui-logo-draw var(--draw-time, 0.4s) var(--ease) var(--draw-after, 0s) both;
+  }
+  .ui-logo[data-motion='arrive'] [data-word] {
+    animation: ui-logo-word 0.6s var(--ease) var(--word-after, 0.4s) both;
+  }
+  :is(.ui-logo-host:hover, .ui-logo-host:focus-visible, .ui-logo-host:has(:focus-visible))
+    .ui-logo
+    [data-redraw] {
+    animation: ui-logo-redraw var(--redraw-time, 0.4s) var(--ease) var(--redraw-after, 0s) both;
+  }
+  .ui-logo[data-motion='wait'] [data-wait] {
+    animation: ui-logo-wait var(--wait-time, 2s) linear infinite both;
+  }
+}
+
+/*
+ * A loading screen that waits before showing itself: a load that answers within 300 ms goes from white to the page,
+ * without the mark or the placeholder flashing in between.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-reveal-late {
+    animation: ui-fade 150ms ease 0.3s both;
+  }
+}
+
 /* The signed-in app arrives in one soft fade instead of popping in at once after its loading screen. */
 @keyframes ui-app-in {
   from {
