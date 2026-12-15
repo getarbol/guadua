@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.27 (2026-12-15)
 
 - `ProblemState` shows `reference` only for `server` and `offline`: a code under «Sin acceso» or «No se encontró» only
   confused.
