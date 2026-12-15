@@ -15,6 +15,10 @@ with when it arrives, and the one it repeats while it waits. `family.json` lists
 | Guadua  | The interface                                          | Añil   | `#3d4a86` | `#3d4a86`     | `#e4e6ee` |
 | Nido    | The account (formerly Account)                         | Mora   | `#6b4870` | `#6b4870`     | `#eae5eb` |
 
+**Names are written exactly as in this table, with no accent: Ambar, never «Ámbar»; Saman, never «Samán».** It is the
+product's name, not the Spanish word, in copy, code, documents and commit messages alike. Only the colour, written as a
+colour (lowercase, in a sentence about a colour), keeps the word's accent.
+
 ## Files
 
 For each product `<key>` (`arbol`, `amate`, `caoba`, `saman`, `ambar`, `manglar`, `guadua`, `nido`) and each tone
