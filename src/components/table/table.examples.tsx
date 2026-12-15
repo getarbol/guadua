@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
 import { Table, TableCell, TableRow } from './table';
@@ -25,6 +25,39 @@ const SITES = [
 ];
 
 /** A report the person orders from its heads; the order is the screen's (or the address's), the rows sorted here. */
+const ACTIVITY_TOTAL = 120;
+
+/** A log that grows as it scrolls, its head held at the top and the way back on. */
+function GrowingLog() {
+  const [shown, setShown] = useState(30);
+  const showMore = useCallback(() => {
+    setTimeout(() => {
+      setShown((current) => Math.min(ACTIVITY_TOTAL, current + 30));
+    }, 400);
+  }, []);
+  return (
+    <Table
+      head={['Persona', 'Acción', { title: 'Hace', align: 'end' }]}
+      label="Actividad"
+      stickyHead="top"
+      more={{ shown, total: ACTIVITY_TOTAL, onReach: showMore }}
+      backToTop
+    >
+      {Array.from({ length: shown }, (_, index) => (
+        <TableRow key={index}>
+          <TableCell label="Persona" lead>
+            persona{index + 1}@ejemplo.co
+          </TableCell>
+          <TableCell label="Acción">Vio la lista de organizaciones</TableCell>
+          <TableCell label="Hace" figures>
+            {index + 1} min
+          </TableCell>
+        </TableRow>
+      ))}
+    </Table>
+  );
+}
+
 function SortedReport() {
   const [sort, setSort] = useState<TableSort>({ key: 'done', direction: 'descending' });
   const rows = SITES.toSorted((a, b) => {
@@ -66,10 +99,16 @@ export const docs: ComponentDocs = {
   title: 'Table',
   category: 'Data',
   description:
-    'A table of records that reads on a phone too: on a computer a head on paper and rows divided by hairlines; under 1024 px each row becomes a block, its lead cell first and every other cell under its label, so nothing scrolls sideways. A column with a `sortKey` is ordered from its head (`sort`, `onSortChange`), and `stickyFirstColumn` keeps the first column of a wide report in place while it scrolls sideways. For many rows, drive it with TanStack Table.',
+    'A table of records that reads on a phone too: on a computer a head on paper and rows divided by hairlines; under 1024 px each row becomes a block, its lead cell first and every other cell under its label, so nothing scrolls sideways. `stickyHead` holds the head in sight while the page scrolls, `more` grows the list as it scrolls and `backToTop` adds the way back to its start. A column with a `sortKey` is ordered from its head (`sort`, `onSortChange`), and `stickyFirstColumn` keeps the first column of a wide report in place while it scrolls sideways. For many rows, drive it with TanStack Table.',
   accessibility:
     'A real `table` with a header row; on a phone each row becomes a block whose cells keep their `label`, so a value is never read without its name. A row that is a link has one link, the whole row its target. A sortable head is a button inside the `th`, whose `aria-sort` says the order the rows are in; the name of the button says what pressing it asks for (`labels.sortBy`, Spanish by default).',
   examples: [
+    {
+      title: 'A list that grows as it scrolls',
+      description:
+        "`stickyHead` keeps the head in sight, `more` asks for the next page as the end comes into view, and `backToTop` (off by default) brings a round button that takes the page back to the table's start once it has scrolled well down.",
+      render: () => <GrowingLog />,
+    },
     {
       title: 'Records',
       description: 'Narrow the window under 1024 px to see each row become a block.',

@@ -1,7 +1,10 @@
+import { useRef } from 'react';
 import type { ReactNode } from 'react';
 
+import { BackToTop } from '../back-to-top/back-to-top';
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
+import { MoreRows } from '../more-rows/more-rows';
 import { tableHeadRow, tableRowHover } from '../recipes';
 
 /**
@@ -59,6 +62,8 @@ export function Table({
   onSortChange,
   stickyFirstColumn = false,
   stickyHead,
+  more,
+  backToTop = false,
   labels = TABLE_LABELS,
   children,
 }: {
@@ -75,6 +80,16 @@ export function Table({
    * Ignored with `stickyFirstColumn`, whose frame scrolls instead of the page.
    */
   stickyHead?: 'top' | 'under-toolbar';
+  /**
+   * A list that grows as it scrolls: while `shown` is under `total` (or `hasMore` is true), the row after the last asks
+   * `onReach` for the next page as it comes into view. Absent, the table draws what it is given.
+   */
+  more?: { shown: number; total?: number; hasMore?: boolean; onReach: () => void };
+  /**
+   * The way back to the table's start once the page has scrolled well down (`BackToTop`). Off by default: turn it on
+   * for a list that grows as it scrolls, with `true` or its words.
+   */
+  backToTop?: boolean | { label?: string; screens?: number };
   /** The words a sortable head says to a screen reader; Spanish by default. */
   labels?: TableLabels;
   children: ReactNode;
@@ -82,6 +97,7 @@ export function Table({
   const sticky = stickyFirstColumn
     ? 'lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--color-hairline)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
     : '';
+  const start = useRef<HTMLDivElement>(null);
   const held = stickyHead !== undefined && !stickyFirstColumn;
   const headRow = held ? tableHeadRow({ underToolbar: stickyHead === 'under-toolbar' }) : '';
   const headCell = held
@@ -133,11 +149,28 @@ export function Table({
       <tbody className="max-lg:block">{children}</tbody>
     </table>
   );
-  if (!stickyFirstColumn) {
-    return table;
+  const remaining =
+    more !== undefined && (more.hasMore ?? (more.total !== undefined && more.shown < more.total));
+  const back = backToTopOf(backToTop);
+  return (
+    // The frame scrolls sideways for a sticky first column, so the column has an edge to stay against.
+    <div ref={start} className={`outline-none ${stickyFirstColumn ? 'lg:overflow-x-auto' : ''}`}>
+      {table}
+      {remaining && <MoreRows shown={more.shown} total={more.total} onReach={more.onReach} />}
+      {back && <BackToTop target={start} label={back.label} screens={back.screens} />}
+    </div>
+  );
+}
+
+/** The way back's settings: none when it is off, its defaults for `true`. */
+function backToTopOf(value: boolean | { label?: string; screens?: number }) {
+  if (value === false) {
+    return undefined;
   }
-  // The frame scrolls, not the page, so the sticky column has an edge to stay against.
-  return <div className="lg:overflow-x-auto">{table}</div>;
+  if (value === true) {
+    return {};
+  }
+  return value;
 }
 
 const ARROWS = { ascending: 'arrow-up', descending: 'arrow-down' } as const;

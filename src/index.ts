@@ -418,6 +418,7 @@ export { RefreshBar, RefreshingList } from './components/refreshing/refreshing';
 export { ListPager } from './components/list-pager/list-pager';
 export type { PagerLabels } from './components/list-pager/list-pager';
 export { MoreRows } from './components/more-rows/more-rows';
+export { BackToTop } from './components/back-to-top/back-to-top';
 
 // Data
 export { Table, TableCell, TableRow } from './components/table/table';
