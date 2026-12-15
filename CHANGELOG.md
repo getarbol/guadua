@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- A skeleton has its own ground (`--skel`). In the dark it stands a step above the page, where `stone-100` was
+  so close to it that what was on its way barely showed.
+
 ## 0.8.34 (2026-12-15)
 
 - `Table` takes `loading` (a number of rows): its own rows and cells with a line in each, under its head, instead

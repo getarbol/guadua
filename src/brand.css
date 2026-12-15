@@ -23,7 +23,8 @@
   --stone-100: #efede6;
   --stone-200: #e3dfd4;
   --stone-300: #c9c3b2;
-  /* The light that crosses a skeleton: a step above stone-100, never brighter than the page around it. */
+  /* A skeleton's ground, and the light that crosses it: a step above it, never brighter than the page around it. */
+  --skel: #efede6;
   --skel-shine: #f9f8f4;
   /* Gold marks where you are and what is done. Amber is pending; coral is critical. Always with words. */
   --bloom: #f4b938;
@@ -106,7 +107,8 @@
     --stone-100: #22211d;
     --stone-200: #2e2c27;
     --stone-300: #4a473f;
-    --skel-shine: #2a2924;
+    --skel: #2a2925;
+    --skel-shine: #34322d;
     --bloom-pale: #4a3a12;
     --amber-ink: #f2c35c;
     --amber-soft: #2d2412;
@@ -482,8 +484,7 @@ mark.ui-hl {
   max-width: 100%;
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(100deg, var(--stone-100) 42%, var(--skel-shine) 50%, var(--stone-100) 58%)
-    var(--stone-100);
+  background: linear-gradient(100deg, var(--skel) 42%, var(--skel-shine) 50%, var(--skel) 58%) var(--skel);
   background-size: 200% 100%;
   background-attachment: fixed;
 }
