@@ -2,6 +2,12 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `logoWaitPhase(periodMs)`: a waiting `ui-logo` that takes over from another (the sign-in's opening screen, then the
+  first page's) goes on where that one was instead of starting over; the wait loop now reads `--wait-phase` as its
+  delay.
+
 ## 0.8.31 (2026-12-15)
 
 - `BackToTop`: the way back to the start of a long list, as in a document. A round ink button at the lower right

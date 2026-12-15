@@ -2831,6 +2831,9 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
  *     <g data-word />                                    the word slides in beside the mark (--word-after)
  *   </svg>
  *
+ * A waiting logo that takes over from another (the sign-in's screen, then the first page's) goes on where that one was
+ * when it carries `logoWaitPhase(period)` as its style: `--wait-phase` sets its loop on the page's clock.
+ *
  * `data-redraw` draws a stroke again while the pointer or the focus is on the logo's host (`ui-logo-host`): a link
  * home, a row that opens the product. `data-wait` draws, holds and leaves, again, while the logo waits; every other
  * stroke stays drawn.
@@ -2882,7 +2885,7 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
     animation: ui-logo-redraw var(--redraw-time, 0.4s) var(--ease) var(--redraw-after, 0s) both;
   }
   .ui-logo[data-motion='wait'] [data-wait] {
-    animation: ui-logo-wait var(--wait-time, 2s) linear infinite both;
+    animation: ui-logo-wait var(--wait-time, 2s) linear var(--wait-phase, 0s) infinite both;
   }
 }
 
