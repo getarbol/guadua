@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.26 (2026-12-15)
 
 - `ProblemState` says less: a title of two or three words and one short line («Sin acceso» · «Pide acceso a un
   administrador.»). Its words are exported as `PROBLEM_LABELS_ES` and `PROBLEM_LABELS_EN`, so a product read in English
