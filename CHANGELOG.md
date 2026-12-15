@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.24 (2026-12-15)
 
 - `ui-logo`: a product's logo draws itself on arrival, draws a stroke again under the pointer of its host
   (`ui-logo-host`) and loops while it waits, from data attributes on its strokes and the product's own rhythm in custom
