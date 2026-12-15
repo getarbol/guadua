@@ -471,6 +471,17 @@ on the chart: the colour says whose work it is, the words say the value.
 - **Each bar says its figure over it**, 12 px, the latest in ink and the rest muted; a breakdown writes it at the
   row's end; a line names itself at its end.
 
+### Reports
+
+An answer's charts open as a report over the whole screen (`ChatReport`, from the «Abrir informe» button under
+them), as an artifact opens beside a conversation: the page is `paper`, each chart a white card drawn by its
+hairline, its title at 18 px, the figure that sums it up at 28 px (the total of what adds up, the latest point of
+a line) with its change in words beside it, the plot taller (320 px), and a table of every point under it: the
+figure, what it is compared with, the gap and the change, signed with a true minus and never coloured, and a
+breakdown's share of the whole. A percentage or a reading never shows a total. The report saves its figures as one
+tidy CSV (a line per point, with its chart) and prints, or saves as a PDF, alone: the print sheet leaves the page,
+the bar and the buttons off the paper and keeps each chart whole on its page.
+
 ### Diagrams
 
 An answer draws a process, a flow or a sequence as a diagram: `AnswerText` turns every ```mermaid block into

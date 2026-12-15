@@ -2908,3 +2908,34 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   --chart-primary-quiet: var(--coral);
   --chart-primary-soft: var(--coral-soft);
 }
+
+/* A report prints as it is shown, alone: a copy of it goes to the end of the body to be printed (the dialog is drawn
+   inside the page), and everything else stays off the paper. A product loads this sheet in a layer under its
+   utilities, so what the print changes in the report's own classes is marked important. */
+.ui-report-print {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(> .ui-report-print) > :not(.ui-report-print) {
+    display: none !important;
+  }
+  .ui-report-print {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: var(--white);
+  }
+  .ui-report-print .ui-report__title {
+    display: block !important;
+    margin-bottom: 20px;
+  }
+  .ui-report-print .ui-report__section {
+    break-inside: avoid;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 0 28px !important;
+  }
+}

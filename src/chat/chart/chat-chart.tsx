@@ -9,6 +9,8 @@ const ChartPlot = lazy(async () => await import('./chart-figure'));
 
 /** The height of a plot, which its placeholder holds while recharts loads so the answer never jumps. */
 const PLOT_HEIGHT = 224;
+/** The height of a plot in a report. */
+const TALL_PLOT_HEIGHT = 320;
 
 /**
  * A chart an answer draws from numbers it was given: bars for labels, or a line through time, the latest point in ink
@@ -22,16 +24,22 @@ const PLOT_HEIGHT = 224;
  */
 export function ChatChart({
   chart,
+  tall = false,
+  bare = false,
 }: {
   /** What to draw. */
   chart: ChatChartData;
+  /** A taller plot, for a report with a page's room. Default false. */
+  tall?: boolean;
+  /** Without its caption, where a heading above already names it. Default false. */
+  bare?: boolean;
 }) {
   const { labels, locale } = useChatSettings();
   const unit = chart.unit?.trim();
   if (chart.kind === 'breakdown') {
     return (
       <figure className="min-w-0" data-chart-tone={chart.tone}>
-        <figcaption className="text-ink mb-2 text-[14px] font-medium">
+        <figcaption className={bare ? 'sr-only' : 'text-ink mb-2 text-[14px] font-medium'}>
           {chart.title}
           {/* A row has no pointer to ask its unit, so the caption says it. */}
           {unit && <span className="text-muted font-normal"> · {unit}</span>}
@@ -52,15 +60,17 @@ export function ChatChart({
   }
   return (
     <figure className="min-w-0" data-chart-tone={chart.tone}>
-      <figcaption className="text-ink mb-3 text-[14px] font-medium">{chart.title}</figcaption>
+      <figcaption className={bare ? 'sr-only' : 'text-ink mb-3 text-[14px] font-medium'}>
+        {chart.title}
+      </figcaption>
       <Suspense
         fallback={
           <div role="status" aria-label={labels.loadingChart}>
-            <Skeleton height={PLOT_HEIGHT} className="block rounded-lg" />
+            <Skeleton height={tall ? TALL_PLOT_HEIGHT : PLOT_HEIGHT} className="block rounded-lg" />
           </div>
         }
       >
-        <ChartPlot chart={chart} locale={locale} />
+        <ChartPlot chart={chart} locale={locale} tall={tall} />
       </Suspense>
     </figure>
   );
@@ -89,7 +99,7 @@ export function ChatCharts({
   }
   return (
     <div className="@container min-w-0">
-      <div className="grid gap-x-8 gap-y-7 @2xl:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-7 @2xl:grid-cols-2 @2xl:[&>:last-child:nth-child(odd)]:col-span-2">
         {charts.map((chart, place) => (
           // An answer's charts never change order, and two may share a title.
           <ChatChart key={`${place}:${chart.title}`} chart={chart} />

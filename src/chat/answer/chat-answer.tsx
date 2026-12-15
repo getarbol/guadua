@@ -8,6 +8,7 @@ import { AgoTime } from '../../components/ago-time/ago-time';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { SpeakingBars } from '../../components/level-meter/level-meter';
+import { useNarrowScreen } from '../../hooks/use-narrow-screen';
 import { AnswerSources, AnswerText, SiteIcon } from '../answer-text/answer-text';
 import { turnCharts } from '../chart/turn-charts';
 import { ChatFace, useChatSettings } from '../chat-context';
@@ -53,7 +54,7 @@ export function ChatAnswer({
   awaiting?: boolean;
   /** What follows this answer in its turn, such as a request to sign in. */
   waiting?: ReactNode;
-  /** In a narrow column the face heads the answer instead of standing beside it. Default false. */
+  /** In a narrow column the face heads the answer instead of standing beside it, as it always does on a phone. Default false. */
   narrow?: boolean;
   /** The name its voice is read under; without it, it is not read aloud. Default the message's id. */
   voiceKey?: string | undefined;
@@ -78,6 +79,7 @@ export function ChatAnswer({
   const shown = versions[index] ?? message;
   const isLatest = index === versions.length - 1;
   const key = voiceKey ?? message.id;
+  const stacked = useStacked(narrow);
   return (
     <AnswerBody
       message={shown}
@@ -86,7 +88,7 @@ export function ChatAnswer({
       awaiting={awaiting && isLatest}
       done={isLatest ? !busy : true}
       latest={latest && isLatest}
-      narrow={narrow}
+      narrow={stacked}
       onPanel={
         onPanel && shown.id
           ? () => {
@@ -100,6 +102,13 @@ export function ChatAnswer({
       labels={labels}
     />
   );
+}
+
+/** Whether the face heads the answer: in a narrow column, and on a phone, where beside it its column takes a ninth of
+ * the screen from the words. */
+function useStacked(narrow: boolean): boolean {
+  const phone = useNarrowScreen();
+  return narrow || phone;
 }
 
 /** One attempt of an answer: its head, its words, what its turn carries, and the actions under it once written. */

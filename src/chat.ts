@@ -86,6 +86,7 @@ export {
 export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-ups';
 export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
 export { ChatDiagram } from './chat/diagram/chat-diagram';
+export { ChatChartsReport, ChatReport } from './chat/report/chat-report';
 export type { ChatDiagramLabels } from './chat/diagram/chat-diagram';
 export {
   StepsPanel,

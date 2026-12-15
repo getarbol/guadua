@@ -42,7 +42,16 @@ function lineFloor(low: number): number {
  * The plot of a bar or line chart, with recharts: loaded on its own by `ChatChart` the first time an answer draws
  * one, so the chat never carries recharts until then.
  */
-export default function ChartPlot({ chart, locale }: { chart: ChatChartData; locale: string }) {
+export default function ChartPlot({
+  chart,
+  locale,
+  tall = false,
+}: {
+  chart: ChatChartData;
+  locale: string;
+  /** Drawn in a report, where it has the room of a page. */
+  tall?: boolean;
+}) {
   const points = [...chart.points];
   const latest = points.length - 1;
   const unit = chart.unit ? ` ${chart.unit.trim()}` : '';
@@ -60,7 +69,7 @@ export default function ChartPlot({ chart, locale }: { chart: ChatChartData; loc
   // other's under it.
   const valueOver = (points[latest]?.value ?? 0) >= (points[versusEnd]?.versus ?? 0);
   return (
-    <div className="h-56 min-w-0">
+    <div className={`${tall ? 'h-80' : 'h-56'} min-w-0`}>
       <ResponsiveContainer>
         {chart.kind === 'line' ? (
           <ComposedChart

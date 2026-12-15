@@ -13,6 +13,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   Figures are written in the chat's locale, and a skeleton of the plot's size holds its place while recharts loads.
 - `ChatCharts` draws an answer's several charts, two abreast where the answer is wide enough. `ChatTurn.charts`
   carries them, and `eveTurnOf` reads a presentation's `charts` or `plots` and merges an answer's presentation calls.
+- `ChatReport` opens an answer's charts as a report over the whole screen: each chart larger, the figure that sums it
+  up, and a table that compares every point (the gap and the change, never coloured, and a breakdown's share). It
+  saves the figures as a CSV and prints, or saves as a PDF, alone. `ChatChartsReport` is what an answer now draws: its
+  charts with «Abrir informe» and «CSV» under them. `ChatChart` takes `tall` and `bare`; an odd last chart of several
+  stands across both columns. New words in `ChatLabels` (`openReport`, `report`, `reportCsv`…) and the `maximize-2` icon.
+- On a phone the assistant's face heads its answer instead of standing beside it, so the words take the whole width.
 - `ChatDiagram` draws Mermaid text in the brand's ink, in light and dark, in Mermaid's strict mode; `AnswerText` draws
   every ```mermaid block with it (a skeleton while the answer streams, the text itself when it cannot be drawn). It
   keeps its drawn size and scrolls sideways on a phone. `mermaid` is a new optional peer, loaded with the first diagram.
