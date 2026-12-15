@@ -38,6 +38,12 @@ durations. A new screen starts there.
   (`src/theme.css`). A control that lifts under the pointer or sinks when pressed carries `steady-hit` (the shared
   `button`, `iconButton` and `chip` already do): its picture moves, the place that answers the pointer does not, so the
   hand never flickers on its edge.
+- A row that opens something is one target: its link covers the row, and nothing inside it sits above that link, with
+  no tooltip, focus stop or raised layer on a name, mark or figure. Passing the pointer down a list then lights one row
+  after another, with the hand throughout; the explanation of a column lives once, on its head. A control of its own
+  in a row (a menu, a check) is the exception, and it is a real button.
+- The opening screen stays until the first page can be drawn whole, and the app arrives with it in one fade: never a
+  blank page between them, nor the frame with nothing in it.
 
 ## Questions
 
