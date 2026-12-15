@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.28 (2026-12-15)
 
 - Drawn charts, from Ambar's PGP board, for any board that compares what happened with what was agreed:
   `PeriodBars`, `CumulativeLine`, `BandBullets`, `RankBars`, `DivergingBars`, `MirrorBars`, `TrendTiles`,
