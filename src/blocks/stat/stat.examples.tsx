@@ -13,6 +13,16 @@ export const docs: ComponentDocs = {
     'One figure: its name, the figure with its unit, how it moved (a `Sparkline`) and when it was counted, with its change written with a sign and never coloured. `StatGrid` stacks several divided by hairlines, or sets them side by side.',
   examples: [
     {
+      title: 'Loading',
+      render: () => (
+        <StatGrid layout="tiles" columns={3} label="Pacientes">
+          <Stat label="Pacientes activos" value="" loading />
+          <Stat label="Con teléfono registrado" value="" loading />
+          <Stat label="Sin teléfono" value="" loading />
+        </StatGrid>
+      ),
+    },
+    {
       title: 'A card of measures',
       render: () => (
         <section className={`${card} max-w-[420px]`}>

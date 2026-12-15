@@ -26,5 +26,19 @@ export const docs: ComponentDocs = {
       ),
     },
     { title: 'Loading', render: () => <BreakdownList label="Citas por estado" items={[]} loading /> },
+    {
+      title: 'Loading, with its rows named',
+      render: () => (
+        <BreakdownList
+          label="Citas por estado"
+          loading
+          items={[
+            { id: 'confirmed', label: 'Confirmadas', value: null },
+            { id: 'pending', label: 'Por confirmar', value: null },
+            { id: 'cancelled', label: 'Canceladas', value: null },
+          ]}
+        />
+      ),
+    },
   ],
 };

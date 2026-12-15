@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { joinClasses } from '../../components/parts';
+import { Skeleton } from '../../components/skeleton/skeleton';
 import { formatNumber } from '../../format/numbers';
 
 /** How large a {@link Stat}'s figure is: 22 px in a card or a cell, or 28 px light for a page's headline figures. */
@@ -41,6 +42,7 @@ export function Stat({
   size = 'md',
   decimals = 1,
   locale,
+  loading = false,
   className,
 }: {
   /** What the figure is: «Peso», «Consultas este mes». */
@@ -63,6 +65,8 @@ export function Stat({
   decimals?: number;
   /** The locale a number `value` is written in. Default `es-CO`. */
   locale?: string;
+  /** The figure is on its way: its name stays and a line holds the figure's room, at the figure's own height. */
+  loading?: boolean;
   /** Classes for the figure's block, after Guadua's. */
   className?: string;
 }) {
@@ -76,8 +80,14 @@ export function Stat({
       <div className="min-w-0">
         <div className="text-muted text-[13px] leading-[1.4]">{label}</div>
         <div className="text-muted flex flex-wrap items-baseline gap-x-[5px] text-[13px]">
-          <span className={FIGURE[size]}>{figure}</span>
-          {unit}
+          {loading ? (
+            <span className={`${FIGURE[size]} flex h-[1lh] items-center`} aria-hidden="true">
+              <Skeleton width={size === 'lg' ? 72 : 56} height={size === 'lg' ? 18 : 14} />
+            </span>
+          ) : (
+            <span className={FIGURE[size]}>{figure}</span>
+          )}
+          {loading ? null : unit}
         </div>
       </div>
       {trend !== undefined && <div className="shrink-0">{trend}</div>}

@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## 0.8.33 (2026-12-15)
 
+- `Stat` takes `loading`: its name stays and a line holds the figure's room at the figure's height.
+- `BreakdownList`'s `loading` draws its rows as they will stand, named from `items` when it has them, with the
+  bar's empty track, instead of three tall blocks that looked like nothing it shows.
 - `Table`'s rows rise into place one after another as they arrive (`rows-rise`), as every list's do; `rise={false}`
   keeps them still.
 - A skeleton's shine follows the theme (`--skel-shine`): in the dark it no longer sweeps near-white across the page.

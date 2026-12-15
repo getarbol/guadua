@@ -74,7 +74,8 @@ function RowContent({
  * bar is one ink (docs/ui-system.md, "Any new chart"): a part is told by its name, never by a colour to match.
  *
  * A row with `href` is a link, through the product's `renderLink`, to what it counts. With nothing to show it says so; while `loading` it
- * holds three rows' room.
+ * draws its rows as they will stand: each row's name when `items` already holds it (the names rarely wait for the
+ * figures), a line where the figure goes and the bar's empty track, so nothing moves when the figures arrive.
  *
  * @example
  * <BreakdownList
@@ -113,7 +114,7 @@ export function BreakdownList({
   decimals?: number;
   /** The locale the figures are written in. Default `es-CO`. */
   locale?: string;
-  /** The figures are on their way: placeholder rows. Default `false`. */
+  /** The figures are on their way: the rows' outline, named from `items` when it has them, else three. */
   loading?: boolean;
   /** Draws a row's link with the product's router, as the `Sidebar` takes it. A plain anchor by default. */
   renderLink?: RenderLink;
@@ -125,17 +126,28 @@ export function BreakdownList({
   const words = { ...LABELS, ...labels };
   const where = locale ? { locale } : {};
   if (loading) {
+    const rows: (string | null)[] = items.length > 0 ? items.map((item) => item.label) : [null, null, null];
     return (
-      <div
+      <ul
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={joinClasses('grid gap-3 py-1', className)}
+        className={joinClasses('m-0 -mx-2 flex list-none flex-col gap-0.5 p-0', className)}
       >
-        <Skeleton height={32} />
-        <Skeleton height={32} width="84%" />
-        <Skeleton height={32} width="66%" />
-      </div>
+        {rows.map((name, at) => (
+          <li key={name ?? at} aria-hidden="true" className={ROW}>
+            <span className="flex h-[1lh] items-center justify-between gap-3 text-[14px] leading-[1.4]">
+              {name === null ? (
+                <Skeleton width={`${[46, 58, 38][at % 3] ?? 46}%`} height={10} />
+              ) : (
+                <span className="text-ink min-w-0 truncate">{name}</span>
+              )}
+              <Skeleton width={24} height={10} />
+            </span>
+            <span className="bg-chart-primary-soft mt-1.5 block h-1.5 rounded-full" />
+          </li>
+        ))}
+      </ul>
     );
   }
   const values = items.map((item) => item.value ?? 0);
