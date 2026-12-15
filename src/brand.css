@@ -66,6 +66,16 @@
   --chart-primary-quiet: color-mix(in oklab, var(--ink) 46%, var(--white));
   --chart-primary-soft: color-mix(in oklab, var(--ink) 4%, transparent);
   --chart-secondary: var(--faint);
+  /* The range a signed agreement allows (a contract's band), as a soft wash behind the marks: the one green, never a
+     mark, a figure or a word. */
+  --chart-band: rgb(128 186 20 / 16%);
+  --chart-band-edge: #a9cf62;
+  /* Where a mark stands against that band, always with its word: within in ink, under in amber, over in coral, and
+     too small to judge in stone. */
+  --chart-status-within: var(--ink);
+  --chart-status-under: var(--amber-ink);
+  --chart-status-over: var(--coral);
+  --chart-status-small: var(--stone-300);
 }
 
 /* Dark: chosen by the product with `data-theme="dark"` on <html> (a person's choice, or the system's when they chose

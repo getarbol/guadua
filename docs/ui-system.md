@@ -179,7 +179,9 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
   on in the sidebar, Arbi at work, a ring around what a first step explains. A patient's measure is the patient's
   fact, so its marks are ink.
 - **No green.** Folium does not say a value is good. Nothing here knows the target for this patient, and a green
-  number would be a clinical opinion nobody signed.
+  number would be a clinical opinion nobody signed. One exception, because there the target is signed: the band an
+  agreement allows (a contract's 90 % to 110 %) is a pale green wash behind a chart (`chart-band`). It is the band,
+  never a mark, a figure or a word, and its range is always written beside it.
 - **No colour for direction.** A pressure that rises is bad and a haemoglobin that rises may be good. A change is
   written with its sign.
 - Text is at least 4.5 to 1 against its ground and a mark that carries meaning at least 3 to 1 (WCAG 1.4.3 and
@@ -449,18 +451,53 @@ the applications they open and the systems those use. A table of crosses holds t
 - **Fifteen names a column at most.** Three hundred people are a dozen teams; a person is looked for, not drawn.
 - **Under 640 px of its own width it is a list**, one column at a time, with the same links in words.
 
+### Drawn charts
+
+Hand-drawn SVG charts for a board that compares what happened with what was agreed, born in Ámbar's PGP board and
+kept here so every product draws them alike (`src/components/charts/`). They share one scale (`niceScale`,
+`plotScale`), one way to measure their room (`useMeasuredWidth`), one keyboard (`steppedIndex`: a chart is one stop,
+the arrows walk it, Home and End go to its ends, and a screen reader hears each step's words through a live line),
+and Guadua's tip (`useTipGroup`).
+
+| Component        | Answers                                             | Draws                                                                                                                                    |
+| ---------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `PeriodBars`     | How each period went against what was expected      | A bar per period, the expected value as an ink rule with a white halo, the band, the periods to come hatched after a gold rule for today |
+| `CumulativeLine` | Where the running total stands against its target   | The total as a line, the target dashed in ink, the band as a wedge that widens with it, the last figure at its end                       |
+| `BandBullets`    | Which lines are inside the agreed band              | A dot per line on one track, the band, 100 % dashed, and each line's state in words                                                      |
+| `RankBars`       | Which items weigh most                              | Ordered bars with their figure at the end; a muted bar is outside what is measured                                                       |
+| `DivergingBars`  | How much each group differs from a reference        | Bars left for less and right for more around one line; the groups the reading is about in ink, the rest quiet                            |
+| `MirrorBars`     | How two series share one set of groups              | Two series mirrored around their names on one scale, each figure at its bar's end                                                        |
+| `TrendTiles`     | How many subjects moved over the same periods       | A tile per subject: its change written large and a small bar per period, the latest in ink                                               |
+| `TimelineBar`    | Which months a span covers and which are being read | The months with data in ink, the ones being read outlined, today as a gold rule                                                          |
+| `ChartLegend`    | What each shape means                               | A small copy of each mark beside its word                                                                                                |
+
+- **Shapes, then words.** A rule, a dashed target, the band, a hatch and a dot are told apart by shape; `ChartLegend`
+  names them where the data cannot carry the name. A state is never only a colour: a line of `BandBullets` out of its band
+  writes «Bajo la banda» or «Sobre la banda» beside its figure, and one with too little data says so in its place.
+- **Today is gold.** The rule for today and the hatch of what is still to come say where the reading stops; gold
+  marks a moment, never a value.
+- **A product may set its series colour.** `chart-primary` and `chart-secondary` are the brand's ink; a product
+  that needs a second colour for a second population sets them on its own board, and the band and the states keep
+  their meaning.
+
 ### Chart colour
 
 Charts are ink on white, as Arbol's brand says (getarbol.com/design.md, «Documents and reports»): hairline grids,
 labels on the data instead of a legend, one series in gold only when it is what Arbol did and coral only for what is
 critical. A product's own colour lives in its icon, never in its data.
 
-| Token                 | Is                   | Contrast on white · dark page | Use                                         |
-| --------------------- | -------------------- | ----------------------------- | ------------------------------------------- |
-| `chart-primary`       | `ink`                | 18.8 · 16.3                   | The line, the latest bar, a breakdown's bar |
-| `chart-primary-quiet` | ink 46 % on the page | 3.4 · 3.6                     | The other bars                              |
-| `chart-primary-soft`  | ink 4 %              |                               | The wash under a line, a bar's track        |
-| `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                |
+| Token                 | Is                   | Contrast on white · dark page | Use                                                                         |
+| --------------------- | -------------------- | ----------------------------- | --------------------------------------------------------------------------- |
+| `chart-primary`       | `ink`                | 18.8 · 16.3                   | The line, the latest bar, a breakdown's bar                                 |
+| `chart-primary-quiet` | ink 46 % on the page | 3.4 · 3.6                     | The other bars                                                              |
+| `chart-primary-soft`  | ink 4 %              |                               | The wash under a line, a bar's track                                        |
+| `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                                                |
+| `chart-band`          | green 16 %           | a wash, under the marks       | The range a signed agreement allows                                         |
+| `chart-band-edge`     | `#a9cf62`            |                               | The edge of the band's swatch in a legend                                   |
+| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «En banda»                                     |
+| `chart-status-under`  | `amber-ink`          | 5.8 · 11.2                    | Under its band, with its word                                               |
+| `chart-status-over`   | `coral`              | 3.5 · 6.1                     | Over its band, with its word                                                |
+| `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
 
 A chart's `tone` («arbol» or «critical», `data-chart-tone`) turns the three primaries gold (`bloom-deep`, `bloom`) or
 coral (`coral-ink`, `coral`, `coral-soft`). Gold under 3 to 1 is allowed here only because every figure is written
@@ -543,7 +580,7 @@ Before, Folium had about thirty durations between 90 ms and 1.8 s, chosen one at
 - A text size, a duration or a colour outside these tables.
 - Monospace for a number, a date or a document. A light figure under 28 px. Funnel's digits in a serif title.
 - `tabular-nums`.
-- Gold as text, as data or as a fill. Green. Colour without a word.
+- Gold as text, as data or as a fill. Green, but the wash of an agreed band. Colour without a word.
 - A shadow on a card, a gradient, a box inside a box.
 - A menu with a row or a surface of its own.
 - Capitals for a sentence or a button. Centred text longer than two lines.

@@ -425,6 +425,33 @@ export { AgoTime } from './components/ago-time/ago-time';
 // Charts
 export { Sparkline } from './components/sparkline/sparkline';
 export type { SparklineLabels, SparklinePoint } from './components/sparkline/sparkline';
+export {
+  CHART_STATUS_FILL,
+  chartNumber,
+  chartPercent,
+  niceScale,
+  plotScale,
+  steppedIndex,
+  useMeasuredWidth,
+} from './components/charts/chart-scale';
+export type { ChartStatus } from './components/charts/chart-scale';
+export { ChartLegend } from './components/charts/chart-legend/chart-legend';
+export type { ChartLegendItem } from './components/charts/chart-legend/chart-legend';
+export { PeriodBars } from './components/charts/period-bars/period-bars';
+export type { ChartBand, PeriodBarsPoint } from './components/charts/period-bars/period-bars';
+export { CumulativeLine } from './components/charts/cumulative-line/cumulative-line';
+export type { CumulativePoint } from './components/charts/cumulative-line/cumulative-line';
+export { BandBullets } from './components/charts/band-bullets/band-bullets';
+export type { BandBullet } from './components/charts/band-bullets/band-bullets';
+export { RankBars } from './components/charts/rank-bars/rank-bars';
+export type { RankBar } from './components/charts/rank-bars/rank-bars';
+export { DivergingBars } from './components/charts/diverging-bars/diverging-bars';
+export type { DivergingBar, DivergingBarsLabels } from './components/charts/diverging-bars/diverging-bars';
+export { MirrorBars } from './components/charts/mirror-bars/mirror-bars';
+export type { MirrorBar } from './components/charts/mirror-bars/mirror-bars';
+export { TrendTiles } from './components/charts/trend-tiles/trend-tiles';
+export type { TrendTile, TrendTilePeriod } from './components/charts/trend-tiles/trend-tiles';
+export { TimelineBar } from './components/charts/timeline-bar/timeline-bar';
 export { ThreadMap } from './components/thread-map/thread-map';
 export type {
   ThreadMapColumn,

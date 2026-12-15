@@ -4,6 +4,13 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Drawn charts, from Ámbar's PGP board, for any board that compares what happened with what was agreed:
+  `PeriodBars`, `CumulativeLine`, `BandBullets`, `RankBars`, `DivergingBars`, `MirrorBars`, `TrendTiles`,
+  `TimelineBar` and `ChartLegend`, with their shared scale and keyboard (`niceScale`, `plotScale`, `steppedIndex`,
+  `useMeasuredWidth`, `chartNumber`, `chartPercent`). Each is one keyboard stop the arrows walk, with Guadua's tip
+  and a live line for a screen reader. Tailwind gets `chart-band` (the one green: the band a signed agreement
+  allows, a wash and never a mark), `chart-band-edge` and the states `chart-status-within`, `-under`, `-over` and
+  `-small`.
 - Charts follow the brand (getarbol.com/design.md): ink on white, softer (round bars, a dotted grid, a flat wash
   under a line, the comparison dashed) and each bar's figure written over it. A chart's `tone` draws in gold what
   Arbol did (`arbol`) or in coral what is critical (`critical`). Tailwind gets `chart-primary`,
