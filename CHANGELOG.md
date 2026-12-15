@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.30 (2026-12-15)
 
 - `tableHeadRow()` and `Table`'s `stickyHead` (`'top'` or `'under-toolbar'`): a list's head that stays in sight while
   the page scrolls. Its cells are white with the paper pill drawn under the words, so rows passing beneath never show
