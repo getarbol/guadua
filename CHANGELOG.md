@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.25 (2026-12-15)
 
 - The sidebar's home link is a `ui-logo-host`, so a product's `ui-logo` draws again under the pointer there.
 
