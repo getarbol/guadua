@@ -1,12 +1,35 @@
 import type { ReactNode } from 'react';
 
+import { Button } from '../button/button';
+import { Icon } from '../icon/icon';
 import { tableRowHover } from '../recipes';
 
-/** A column's head: its name, and `align: 'end'` for a column of figures, which line up on their right edge. */
+/**
+ * A column's head: its name, `align: 'end'` for a column of figures, which line up on their right edge, and `sortKey`
+ * for a column the table can be ordered by (its head becomes a button that asks for that order).
+ */
 export interface TableHead {
   title: string;
   align?: 'start' | 'end';
+  sortKey?: string;
 }
+
+/** The order a table is shown in: the column's `sortKey` and its direction, as `aria-sort` names them. */
+export interface TableSort {
+  key: string;
+  direction: 'ascending' | 'descending';
+}
+
+/** The words a sortable head says on its own, for a screen reader: what pressing it will do. */
+export interface TableLabels {
+  /** The button's name, built from the column's title and the order it will ask for. */
+  sortBy: (title: string, direction: TableSort['direction']) => string;
+}
+
+const TABLE_LABELS: TableLabels = {
+  sortBy: (title, direction) =>
+    `${title}, ordenar ${direction === 'ascending' ? 'de menor a mayor' : 'de mayor a menor'}`,
+};
 
 /**
  * A table of records that reads on a phone too. On a computer: a head on paper with rounded ends, set apart from the
@@ -20,34 +43,74 @@ export interface TableHead {
  *
  * A column of figures ends on the right on a computer: `{ title: 'Servicios', align: 'end' }` in `head` and
  * `align="end"` on its cells. On a phone every value stands after its label, as before.
+ *
+ * A column with a `sortKey` is ordered from its head: the product holds the order (`sort`, from the address when a
+ * reload should keep it) and sorts its rows; the table only asks for it through `onSortChange`. The first press asks
+ * ascending, the next the other way. The head is hidden on a phone, so a list a person orders there too offers the
+ * order beside its filters as well.
+ *
+ * `stickyFirstColumn` is for a wide report: on a computer the table scrolls sideways inside its own frame and its
+ * first column stays in place, so every row keeps its name in sight.
  */
 export function Table({
   head,
   label,
+  sort,
+  onSortChange,
+  stickyFirstColumn = false,
+  labels = TABLE_LABELS,
   children,
 }: {
   head: readonly (string | TableHead)[];
   label?: string;
+  /** The order the rows are in now; none when they keep their own. */
+  sort?: TableSort;
+  /** Asked when a sortable head is pressed, with the order it asks for. Without it no head is a button. */
+  onSortChange?: (sort: TableSort) => void;
+  /** On a computer, the table scrolls sideways in its frame and its first column stays in place. */
+  stickyFirstColumn?: boolean;
+  /** The words a sortable head says to a screen reader; Spanish by default. */
+  labels?: TableLabels;
   children: ReactNode;
 }) {
-  return (
+  const sticky = stickyFirstColumn
+    ? 'lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--color-hairline)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
+    : '';
+  const table = (
     <table
       aria-label={label}
-      className="w-full border-separate border-spacing-0 text-left text-[15px] max-lg:block"
+      className={`w-full border-separate border-spacing-0 text-left text-[15px] max-lg:block ${sticky}`}
     >
       <thead className="max-lg:hidden">
         <tr>
           {head.map((entry) => {
-            const column = typeof entry === 'string' ? { title: entry } : entry;
+            const column: TableHead = typeof entry === 'string' ? { title: entry } : entry;
+            const { sortKey } = column;
+            const sortable = sortKey !== undefined && onSortChange !== undefined;
+            const current = sortable && sort?.key === sortKey ? sort.direction : undefined;
+            const end = column.align === 'end';
             return (
               <th
                 key={column.title}
                 scope="col"
+                aria-sort={sortable ? (current ?? 'none') : undefined}
                 className={`bg-paper text-muted h-10 px-3 text-[13px] font-medium whitespace-nowrap first:rounded-l-xl first:pl-4 last:rounded-r-xl ${
-                  column.align === 'end' ? 'text-right' : ''
+                  end ? 'text-right' : ''
                 }`}
               >
-                {column.title}
+                {sortable ? (
+                  <SortButton
+                    title={column.title}
+                    current={current}
+                    end={end}
+                    labels={labels}
+                    onSort={(direction) => {
+                      onSortChange({ key: sortKey, direction });
+                    }}
+                  />
+                ) : (
+                  column.title
+                )}
               </th>
             );
           })}
@@ -60,6 +123,48 @@ export function Table({
       </thead>
       <tbody className="max-lg:block">{children}</tbody>
     </table>
+  );
+  if (!stickyFirstColumn) {
+    return table;
+  }
+  // The frame scrolls, not the page, so the sticky column has an edge to stay against.
+  return <div className="lg:overflow-x-auto">{table}</div>;
+}
+
+const ARROWS = { ascending: 'arrow-up', descending: 'arrow-down' } as const;
+
+/**
+ * A sortable head: its title and an arrow for the order it is in (a faint pair while it is not the order), as a
+ * button the width of its words. Its name says what pressing it asks for; `aria-sort` on the head says the state.
+ */
+function SortButton({
+  title,
+  current,
+  end,
+  labels,
+  onSort,
+}: {
+  title: string;
+  current: TableSort['direction'] | undefined;
+  end: boolean;
+  labels: TableLabels;
+  onSort: (direction: TableSort['direction']) => void;
+}) {
+  const next = current === 'ascending' ? 'descending' : 'ascending';
+  const arrow = current === undefined ? 'chevrons-up-down' : ARROWS[current];
+  return (
+    <Button
+      aria-label={labels.sortBy(title, next)}
+      onClick={() => {
+        onSort(next);
+      }}
+      className={`hover:text-ink focus-visible:outline-ink -mx-1 inline-flex items-center gap-1 rounded-md px-1 py-0.5 font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        current === undefined ? '' : 'text-ink'
+      } ${end ? 'flex-row-reverse' : ''}`}
+    >
+      {title}
+      <Icon name={arrow} className={current === undefined ? 'text-faint' : ''} />
+    </Button>
   );
 }
 

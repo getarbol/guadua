@@ -7,8 +7,9 @@ adds nothing to them without a proof.
 Guadua was born in Folium, Arbol's clinical workspace, and this study was made there, on its screens, for the people
 who read them; the examples and the pictures are Folium's. [design.md](design.md) holds the principles a product
 drawn with Guadua keeps. This file holds the rules every screen shares and the study behind them. `bun run check`
-refuses, in Guadua's own source, a text size outside the scale, a duration class outside the four and
-`tabular-nums` (`scripts/check-ui-system.mjs`); a product runs the same check over its own source with `guadua-check src`, so the system
+refuses, in Guadua's own source, a text size outside the scale (in a class, a declaration, the `font:` shorthand, a
+`clamp()`'s bounds and an SVG's `fontSize`), a duration outside the four (in a class, a `transition`, an `animation`
+or a `*-duration`) and `tabular-nums` (`scripts/check-ui-system.mjs`); a product runs the same check over its own source with `guadua-check src`, so the system
 holds without anyone remembering it.
 
 The pictures are in [`ui-system/`](ui-system/), captured from Folium with invented patients. Each is 1440 px wide at
@@ -578,8 +579,9 @@ is the list: a product's logo drawing itself, waiting and drawing again under th
 `brand.css`, with each product's rhythm); the icons of a consultation's page; Arbi's dots, orbit and shimmer, and a
 skeleton's band of light; the sheets of a consultation changing places; on the page that starts a consultation, the
 greeting rising, the glow that breathes and the ring around its button; the bars of an answer read aloud; an empty
-state's drawing floating; the leaf on a button that creates something; the bar of a page that loads; and the undo
-toast's time. A new scene needs a recording as its proof and its name here.
+state's drawing floating; a problem's tree drawing itself (`problem-draw` in `theme.css`); the leaf on a button that creates something; the bar of a page that loads; and the undo
+toast's time. A new scene needs a recording as its proof and its name here. The check passes a loop (`infinite`)
+and what a product names in `guaduaCheck.scenes` (a file, or `file:animation`).
 
 Before, Folium had about thirty durations between 90 ms and 1.8 s, chosen one at a time.
 

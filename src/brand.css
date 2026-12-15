@@ -275,9 +275,6 @@ img {
 .ui-muted {
   color: var(--muted);
 }
-.ui-num {
-  font-variant-numeric: tabular-nums;
-}
 .ui-code {
   font-family: var(--mono);
   font-size: 12px;
@@ -729,7 +726,6 @@ mark.ui-hl {
 .ui-seg__count {
   margin-left: 6px;
   opacity: 0.62;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Cards hold one record or one question. Hairline, no shadow; a whole card is a link only when it has one destination. */
@@ -818,7 +814,6 @@ mark.ui-hl {
   border-collapse: collapse;
   font-size: 14px;
   line-height: 1.45;
-  font-variant-numeric: tabular-nums;
 }
 .ui-table th {
   padding: 0 18px 10px 0;
@@ -947,7 +942,6 @@ mark.ui-hl {
   color: var(--ink);
   font: 300 clamp(32px, 3vw, 44px)/1 var(--figures);
   letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .ui-stat__value.is-pending {
@@ -1030,7 +1024,6 @@ mark.ui-hl {
   color: var(--ink);
   font: 300 24px/1 var(--figures);
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
 }
 .ui-breakdown__target {
   display: inline-flex;
@@ -1520,7 +1513,6 @@ mark.ui-hl {
   display: block;
   color: var(--muted);
   font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
 }
 .ui-tray ~ .ui-toasts {
   bottom: calc(var(--dock) + 96px + env(safe-area-inset-bottom));
@@ -1611,7 +1603,6 @@ mark.ui-hl {
 .ui-subnav__count {
   color: var(--muted);
   font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Page header: where you are, what this is, and its actions. */

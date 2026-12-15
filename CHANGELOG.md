@@ -2,6 +2,21 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `Table` orders its rows from a head: a column with `sortKey` in `head` becomes a button with `aria-sort` on its
+  `th`, and the product holds the order (`sort: { key, direction }`) and sorts its rows on `onSortChange`. The
+  button's name comes from `labels.sortBy` (Spanish by default: «Atenciones, ordenar de mayor a menor»).
+  `stickyFirstColumn` lets a wide report scroll sideways in its own frame on a computer with its first column in
+  place. `TableSort` and `TableLabels` are exported.
+- `guadua-check` also reads the `font:` shorthand, each px bound of a `clamp()` that sets a size, an SVG or JSX
+  `fontSize`/`font-size`, and the durations of `transition`, `animation` and any `*-duration` in ms or s (a loop and
+  a delay pass). A product names its scenes in `guaduaCheck.scenes`, a file or `file:animation`. It reads `.js`,
+  `.jsx` and `.svg` files too.
+- `brand.css` no longer sets `tabular-nums` (on `ui-seg__count`, `ui-table`, `ui-stat__value`, `ui-breakdown__count`,
+  `ui-tray__item small` and `ui-subnav__count`), and `ui-num`, which only set it, is gone: Funnel's digits are
+  already one width.
+
 ## 0.8.28 (2026-12-15)
 
 - Drawn charts, from Ambar's PGP board, for any board that compares what happened with what was agreed:

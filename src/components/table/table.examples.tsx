@@ -1,5 +1,8 @@
+import { useState } from 'react';
+
 import type { ComponentDocs } from '../../docs/component-docs';
 import { Table, TableCell, TableRow } from './table';
+import type { TableSort } from './table';
 
 const MEDICINES = [
   { since: '12 mar 2024', name: 'Losartán', dose: '50 mg', every: 'Cada 12 h' },
@@ -13,13 +16,59 @@ const SERVICES = [
   { name: 'Electrocardiograma', done: '5.389', share: '10 %' },
 ];
 
+const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'] as const;
+
+const SITES = [
+  { name: 'Sede Norte', done: 1240, months: [198, 204, 211, 207, 209, 211] },
+  { name: 'Sede Centro', done: 2315, months: [380, 391, 377, 388, 392, 387] },
+  { name: 'Sede Sur', done: 860, months: [141, 139, 148, 142, 146, 144] },
+];
+
+/** A report the person orders from its heads; the order is the screen's (or the address's), the rows sorted here. */
+function SortedReport() {
+  const [sort, setSort] = useState<TableSort>({ key: 'done', direction: 'descending' });
+  const rows = SITES.toSorted((a, b) => {
+    const order = sort.key === 'name' ? a.name.localeCompare(b.name, 'es') : a.done - b.done;
+    return sort.direction === 'ascending' ? order : -order;
+  });
+  return (
+    <Table
+      head={[
+        { title: 'Sede', sortKey: 'name' },
+        { title: 'Atenciones', align: 'end', sortKey: 'done' },
+        ...MONTHS.map((month) => ({ title: month, align: 'end' as const })),
+      ]}
+      label="Atenciones por sede"
+      sort={sort}
+      onSortChange={setSort}
+      stickyFirstColumn
+    >
+      {rows.map((site) => (
+        <TableRow key={site.name}>
+          <TableCell label="Sede" lead nowrap>
+            {site.name}
+          </TableCell>
+          <TableCell label="Atenciones" figures align="end">
+            {site.done.toLocaleString('es-CO')}
+          </TableCell>
+          {MONTHS.map((month, index) => (
+            <TableCell key={month} label={month} figures align="end">
+              {site.months[index]?.toLocaleString('es-CO')}
+            </TableCell>
+          ))}
+        </TableRow>
+      ))}
+    </Table>
+  );
+}
+
 export const docs: ComponentDocs = {
   title: 'Table',
   category: 'Data',
   description:
-    'A table of records that reads on a phone too: on a computer a head on paper and rows divided by hairlines; under 1024 px each row becomes a block, its lead cell first and every other cell under its label, so nothing scrolls sideways. For sorting, columns and many rows, drive it with TanStack Table.',
+    'A table of records that reads on a phone too: on a computer a head on paper and rows divided by hairlines; under 1024 px each row becomes a block, its lead cell first and every other cell under its label, so nothing scrolls sideways. A column with a `sortKey` is ordered from its head (`sort`, `onSortChange`), and `stickyFirstColumn` keeps the first column of a wide report in place while it scrolls sideways. For many rows, drive it with TanStack Table.',
   accessibility:
-    'A real `table` with a header row; on a phone each row becomes a block whose cells keep their `label`, so a value is never read without its name. A row that is a link has one link, the whole row its target.',
+    'A real `table` with a header row; on a phone each row becomes a block whose cells keep their `label`, so a value is never read without its name. A row that is a link has one link, the whole row its target. A sortable head is a button inside the `th`, whose `aria-sort` says the order the rows are in; the name of the button says what pressing it asks for (`labels.sortBy`, Spanish by default).',
   examples: [
     {
       title: 'Records',
@@ -66,6 +115,12 @@ export const docs: ComponentDocs = {
           ))}
         </Table>
       ),
+    },
+    {
+      title: 'Sorted, wide report',
+      description:
+        'Press a head with an arrow to order the rows by it. On a narrow computer window the report scrolls sideways and the site stays in place.',
+      render: () => <SortedReport />,
     },
   ],
 };

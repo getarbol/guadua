@@ -421,7 +421,7 @@ export { MoreRows } from './components/more-rows/more-rows';
 
 // Data
 export { Table, TableCell, TableRow } from './components/table/table';
-export type { TableHead } from './components/table/table';
+export type { TableHead, TableLabels, TableSort } from './components/table/table';
 export { DocumentId, formatDocumentNumber } from './components/document-id/document-id';
 export { Icon } from './components/icon/icon';
 export type { IconName, IconSize } from './components/icon/icon';
