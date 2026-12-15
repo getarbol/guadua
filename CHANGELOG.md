@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `Table`'s rows rise into place one after another as they arrive (`rows-rise`), as every list's do; `rise={false}`
+  keeps them still.
+
 ## 0.8.32 (2026-12-15)
 
 - `logoWaitPhase(periodMs)`: a waiting `ui-logo` that takes over from another (the sign-in's opening screen, then the

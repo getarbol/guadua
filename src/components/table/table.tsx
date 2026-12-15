@@ -64,6 +64,7 @@ export function Table({
   stickyHead,
   more,
   backToTop = false,
+  rise = true,
   labels = TABLE_LABELS,
   children,
 }: {
@@ -90,6 +91,11 @@ export function Table({
    * for a list that grows as it scrolls, with `true` or its words.
    */
   backToTop?: boolean | { label?: string; screens?: number };
+  /**
+   * The rows rise into place one after another as they arrive (`rows-rise`), as every list does; a row added later
+   * rises on its own. Off for a table whose rows are redrawn while the person reads it.
+   */
+  rise?: boolean;
   /** The words a sortable head says to a screen reader; Spanish by default. */
   labels?: TableLabels;
   children: ReactNode;
@@ -146,7 +152,7 @@ export function Table({
           <td colSpan={head.length} className="h-1.5 p-0" />
         </tr>
       </thead>
-      <tbody className="max-lg:block">{children}</tbody>
+      <tbody className={`max-lg:block ${rise ? 'rows-rise' : ''}`}>{children}</tbody>
     </table>
   );
   const remaining =
