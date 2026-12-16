@@ -321,9 +321,10 @@ function SearchButton({
           {search.label}
         </span>
         {/* As far from the pill's end as the icon is from its start (11 px). Not centred on the right axis like the
-            row's other ends: its width is the platform's («⌘K», «Ctrl+K»), and the wider one would not fit. */}
+            row's other ends: its width is the platform's («⌘K», «Ctrl+K»), and the wider one would not fit. A touch
+            screen has no keys to press, so it shows none. */}
         <kbd
-          className={`${fades(rail)} shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[12px] text-white/64`}
+          className={`${fades(rail)} shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[12px] text-white/64 pointer-coarse:hidden`}
           aria-hidden="true"
         >
           {keys.text}

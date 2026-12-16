@@ -870,6 +870,7 @@ function ThreadPanel({
           focus={panelFor === ALL_ANSWERS ? null : panelFor}
           onClose={onClose}
           over={narrow}
+          compact={open}
         />
       </div>
     </aside>

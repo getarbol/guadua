@@ -155,6 +155,7 @@ export function StepsPanel({
   focus,
   onClose,
   over = false,
+  compact = false,
   readStep,
   readSteps,
   reading,
@@ -166,6 +167,11 @@ export function StepsPanel({
   onClose: () => void;
   /** Slid over the conversation in a narrow column. Default false. */
   over?: boolean;
+  /**
+   * Beside the conversation on a computer, shrunk with its bar: 48 px while open, from the 64 px both stand at while
+   * closed, at the same pace, so their hairlines are one line as the panel opens. Default false.
+   */
+  compact?: boolean;
   /** Reads a step into words. Default the provider's `readStep`, then `defaultStepReading`. */
   readStep?: ReadStep | undefined;
   /** Names a line of several steps. */
@@ -192,10 +198,10 @@ export function StepsPanel({
   const readLine = readSteps ?? settings.readSteps;
   return (
     <div className="flex h-full flex-col">
-      {/* Beside the conversation the panel's bar is as tall as the conversation's (`ChatLayout`), so the two hairlines
-      read as one line; over it, as on a phone, it stands where that bar stood. */}
+      {/* Beside the conversation the panel's bar is as tall as the conversation's (`ChatLayout`) on every frame, so
+      the two hairlines read as one line; over it, as on a phone, it stands where that bar stood. */}
       <header
-        className={`flex h-14 shrink-0 items-center gap-1 shadow-[inset_0_-1px_0_var(--color-hairline)] ${over ? 'ps-2 pe-4' : 'ps-5 pe-2.5 lg:h-16'}`}
+        className={`flex h-14 shrink-0 items-center gap-1 shadow-[inset_0_-1px_0_var(--color-hairline)] ${barOf(over, compact)}`}
       >
         {over && (
           <Button
@@ -423,8 +429,25 @@ function stepLines(
   });
 }
 
+/** The panel's bar: over the conversation it keeps its own; beside it, it shrinks with the conversation's. */
+function barOf(over: boolean, compact: boolean): string {
+  if (over) {
+    return 'ps-2 pe-4';
+  }
+  const height = compact ? 'lg:h-12' : 'lg:h-16';
+  return `ps-5 pe-2.5 ease-brand transition-[height] duration-250 motion-reduce:transition-none ${height}`;
+}
+
 const rowButton =
   'hover:bg-paper focus-visible:outline-ink -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-xl px-2 py-2 text-left transition-colors focus-visible:outline-2 disabled:cursor-default';
+
+/**
+ * The thread that joins the steps, drawn by each step but the last from its mark's centre (20 px down: the row's 8 px
+ * and half the 24 px mark) to the next one's. Drawn once under the whole list, it ran past the last mark whenever
+ * that step carried a second line.
+ */
+const thread =
+  'relative not-last:before:absolute not-last:before:top-5 not-last:before:-bottom-5 not-last:before:left-3 not-last:before:w-px not-last:before:-translate-x-1/2 not-last:before:bg-hairline';
 
 /** A step's mark on the panel's thread: its icon in a small white disc, over the line that joins the steps. */
 function StepMark({ kind, failed }: { kind: ChatStepKind; failed: boolean }) {
@@ -456,7 +479,7 @@ function StepLineRow({
   if (line.steps.length === 1 && first) {
     const detail = first.step.live ? undefined : first.reading.detail;
     return (
-      <li>
+      <li className={thread}>
         <Button
           className={rowButton}
           disabled={first.step.live}
@@ -476,7 +499,7 @@ function StepLineRow({
     );
   }
   return (
-    <li>
+    <li className={thread}>
       <CollapsibleRoot className="group/step">
         <CollapsibleTrigger className={`${rowButton} flex! items-start! gap-3! rounded-xl! text-left`}>
           <StepMark kind={line.kind} failed={failed} />
@@ -526,7 +549,7 @@ function StepList({
   const [shown, setShown] = useState<{ step: ChatStep; reading: StepReading } | null>(null);
   return (
     <>
-      <ol className="before:bg-hairline relative before:absolute before:top-5 before:bottom-5 before:left-3 before:w-px before:-translate-x-1/2 only:before:hidden">
+      <ol>
         {stepLines(steps, read, readSteps, labels).map((line) => (
           <StepLineRow key={line.id} line={line} labels={labels} onOpen={setShown} />
         ))}

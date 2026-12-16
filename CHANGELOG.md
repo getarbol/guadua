@@ -4,9 +4,10 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
-- `ChatLayout`: the conversation's bar keeps one height (56 px, 64 px from 1024 px) when «Fuentes y pasos» opens,
-  and the panel's bar beside it has the same, so their two hairlines meet in one line. Before, the conversation's
-  bar shrank to 48 px and its title to 14 px as the panel opened, beside a 56 px panel bar, and the lines never met.
+- `ChatLayout`, `StepsPanel`: as «Fuentes y pasos» opens beside the conversation, the panel's bar shrinks with the
+  conversation's, from 64 px to 48 px at the same pace (new `compact`), so their two hairlines are one line on every
+  frame and once both settle. Before, the conversation's bar shrank to 48 px beside a panel bar that stayed 56 px,
+  and the lines never met.
 - `ChatLayout`: «Fuentes y pasos» draws a list with checks (`list-checks`) instead of `panel-right`, which read as
   the history's own `panel-left` turned around, beside the title.
 - `ChatThread`: «Fuentes y pasos» draws the hairline at its left edge only beside the conversation (1024 px and up).
@@ -22,6 +23,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   like every row of the menu.
 - `ConversationList`: «Nueva conversación» stands 12 px from the top (20 px before), so its middle meets the middle of
   the conversation's bar and of the sidebar's top row.
+- `Sidebar`: the search's key hint («⌘K», «Ctrl+K») no longer shows on a touch screen, which has no keys to press.
+- `StepsPanel`: the thread that joins the steps ends at the last step's mark. Drawn once under the list, it ran past
+  that mark whenever the last step carried a second line («5 filas»).
 
 ## 0.8.37 (2026-12-15)
 
