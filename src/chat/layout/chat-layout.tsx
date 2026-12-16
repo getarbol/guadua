@@ -138,11 +138,11 @@ export function ChatLayout({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
+          {/* One band for the conversation's bar and the panel's (`StepsPanel`): the same height open or closed, so
+          their hairlines meet in one line and nothing above the conversation moves when the panel opens. */}
           <header
             data-chat-bar
-            className={`ease-brand flex shrink-0 items-center gap-1 px-3 shadow-[inset_0_-1px_0_var(--color-hairline)] transition-[height,padding] duration-250 motion-reduce:transition-none lg:px-8 ${
-              panelOpen ? 'h-12 lg:px-5' : 'h-14 lg:h-16'
-            }`}
+            className="flex h-14 shrink-0 items-center gap-1 px-3 shadow-[inset_0_-1px_0_var(--color-hairline)] lg:h-16 lg:px-8"
           >
             <Button
               className={`${iconButton} lg:hidden`}
@@ -162,13 +162,7 @@ export function ChatLayout({
             >
               <Icon name="panel-left" size={18} />
             </Button>
-            <div
-              className={`text-ink-2 ease-brand min-w-0 flex-1 truncate transition-[font-size] duration-250 motion-reduce:transition-none ${
-                panelOpen ? 'text-[14px]' : 'text-[15px]'
-              }`}
-            >
-              {heading}
-            </div>
+            <div className="text-ink-2 min-w-0 flex-1 truncate text-[15px]">{heading}</div>
             {conversationKey && (
               <Button
                 className={`${iconButton} ${panelOpen ? 'bg-ghost text-ink' : ''}`}
@@ -179,7 +173,8 @@ export function ChatLayout({
                   setPanelFor(panelOpen ? null : ALL_ANSWERS);
                 }}
               >
-                <Icon name="panel-right" size={18} />
+                {/* Not a mirror of the history's panel: what opens here is the list of what the assistant did. */}
+                <Icon name="list-checks" size={18} />
               </Button>
             )}
             {conversationKey && onDownload && (

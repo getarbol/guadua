@@ -192,8 +192,10 @@ export function StepsPanel({
   const readLine = readSteps ?? settings.readSteps;
   return (
     <div className="flex h-full flex-col">
+      {/* Beside the conversation the panel's bar is as tall as the conversation's (`ChatLayout`), so the two hairlines
+      read as one line; over it, as on a phone, it stands where that bar stood. */}
       <header
-        className={`flex h-14 shrink-0 items-center gap-1 shadow-[inset_0_-1px_0_var(--color-hairline)] ${over ? 'ps-2 pe-4' : 'ps-5 pe-2.5'}`}
+        className={`flex h-14 shrink-0 items-center gap-1 shadow-[inset_0_-1px_0_var(--color-hairline)] ${over ? 'ps-2 pe-4' : 'ps-5 pe-2.5 lg:h-16'}`}
       >
         {over && (
           <Button

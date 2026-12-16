@@ -2,6 +2,14 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `ChatLayout`: the conversation's bar keeps one height (56 px, 64 px from 1024 px) when «Fuentes y pasos» opens,
+  and the panel's bar beside it has the same, so their two hairlines meet in one line. Before, the conversation's
+  bar shrank to 48 px and its title to 14 px as the panel opened, beside a 56 px panel bar, and the lines never met.
+- `ChatLayout`: «Fuentes y pasos» draws a list with checks (`list-checks`) instead of `panel-right`, which read as
+  the history's own `panel-left` turned around, beside the title.
+
 ## 0.8.37 (2026-12-15)
 
 - `AccessPicker`: in a dialog, the rows of a group no longer show above its heading as they scroll by. The dialog's
