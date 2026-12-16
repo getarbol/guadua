@@ -75,7 +75,7 @@ export interface AccountAction {
 function PersonAvatar({ person }: { person: AccountPerson }) {
   const picture = person.picture ?? undefined;
   return (
-    <Avatar className="grid size-[34px] shrink-0 place-items-center overflow-hidden rounded-full bg-white/12 text-[13px] font-medium text-white">
+    <Avatar className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white/12 text-[13px] font-medium text-white">
       {picture !== undefined && <AvatarImage src={picture} alt="" className="size-full object-cover" />}
       {/* No `delay` on the initials: ui-sdk (0.1.0-beta.20) reads the delay from a fallback it has not rendered yet, so
           its timer never starts, and an image that fails (a missing logo, an expired photo link) leaves the tile
@@ -212,7 +212,11 @@ export function AccountMenu({
   organizationsLabel?: string;
 }) {
   // One trigger, open or folded: the photo stays centred on the rail's 38 px and the words fade, so folding the menu
-  // never draws the account anew (docs/ui-system.md, "The sidebar").
+  // never draws the account anew (docs/ui-system.md, "The sidebar"). The 28 px photo leaves the name room to start at
+  // 59 px, where every word of the menu starts, and the arrows end 11 px in, centred 38 px from the right edge like
+  // the gold dot and the panel button. A pill like every row of the menu: folded, a 40 px wide one around the photo.
+  // The trigger sits in the sidebar's 18 px margin, so its sides are 6 px from the photo (38 − 14 − 18) and 11 px from
+  // the arrows.
   const words = `transition-opacity ease-brand motion-reduce:transition-none ${
     rail ? 'opacity-0 duration-100' : 'opacity-100 delay-100 duration-150'
   }`;
@@ -220,7 +224,7 @@ export function AccountMenu({
     <Menu>
       <Tip label={person.name} sideOffset={30} disabled={!rail}>
         <MenuTrigger
-          className="flex w-full items-center gap-2.5 overflow-hidden rounded-[14px] py-2 pr-2.5 pl-[9px] text-left text-white transition-colors hover:bg-white/8 data-open:bg-white/8"
+          className="flex w-full items-center gap-[7px] overflow-hidden rounded-full py-2 pr-[11px] pl-1.5 text-left text-white transition-colors hover:bg-white/8 data-open:bg-white/8"
           aria-label={rail ? [person.name, organization?.name].filter(Boolean).join(', ') : undefined}
         >
           <PersonAvatar person={person} />

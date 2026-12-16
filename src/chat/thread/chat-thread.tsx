@@ -850,7 +850,9 @@ function ThreadPanel({
   onClose: () => void;
   labels: ChatLabels;
 }) {
-  let place = `max-lg:absolute max-lg:inset-0 max-lg:z-30 max-lg:transition-transform lg:transition-[width] ${
+  // The hairline at its left edge is drawn only beside the conversation: over it (a phone, a narrow column) the panel
+  // covers the whole column and a line there would stand against nothing.
+  let place = `max-lg:absolute max-lg:inset-0 max-lg:z-30 max-lg:transition-transform lg:shadow-[inset_1px_0_0_var(--color-hairline)] lg:transition-[width] ${
     open ? 'lg:w-[380px]' : 'max-lg:translate-x-full lg:w-0'
   }`;
   if (narrow) {
@@ -860,7 +862,7 @@ function ThreadPanel({
     <aside
       aria-label={words.panelTitle}
       inert={!open}
-      className={`ease-brand shrink-0 overflow-hidden bg-white shadow-[inset_1px_0_0_var(--color-hairline)] duration-400 motion-reduce:transition-none ${place}`}
+      className={`ease-brand shrink-0 overflow-hidden bg-white duration-400 motion-reduce:transition-none ${place}`}
     >
       <div className={`h-full w-full ${narrow ? '' : 'lg:w-[380px]'}`}>
         <StepsPanel

@@ -272,6 +272,22 @@ a tip).
 Guadua's `Sidebar` in `AppShell` (`src/components/shell/`). 252 px open, 76 px folded to a rail; a person folds it, a page
 never does.
 
+Three numbers draw it: an 18 px margin, a 40 px row and an 18 px icon. Everything else follows from them, so nothing
+in the menu is placed by eye:
+
+| What                                                       | Where                              | Why                                                                                                                           |
+| ---------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Every icon, the product's mark folded, the account's photo | centred 38 px from the left        | margin + row / 2: one axis, open or folded                                                                                    |
+| Every word, the account's name included                    | starts 59 px from the left         | the axis + half the icon + a 12 px gap: one edge                                                                              |
+| The panel button, the gold dot, the account's arrows       | centred 38 px from the right       | the left axis mirrored                                                                                                        |
+| A row, a folded row                                        | 40 px tall; 40 px wide in the rail | the rail is row + 2 × margin, so a folded row is a circle around its icon, as round as the panel button                       |
+| Between rows / between groups                              | 0 / 20 px                          | rows touch, so a hovered row and the page's pill read as one column; space only separates the search, the places and the foot |
+| The top row                                                | 40 px, 12 px from the top          | its middle is 32 px, the middle of a page's 64 px bar beside it (the assistant's conversation and history)                    |
+| Every corner                                               | round (a pill)                     | rows, the search, the panel button and the account: one family                                                                |
+
+The key hint at the search's end sits 11 px from it, as far as the icon from its start: its width is the platform's
+(«⌘K», «Ctrl+K»), and the wider one would not fit centred on the right axis.
+
 - Ink ground. Labels are 15 px in white at 74 % (10.4 to 1); icons in white at 56 % (6.4 to 1), so the word leads
   and the icon follows.
 - The page you are on: a pill of white at 13 %, its label in medium white, and a gold dot. The pill slides to the
@@ -299,9 +315,9 @@ paused and stepped every 25 ms in the browser). What broke before, and the rule 
 So the column's edge is the only thing that moves (250 ms, the brand's ease). Each row is drawn at the open menu's
 geometry and the column clips it; a row's ground (the sliding pill, the search's line) is as wide as the column and
 narrows with it. Folding, the words leave first (100 ms) and the column follows; opening, the column leads and the
-words arrive after 100 ms, in 150 ms. The panel button stands 6 px from the row's right, which is the rail's centre
-once the column is 76 px, so it slides there with the edge; the product's mark appears in it after the logo has
-gone. The gold dot moves from the end of the row to the icon's corner in the same 250 ms. With reduced motion the
+words arrive after 100 ms, in 150 ms. The panel button stands at the row's right end, centred 38 px from the
+column's right edge, which is the rail's centre once the column is 76 px, so it slides there with the edge; the
+product's mark appears in it after the logo has gone. The gold dot moves from the end of the row to the icon's corner in the same 250 ms. With reduced motion the
 column snaps and nothing fades. The page beside it never scrolls sideways: whatever reaches past it (a glow, a scaled
 card) is clipped by the shell (`overflow-x: clip`, which keeps `sticky` working).
 

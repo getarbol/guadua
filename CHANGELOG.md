@@ -9,6 +9,19 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   bar shrank to 48 px and its title to 14 px as the panel opened, beside a 56 px panel bar, and the lines never met.
 - `ChatLayout`: «Fuentes y pasos» draws a list with checks (`list-checks`) instead of `panel-right`, which read as
   the history's own `panel-left` turned around, beside the title.
+- `ChatThread`: «Fuentes y pasos» draws the hairline at its left edge only beside the conversation (1024 px and up).
+  Over it, on a phone or in a narrow column, the panel covers the whole column and the line stood against nothing.
+- `Sidebar`: drawn from three numbers (an 18 px margin, a 40 px row, an 18 px icon), docs/ui-system.md, "The
+  sidebar". Folded, a row is a 40 px circle around its icon, as round as the panel button, instead of a 52 px pill
+  beside a 40 px button. The gold dot and the panel button stand on one axis 38 px from the right edge, mirroring the
+  icons (the dot was 8 px further out). Rows touch (they stood 2 px apart) and 20 px separate the search, the places
+  and the foot. The top row stands 12 px from the top (22 px before), so its middle meets the middle of a page's 64 px
+  bar beside it.
+- `AccountMenu`: in the sidebar, the photo is 28 px (34 px before), so the name starts where every word of the menu
+  starts (it stood 6 px further in); the arrows stand on the right axis with the gold dot, and the trigger is a pill
+  like every row of the menu.
+- `ConversationList`: «Nueva conversación» stands 12 px from the top (20 px before), so its middle meets the middle of
+  the conversation's bar and of the sidebar's top row.
 
 ## 0.8.37 (2026-12-15)
 
