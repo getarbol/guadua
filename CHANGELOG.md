@@ -2,6 +2,13 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `YearLines`: a measure year by year, one line per series, each figure at its point; a partial year is a hollow point
+  and a missing year breaks the line. Born in Ambar's evolution of earlier years.
+- `ShareBars`: wholes as bars of the same length, split by share, to compare how they divide (population against
+  services by age group). Born in Ambar.
+
 ## 0.8.37 (2026-12-15)
 
 - `AccessPicker`: in a dialog, the rows of a group no longer show above its heading as they scroll by. The dialog's

@@ -452,6 +452,10 @@ export { CumulativeLine } from './components/charts/cumulative-line/cumulative-l
 export type { CumulativePoint } from './components/charts/cumulative-line/cumulative-line';
 export { BandBullets } from './components/charts/band-bullets/band-bullets';
 export type { BandBullet } from './components/charts/band-bullets/band-bullets';
+export { YearLines } from './components/charts/year-lines/year-lines';
+export type { YearPoint, YearSeries } from './components/charts/year-lines/year-lines';
+export { ShareBars } from './components/charts/share-bars/share-bars';
+export type { ShareKind, SharePart, ShareRow } from './components/charts/share-bars/share-bars';
 export { RankBars } from './components/charts/rank-bars/rank-bars';
 export type { RankBar } from './components/charts/rank-bars/rank-bars';
 export { DivergingBars } from './components/charts/diverging-bars/diverging-bars';
