@@ -48,6 +48,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - `ConversationList`: «Nueva conversación» stands 12 px from the top (20 px before), so its middle meets the middle of
   the conversation's bar and of the sidebar's top row.
 - `Sidebar`: the search's key hint («⌘K», «Ctrl+K») no longer shows on a touch screen, which has no keys to press.
+- `ChatComposer`: one line of the question is 36 px, the height of its buttons, so the paper clip, the microphone and
+  «Enviar» stand centred on it. The line was 39 px and the buttons, held at its bottom, stood 1.6 px low.
 - `StepsPanel`: the thread that joins the steps ends at the last step's mark. Drawn once under the list, it ran past
   that mark whenever the last step carried a second line («5 filas»).
 
