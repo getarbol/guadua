@@ -562,8 +562,10 @@ mark.ui-hl {
   background: var(--amber-soft);
   color: var(--amber-ink);
 }
+/* The dot in the word's own ink: the amber of a product's mark (Ambar's gold) reads as «Arbol», and on its soft ground
+   it fell to 1.9; the ink is 5.1 there and the same colour a chart gives what is under its band. */
 .ui-badge--pending::before {
-  background: var(--amber);
+  background: var(--amber-ink);
 }
 .ui-badge--critical {
   background: var(--coral-soft);
@@ -2976,6 +2978,30 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
 @keyframes md-fade-bottom {
   from {
     --fade-bottom: 14px;
+  }
+}
+
+/* A table's sticky first column draws its edge only once the frame has scrolled under it: a table that fits draws
+   no line down its first column. Without scroll-driven animations the edge is always drawn, as before. */
+@property --sticky-edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+.ui-sticky-first {
+  --sticky-edge: var(--hairline);
+}
+@supports (animation-timeline: scroll()) {
+  .ui-sticky-first {
+    --sticky-edge: transparent;
+    animation: ui-sticky-edge linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: 0 8px;
+  }
+}
+@keyframes ui-sticky-edge {
+  to {
+    --sticky-edge: var(--hairline);
   }
 }
 

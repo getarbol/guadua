@@ -4,6 +4,17 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `Badge`: the `pending` dot is drawn in its word's ink (`amber-ink`) instead of `amber`. The amber is a product's
+  gold (Ambar's mark), so a pending pill read as «Arbol» beside a chart that marks what is under its band in
+  `amber-ink`; on its soft ground the dot also rose from 1.9 to 5.1.
+- `Table`: a sticky first column draws its edge only once the table has scrolled sideways under it, so a table that
+  fits has no line down its first column; the spacer under the head no longer wears that edge, which drew a 6 px
+  tick at its right end. Browsers without scroll-driven animations draw the edge as before.
+- `Drawer`: `dim={false}` leaves the page under it clear on a computer, for a panel whose choices change the page
+  beside it (a board's filters), so each choice is seen landing; a click on the page still closes it, and a phone's
+  sheet dims as before.
+- `SegmentedChoice` and its parts: on a touch screen each option is reached from 5 px above and below its pill, a
+  42 px target, without the track growing.
 - `AppShell`: the strip behind the folded or open rail is the rail's colour (`--shell`) in the dark theme too. It was
   `--ink`, which turns light there, so a page longer than the screen showed a light band under the rail.
 - `ChatLayout`, `StepsPanel`: as «Fuentes y pasos» opens beside the conversation, the panel's bar shrinks with the

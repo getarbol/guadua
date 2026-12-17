@@ -90,6 +90,7 @@ export function Drawer({
   initialFocus,
   contentClassName = '',
   busy = false,
+  dim = true,
   onOpenChange,
   ...root
 }: Omit<DrawerProps, 'children' | 'side'> & {
@@ -109,6 +110,12 @@ export function Drawer({
   contentClassName?: string;
   /** While its action runs nothing closes it, so its answer is read where it was asked. */
   busy?: boolean;
+  /**
+   * Whether the page under it dims. A panel whose choices change the page beside it (a board's filters) leaves it clear
+   * on a computer, so each choice is seen landing; a click on the page still closes it. On a phone its sheet covers the
+   * page and dims it whatever this says.
+   */
+  dim?: boolean;
 }) {
   const narrow = useNarrowScreen();
   const edge = side ?? (narrow ? 'bottom' : 'right');
@@ -125,7 +132,7 @@ export function Drawer({
       }}
     >
       {trigger !== undefined && <DrawerTrigger render={trigger} />}
-      <DrawerBackdrop />
+      <DrawerBackdrop className={dim || narrow ? undefined : 'bg-transparent!'} />
       <DrawerContent initialFocus={initialFocus} className={contentClassName}>
         <Frame
           parts={DRAWER_PARTS}

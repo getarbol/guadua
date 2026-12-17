@@ -8,7 +8,11 @@ import {
 import { styledPart } from '../parts';
 import { hitBridge, segmentPill } from '../recipes';
 
-const ITEM = `${hitBridge} text-ink-2 hover:text-ink focus-visible:outline-ink data-checked:text-ink relative z-[1] rounded-full whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:font-medium data-disabled:cursor-default`;
+/*
+ * On a touch screen each option is reached from 5 px above and below its pill, so a 32 px option is a 42 px target
+ * without the track growing (docs/ui-system.md, targets of at least 40 px on a phone).
+ */
+const ITEM = `${hitBridge} pointer-coarse:before:-inset-y-[5px] text-ink-2 hover:text-ink focus-visible:outline-ink data-checked:text-ink relative z-[1] rounded-full whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:font-medium data-disabled:cursor-default`;
 
 /*
  * The parts of a segmented choice, wearing SegmentedChoice's look, for one the ready-made component does not draw (an

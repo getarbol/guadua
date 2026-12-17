@@ -170,7 +170,7 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 | `paper`     | `#f6f5f1` | A card Folium wrote; a row under the pointer    |                   | Surfaces                                   |
 | `hairline`  | `#e8e6e0` | The edge of a card, the line between rows       |                   | Lines, never text                          |
 | `bloom`     | `#f4b938` | Arbol: where you are, what Arbi is doing        | 1.8               | A dot or a ring; on ink it reaches 10.6    |
-| `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`             |
+| `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`; its dot    |
 | `coral-ink` | `#c8391b` | Critical: an allergy, what cannot be undone     | 4.5 on its soft   | With its word, on `coral-soft` or on white |
 | `coral`     | `#f0512b` | The dot of an allergy                           | 3.5               | A mark of 7 px or more, never text         |
 
