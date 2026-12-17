@@ -4,6 +4,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `AppShell`: the strip behind the folded or open rail is the rail's colour (`--shell`) in the dark theme too. It was
+  `--ink`, which turns light there, so a page longer than the screen showed a light band under the rail.
 - `ChatLayout`, `StepsPanel`: as «Fuentes y pasos» opens beside the conversation, the panel's bar shrinks with the
   conversation's, from 64 px to 48 px at the same pace (new `compact`), so their two hairlines are one line on every
   frame and once both settle. Before, the conversation's bar shrank to 48 px beside a panel bar that stayed 56 px,
