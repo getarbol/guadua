@@ -81,8 +81,14 @@ export const CHART_STATUS_FILL: Record<ChartStatus, string> = {
   small: 'bg-chart-status-small',
 };
 
-/** A percentage as the charts write it: «85 %», «112,5 %», in the locale. */
+/**
+ * A percentage as the charts write it: «85 %», «112,5 %», in the locale. Spanish keeps a space before the sign that
+ * never breaks, as the products write every other percent; Colombia's own locale data would write «85%».
+ */
 export function chartPercent(percent: number, locale = 'es-CO'): string {
+  if (locale.startsWith('es')) {
+    return `${chartNumber(percent, locale)}\u00A0%`;
+  }
   return (percent / 100).toLocaleString(locale, { style: 'percent', maximumFractionDigits: 1 });
 }
 

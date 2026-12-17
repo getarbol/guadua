@@ -222,6 +222,29 @@ function webOnly(url: string): string | undefined {
 }
 
 // A paragraph keeps its element as words join it, so each one fades in once, when it appears (`ui-enter`, brand.css).
+/** The parts of a Markdown tree a plugin walks: a node's kind, its text and what it holds. */
+interface MarkdownNode {
+  type: string;
+  value?: string;
+  children?: MarkdownNode[];
+}
+
+/**
+ * Keeps a figure and its percent sign on one line: a model writes «64 %» with a plain space, and a narrow column
+ * would leave «%» alone at the start of the next line. Only prose is touched; code keeps what was written.
+ */
+function keepPercentWhole(node: MarkdownNode): void {
+  if (node.type === 'text' && node.value !== undefined) {
+    node.value = node.value.replaceAll(/(\d) %/gu, '$1\u00A0%');
+    return;
+  }
+  for (const child of node.children ?? []) {
+    keepPercentWhole(child);
+  }
+}
+
+const remarkPercentWhole = () => keepPercentWhole;
+
 const ENTERING =
   'motion-safe:[&_li]:animate-[ui-enter_400ms_var(--ease)] motion-safe:[&_p]:animate-[ui-enter_400ms_var(--ease)]';
 
@@ -267,7 +290,7 @@ export function AnswerText({
     >
       <AnswerStreaming.Provider value={streaming}>
         <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[remarkGfm, remarkPercentWhole]}
           skipHtml
           disallowedElements={['img']}
           urlTransform={webOnly}

@@ -4,6 +4,14 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Chat charts and `chartPercent`: Spanish writes a percent with a space that never breaks («99 %»), as the products
+  write every other figure; Colombia's locale data wrote «99%». The band's words by default are «Dentro de la banda»,
+  «Bajo el piso» and «Sobre el techo», the floor and the ceiling a band is read against, instead of «En banda», «Bajo
+  la banda» and «Sobre la banda».
+
+- `AnswerText`: a figure and its percent sign stay on one line. A model writes «64 %» with a plain space, and a
+  narrow column left «%» alone at the start of the next line; code is written as it came.
+
 - `BandBullets`: on a narrow card a row's state («Bajo el piso», «Sobre el techo») stays whole beside its name, and a
   long name gives way with an ellipsis. Before, the name and the state shared one truncated line, so a long activity
   read «… · Bajo …» and lost the word its colour travels with.

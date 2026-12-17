@@ -490,7 +490,7 @@ and Guadua's tip (`useTipGroup`).
 
 - **Shapes, then words.** A rule, a dashed target, the band, a hatch and a dot are told apart by shape; `ChartLegend`
   names them where the data cannot carry the name. A state is never only a colour: a line of `BandBullets` out of its band
-  writes «Bajo la banda» or «Sobre la banda» beside its figure, and one with too little data says so in its place.
+  writes «Bajo el piso» or «Sobre el techo» beside its figure, and one with too little data says so in its place.
 - **Today is gold.** The rule for today and the hatch of what is still to come say where the reading stops; gold
   marks a moment, never a value.
 - **A product sets its tone, not its colours.** A board puts `data-chart-tone="green"` on its container rather than
@@ -514,7 +514,7 @@ critical. A product's own colour lives in its icon; its data takes a chart tone,
 | `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                                                |
 | `chart-band`          | green 16 %           | a wash, under the marks       | The range a signed agreement allows                                         |
 | `chart-band-edge`     | `#a9cf62`            |                               | The edge of the band's swatch in a legend                                   |
-| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «En banda»                                     |
+| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «Dentro de la banda»                           |
 | `chart-status-under`  | `amber-ink`          | 5.8 · 8.3                     | Under its band, with its word                                               |
 | `chart-status-over`   | `coral`              | 3.5 · 6.1                     | Over its band, with its word                                                |
 | `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
