@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `Notice` in dark: the sentence of a pending or critical notice is pale (`amber-text`, `coral-text`) instead of the
+  light brown, which read at 1.6:1 on its dark fill. Light is unchanged.
+
 - `say()` with an action: the action («Deshacer») is white and underlined instead of gold. Gold is never text
   (docs/ui-system.md, «Colour»); its contrast on ink was the only thing telling it from the words beside it.
 

@@ -36,6 +36,9 @@
   --coral: #f0512b;
   --coral-ink: #c8391b;
   --coral-soft: #fdebe5;
+  /* A notice's sentence on its soft fill: a step past the ink, darker in light and paler in dark, so a line reads. */
+  --amber-text: #5c4207;
+  --coral-text: #7a2412;
   /* Newsreader stands in for Arbol Serif (Faire Octave Light), which is licensed for getarbol.com only. */
   --serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, Helvetica, sans-serif;
@@ -116,6 +119,8 @@
     --coral: #f26a48;
     --coral-ink: #ff8f73;
     --coral-soft: #33190f;
+    --amber-text: #ecd3a6;
+    --coral-text: #ffc9bb;
     --shell: #0d0d0b;
     --block: #2a2925;
     --backdrop: rgba(0, 0, 0, 0.62);
@@ -1109,7 +1114,7 @@ mark.ui-hl {
 }
 .ui-notice--pending {
   background: var(--amber-soft);
-  color: #5c4207;
+  color: var(--amber-text);
 }
 .ui-notice--pending::before {
   background: var(--amber);
@@ -1117,7 +1122,7 @@ mark.ui-hl {
 }
 .ui-notice--critical {
   background: var(--coral-soft);
-  color: #7a2412;
+  color: var(--coral-text);
 }
 .ui-notice--critical::before {
   background: var(--coral);
