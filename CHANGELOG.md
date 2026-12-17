@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Chat (eve): the text parts of one answer are separate paragraphs. What Arbi said before it asked for approval and
+  what it said once answered were joined into one run-on sentence («…frente a la banda.Listo: …»).
+
 - Dark theme: `amber-ink` is `#dba36a`, a muted amber, instead of `#f2c35c`. The lighter ink sat 13 ΔE from `bloom`, so
   a chart's «under» and a pending word read as Arbol's gold; it keeps 6.9 on its soft ground and 8.3 on the page.
 
