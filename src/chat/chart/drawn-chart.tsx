@@ -135,7 +135,8 @@ function DrawnPlot({
           key: keyOf(point, index),
           label: point.label,
           value: point.value,
-          valueText: format(point.value),
+          // A number carries its unit: «64 %», not «64» under a caption that says «%».
+          valueText: written(point.value),
           tip: `${point.label}: ${written(point.value)}`,
         }))}
       />

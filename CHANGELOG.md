@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Chat charts: a ranking writes its unit beside each value («64 %»), as every number carries its unit, and its caption
+  no longer ends in « · %». Before, the bars read «64» under a caption that said the unit once.
+
 - Chat (eve): the text parts of one answer are separate paragraphs. What Arbi said before it asked for approval and
   what it said once answered were joined into one run-on sentence («…frente a la banda.Listo: …»).
 
