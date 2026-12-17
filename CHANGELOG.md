@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `ReorderItem`: while a pointer drags an item, a dashed outline stays where it will land. The others made room, but
+  on a grid of cards of different widths the room did not say which place the card would take.
+
 - Chat charts and `chartPercent`: Spanish writes a percent with a space that never breaks («99 %»), as the products
   write every other figure; Colombia's locale data wrote «99%». The band's words by default are «Dentro de la banda»,
   «Bajo el piso» and «Sobre el techo», the floor and the ceiling a band is read against, instead of «En banda», «Bajo
