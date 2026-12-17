@@ -4,6 +4,10 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `BandBullets`: on a narrow card a row's state («Bajo el piso», «Sobre el techo») stays whole beside its name, and a
+  long name gives way with an ellipsis. Before, the name and the state shared one truncated line, so a long activity
+  read «… · Bajo …» and lost the word its colour travels with.
+
 - Chat charts: a ranking writes its unit beside each value («64 %»), as every number carries its unit, and its caption
   no longer ends in « · %». Before, the bars read «64» under a caption that said the unit once.
 

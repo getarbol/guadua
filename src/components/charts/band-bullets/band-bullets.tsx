@@ -113,14 +113,15 @@ export function BandBullets({
                 className="focus-visible:outline-ink grid h-[58px] grid-cols-1 grid-rows-[18px_1fr] gap-x-3 rounded-lg pl-2 outline-none focus-visible:outline-2 @[640px]:h-[38px] @[640px]:grid-cols-[var(--chart-label)_minmax(0,1fr)] @[640px]:grid-rows-1"
               >
                 <span className="min-w-0 leading-[16px] @[640px]:pt-2 @[640px]:text-right">
+                  {/* On a narrow card the state follows the name on one line: a long name gives way with an
+                      ellipsis (it is whole in the tip and the label), the state's words never do. */}
                   <span
-                    className={`text-ink block truncate ${row.total ? 'text-[14px] font-semibold' : 'text-[13px] font-medium'}`}
+                    className={`text-ink flex min-w-0 items-baseline gap-1 @[640px]:block ${row.total ? 'text-[14px] font-semibold' : 'text-[13px] font-medium'}`}
                     title={row.label}
                   >
-                    <span className="bg-white">{row.label}</span>
+                    <span className="min-w-0 truncate bg-white @[640px]:block">{row.label}</span>
                     {row.status === 'within' || row.percent === null ? null : (
-                      <span className="text-muted bg-white text-[12px] font-normal @[640px]:hidden">
-                        {' '}
+                      <span className="text-muted shrink-0 bg-white text-[12px] font-normal whitespace-nowrap @[640px]:hidden">
                         · {row.statusText}
                       </span>
                     )}
