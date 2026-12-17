@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `RankBars`: on a wide chart the names' column grows to two fifths of it (was a third), so a long service name
+  reads whole in an expanded chart.
+
 - `Tabs`: on a line wider than the screen, the chosen tab scrolls whole into view, also when the page opens on
   its last tab; only the line scrolls. A phone showed «Archi» for «Archivos».
 
