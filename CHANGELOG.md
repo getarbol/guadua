@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `Tabs`: on a line wider than the screen, the chosen tab scrolls whole into view, also when the page opens on
+  its last tab; only the line scrolls. A phone showed «Archi» for «Archivos».
+
 - `Notice` in dark: the sentence of a pending or critical notice is pale (`amber-text`, `coral-text`) instead of the
   light brown, which read at 1.6:1 on its dark fill. Light is unchanged.
 
