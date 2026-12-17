@@ -4,6 +4,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `RankBars` and `BandBullets` give the names' column a third of a wide chart (never less than before), so a long name reads whole in a large card or a dialog; the band's scale starts where that column ends.
+
 - `Badge`: the `pending` dot is drawn in its word's ink (`amber-ink`) instead of `amber`. The amber is a product's
   gold (Ambar's mark), so a pending pill read as «Arbol» beside a chart that marks what is under its band in
   `amber-ink`; on its soft ground the dot also rose from 1.9 to 5.1.
