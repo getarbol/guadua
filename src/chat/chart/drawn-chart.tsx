@@ -100,6 +100,41 @@ function legendOf(chart: ChatChartData, words: ChatLabels): ChartLegendItem[] {
   if (chart.kind === 'periods' && chart.points.some((point) => point.projected === true)) {
     items.push({ mark: 'hatch', label: words.chartProjected });
   }
+  items.push(...standingItems(chart, band, words));
+  return items;
+}
+
+/** A realized period's standing against its band, as PeriodBars marks it; a projected one is not judged. */
+function periodStandingOf(point: ChatChartPoint, band: ChatChartBand): 'under' | 'over' | null {
+  if (point.versus === undefined || point.projected === true || point.value <= 0) {
+    return null;
+  }
+  if (point.value < (point.versus * band.floor) / 100) {
+    return 'under';
+  }
+  if (band.ceiling !== null && point.value > (point.versus * band.ceiling) / 100) {
+    return 'over';
+  }
+  return null;
+}
+
+/** A month outside its band carries a dot of its standing (PeriodBars' `statusWords`): each one drawn is named. */
+function standingItems(
+  chart: ChatChartData,
+  band: ChatChartBand | undefined,
+  words: ChatLabels
+): ChartLegendItem[] {
+  if (chart.kind !== 'periods' || !band) {
+    return [];
+  }
+  const drawn = new Set(chart.points.map((point) => periodStandingOf(point, band)));
+  const items: ChartLegendItem[] = [];
+  if (drawn.has('under')) {
+    items.push({ mark: 'dot', status: 'under', label: words.bandUnder });
+  }
+  if (drawn.has('over')) {
+    items.push({ mark: 'dot', status: 'over', label: words.bandOver });
+  }
   return items;
 }
 
@@ -148,6 +183,7 @@ function DrawnPlot({
         label={title}
         band={chart.band}
         format={format}
+        statusWords={{ under: words.bandUnder, over: words.bandOver }}
         points={points.map((point, index) => ({
           key: keyOf(point, index),
           label: point.label,

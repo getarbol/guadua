@@ -447,7 +447,11 @@ export type { ChartStatus } from './components/charts/chart-scale';
 export { ChartLegend } from './components/charts/chart-legend/chart-legend';
 export type { ChartLegendItem } from './components/charts/chart-legend/chart-legend';
 export { PeriodBars } from './components/charts/period-bars/period-bars';
-export type { ChartBand, PeriodBarsPoint } from './components/charts/period-bars/period-bars';
+export type {
+  ChartBand,
+  PeriodBarsPoint,
+  PeriodBarsStatusWords,
+} from './components/charts/period-bars/period-bars';
 export { CumulativeLine } from './components/charts/cumulative-line/cumulative-line';
 export type { CumulativePoint } from './components/charts/cumulative-line/cumulative-line';
 export { BandBullets } from './components/charts/band-bullets/band-bullets';

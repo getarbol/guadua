@@ -39,6 +39,27 @@ function reachOf(point: PeriodBarsPoint, band: ChartBand | null | undefined): nu
   return Math.max(point.value, expected, expected * factor);
 }
 
+/** The words of a bucket outside its band, when the chart marks it. */
+export interface PeriodBarsStatusWords {
+  under: string;
+  over: string;
+}
+
+/** Whether a realized bucket stands under its band's floor or over its ceiling; a projected one is not judged. */
+function standingOf(point: PeriodBarsPoint, band: ChartBand | null | undefined): 'under' | 'over' | null {
+  const expected = point.expected ?? null;
+  if (!band || expected === null || point.projected || point.value <= 0) {
+    return null;
+  }
+  if (point.value < (expected * band.floor) / 100) {
+    return 'under';
+  }
+  if (band.ceiling !== null && point.value > (expected * band.ceiling) / 100) {
+    return 'over';
+  }
+  return null;
+}
+
 /** Where the band's ceiling sits for an expected value; without a ceiling the band runs to the top of the plot. */
 function bandTopOf(expected: number, band: ChartBand, y: (value: number) => number): number {
   if (band.ceiling === null) {
@@ -58,7 +79,9 @@ function barPath(left: number, width: number, top: number, bottom: number): stri
  * short rule across it, and, with a `band`, the agreed band as a soft green strip from expected × floor to expected
  * × ceiling behind the bar. Projected buckets are hatched and a dashed gold rule marks where the projection starts.
  * The plot is one stop for the keyboard: arrows walk the buckets, the tip follows, and a screen reader hears each
- * bucket's words. Born in Ambar's PGP board.
+ * bucket's words. With `statusWords`, a realized bucket under its band's floor or over its ceiling carries a dot of
+ * its standing over its bar (amber ink under, coral over, as the band's other charts), and its words join the tip;
+ * the chart's legend names the dots. Born in Ambar's PGP board.
  *
  * @example
  * <PeriodBars label="Ejecución por mes" points={months} band={{ floor: 90, ceiling: 110 }} />
@@ -68,6 +91,7 @@ export function PeriodBars({
   points,
   band,
   format = chartNumber,
+  statusWords,
 }: {
   /** The chart's accessible name. */
   label: string;
@@ -75,6 +99,11 @@ export function PeriodBars({
   band?: ChartBand | null;
   /** How the axis writes a value. */
   format?: (value: number) => string;
+  /**
+   * The words of a bucket outside its band: given, such buckets are marked with a dot and the words join their tip.
+   * Leave it out where the page names no dot in a legend, so a colour never speaks without its word.
+   */
+  statusWords?: PeriodBarsStatusWords;
 }) {
   const tip = useTipGroup();
   const hatch = useId();
@@ -96,6 +125,10 @@ export function PeriodBars({
   const labelWidth = Math.max(1, ...points.map((entry) => entry.label.length * 6 + 8));
   const every = Math.max(1, Math.ceil(points.length / (width < 700 ? 8 : 16)), Math.ceil(labelWidth / slot));
   const firstProjected = points.findIndex((point) => point.projected);
+  const describe = (entry: PeriodBarsPoint) => {
+    const standing = statusWords ? standingOf(entry, band) : null;
+    return standing && statusWords ? `${entry.description} · ${statusWords[standing]}` : entry.description;
+  };
 
   const point = (index: number, svg: SVGSVGElement) => {
     const chosen = points[index];
@@ -113,7 +146,7 @@ export function PeriodBars({
         height: 0,
       };
     };
-    void tip.open({ payload: chosen.description, anchor: { getBoundingClientRect: column } });
+    void tip.open({ payload: describe(chosen), anchor: { getBoundingClientRect: column } });
   };
   const pointAt = (event: PointerEvent<SVGSVGElement>) => {
     const svg = event.currentTarget;
@@ -212,6 +245,7 @@ export function PeriodBars({
             labelled={index % every === 0}
             textY={height - 12}
             width={width}
+            standing={statusWords ? standingOf(entry, band) : null}
           />
         ))}
         {firstProjected > 0 ? (
@@ -227,7 +261,7 @@ export function PeriodBars({
         <line x1={left} x2={right} y1={bottom} y2={bottom} className="stroke-line-2" />
       </svg>
       <p id={live} className="sr-only" aria-live="polite">
-        {activePoint?.description ?? ''}
+        {activePoint ? describe(activePoint) : ''}
       </p>
       <TipGroupBubble group={tip} side="top" sideOffset={8} />
     </div>
@@ -247,6 +281,7 @@ function PeriodBucket({
   labelled,
   textY,
   width,
+  standing,
 }: {
   entry: PeriodBarsPoint;
   x0: number;
@@ -259,6 +294,8 @@ function PeriodBucket({
   labelled: boolean;
   textY: number;
   width: number;
+  /** Under the band's floor or over its ceiling, when the chart marks it. */
+  standing: 'under' | 'over' | null;
 }) {
   const center = x0 + slot / 2;
   const expected = entry.expected ?? null;
@@ -301,6 +338,14 @@ function PeriodBucket({
           />
         </>
       )}
+      {standing ? (
+        <circle
+          cx={center}
+          cy={Math.min(y(entry.value), expected === null ? bottom : y(expected)) - 9}
+          r="4"
+          className={standing === 'over' ? 'fill-chart-status-over' : 'fill-chart-status-under'}
+        />
+      ) : null}
       {labelled ? (
         <text
           x={Math.min(center, width - entry.label.length * 3.5)}
