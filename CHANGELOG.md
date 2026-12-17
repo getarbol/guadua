@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- Dark theme: `amber-ink` is `#dba36a`, a muted amber, instead of `#f2c35c`. The lighter ink sat 13 ΔE from `bloom`, so
+  a chart's «under» and a pending word read as Arbol's gold; it keeps 6.9 on its soft ground and 8.3 on the page.
+
 - `RankBars` and `BandBullets` give the names' column a third of a wide chart (never less than before), so a long name reads whole in a large card or a dialog; the band's scale starts where that column ends.
 
 - `Badge`: the `pending` dot is drawn in its word's ink (`amber-ink`) instead of `amber`. The amber is a product's

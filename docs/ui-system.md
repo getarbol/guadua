@@ -207,7 +207,7 @@ looked at its screens in it. Print stays light.
 | `hairline`  | `#e8e6e0` | `#2a2925`  |                                      |                                                           |
 | `line`      | ink 9 %   | ivory 10 % |                                      |                                                           |
 | `bloom`     | `#f4b938` | `#f4b938`  | 10.4 · 9.8 · 8.9                     | Unchanged; it shines more in dark, so it is used no more  |
-| `amber-ink` | `#8a5d06` | `#f2c35c`  | 9.3 on its soft (`#2d2412`)          | Inks lighten, soft grounds turn into deep tints           |
+| `amber-ink` | `#8a5d06` | `#dba36a`  | 6.9 on its soft (`#2d2412`)          | Muted, not light: ΔE 33 from `bloom` (13 at `#f2c35c`)    |
 | `coral-ink` | `#c8391b` | `#ff8f73`  | 7.3 on its soft (`#33190f`)          |                                                           |
 | `shell`     | `#121210` | `#0d0d0b`  |                                      | The sidebar: a step below the page, so it still frames it |
 | `block`     | `#121210` | `#2a2925`  |                                      | A toast, a tooltip, the bulk bar: dark in both modes      |
@@ -515,7 +515,7 @@ critical. A product's own colour lives in its icon; its data takes a chart tone,
 | `chart-band`          | green 16 %           | a wash, under the marks       | The range a signed agreement allows                                         |
 | `chart-band-edge`     | `#a9cf62`            |                               | The edge of the band's swatch in a legend                                   |
 | `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «En banda»                                     |
-| `chart-status-under`  | `amber-ink`          | 5.8 · 11.2                    | Under its band, with its word                                               |
+| `chart-status-under`  | `amber-ink`          | 5.8 · 8.3                     | Under its band, with its word                                               |
 | `chart-status-over`   | `coral`              | 3.5 · 6.1                     | Over its band, with its word                                                |
 | `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
 

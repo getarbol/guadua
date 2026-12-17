@@ -110,7 +110,8 @@
     --skel: #2a2925;
     --skel-shine: #34322d;
     --bloom-pale: #4a3a12;
-    --amber-ink: #f2c35c;
+    /* A muted amber, not the light gold: in dark a lighter ink drifts toward `bloom`, and «under» read as «Arbol». */
+    --amber-ink: #dba36a;
     --amber-soft: #2d2412;
     --coral: #f26a48;
     --coral-ink: #ff8f73;
