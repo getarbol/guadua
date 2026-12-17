@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `say()` with an action: the action («Deshacer») is white and underlined instead of gold. Gold is never text
+  (docs/ui-system.md, «Colour»); its contrast on ink was the only thing telling it from the words beside it.
+
 - `ReorderItem`: while a pointer drags an item, a dashed outline stays where it will land. The others made room, but
   on a grid of cards of different widths the room did not say which place the card would take.
 
