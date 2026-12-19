@@ -502,10 +502,13 @@ function frameClass(floating: boolean) {
   return `${frame} rounded-[22px] py-1.5 pr-1.5 pl-4`;
 }
 
-/** The text of the question, a step larger where the field floats on the assistant's page. */
+/**
+ * The text of the question, a step larger where the field floats on the assistant's page. One line is 36 px, the
+ * buttons' height (7 + 22 + 7), so the buttons, held at the bottom as the text grows, stand centred on a single line.
+ */
 function fieldClass(floating: boolean) {
   const size = floating ? 'text-[15px]' : 'text-[14px]';
-  return `text-ink placeholder:text-faint [field-sizing:content] max-h-40 min-h-9 flex-1 resize-none bg-transparent py-2 outline-none ${size}`;
+  return `text-ink placeholder:text-faint [field-sizing:content] max-h-40 min-h-9 flex-1 resize-none bg-transparent py-[7px] leading-[22px] outline-none ${size}`;
 }
 
 /** Live help beside something being recorded, when the product turns it on. */

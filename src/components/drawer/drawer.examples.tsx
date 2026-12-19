@@ -35,6 +35,16 @@ export const docs: ComponentDocs = {
       ),
     },
     {
+      title: 'Filters that leave the page clear',
+      render: () => (
+        <Drawer trigger={<Button className={button()}>Filtros</Button>} title="Filtros" dim={false}>
+          <p className="text-ink-2 m-0 text-[15px]">
+            Cada filtro cambia el tablero de al lado mientras se elige.
+          </p>
+        </Drawer>
+      ),
+    },
+    {
       title: 'From the left, composed from its parts',
       render: () => (
         <DrawerRoot side="left">

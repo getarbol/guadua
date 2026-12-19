@@ -73,7 +73,8 @@ export function ReorderList({
 /**
  * One item of a `ReorderList`, keyed by `value`. With `handle` it moves only from the `ReorderHandle` inside it (an
  * item with a switch or a link of its own); without, a pointer drags it by its whole face. While it moves it carries
- * `data-moving`, and while a pointer drags it `data-dragging`, lifted above the others under the pointer.
+ * `data-moving`, and while a pointer drags it `data-dragging`, lifted above the others under the pointer, with a dashed
+ * outline left where it will land: the item keeps its place in the order and only its face follows the pointer.
  */
 export function ReorderItem({
   value,
@@ -83,12 +84,15 @@ export function ReorderItem({
 }: { value: string; handle?: boolean; className?: string } & Omit<PartProps<'li'>, 'value' | 'className'>) {
   const lifted =
     'data-dragging:bg-white data-dragging:shadow-float data-dragging:relative data-dragging:z-10 data-dragging:translate-x-(--drag-x) data-dragging:translate-y-(--drag-y) data-dragging:rounded-xl';
+  // The landing place: an outline under the item that undoes the offset its face is drawn at.
+  const landing =
+    'data-dragging:before:border-line-2 data-dragging:before:absolute data-dragging:before:inset-0 data-dragging:before:-z-10 data-dragging:before:-translate-x-(--drag-x) data-dragging:before:-translate-y-(--drag-y) data-dragging:before:rounded-[inherit] data-dragging:before:border data-dragging:before:border-dashed';
   return (
     <Item
       {...props}
       value={value}
       handle={handle}
-      className={`${handle ? '' : 'touch-none select-none'} ${lifted} ${className}`}
+      className={`${handle ? '' : 'touch-none select-none'} ${lifted} ${landing} ${className}`}
     />
   );
 }

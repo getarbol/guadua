@@ -38,6 +38,7 @@ export function RankBars({ rows, label }: { rows: readonly RankBar[]; label: str
   const tip = useTipGroup();
   const highest = Math.max(1, ...rows.map((row) => row.value));
   return (
+    // On a wide chart the names' column grows with it, to two fifths, so a long service name reads whole in a dialog.
     <div className="@container">
       <ol className="m-0 list-none p-0" aria-label={label}>
         {rows.map((row) => {
@@ -61,7 +62,7 @@ export function RankBars({ rows, label }: { rows: readonly RankBar[]; label: str
               onBlur={() => {
                 tip.close();
               }}
-              className="focus-visible:outline-ink hover:bg-paper grid h-10 items-center gap-x-2.5 rounded-lg pl-2 outline-none focus-visible:outline-2 @[640px]:h-[28px] @[640px]:grid-cols-[242px_minmax(0,1fr)]"
+              className="focus-visible:outline-ink hover:bg-paper grid h-10 items-center gap-x-2.5 rounded-lg pl-2 outline-none focus-visible:outline-2 @[640px]:h-[28px] @[640px]:grid-cols-[max(242px,42cqw)_minmax(0,1fr)]"
             >
               <span className="text-ink-2 truncate text-[13px] @[640px]:text-right" title={row.label}>
                 {row.label}

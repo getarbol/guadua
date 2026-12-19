@@ -138,6 +138,9 @@ export function ChatLayout({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
+          {/* With «Fuentes y pasos» open the bar shrinks to 48 px and its title to 14 px, leaving the room to the
+          answers. The panel's own bar beside it (`StepsPanel`, `compact`) shrinks from the same 64 px at the same
+          pace, so their hairlines are one line on every frame, not only once both have settled. */}
           <header
             data-chat-bar
             className={`ease-brand flex shrink-0 items-center gap-1 px-3 shadow-[inset_0_-1px_0_var(--color-hairline)] transition-[height,padding] duration-250 motion-reduce:transition-none lg:px-8 ${
@@ -179,7 +182,8 @@ export function ChatLayout({
                   setPanelFor(panelOpen ? null : ALL_ANSWERS);
                 }}
               >
-                <Icon name="panel-right" size={18} />
+                {/* Not a mirror of the history's panel: what opens here is the list of what the assistant did. */}
+                <Icon name="list-checks" size={18} />
               </Button>
             )}
             {conversationKey && onDownload && (

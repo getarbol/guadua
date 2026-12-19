@@ -9,7 +9,7 @@ const rows: BandBullet[] = [
     label: 'Total del contrato',
     percent: 97,
     status: 'within',
-    statusText: 'En banda',
+    statusText: 'Dentro de la banda',
     tip: '97 % de lo esperado',
     total: true,
   },
@@ -19,7 +19,7 @@ const rows: BandBullet[] = [
     detail: '890201',
     percent: 102,
     status: 'within',
-    statusText: 'En banda',
+    statusText: 'Dentro de la banda',
     tip: '102 % de lo esperado',
   },
   {
@@ -28,7 +28,7 @@ const rows: BandBullet[] = [
     detail: '903',
     percent: 81,
     status: 'under',
-    statusText: 'Bajo la banda',
+    statusText: 'Bajo el piso',
     tip: '81 % de lo esperado',
   },
   {
@@ -37,7 +37,7 @@ const rows: BandBullet[] = [
     detail: '87',
     percent: 124,
     status: 'over',
-    statusText: 'Sobre la banda',
+    statusText: 'Sobre el techo',
     tip: '124 % de lo esperado',
   },
   {
@@ -64,9 +64,9 @@ export const docs: ComponentDocs = {
           <ChartLegend
             items={[
               { mark: 'band', label: 'Banda 90 %–110 %' },
-              { mark: 'dot', status: 'within', label: 'En banda' },
-              { mark: 'dot', status: 'under', label: 'Bajo la banda' },
-              { mark: 'dot', status: 'over', label: 'Sobre la banda' },
+              { mark: 'dot', status: 'within', label: 'Dentro de la banda' },
+              { mark: 'dot', status: 'under', label: 'Bajo el piso' },
+              { mark: 'dot', status: 'over', label: 'Sobre el techo' },
             ]}
           />
           <BandBullets label="Ejemplo: ejecución por grupo" rows={rows} floor={90} ceiling={110} />

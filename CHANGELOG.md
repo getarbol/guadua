@@ -2,6 +2,96 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `SegmentedChoice` and `SegmentedControlItem`: under a finger (`pointer: coarse`) each option is 40 px tall, the
+  phone's smallest target; with a mouse it stays 32 px.
+
+- `TableCell` on a phone: a label that wraps to two lines makes its row taller instead of running into the
+  next row's label («Cambio en 12 meses» over «Fuente»).
+
+- `ChatChart` line: the scale's marks are evenly spaced on a round step (1, 2 or 5 times a power of ten) from a
+  little under the lowest value to a little over the highest. A cohort's size read 16.050, 15.480, 14.680.
+
+- `RankBars`: on a wide chart the names' column grows to two fifths of it (was a third), so a long service name
+  reads whole in an expanded chart.
+
+- `Tabs`: on a line wider than the screen, the chosen tab scrolls whole into view, also when the page opens on
+  its last tab; only the line scrolls. A phone showed «Archi» for «Archivos».
+
+- `Notice` in dark: the sentence of a pending or critical notice is pale (`amber-text`, `coral-text`) instead of the
+  light brown, which read at 1.6:1 on its dark fill. Light is unchanged.
+
+- `say()` with an action: the action («Deshacer») is white and underlined instead of gold. Gold is never text
+  (docs/ui-system.md, «Colour»); its contrast on ink was the only thing telling it from the words beside it.
+
+- `ReorderItem`: while a pointer drags an item, a dashed outline stays where it will land. The others made room, but
+  on a grid of cards of different widths the room did not say which place the card would take.
+
+- Chat charts and `chartPercent`: Spanish writes a percent with a space that never breaks («99 %»), as the products
+  write every other figure; Colombia's locale data wrote «99%». The band's words by default are «Dentro de la banda»,
+  «Bajo el piso» and «Sobre el techo», the floor and the ceiling a band is read against, instead of «En banda», «Bajo
+  la banda» and «Sobre la banda».
+
+- `AnswerText`: a figure and its percent sign stay on one line. A model writes «64 %» with a plain space, and a
+  narrow column left «%» alone at the start of the next line; code is written as it came.
+
+- `BandBullets`: on a narrow card a row's state («Bajo el piso», «Sobre el techo») stays whole beside its name, and a
+  long name gives way with an ellipsis. Before, the name and the state shared one truncated line, so a long activity
+  read «… · Bajo …» and lost the word its colour travels with.
+
+- Chat charts: a ranking writes its unit beside each value («64 %»), as every number carries its unit, and its caption
+  no longer ends in « · %». Before, the bars read «64» under a caption that said the unit once.
+
+- Chat (eve): the text parts of one answer are separate paragraphs. What Arbi said before it asked for approval and
+  what it said once answered were joined into one run-on sentence («…frente a la banda.Listo: …»).
+
+- Dark theme: `amber-ink` is `#dba36a`, a muted amber, instead of `#f2c35c`. The lighter ink sat 13 ΔE from `bloom`, so
+  a chart's «under» and a pending word read as Arbol's gold; it keeps 6.9 on its soft ground and 8.3 on the page.
+
+- `RankBars` and `BandBullets` give the names' column a third of a wide chart (never less than before), so a long name reads whole in a large card or a dialog; the band's scale starts where that column ends.
+
+- `Badge`: the `pending` dot is drawn in its word's ink (`amber-ink`) instead of `amber`. The amber is a product's
+  gold (Ambar's mark), so a pending pill read as «Arbol» beside a chart that marks what is under its band in
+  `amber-ink`; on its soft ground the dot also rose from 1.9 to 5.1.
+- `Table`: a sticky first column draws its edge only once the table has scrolled sideways under it, so a table that
+  fits has no line down its first column; the spacer under the head no longer wears that edge, which drew a 6 px
+  tick at its right end. Browsers without scroll-driven animations draw the edge as before.
+- `Drawer`: `dim={false}` leaves the page under it clear on a computer, for a panel whose choices change the page
+  beside it (a board's filters), so each choice is seen landing; a click on the page still closes it, and a phone's
+  sheet dims as before.
+- `SegmentedChoice` and its parts: on a touch screen each option is reached from 5 px above and below its pill, a
+  42 px target, without the track growing.
+- `AppShell`: the strip behind the folded or open rail is the rail's colour (`--shell`) in the dark theme too. It was
+  `--ink`, which turns light there, so a page longer than the screen showed a light band under the rail.
+- `ChatLayout`, `StepsPanel`: as «Fuentes y pasos» opens beside the conversation, the panel's bar shrinks with the
+  conversation's, from 64 px to 48 px at the same pace (new `compact`), so their two hairlines are one line on every
+  frame and once both settle. Before, the conversation's bar shrank to 48 px beside a panel bar that stayed 56 px,
+  and the lines never met.
+- `ChatLayout`: «Fuentes y pasos» draws a list with checks (`list-checks`) instead of `panel-right`, which read as
+  the history's own `panel-left` turned around, beside the title.
+- `ChatThread`: «Fuentes y pasos» draws the hairline at its left edge only beside the conversation (1024 px and up).
+  Over it, on a phone or in a narrow column, the panel covers the whole column and the line stood against nothing.
+- `Sidebar`: drawn from three numbers (an 18 px margin, a 40 px row, an 18 px icon), docs/ui-system.md, "The
+  sidebar". Folded, a row is a 40 px circle around its icon, as round as the panel button, instead of a 52 px pill
+  beside a 40 px button. The gold dot and the panel button stand on one axis 38 px from the right edge, mirroring the
+  icons (the dot was 8 px further out). Rows touch (they stood 2 px apart) and 20 px separate the search, the places
+  and the foot. The top row stands 12 px from the top (22 px before), so its middle meets the middle of a page's 64 px
+  bar beside it.
+- `AccountMenu`: in the sidebar, the photo is 28 px (34 px before), so the name starts where every word of the menu
+  starts (it stood 6 px further in); the arrows stand on the right axis with the gold dot, and the trigger is a pill
+  like every row of the menu.
+- `ConversationList`: «Nueva conversación» stands 12 px from the top (20 px before), so its middle meets the middle of
+  the conversation's bar and of the sidebar's top row.
+- `Sidebar`: the search's key hint («⌘K», «Ctrl+K») no longer shows on a touch screen, which has no keys to press.
+- `PeriodBars`: with `statusWords`, a realized month under its band's floor or over its ceiling carries a dot of its
+  standing over its bar (amber ink under, coral over) and its words in the tip. A chat's `periods` chart passes them and
+  names each dot drawn in its legend, so a month above the band no longer reads as one within it.
+- `ChatComposer`: one line of the question is 36 px, the height of its buttons, so the paper clip, the microphone and
+  «Enviar» stand centred on it. The line was 39 px and the buttons, held at its bottom, stood 1.6 px low.
+- `StepsPanel`: the thread that joins the steps ends at the last step's mark. Drawn once under the list, it ran past
+  that mark whenever the last step carried a second line («5 filas»).
+
 ## 0.8.37 (2026-12-15)
 
 - `AccessPicker`: in a dialog, the rows of a group no longer show above its heading as they scroll by. The dialog's

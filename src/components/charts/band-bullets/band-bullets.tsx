@@ -65,11 +65,13 @@ export function BandBullets({
   const bandWidth = `${((bandEnd - Math.min(floor, top)) / top) * 100}%`;
 
   return (
-    <div className="@container">
+    // On a wide chart the names' column grows with it, to a third, so a long activity name reads whole; the scale
+    // behind the rows starts where that column ends.
+    <div className="@container [--chart-label:max(230px,32cqw)]">
       <div className="relative pt-5 pb-[26px] @[640px]:pt-1.5">
         {/* One coordinate system behind the rows keeps the 100 % rule continuous across the whole chart. */}
         <div
-          className="absolute top-4 right-14 bottom-[22px] left-2 @[640px]:top-0.5 @[640px]:left-[250px]"
+          className="absolute top-4 right-14 bottom-[22px] left-2 @[640px]:top-0.5 @[640px]:left-[calc(var(--chart-label)+20px)]"
           aria-hidden="true"
         >
           {ticks.map((tick) => (
@@ -108,17 +110,18 @@ export function BandBullets({
                 onBlur={() => {
                   tip.close();
                 }}
-                className="focus-visible:outline-ink grid h-[58px] grid-cols-1 grid-rows-[18px_1fr] gap-x-3 rounded-lg pl-2 outline-none focus-visible:outline-2 @[640px]:h-[38px] @[640px]:grid-cols-[230px_minmax(0,1fr)] @[640px]:grid-rows-1"
+                className="focus-visible:outline-ink grid h-[58px] grid-cols-1 grid-rows-[18px_1fr] gap-x-3 rounded-lg pl-2 outline-none focus-visible:outline-2 @[640px]:h-[38px] @[640px]:grid-cols-[var(--chart-label)_minmax(0,1fr)] @[640px]:grid-rows-1"
               >
                 <span className="min-w-0 leading-[16px] @[640px]:pt-2 @[640px]:text-right">
+                  {/* On a narrow card the state follows the name on one line: a long name gives way with an
+                      ellipsis (it is whole in the tip and the label), the state's words never do. */}
                   <span
-                    className={`text-ink block truncate ${row.total ? 'text-[14px] font-semibold' : 'text-[13px] font-medium'}`}
+                    className={`text-ink flex min-w-0 items-baseline gap-1 @[640px]:block ${row.total ? 'text-[14px] font-semibold' : 'text-[13px] font-medium'}`}
                     title={row.label}
                   >
-                    <span className="bg-white">{row.label}</span>
+                    <span className="min-w-0 truncate bg-white @[640px]:block">{row.label}</span>
                     {row.status === 'within' || row.percent === null ? null : (
-                      <span className="text-muted bg-white text-[12px] font-normal @[640px]:hidden">
-                        {' '}
+                      <span className="text-muted shrink-0 bg-white text-[12px] font-normal whitespace-nowrap @[640px]:hidden">
                         · {row.statusText}
                       </span>
                     )}

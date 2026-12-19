@@ -7,7 +7,8 @@ import {
   TabsTabIcon,
   createTabsController,
 } from '@ui-sdk/react/tabs';
-import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
+import type { ComponentProps, CSSProperties, ReactElement, ReactNode, RefObject } from 'react';
 
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';
@@ -102,6 +103,51 @@ export type { TabsController } from '@ui-sdk/react/tabs';
  * `listClassName` places the line in the page (its bleed to the edges, the room above it) and `panelClassName` the
  * section under it; neither changes how a tab looks.
  */
+/** How far a tab brought into view stays from the line's edge: a phone page's own margin. */
+const TAB_MARGIN = 16;
+
+/** Scrolls the line, never the page, so its chosen tab is whole. */
+function revealChosen(line: HTMLElement | null, value: string) {
+  const chosen = line?.querySelector<HTMLElement>(`[data-tab-value="${CSS.escape(value)}"]`);
+  if (!line || !chosen) {
+    return;
+  }
+  const edges = line.getBoundingClientRect();
+  const tab = chosen.getBoundingClientRect();
+  let shift = 0;
+  if (tab.left < edges.left) {
+    shift = tab.left - edges.left - TAB_MARGIN;
+  }
+  if (tab.right > edges.right) {
+    shift = tab.right - edges.right + TAB_MARGIN;
+  }
+  if (shift === 0) {
+    return;
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  line.scrollBy({ left: shift, behavior: still ? 'auto' : 'smooth' });
+}
+
+/**
+ * A phone shows part of a long line of tabs: the chosen one comes whole into view, also when a link opens the page
+ * on the last tab. The faces and the counts widen the tabs after they are drawn, so each change of width measures
+ * again.
+ */
+function useChosenInView(line: RefObject<HTMLDivElement | null>, value: string) {
+  useEffect(() => {
+    const element = line.current;
+    const watch = new ResizeObserver(() => {
+      revealChosen(element, value);
+    });
+    for (const tab of element?.querySelectorAll('[role="tab"]') ?? []) {
+      watch.observe(tab);
+    }
+    return () => {
+      watch.disconnect();
+    };
+  }, [line, value]);
+}
+
 export function Tabs({
   value,
   onValueChange,
@@ -141,6 +187,8 @@ export function Tabs({
   const pillGround = tone === 'ghost' ? 'bg-ghost' : 'bg-paper-2';
   const held = sticky ? 'sticky top-[60px] z-[5] lg:top-(--tabs-top)' : '';
   const listStyle = sticky ? tabsTop(stickyTop) : undefined;
+  const line = useRef<HTMLDivElement>(null);
+  useChosenInView(line, value);
   return (
     <TabsPart
       value={value}
@@ -151,6 +199,7 @@ export function Tabs({
       }}
     >
       <TabsListPart
+        ref={line}
         aria-label={label}
         data-tour={tour}
         style={listStyle}
@@ -164,6 +213,7 @@ export function Tabs({
           <TabsTabPart
             key={item.value}
             value={item.value}
+            data-tab-value={item.value}
             render={item.render}
             className={pill ? tabPillTab : `${LINE_TAB} ${TEXT[size]}`}
           >

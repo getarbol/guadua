@@ -121,13 +121,13 @@ export function Toaster() {
   );
 }
 
-/** A toast with a way back: its words, the action in gold, a close button and a thin line of the time left. */
+/** A toast with a way back: its words, the action in white and underlined, a close button and a thin line of the time left. */
 function ActionToast({ said: current, action }: { said: Said; action: ToastAction }) {
   return (
     <span className="on-shell bg-block motion-safe:animate-form-problem pointer-events-auto relative inline-flex h-12 max-w-full items-center gap-1 overflow-hidden rounded-full pr-1.5 pl-5 text-[15px] text-white shadow-[0_14px_34px_-12px_rgb(18_18_16/0.55)]">
       <span className="min-w-0 truncate pr-3">{current.text}</span>
       <Button
-        className="text-bloom h-9 shrink-0 rounded-full px-3.5 font-medium whitespace-nowrap transition-colors duration-150 hover:bg-white/10"
+        className="h-9 shrink-0 rounded-full px-3.5 font-medium whitespace-nowrap text-white underline decoration-white/40 underline-offset-4 transition-colors duration-150 hover:bg-white/10"
         onClick={() => {
           action.onClick();
           dismiss(current);

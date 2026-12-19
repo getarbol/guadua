@@ -202,8 +202,9 @@
   }
 }
 @media (min-width: 1024px) {
+  /* The rail's own colour (--shell), which stays dark in the dark theme where --ink turns light. */
   [data-guadua-rail] {
-    background: linear-gradient(90deg, var(--ink) var(--side), var(--white) var(--side));
+    background: linear-gradient(90deg, var(--shell) var(--side), var(--white) var(--side));
   }
 }
 

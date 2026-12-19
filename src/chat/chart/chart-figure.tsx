@@ -32,10 +32,40 @@ function endName(name: string): string {
   return trimmed.length > NAME_LENGTH ? `${trimmed.slice(0, NAME_LENGTH - 1)}…` : trimmed;
 }
 
-/** The floor of a line's scale: a little under its lowest value, and never under zero for values that are counts. */
-function lineFloor(low: number): number {
-  const floor = Math.floor((low - 5) / 10) * 10;
-  return low >= 0 ? Math.max(0, floor) : floor;
+/** A round step for about five intervals over a range: 1, 2 or 5 times a power of ten. */
+function roundStep(range: number): number {
+  const rough = Math.max(range, 1) / 5;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const steps = [1, 2, 5, 10].map((factor) => factor * power);
+  return steps.find((step) => step >= rough) ?? 10 * power;
+}
+
+/**
+ * The marks of a line's scale, evenly spaced on a round step: a little under the lowest value (never under zero for
+ * counts) to a little over the highest. Recharts spaces marks over whatever bounds it gets, so an uneven floor gave
+ * uneven marks (16.050, 15.480, 14.680).
+ */
+function lineTicks(values: number[]): number[] {
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const step = roundStep(high - low);
+  const floored = Math.floor(low / step) * step;
+  const floor = low >= 0 ? Math.max(0, floored) : floored;
+  const ceiling = Math.ceil(high / step) * step + (high % step === 0 ? step : 0);
+  const ticks: number[] = [];
+  for (let tick = floor; tick <= ceiling + step / 2; tick += step) {
+    ticks.push(Math.round(tick * 1e6) / 1e6);
+  }
+  return ticks;
+}
+
+/** The scale of a line chart over every value it draws: its marks and its bounds, from zero when it has none. */
+function lineScale(points: ChatChartData['points']): { ticks: number[]; domain: [number, number] } {
+  const plotted = points
+    .flatMap((point) => [point.value, point.versus])
+    .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
+  const ticks = lineTicks(plotted.length > 0 ? plotted : [0]);
+  return { ticks, domain: [ticks[0] ?? 0, ticks.at(-1) ?? 0] };
 }
 
 /**
@@ -68,6 +98,7 @@ export default function ChartPlot({
   // Two names at one end would cover each other where the lines meet: the higher line's stands over its end, the
   // other's under it.
   const valueOver = (points[latest]?.value ?? 0) >= (points[versusEnd]?.versus ?? 0);
+  const scale = lineScale(points);
   return (
     <div className={`${tall ? 'h-80' : 'h-56'} min-w-0`}>
       <ResponsiveContainer>
@@ -85,9 +116,9 @@ export default function ChartPlot({
               tickLine={false}
               width="auto"
               allowDecimals={false}
-              tickCount={6}
+              ticks={scale.ticks}
               tickFormatter={written}
-              domain={[lineFloor, (high: number) => Math.ceil((high + 5) / 10) * 10]}
+              domain={scale.domain}
             />
             <Tooltip
               {...TIP}

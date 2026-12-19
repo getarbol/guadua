@@ -170,7 +170,7 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 | `paper`     | `#f6f5f1` | A card Folium wrote; a row under the pointer    |                   | Surfaces                                   |
 | `hairline`  | `#e8e6e0` | The edge of a card, the line between rows       |                   | Lines, never text                          |
 | `bloom`     | `#f4b938` | Arbol: where you are, what Arbi is doing        | 1.8               | A dot or a ring; on ink it reaches 10.6    |
-| `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`             |
+| `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`; its dot    |
 | `coral-ink` | `#c8391b` | Critical: an allergy, what cannot be undone     | 4.5 on its soft   | With its word, on `coral-soft` or on white |
 | `coral`     | `#f0512b` | The dot of an allergy                           | 3.5               | A mark of 7 px or more, never text         |
 
@@ -195,23 +195,25 @@ A product turns it on with `data-theme="dark"` on `<html>` (`applyTheme`, `useTh
 when they made none, their device's; brand.css never applies it on its own, so a product shows it only once it has
 looked at its screens in it. Print stays light.
 
-| Token       | Light     | Dark       | Dark contrast: page · raised · paper | Why                                                       |
-| ----------- | --------- | ---------- | ------------------------------------ | --------------------------------------------------------- |
-| `ink`       | `#121210` | `#f3f1eb`  | 16.3 · 15.4 · 13.9                   | Ivory, not white: pure white on near-black glares         |
-| `ink-2`     | `#3b3a36` | `#d9d6cd`  | 12.7 · 12.0 · 10.8                   |                                                           |
-| `muted`     | `#5f5e59` | `#a8a59c`  | 7.5 · 7.1 · 6.4                      |                                                           |
-| `faint`     | `#75746e` | `#918e85`  | 5.6 · 5.3 · 4.8                      | Holds 4.5 on paper too, which light does not              |
-| `white`     | `#ffffff` | `#141412`  | page                                 | Warm near-black, the ink's own hue; never `#000`          |
-| `raised`    | `#ffffff` | `#1b1a17`  | dialogs, menus, popovers             | One step of light: in dark a shadow does not show         |
-| `paper`     | `#f6f5f1` | `#24231f`  | a card Folium wrote, a hover         | One step more                                             |
-| `hairline`  | `#e8e6e0` | `#2a2925`  |                                      |                                                           |
-| `line`      | ink 9 %   | ivory 10 % |                                      |                                                           |
-| `bloom`     | `#f4b938` | `#f4b938`  | 10.4 · 9.8 · 8.9                     | Unchanged; it shines more in dark, so it is used no more  |
-| `amber-ink` | `#8a5d06` | `#f2c35c`  | 9.3 on its soft (`#2d2412`)          | Inks lighten, soft grounds turn into deep tints           |
-| `coral-ink` | `#c8391b` | `#ff8f73`  | 7.3 on its soft (`#33190f`)          |                                                           |
-| `shell`     | `#121210` | `#0d0d0b`  |                                      | The sidebar: a step below the page, so it still frames it |
-| `block`     | `#121210` | `#2a2925`  |                                      | A toast, a tooltip, the bulk bar: dark in both modes      |
-| `backdrop`  | ink 36 %  | black 62 % |                                      | Behind a dialog; ink 36 % barely dims a dark page         |
+| Token        | Light     | Dark       | Dark contrast: page · raised · paper | Why                                                           |
+| ------------ | --------- | ---------- | ------------------------------------ | ------------------------------------------------------------- |
+| `ink`        | `#121210` | `#f3f1eb`  | 16.3 · 15.4 · 13.9                   | Ivory, not white: pure white on near-black glares             |
+| `ink-2`      | `#3b3a36` | `#d9d6cd`  | 12.7 · 12.0 · 10.8                   |                                                               |
+| `muted`      | `#5f5e59` | `#a8a59c`  | 7.5 · 7.1 · 6.4                      |                                                               |
+| `faint`      | `#75746e` | `#918e85`  | 5.6 · 5.3 · 4.8                      | Holds 4.5 on paper too, which light does not                  |
+| `white`      | `#ffffff` | `#141412`  | page                                 | Warm near-black, the ink's own hue; never `#000`              |
+| `raised`     | `#ffffff` | `#1b1a17`  | dialogs, menus, popovers             | One step of light: in dark a shadow does not show             |
+| `paper`      | `#f6f5f1` | `#24231f`  | a card Folium wrote, a hover         | One step more                                                 |
+| `hairline`   | `#e8e6e0` | `#2a2925`  |                                      |                                                               |
+| `line`       | ink 9 %   | ivory 10 % |                                      |                                                               |
+| `bloom`      | `#f4b938` | `#f4b938`  | 10.4 · 9.8 · 8.9                     | Unchanged; it shines more in dark, so it is used no more      |
+| `amber-ink`  | `#8a5d06` | `#dba36a`  | 6.9 on its soft (`#2d2412`)          | Muted, not light: ΔE 33 from `bloom` (13 at `#f2c35c`)        |
+| `coral-ink`  | `#c8391b` | `#ff8f73`  | 7.3 on its soft (`#33190f`)          |                                                               |
+| `amber-text` | `#5c4207` | `#ecd3a6`  | 10.5 on its soft (light 8.4)         | A pending notice's sentence; the light brown read 1.6 in dark |
+| `coral-text` | `#7a2412` | `#ffc9bb`  | 11.1 on its soft (light 8.7)         | A critical notice's sentence, the same                        |
+| `shell`      | `#121210` | `#0d0d0b`  |                                      | The sidebar: a step below the page, so it still frames it     |
+| `block`      | `#121210` | `#2a2925`  |                                      | A toast, a tooltip, the bulk bar: dark in both modes          |
+| `backdrop`   | ink 36 %  | black 62 % |                                      | Behind a dialog; ink 36 % barely dims a dark page             |
 
 - **Roles, not colours.** `ink` is the text and the one main button, so in dark the button turns ivory with dark
   words, and stays the one solid block on the screen. What must stay dark in both modes is not ink: the sidebar is
@@ -272,6 +274,22 @@ a tip).
 Guadua's `Sidebar` in `AppShell` (`src/components/shell/`). 252 px open, 76 px folded to a rail; a person folds it, a page
 never does.
 
+Three numbers draw it: an 18 px margin, a 40 px row and an 18 px icon. Everything else follows from them, so nothing
+in the menu is placed by eye:
+
+| What                                                       | Where                              | Why                                                                                                                                                                                              |
+| ---------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Every icon, the product's mark folded, the account's photo | centred 38 px from the left        | margin + row / 2: one axis, open or folded                                                                                                                                                       |
+| Every word, the account's name included                    | starts 59 px from the left         | the axis + half the icon + a 12 px gap: one edge                                                                                                                                                 |
+| The panel button, the gold dot, the account's arrows       | centred 38 px from the right       | the left axis mirrored                                                                                                                                                                           |
+| A row, a folded row                                        | 40 px tall; 40 px wide in the rail | the rail is row + 2 × margin, so a folded row is a circle around its icon, as round as the panel button                                                                                          |
+| Between rows / between groups                              | 0 / 20 px                          | rows touch, so a hovered row and the page's pill read as one column; space only separates the search, the places and the foot                                                                    |
+| The top row                                                | 40 px, 12 px from the top          | its middle is 32 px, the middle of a page's 64 px bar beside it (the assistant's conversation and history); with «Fuentes y pasos» open, the conversation and the panel shrink together to 48 px |
+| Every corner                                               | round (a pill)                     | rows, the search, the panel button and the account: one family                                                                                                                                   |
+
+The key hint at the search's end sits 11 px from it, as far as the icon from its start: its width is the platform's
+(«⌘K», «Ctrl+K»), and the wider one would not fit centred on the right axis.
+
 - Ink ground. Labels are 15 px in white at 74 % (10.4 to 1); icons in white at 56 % (6.4 to 1), so the word leads
   and the icon follows.
 - The page you are on: a pill of white at 13 %, its label in medium white, and a gold dot. The pill slides to the
@@ -299,9 +317,9 @@ paused and stepped every 25 ms in the browser). What broke before, and the rule 
 So the column's edge is the only thing that moves (250 ms, the brand's ease). Each row is drawn at the open menu's
 geometry and the column clips it; a row's ground (the sliding pill, the search's line) is as wide as the column and
 narrows with it. Folding, the words leave first (100 ms) and the column follows; opening, the column leads and the
-words arrive after 100 ms, in 150 ms. The panel button stands 6 px from the row's right, which is the rail's centre
-once the column is 76 px, so it slides there with the edge; the product's mark appears in it after the logo has
-gone. The gold dot moves from the end of the row to the icon's corner in the same 250 ms. With reduced motion the
+words arrive after 100 ms, in 150 ms. The panel button stands at the row's right end, centred 38 px from the
+column's right edge, which is the rail's centre once the column is 76 px, so it slides there with the edge; the
+product's mark appears in it after the logo has gone. The gold dot moves from the end of the row to the icon's corner in the same 250 ms. With reduced motion the
 column snaps and nothing fades. The page beside it never scrolls sideways: whatever reaches past it (a glow, a scaled
 card) is clipped by the shell (`overflow-x: clip`, which keeps `sticky` working).
 
@@ -474,7 +492,7 @@ and Guadua's tip (`useTipGroup`).
 
 - **Shapes, then words.** A rule, a dashed target, the band, a hatch and a dot are told apart by shape; `ChartLegend`
   names them where the data cannot carry the name. A state is never only a colour: a line of `BandBullets` out of its band
-  writes «Bajo la banda» or «Sobre la banda» beside its figure, and one with too little data says so in its place.
+  writes «Bajo el piso» or «Sobre el techo» beside its figure, and one with too little data says so in its place.
 - **Today is gold.** The rule for today and the hatch of what is still to come say where the reading stops; gold
   marks a moment, never a value.
 - **A product sets its tone, not its colours.** A board puts `data-chart-tone="green"` on its container rather than
@@ -498,8 +516,8 @@ critical. A product's own colour lives in its icon; its data takes a chart tone,
 | `chart-secondary`     | `faint`, dashed      | 4.7 · 5.6                     | What a line is compared with                                                |
 | `chart-band`          | green 16 %           | a wash, under the marks       | The range a signed agreement allows                                         |
 | `chart-band-edge`     | `#a9cf62`            |                               | The edge of the band's swatch in a legend                                   |
-| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «En banda»                                     |
-| `chart-status-under`  | `amber-ink`          | 5.8 · 11.2                    | Under its band, with its word                                               |
+| `chart-status-within` | `ink`                | 18.8 · 16.3                   | A line inside its band, with «Dentro de la banda»                           |
+| `chart-status-under`  | `amber-ink`          | 5.8 · 8.3                     | Under its band, with its word                                               |
 | `chart-status-over`   | `coral`              | 3.5 · 6.1                     | Over its band, with its word                                                |
 | `chart-status-small`  | `stone-300`          | 1.8 · 2.0, on purpose         | Too little to compare: says there is nothing to read, and its word says why |
 

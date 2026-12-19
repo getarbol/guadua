@@ -20,9 +20,9 @@ export const docs: ComponentDocs = {
             { mark: 'band', label: 'Banda pactada' },
             { mark: 'hatch', label: 'Proyectado' },
             { mark: 'partial', label: 'Mes en curso' },
-            { mark: 'dot', status: 'within', label: 'En banda' },
-            { mark: 'dot', status: 'under', label: 'Bajo la banda' },
-            { mark: 'dot', status: 'over', label: 'Sobre la banda' },
+            { mark: 'dot', status: 'within', label: 'Dentro de la banda' },
+            { mark: 'dot', status: 'under', label: 'Bajo el piso' },
+            { mark: 'dot', status: 'over', label: 'Sobre el techo' },
             { mark: 'dot', status: 'small', label: 'Pocos datos' },
           ]}
         />

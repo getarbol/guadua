@@ -107,8 +107,9 @@ export function Table({
   labels?: TableLabels;
   children?: ReactNode;
 }) {
+  // The column's edge is `--sticky-edge`: a hairline only once the frame has scrolled under it (brand.css).
   const sticky = stickyFirstColumn
-    ? 'lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--color-hairline)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
+    ? 'ui-sticky-first lg:[&_td:first-child]:sticky lg:[&_td:first-child]:left-0 lg:[&_td:first-child]:z-[1] lg:[&_td:first-child]:bg-white lg:[&_td:first-child]:shadow-[inset_-1px_0_0_var(--sticky-edge)] lg:[&_th:first-child]:sticky lg:[&_th:first-child]:left-0 lg:[&_th:first-child]:z-[1] lg:[&_tr:hover>td:first-child]:bg-paper'
     : '';
   const start = useRef<HTMLDivElement>(null);
   const held = stickyHead !== undefined && !stickyFirstColumn;
@@ -155,8 +156,9 @@ export function Table({
         </tr>
         {/* A row on paper under the pointer would touch the head's paper and read as one piece with it. */}
         <tr aria-hidden="true">
+          {/* It is the row's first cell too: it never wears the sticky column's edge, which drew a tick at its end. */}
           {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- an empty spacer, hidden from readers */}
-          <td colSpan={head.length} className="h-1.5 p-0" />
+          <td colSpan={head.length} className="h-1.5 p-0 shadow-none!" />
         </tr>
       </thead>
       <tbody
@@ -297,7 +299,7 @@ export function TableCell({
   return (
     <td
       data-label={label}
-      className={`${desk} max-lg:before:text-muted max-lg:relative max-lg:block max-lg:min-h-[26px] max-lg:py-[3px] max-lg:pl-28 max-lg:before:absolute max-lg:before:top-[5px] max-lg:before:left-0 max-lg:before:w-[104px] max-lg:before:text-[13px] max-lg:before:leading-[1.4] max-lg:before:content-[attr(data-label)] max-lg:empty:hidden ${
+      className={`${desk} max-lg:before:text-muted max-lg:flow-root max-lg:min-h-[26px] max-lg:py-[3px] max-lg:pl-28 max-lg:before:float-left max-lg:before:-ml-28 max-lg:before:w-[104px] max-lg:before:pt-[2px] max-lg:before:text-[13px] max-lg:before:leading-[1.4] max-lg:before:content-[attr(data-label)] max-lg:empty:hidden ${
         figures
           ? 'figures text-ink text-[16px] font-normal max-lg:before:font-sans lg:whitespace-nowrap'
           : 'text-ink-2'

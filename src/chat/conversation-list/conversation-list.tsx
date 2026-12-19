@@ -294,7 +294,9 @@ export function ConversationList({
   );
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col px-3 pt-5 pb-3">
+    // 12 px above the 40 px button put its middle at 32 px, the middle of the conversation's 64 px bar beside it and of
+    // the sidebar's top row: the top of the assistant's page reads as one line.
+    <div className="relative flex h-full min-h-0 flex-col px-3 pt-3 pb-3">
       <Button className={button({ tone: 'ink', wide: true })} disabled={creating} onClick={onNew}>
         <Icon name="square-pen" />
         {words.newConversation}

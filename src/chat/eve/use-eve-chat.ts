@@ -164,7 +164,11 @@ function entryOf(
   time: { startedAt?: number; endedAt?: number; seconds?: number } | undefined,
   first: boolean
 ): ChatMessage | undefined {
-  const text = message.parts.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('');
+  // Each text part is whole (eve folds a stream into one part per id): two parts are two paragraphs, as what Arbi says
+  // before it asks for approval and what it says once answered, never one run-on sentence.
+  const text = message.parts
+    .flatMap((part) => (part.type === 'text' && part.text.trim() !== '' ? [part.text] : []))
+    .join('\n\n');
   const hasTools = message.parts.some((part) => part.type === 'tool');
   const files = filesOf(message, untitled, options.documentIdOf);
   if (!text && !hasTools && files.length === 0) {

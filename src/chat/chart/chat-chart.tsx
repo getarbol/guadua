@@ -44,7 +44,8 @@ export function ChatChart({
       <figure className="min-w-0" data-chart-tone={chart.tone}>
         <figcaption className={bare ? 'sr-only' : 'text-ink mb-3 text-[14px] font-medium'}>
           {chart.title}
-          {unit && <span className="text-muted font-normal"> · {unit}</span>}
+          {/* A ranking writes its unit beside each value, so its caption does not repeat it. */}
+          {unit && chart.kind !== 'rank' && <span className="text-muted font-normal"> · {unit}</span>}
         </figcaption>
         <DrawnChart chart={chart} locale={locale} words={labels} />
       </figure>
