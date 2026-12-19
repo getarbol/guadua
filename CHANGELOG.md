@@ -4,6 +4,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `ChatChart` line: the scale's marks are evenly spaced on a round step (1, 2 or 5 times a power of ten) from a
+  little under the lowest value to a little over the highest. A cohort's size read 16.050, 15.480, 14.680.
+
 - `RankBars`: on a wide chart the names' column grows to two fifths of it (was a third), so a long service name
   reads whole in an expanded chart.
 
