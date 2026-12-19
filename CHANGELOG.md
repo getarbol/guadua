@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.38 (2026-12-19)
 
 - `SegmentedChoice` and `SegmentedControlItem`: under a finger (`pointer: coarse`) each option is 40 px tall, the
   phone's smallest target; with a mouse it stays 32 px.
