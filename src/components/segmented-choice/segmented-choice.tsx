@@ -25,8 +25,11 @@ export const SegmentedControlRoot = styledPart(
   'bg-ghost relative inline-flex max-w-full gap-0.5 rounded-full p-[3px]'
 );
 
-/** One option: 32 px and 14 px words, medium while chosen. */
-export const SegmentedControlItem = styledPart(SegmentedControlItemPart, `h-8 px-[13px] text-[14px] ${ITEM}`);
+/** One option: 32 px (40 px under a finger) and 14 px words, medium while chosen. */
+export const SegmentedControlItem = styledPart(
+  SegmentedControlItemPart,
+  `h-8 px-[13px] text-[14px] pointer-coarse:h-10 ${ITEM}`
+);
 
 /** The white pill that slides to the chosen option. */
 export const SegmentedControlIndicator = styledPart(SegmentedControlIndicatorPart, segmentPill);
@@ -58,7 +61,10 @@ export function SegmentedChoice<T extends string>({
   className?: string;
 }) {
   const track = wide ? 'flex w-full' : 'inline-flex max-w-full';
-  const size = wide ? 'h-[38px] flex-1 text-[15px]' : 'h-8 px-[13px] text-[14px]';
+  // Under a finger every option is a 40 px target, as the system asks of a phone.
+  const size = wide
+    ? 'h-[38px] flex-1 text-[15px] pointer-coarse:h-10'
+    : 'h-8 px-[13px] text-[14px] pointer-coarse:h-10';
   const onValueChange = (next: string | null) => {
     const option = options.find((item) => item.value === next);
     if (option) {

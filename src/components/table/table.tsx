@@ -299,7 +299,7 @@ export function TableCell({
   return (
     <td
       data-label={label}
-      className={`${desk} max-lg:before:text-muted max-lg:relative max-lg:block max-lg:min-h-[26px] max-lg:py-[3px] max-lg:pl-28 max-lg:before:absolute max-lg:before:top-[5px] max-lg:before:left-0 max-lg:before:w-[104px] max-lg:before:text-[13px] max-lg:before:leading-[1.4] max-lg:before:content-[attr(data-label)] max-lg:empty:hidden ${
+      className={`${desk} max-lg:before:text-muted max-lg:flow-root max-lg:min-h-[26px] max-lg:py-[3px] max-lg:pl-28 max-lg:before:float-left max-lg:before:-ml-28 max-lg:before:w-[104px] max-lg:before:pt-[2px] max-lg:before:text-[13px] max-lg:before:leading-[1.4] max-lg:before:content-[attr(data-label)] max-lg:empty:hidden ${
         figures
           ? 'figures text-ink text-[16px] font-normal max-lg:before:font-sans lg:whitespace-nowrap'
           : 'text-ink-2'

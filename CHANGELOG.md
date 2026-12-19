@@ -4,6 +4,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 ## Unreleased
 
+- `SegmentedChoice` and `SegmentedControlItem`: under a finger (`pointer: coarse`) each option is 40 px tall, the
+  phone's smallest target; with a mouse it stays 32 px.
+
+- `TableCell` on a phone: a label that wraps to two lines makes its row taller instead of running into the
+  next row's label («Cambio en 12 meses» over «Fuente»).
+
 - `ChatChart` line: the scale's marks are evenly spaced on a round step (1, 2 or 5 times a power of ten) from a
   little under the lowest value to a little over the highest. A cohort's size read 16.050, 15.480, 14.680.
 
