@@ -29,26 +29,42 @@ function capitalized(text: string, locale: string): string {
   return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
 }
 
+/** Whether an instant falls in the current year (the year of `now`), both read on the time zone's calendar. */
+function isThisYear(instant: Instant, options: RelativeOptions): boolean {
+  return dayKey(instant, options).slice(0, 4) === dayKey(options.now ?? new Date(), options).slice(0, 4);
+}
+
+const LONG_SHAPE: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+
+/** The weekday and the day, with or without the year, without the comma after the weekday. */
+function weekdayAndDay(instant: Instant, withYear: boolean, options?: FormatOptions): string {
+  const { locale, timeZone } = resolved(options);
+  const shape: Intl.DateTimeFormatOptions = withYear ? { ...LONG_SHAPE, year: 'numeric' } : LONG_SHAPE;
+  const text = dateFormat(locale, timeZone, shape).format(toDate(instant)).replace(',', '');
+  return capitalized(text, locale);
+}
+
 /**
- * The weekday and the day, for a list's day heading: «Sábado 5 de diciembre» (`Saturday December 5`).
+ * The weekday and the day: «Sábado 5 de diciembre» (`Saturday December 5`). It never says the year, so it is for a
+ * day whose year the screen already tells; a list's heading is {@link dayHeading}, which says it when it matters.
  *
  * @example
  * longDay('2026-12-05T15:00:00Z'); // 'Sábado 5 de diciembre'
  */
 export function longDay(instant: Instant, options?: FormatOptions): string {
-  const { locale, timeZone } = resolved(options);
-  const text = dateFormat(locale, timeZone, { weekday: 'long', day: 'numeric', month: 'long' })
-    .format(toDate(instant))
-    .replace(',', '');
-  return capitalized(text, locale);
+  return weekdayAndDay(instant, false, options);
 }
 
 /**
- * A day's heading in a list grouped by day: «Hoy», «Ayer» or «Miércoles 2 de diciembre», in the locale's words.
+ * A day's heading in a list grouped by day, in the locale's words: «Hoy», «Ayer», «Miércoles 2 de diciembre» this
+ * year and «Jueves 5 de junio de 2025» in any other (`Thursday June 5, 2025`). A list that goes back years has the
+ * same day more than once, and only the year tells them apart. The year follows {@link listDay}'s rule: it is said
+ * when it is not the year of `now` in the time zone.
  *
  * @example
  * dayHeading(consultation.startedAt); // 'Hoy'
  * dayHeading(at, { now: new Date('2026-12-12T15:00:00Z'), locale: 'en-US' }); // 'Yesterday'
+ * dayHeading('2025-06-05T15:00:00Z', { now: new Date('2026-12-12T15:00:00Z') }); // 'Jueves 5 de junio de 2025'
  */
 export function dayHeading(instant: Instant, options: RelativeOptions = {}): string {
   const { locale } = resolved(options);
@@ -61,7 +77,7 @@ export function dayHeading(instant: Instant, options: RelativeOptions = {}): str
   if (key === previousDay(today)) {
     return capitalized(relative.format(-1, 'day'), locale);
   }
-  return longDay(instant, options);
+  return weekdayAndDay(instant, !isThisYear(instant, options), options);
 }
 
 /**
@@ -133,9 +149,7 @@ export function calendarDate(date: string, options?: FormatOptions): string {
  */
 export function dayOfYear(instant: Instant, options: RelativeOptions = {}): string {
   const { locale, timeZone } = resolved(options);
-  const sameYear =
-    dayKey(instant, options).slice(0, 4) === dayKey(options.now ?? new Date(), options).slice(0, 4);
-  return dayMonth(toDate(instant), !sameYear, locale, timeZone);
+  return dayMonth(toDate(instant), !isThisYear(instant, options), locale, timeZone);
 }
 
 /**
@@ -144,9 +158,7 @@ export function dayOfYear(instant: Instant, options: RelativeOptions = {}): stri
  */
 export function listDay(instant: Instant, options: RelativeOptions = {}): string {
   const { locale, timeZone } = resolved(options);
-  const sameYear =
-    dayKey(instant, options).slice(0, 4) === dayKey(options.now ?? new Date(), options).slice(0, 4);
-  const shape: Intl.DateTimeFormatOptions = sameYear
+  const shape: Intl.DateTimeFormatOptions = isThisYear(instant, options)
     ? { day: 'numeric', month: 'short' }
     : { day: 'numeric', month: 'short', year: 'numeric' };
   return dateFormat(locale, timeZone, shape).format(toDate(instant)).replace('.', '');
