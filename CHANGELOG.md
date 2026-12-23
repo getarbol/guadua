@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.39 (2026-12-23)
 
 - `dayHeading` and the headings of `groupByDay`: a day outside the current year says its year, «Jueves 5 de junio de
   2025» (`Thursday June 5, 2025`), as `listDay` already did. In a list that goes back years, June 5 of 2025 and of
