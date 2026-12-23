@@ -22,6 +22,11 @@ const GROUPS = [
     heading: 'Ayer',
     items: [{ id: 'c', time: '16:05', name: 'Paula Andrea Ospina' }],
   },
+  {
+    key: '2025-09-24',
+    heading: 'Miércoles 24 de septiembre de 2025',
+    items: [{ id: 'd', time: '08:30', name: 'Marta Lucía Gómez Restrepo' }],
+  },
 ];
 
 const row = (visit: Visit) => (

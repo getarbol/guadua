@@ -114,6 +114,9 @@ How a number, a date and a time are written, in Spanish (Colombia) and the produ
 | `groupByDay`, `groupByAge`                                                         | A list grouped under day or age headings. |
 | `DEFAULT_LOCALE`, `DEFAULT_TIME_ZONE`                                              | The defaults every formatter takes.       |
 
+`dayHeading`, and so each heading of `groupByDay`, says the year when it is not the current one: «Jueves 5 de junio»
+this year, «Jueves 5 de junio de 2025» in another. `listDay` follows the same rule; `longDay` never says the year.
+
 ## `@arbol-ai/guadua/chat`
 
 Needs `react-markdown` and `remark-gfm`; `ChatChart` loads `recharts` when an answer has a chart.

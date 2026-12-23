@@ -85,5 +85,5 @@ the installed files and public manifest against the last release, records the ne
 when needed, publishes via npm trusted publishing with provenance and creates the corresponding GitHub release.
 It deploys the built site to the existing Cloudflare Worker using a Worker-scoped production secret. Keep the
 workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to deploy
-prose alone or resume an interrupted publication. There are no automated tests yet. Never run tests unless a
-person asks for that run.
+prose alone or resume an interrupted publication. The only automated tests are `src/format/dates.test.ts`
+(`bunx vp test`), which neither `verify` nor a workflow starts. Never run tests unless a person asks for that run.

@@ -8,7 +8,7 @@ import { useShellSettings } from '../../components/shell/shell-settings';
 export interface RowGroup<Item> {
   /** Stable and unique among the groups (`2026-12-04`). */
   key: string;
-  /** Its name, as the person says it: «Hoy», «Jueves 4 de diciembre». */
+  /** Its name, as the person says it: «Hoy», «Jueves 4 de diciembre», «Jueves 5 de junio de 2025». */
   heading: ReactNode;
   /** How many it holds, when it is not `items.length` (a group cut by the page). `items.length` by default. */
   count?: number;
@@ -74,7 +74,7 @@ export function GroupedRows<Item>({
           <section key={group.key} aria-labelledby={headingId} className="border-hairline not-first:border-t">
             <h2
               id={headingId}
-              className="border-hairline bg-paper text-muted m-0 flex items-baseline gap-1.5 border-b px-4 pt-[11px] pb-2.5 text-[14px] leading-[1.3] font-normal text-nowrap lg:px-5 lg:pt-3 lg:pb-[11px]"
+              className="border-hairline bg-paper text-muted m-0 flex flex-wrap items-baseline gap-x-1.5 border-b px-4 pt-[11px] pb-2.5 text-[14px] leading-[1.3] font-normal text-nowrap lg:px-5 lg:pt-3 lg:pb-[11px]"
             >
               <b className="text-ink font-medium">{group.heading}</b>
               <span>· {labels.count(number.format(count), count)}</span>

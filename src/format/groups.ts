@@ -6,7 +6,7 @@ import type { RelativeOptions } from './zone';
 export interface DayGroup<T> {
   /** The day, `YYYY-MM-DD`, in the time zone: a stable React key. */
   key: string;
-  /** «Hoy», «Ayer» or «Miércoles 2 de diciembre» ({@link dayHeading}). */
+  /** «Hoy», «Ayer», «Miércoles 2 de diciembre» or, in another year, «Jueves 5 de junio de 2025» ({@link dayHeading}). */
   heading: string;
   items: T[];
 }
