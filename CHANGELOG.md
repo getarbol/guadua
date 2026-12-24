@@ -14,7 +14,13 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   saved the text without them.
 
 - `MarkdownEditor`: on a page whose Content-Security-Policy refuses inline styles, a line break inside a paragraph
-  shows, and the space after a link or a bold word is an ordinary one (it was saved as one that never breaks).
+  shows, and the space after a link or a bold word is an ordinary one (it was saved as one that never breaks). The
+  rules Tiptap injected are in `theme.css`, so the browser no longer reports a refused style.
+
+- `useAudioRecorder`: a microphone slower than 16 kHz, such as a Bluetooth headset at 8 kHz, is heard at its own speed.
+  Its live PCM ran at twice the speed.
+
+- `ConversationList`: a conversation whose title is still being written is a link with a name for a screen reader.
 
 - `MarkdownEditor`: «5 * 3 = 15 * 2» stays as typed instead of losing its asterisks to italics: a mark has no space
   just inside its signs. A sentence without the space after its period («dolor.No») is no longer made a link.

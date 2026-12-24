@@ -778,7 +778,10 @@ function ConversationRow({
       active ? 'text-ink' : 'text-ink-2'
     }`,
     children: naming ? (
-      <Skeleton width="72%" />
+      <>
+        <Skeleton width="72%" />
+        <span className="sr-only">{title}</span>
+      </>
     ) : (
       <span key={title} className="motion-safe:animate-field-note block truncate">
         {title}

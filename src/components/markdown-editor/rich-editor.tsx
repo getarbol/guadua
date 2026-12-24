@@ -121,6 +121,8 @@ export function RichEditor({
     ],
     content: value,
     contentType: 'markdown',
+    // theme.css has its rules, which a page with a strict Content-Security-Policy accepts.
+    injectCSS: false,
     // A keystroke changes the document, not the toolbar: the toolbar follows the selection on its own
     // (`useEditorState`), so the field does not render again on every letter.
     shouldRerenderOnTransaction: false,
