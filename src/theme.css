@@ -687,6 +687,47 @@
     overflow-wrap: anywhere;
     caret-color: var(--ink);
   }
+  /*
+   * What the editor needs to work, which Tiptap would put in a <style> of its own (`injectCSS`): a page with a strict
+   * Content-Security-Policy refuses that one, and there the browser typed spaces that never break, and two lines read
+   * as one.
+   */
+  .md-doc.ProseMirror {
+    position: relative;
+    white-space: break-spaces;
+    font-variant-ligatures: none;
+  }
+  .md-doc.ProseMirror [contenteditable='false'] {
+    white-space: normal;
+  }
+  .md-doc img.ProseMirror-separator {
+    display: inline;
+    width: 0;
+    height: 0;
+  }
+  /* The caret where no text is, such as above a rule that opens the text. */
+  .ProseMirror-gapcursor {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+  }
+  .ProseMirror-focused .ProseMirror-gapcursor {
+    display: block;
+  }
+  .ProseMirror-gapcursor::after {
+    position: absolute;
+    top: -2px;
+    display: block;
+    width: 20px;
+    border-top: 1px solid var(--ink);
+    content: '';
+  }
+  .ProseMirror-hideselection * {
+    caret-color: transparent;
+  }
+  .ProseMirror-hideselection *::selection {
+    background: transparent;
+  }
   .md-doc > :first-child {
     margin-top: 0;
   }

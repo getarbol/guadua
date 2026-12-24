@@ -57,15 +57,18 @@ class PcmCapture extends scope.AudioWorkletProcessor {
       if (this.position < this.step) {
         continue;
       }
-      this.position -= this.step;
       const mean = this.sum / this.count;
       this.sum = 0;
       this.count = 0;
       const clipped = Math.max(-1, Math.min(1, mean));
-      this.frame[this.filled] = clipped < 0 ? clipped * 0x80_00 : clipped * 0x7f_ff;
-      this.filled += 1;
-      if (this.filled === FRAME_SAMPLES) {
-        this.post();
+      // A device slower than 16 kHz gives fewer samples than the audio takes: each one fills its time.
+      while (this.position >= this.step) {
+        this.position -= this.step;
+        this.frame[this.filled] = clipped < 0 ? clipped * 0x80_00 : clipped * 0x7f_ff;
+        this.filled += 1;
+        if (this.filled === FRAME_SAMPLES) {
+          this.post();
+        }
       }
     }
     return true;
