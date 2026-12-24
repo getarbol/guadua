@@ -687,6 +687,13 @@
     overflow-wrap: anywhere;
     caret-color: var(--ink);
   }
+  /*
+   * Every space and line shows and is typed as it is. Tiptap says it in a <style> of its own, which a page with a
+   * strict Content-Security-Policy refuses: there the browser typed spaces that never break, and two lines read as one.
+   */
+  .md-doc.ProseMirror {
+    white-space: break-spaces;
+  }
   .md-doc > :first-child {
     margin-top: 0;
   }

@@ -2,7 +2,6 @@ import { Placeholder } from '@tiptap/extensions';
 import { Markdown } from '@tiptap/markdown';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import type { Editor } from '@tiptap/react';
-import { StarterKit } from '@tiptap/starter-kit';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { Toggle } from '@ui-sdk/react/toggle';
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@ui-sdk/react/toolbar';
@@ -17,6 +16,7 @@ import { Caption } from './caption';
 import { bodyOf, countOf, frameOf } from './frame';
 import type { FieldVariant } from './frame';
 import type { MarkdownEditorLabels } from './labels';
+import { Formats, KEPT_AS_TEXT, isAddress, markdownOf } from './markdown-text';
 import { WrittenAt } from './written-at';
 import type { LineTimes } from './written-at';
 
@@ -63,17 +63,6 @@ const SHORTCUT =
 /** Plain text that reads as Markdown: a title, a list, a quote or a bold word. */
 const LOOKS_LIKE_MARKDOWN = /(^|\n)\s*(#{1,3}\s|[-*+]\s|\d+[.)]\s|>\s)|\*\*\S|__\S/u;
 
-/** An empty line the editor writes as `&nbsp;`, which means nothing at the end of the text. */
-const TRAILING_BLANKS = /(\s*&nbsp;)+\s*$/u;
-
-/** The Markdown the editor holds, without the blank lines it would leave at the end. */
-function markdownOf(editor: Editor): string {
-  if (editor.isEmpty) {
-    return '';
-  }
-  return editor.getMarkdown().replace(TRAILING_BLANKS, '').trim();
-}
-
 /**
  * A value something made once reads later: the latest one it was given. The editor and its extensions are made on the
  * first render and never again, so what they call back into has to be read at the moment it is called.
@@ -114,17 +103,18 @@ export function RichEditor({
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({
+      Formats.configure({
         heading: { levels: [1, 2, 3] },
         // Underline has no Markdown; a link is written, and opens only from a reading view.
         underline: false,
-        link: { openOnClick: false, autolink: true, defaultProtocol: 'https' },
+        link: { openOnClick: false, autolink: true, defaultProtocol: 'https', shouldAutoLink: isAddress },
         // Text only: no code, which a written note rarely needs and a stray backtick would start.
         code: false,
         codeBlock: false,
         // An empty line forced after the last list or quote: it shows as a blank row under the text, for nothing.
         trailingNode: false,
       }),
+      ...KEPT_AS_TEXT,
       Placeholder.configure({ placeholder: placeholder ?? '' }),
       Markdown.configure({ indentation: { style: 'space', size: 2 } }),
       WrittenAt.configure({ clock: () => clockNow.read()?.() ?? null, times: lineTimes ?? null }),
