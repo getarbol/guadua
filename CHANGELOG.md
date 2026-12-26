@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.40 (2026-12-26)
 
 - `MarkdownEditor`: the Markdown it gives reads as it was typed. It wrote `&lt;`, `&amp;` and a backslash before
   every `*`, `_` or `[`, so «SatO2 < 90 %» reached a copy, an export or another reader as «SatO2 &lt; 90 %». An escape
