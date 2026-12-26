@@ -2,6 +2,29 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `MarkdownEditor`: the Markdown it gives reads as it was typed. It wrote `&lt;`, `&amp;` and a backslash before
+  every `*`, `_` or `[`, so «SatO2 < 90 %» reached a copy, an export or another reader as «SatO2 &lt; 90 %». An escape
+  stays only where the text would read otherwise without it. A blank line no longer arrives as `&nbsp;`, nor an
+  address as a link to itself.
+
+- `MarkdownEditor`: a text with a table, a line that starts with four spaces, a word in backticks or an item with
+  `[ ]` keeps them as they were written. The editor has no format for them and dropped them, so the next word typed
+  saved the text without them.
+
+- `MarkdownEditor`: on a page whose Content-Security-Policy refuses inline styles, a line break inside a paragraph
+  shows, and the space after a link or a bold word is an ordinary one (it was saved as one that never breaks). The
+  rules Tiptap injected are in `theme.css`, so the browser no longer reports a refused style.
+
+- `useAudioRecorder`: a microphone slower than 16 kHz, such as a Bluetooth headset at 8 kHz, is heard at its own speed.
+  Its live PCM ran at twice the speed.
+
+- `ConversationList`: a conversation whose title is still being written is a link with a name for a screen reader.
+
+- `MarkdownEditor`: «5 * 3 = 15 * 2» stays as typed instead of losing its asterisks to italics: a mark has no space
+  just inside its signs. A sentence without the space after its period («dolor.No») is no longer made a link.
+
 ## 0.8.39 (2026-12-23)
 
 - `dayHeading` and the headings of `groupByDay`: a day outside the current year says its year, «Jueves 5 de junio de
