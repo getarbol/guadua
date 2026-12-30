@@ -647,12 +647,21 @@ function useThreadView(messages: readonly ChatMessage[]) {
       observer.disconnect();
     };
   }, [holding]);
+  /** Whether the end is in view, measured to the last message and not to the room held under a new question. */
+  const look = () => {
+    const box = scroller.current;
+    if (box) {
+      setFollowing(box.scrollHeight - room - box.scrollTop - box.clientHeight < 80);
+    }
+  };
   // After every render: a question just sent is brought to the top once; otherwise the end stays in view while
   // the person follows it.
   useEffect(() => {
     if (anchored.current) {
       anchored.current = false;
       lastQuestion.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      // The first question is at the top already: nothing scrolls, so nothing else would say its answer is in view.
+      look();
       return;
     }
     if (following && room === 0) {
@@ -680,15 +689,7 @@ function useThreadView(messages: readonly ChatMessage[]) {
       anchored.current = true;
       setFollowing(false);
     },
-    onScroll: () => {
-      const box = scroller.current;
-      if (!box) {
-        return;
-      }
-      // Measured to the last message, not to the room held under a new question.
-      const fromEnd = box.scrollHeight - room - box.scrollTop - box.clientHeight;
-      setFollowing(fromEnd < 80);
-    },
+    onScroll: look,
     toLatest: () => {
       setFollowing(true);
       const box = scroller.current;

@@ -7,9 +7,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says
   where it answers and who asks; `AssistantProvider` gives it the product's words, face and router; `AssistantPage` is
   its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded; `isConversationId` reads
-  an address. Amate, Ámbar and Manglar each kept their own copy of this: the first question that starts and names a conversation, its versions, the
-  history and its changes, the person's permission and their access kept fresh while it works. It needs
-  `@tanstack/react-query` ^5.108, a new optional peer.
+  an address. Amate, Ámbar and Manglar each kept their own copy of this: the first question that starts and names a
+  conversation, its versions, the history and its changes, the person's permission and their access kept fresh while it
+  works. It needs `@tanstack/react-query` ^5.108, a new optional peer.
 
 - With only its address, the assistant's page also shows the reminders due and tells the assistant's own changes in
   words (a reminder says what and when, «Llamar al laboratorio · Cada lunes y miércoles, 8:00 a. m.»). With `documents`,
@@ -68,7 +68,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `Toaster`: with several on the page, one says each toast.
 
+- `greeting` in `@arbol-ai/guadua/format`: «Buenos días, Ana», by the hour of the time zone.
+
 - A button that lifts under the pointer no longer flickers when the pointer rests a pixel below it.
+
+- `ChatThread`: the way to the latest message no longer shows under the first question of a conversation, whose answer is
+  already in view, and the view follows that answer down as it does the next ones.
 
 - `AnswerText` and `ChatDiagram` take their words from `ChatProvider`, as every other block, so they follow its language:
   `labels`, `AnswerTextLabels` and `ChatDiagramLabels` are gone. So are `amatePaths`, `foliumPaths` and `arbiPaths`,
