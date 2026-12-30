@@ -1,0 +1,115 @@
+import { queryOptions } from '@tanstack/react-query';
+
+import { createSpeech } from '../../audio/use-speech';
+import { createChatResources, evePaths } from '../eve/resources';
+import type { ChatResourceOptions } from '../eve/resources';
+
+/** All a product says to have an assistant: where it answers, and who asks. */
+export interface AssistantOptions extends Pick<ChatResourceOptions, 'fetch'> {
+  /** Its address, such as `https://agent.example.com/clinic`. */
+  origin: string;
+  /** Its eve channel: what it keeps beside its sessions is under `/eve/v1/<channel>`. */
+  channel: string;
+  /** The token of whoever is signed in, read afresh before each request. */
+  token: () => string | Promise<string>;
+  /**
+   * Its server works with the person's account: it asks their permission first (`/oauth`) and the page keeps their
+   * access fresh while it works (`/v1/workflow-authorization`). Default false.
+   */
+  consent?: boolean | undefined;
+}
+
+/** How long what its server answered counts as current. */
+const FRESH_MS = 30_000;
+/** How often the page renews the person's access while the assistant works: well within a short token's life. */
+const RENEW_MS = 30_000;
+/** A reminder comes due while the page is open. */
+const REMIND_MS = 5 * 60_000;
+
+/**
+ * An assistant as its product reaches it, declared once: its address, its channel and the token of whoever is signed
+ * in. Everything else lives in its server: the conversations, the answers, the voice, the permission. Each read is a
+ * `queryOptions` a route's loader can warm; `person` keeps one person's history from another's in the same browser.
+ *
+ * @example
+ * export const arbi = createAssistant({ origin: 'https://arbi.getarbol.com/clinic', channel: 'clinic', token: getAccessToken });
+ */
+export function createAssistant({ origin, channel, token, consent = false, fetch }: AssistantOptions) {
+  const headers = async () => ({ authorization: `Bearer ${await token()}` });
+  const resources = createChatResources({
+    origin,
+    headers,
+    fetch,
+    paths: {
+      ...evePaths(channel),
+      ...(consent ? { consent: '/oauth', access: '/v1/workflow-authorization' } : {}),
+    },
+  });
+  const key = (...rest: readonly string[]) => ['assistant', origin, ...rest];
+  return {
+    origin,
+    headers,
+    /** Every request to its server, for what the blocks do not cover. */
+    resources,
+    /** Whether it asks the person's permission. */
+    consents: consent,
+    /** The voice that reads its answers aloud, shared by every chat of the page. */
+    speech: createSpeech({ synthesize: async (text, around) => await resources.speak(text, around) }),
+    /** Whether it hears and speaks. */
+    voice: () =>
+      queryOptions({
+        queryKey: key('voice'),
+        queryFn: async () => await resources.voice(),
+        retry: false,
+        staleTime: Infinity,
+      }),
+    /** The person's conversations, archived ones included, most recent first. */
+    conversations: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'conversations'),
+        queryFn: async () => await resources.listConversations(),
+        staleTime: FRESH_MS,
+      }),
+    /** The versions of each changed question of a conversation. */
+    branches: (person: string, conversationId: string) =>
+      queryOptions({
+        queryKey: key(person, 'branches', conversationId),
+        queryFn: async () => await resources.branches(conversationId),
+        staleTime: FRESH_MS,
+      }),
+    /** The reminders due. */
+    reminders: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'reminders'),
+        queryFn: async () => await resources.reminders(),
+        staleTime: FRESH_MS,
+        refetchInterval: REMIND_MS,
+      }),
+    /** Whether the person lets it work with their account, read again on coming back: it can be taken elsewhere. */
+    consent: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'consent'),
+        queryFn: async () => await resources.consent(),
+        retry: false,
+        staleTime: 0,
+        refetchOnWindowFocus: true,
+      }),
+    /** Keeps the person's access fresh while it is enabled; only that it was renewed is kept, never a token. */
+    access: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'access'),
+        queryFn: async () => {
+          await resources.renewAccess();
+          return true;
+        },
+        retry: false,
+        refetchInterval: RENEW_MS,
+        refetchIntervalInBackground: true,
+        refetchOnWindowFocus: 'always',
+        refetchOnReconnect: 'always',
+      }),
+  };
+}
+
+/** What `createAssistant` answers. */
+export type Assistant = ReturnType<typeof createAssistant>;

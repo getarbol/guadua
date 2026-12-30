@@ -2,6 +2,24 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says
+  where it answers and who asks; `AssistantProvider` gives it the product's words, face and router; `AssistantPage` is
+  its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded. Amate, Ámbar and
+  Manglar each kept their own copy of this: the first question that starts and names a conversation, its versions, the
+  history and its changes, the person's permission and their access kept fresh while it works. It needs
+  `@tanstack/react-query`, a new optional peer.
+
+- `createChatResources` also reaches the assistant's voice (`voice`, `transcribe`, `speak`), the person's permission
+  (`consent`, `startConsent`, `endConsent`) and their access (`renewAccess`). A reminder keeps what else its server says
+  of it, such as the record it is about, for the product's links.
+
+- The words of the chat, the approvals and the dictation are the ones Amate and Ámbar already said over Guadua's:
+  «Razonando», «Arbi puede cometer errores. Verifica sus respuestas.», «Arbi requiere aprobación»… Each product kept the
+  same list of them; now neither needs one. `APPROVAL_ENGLISH`, `DICTATION_ENGLISH` and `DICTATION_SPANISH` say those of
+  the approvals and the dictation in both languages, as `CHAT_ENGLISH` does.
+
 ## 0.8.40 (2026-12-26)
 
 - `MarkdownEditor`: the Markdown it gives reads as it was typed. It wrote `&lt;`, `&amp;` and a backslash before

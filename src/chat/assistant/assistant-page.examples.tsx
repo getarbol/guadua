@@ -1,0 +1,91 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
+
+import type { ComponentDocs } from '../../docs/component-docs';
+import { SAMPLE_CONVERSATIONS, later } from '../sample-conversation';
+import { createAssistant } from './assistant';
+import { AssistantChat } from './assistant-chat';
+import { AssistantPage } from './assistant-page';
+import { AssistantProvider } from './assistant-provider';
+
+/** What an assistant's server knows, invented: a few conversations, and no agent behind them to answer. */
+const server = async (address: RequestInfo | URL) => {
+  const { pathname } = new URL(address instanceof Request ? address.url : address);
+  const answers: Record<string, unknown> = {
+    '/eve/v1/clinic/conversations': { conversations: SAMPLE_CONVERSATIONS },
+    '/oauth/status': { connected: false },
+  };
+  return await later(Response.json(answers[pathname] ?? {}), 300);
+};
+
+const options = {
+  origin: 'https://agent.example.com',
+  channel: 'clinic',
+  token: () => 'token',
+  fetch: server,
+};
+const clinic = createAssistant(options);
+const withPermission = createAssistant({ ...options, consent: true });
+
+const client = new QueryClient();
+
+const WELCOME = {
+  title: 'Hola, Ana',
+  text: 'Pregúntame por tus pacientes, tus consultas o la agenda de hoy.',
+  suggestions: [
+    { label: 'Pendientes de hoy', icon: 'calendar' as const, question: '¿Qué tengo pendiente hoy?' },
+  ],
+};
+
+function WholePage() {
+  const [archived, setArchived] = useState(false);
+  return (
+    <QueryClientProvider client={client}>
+      <AssistantProvider assistant={clinic} person="organization:ana">
+        <div className="overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--color-hairline)]">
+          <AssistantPage
+            height="h-[640px]"
+            hrefOf={(id) => `#${id}`}
+            onOpen={() => undefined}
+            onNew={() => undefined}
+            showArchived={archived}
+            onShowArchived={setArchived}
+            welcome={WELCOME}
+          />
+        </div>
+      </AssistantProvider>
+    </QueryClientProvider>
+  );
+}
+
+function BesideWork() {
+  return (
+    <QueryClientProvider client={client}>
+      <AssistantProvider assistant={withPermission} person="organization:ana">
+        <div className="flex h-[480px] max-w-[420px] flex-col overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--color-hairline)]">
+          <AssistantChat place="narrow" onOpen={() => undefined} welcome={WELCOME} />
+        </div>
+      </AssistantProvider>
+    </QueryClientProvider>
+  );
+}
+
+export const docs: ComponentDocs = {
+  title: 'AssistantPage',
+  category: 'Chat',
+  description:
+    'A product’s whole assistant from its address: the history, the conversation, the versions of a changed question, the changes to approve, the voice and the person’s permission, all from the assistant’s server. `AssistantChat` is the same chat beside any other work.',
+  accessibility:
+    'What `ChatLayout`, `ConversationList` and `ChatThread` say of themselves holds. The permission opens in a tab of its own, from a named button; its status is announced, and the chat takes its place back when it is given.',
+  examples: [
+    {
+      title: 'The page',
+      description: 'No agent answers in this documentation, so a question asked here offers to try again.',
+      render: () => <WholePage />,
+    },
+    {
+      title: 'Beside other work, asking the person’s permission first',
+      render: () => <BesideWork />,
+    },
+  ],
+};

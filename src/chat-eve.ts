@@ -34,6 +34,8 @@ export {
 export type {
   ChatBranches,
   ChatBulk,
+  ChatConsent,
+  ChatDueReminder,
   ChatErrorCode,
   ChatHeaders,
   ChatPaths,

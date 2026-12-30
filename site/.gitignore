@@ -27,6 +27,7 @@ src/content/docs/components/
 src/content/docs/blocks/*.mdx
 !src/content/docs/blocks/index.mdx
 src/content/docs/chat/*
+!src/content/docs/chat/assistant.mdx
 !src/content/docs/chat/eve.mdx
 src/content/docs/foundations/
 src/content/docs/patterns/forms.md

@@ -15,6 +15,7 @@ export {
 export type { AnswerSource, AnswerTextLabels } from './chat/answer-text/answer-text';
 
 export {
+  APPROVAL_ENGLISH,
   APPROVAL_SPANISH,
   ApprovalAnswered,
   ApprovalCard,

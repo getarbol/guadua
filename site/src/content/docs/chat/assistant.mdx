@@ -1,0 +1,135 @@
+---
+title: Assistant
+description: "@arbol-ai/guadua/chat/assistant: a product's whole assistant from its address. createAssistant says where it answers and who asks; AssistantPage is its page and AssistantChat the same chat beside any other work."
+source: 'https://github.com/getarbol/guadua/blob/main/src/chat-assistant.ts'
+sidebar:
+  order: 0
+---
+
+Every product of Arbol talks to the same kind of assistant: an [eve](/chat/eve/) agent with a channel of its own beside
+its sessions. This entry is all of its chat. A product says where the assistant answers and who is signed in; the
+conversations, the versions of a changed question, the changes to approve, the voice, the reminders and the person's
+permission come from the assistant's server.
+
+## Installation
+
+```tsx
+import { AssistantPage, AssistantProvider, createAssistant } from '@arbol-ai/guadua/chat/assistant';
+```
+
+Its entry needs `@tanstack/react-query` (^5.90), beside `eve`, `react-markdown` and `remark-gfm`
+([Installation](/start/installation/#peers)). It reads and caches through the product's own `QueryClient`.
+
+## Usage
+
+The assistant is declared once:
+
+```tsx title="src/features/assistant/assistant.tsx"
+import { AssistantProvider, createAssistant } from '@arbol-ai/guadua/chat/assistant';
+
+export const arbi = createAssistant({
+  origin: 'https://agent.example.com/clinic',
+  channel: 'clinic',
+  // Read afresh before each request.
+  token: getAccessToken,
+});
+
+/** The product's words, face and router, the same in every chat. */
+export function Arbi({ children }: { children: ReactNode }) {
+  const { organizationId, userId } = useViewer();
+  return (
+    <AssistantProvider
+      assistant={arbi}
+      person={`${organizationId}:${userId}`}
+      language="es"
+      face={ArbiFace}
+      renderLink={routerLink}
+    >
+      {children}
+    </AssistantProvider>
+  );
+}
+```
+
+Its page gives the addresses and what it says first:
+
+```tsx title="src/routes/_app/arbi.tsx"
+<Arbi>
+  <AssistantPage
+    conversationId={conversationId}
+    hrefOf={(id) => `/arbi/${id}`}
+    onOpen={(id) => void navigate({ to: '/arbi/$id', params: { id } })}
+    onNew={({ replace }) => void navigate({ to: '/arbi', replace })}
+    foldKey="clinic.arbi.history"
+    welcome={{ title: '¿En qué te ayudo?', suggestions: SUGGESTIONS }}
+    context={() => ({ page: 'arbi' })}
+  />
+</Arbi>
+```
+
+Keep it mounted while a new conversation receives its address (one route with an optional child), so the first question
+stays on screen.
+
+## Beside other work
+
+`AssistantChat` is the same chat without its page: in a [`ChatDrawer`](/chat/chat-drawer/), beside a board, or beside a
+visit being recorded. `useRememberedConversation` keeps the conversation of each thing in this browser:
+
+```tsx
+const [conversationId, open] = useRememberedConversation(`clinic.visit.${person}.${visitId}`);
+
+<AssistantChat
+  place="narrow"
+  conversationId={conversationId}
+  onOpen={open}
+  context={() => ({ visitId })}
+  beforeSend={saveNote}
+  onWorking={(working) => {
+    if (!working) {
+      readNoteAgain();
+    }
+  }}
+/>;
+```
+
+| The page needs to                       | Give                                                                                     |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Tell the assistant where the person is  | `context`, read when each question is sent.                                              |
+| Save before a question goes             | `beforeSend`.                                                                            |
+| Ask something for the person            | `request`: a new object with `text`, written in the field, or asked at once with `send`. |
+| Read again what it may have changed     | `onWorking(false)`.                                                                      |
+| Show and answer a change where it lands | `onWaiting` and, for the line left in the chat, `elsewhere`.                             |
+| Keep a question's documents its own way | `attach`, and `compose` to say in words what a question carries.                         |
+
+## What every chat of the product shares
+
+| `AssistantProvider`                 | What it is                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `person`                            | Who is signed in and where. One person's history is never another's in the same browser.                          |
+| `language`, `labels`                | Guadua's words in Spanish or English, and the ones the product says differently.                                  |
+| `describe`                          | How a change it asks to make is told ([`describeApprovals`](/chat/approval-card/) with the product's names).      |
+| `documents`                         | How a question's documents are kept, and where the assistant reads them. Without it, the field takes words alone. |
+| `kindOf`, `linksOf`                 | How an answer's calls are read ([eve](/chat/eve/)).                                                               |
+| `shortcuts`, `mentions`             | The «/» and `@` of the field.                                                                                     |
+| `reminderLinks`                     | Where each reminder due leads; with it, they show above the history.                                              |
+| `face`, `renderLink`, `readStep`, … | Everything a [`ChatProvider`](/chat/) takes.                                                                      |
+
+A microphone and a voice show only when the assistant's server says it hears and speaks.
+
+## What the server answers
+
+The channel's routes are under `/eve/v1/<channel>`:
+
+| Route                                                | What it does                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `GET`, `POST` `/conversations`                       | `{ conversations }`; a new one, `{ conversation }`, from `{}` or from a changed question (`{ question, forkOf, kept }`). |
+| `PATCH` `/conversations/:id`                         | `{ title }` or `{ pinned }`.                                                                                             |
+| `POST` `/conversations/:id/title`                    | Names it from its first question, `{ question }`.                                                                        |
+| `GET` `/conversations/:id/branches`                  | `{ branches }`, the versions of each changed question by its position.                                                   |
+| `POST` `/conversations/bulk`                         | `{ action: 'archive' \| 'unarchive' \| 'delete', ids }` or `{ action, all: true }`; answers `{ count }`.                 |
+| `GET` `/voice`, `POST` `/voice/dictation`, `/speech` | `{ available }`; audio in, `{ text }` out; `{ text, previousText, nextText }` in, audio out.                             |
+| `GET` `/reminders`, `POST` `/reminders/:id/dismiss`  | The reminders due, and one done.                                                                                         |
+
+With `consent`, the server also asks the person's permission to work with their account: `POST` `/oauth/status`
+(`{ connected, canDelegate }`), `/oauth/authorize` (`{ url }`) and `/oauth/revoke`, and `POST`
+`/v1/workflow-authorization`, which the page calls while an answer is written so the person's access stays fresh.

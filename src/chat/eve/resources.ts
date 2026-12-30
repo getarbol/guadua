@@ -24,13 +24,19 @@ export interface ChatPaths {
   documents?: string | undefined;
   /** GET a document's bytes; DELETE it. */
   document?: ((id: string) => string) | undefined;
+  /** GET whether the assistant hears and speaks; POST `/dictation` writes audio down, `/speech` reads a text aloud. */
+  voice?: string | undefined;
+  /** POST `/status`, `/authorize` and `/revoke`: the person's permission for the assistant to work with their account. */
+  consent?: string | undefined;
+  /** POST keeps the person's access fresh while the assistant works. */
+  access?: string | undefined;
 }
 
 const escaped = encodeURIComponent;
 
 /**
  * The routes of a product's own eve channel, `/eve/v1/<channel>`, beside eve's own: conversations, their titles and
- * branches, bulk changes and reminders.
+ * branches, bulk changes, reminders and the voice.
  */
 export function evePaths(channel: string): ChatPaths {
   const root = `/eve/v1/${escaped(channel)}`;
@@ -42,6 +48,7 @@ export function evePaths(channel: string): ChatPaths {
     bulk: `${root}/conversations/bulk`,
     reminders: `${root}/reminders`,
     dismissReminder: (id) => `${root}/reminders/${escaped(id)}/dismiss`,
+    voice: `${root}/voice`,
   };
 }
 
@@ -157,6 +164,17 @@ export type ChatBulk =
   | { action: 'archive' | 'unarchive' | 'delete'; ids: readonly string[] }
   | { action: 'archive' | 'delete'; all: true; olderThanDays?: number | undefined };
 
+/** A reminder due, with whatever else the server says of it, such as the record it is about, for the product's links. */
+export type ChatDueReminder = ChatReminder & Readonly<Record<string, unknown>>;
+
+/** Whether the person lets the assistant work with their account. */
+export interface ChatConsent {
+  /** They do. */
+  granted: boolean;
+  /** It is theirs to give: a person whose role allows none chats without it. */
+  needed: boolean;
+}
+
 /** The versions of a changed question: the conversations that answer it, oldest first, and the one open. */
 export interface ChatBranches {
   ids: readonly string[];
@@ -199,11 +217,12 @@ function documentOf(value: unknown): ChatDocument | null {
   };
 }
 
-function reminderOf(value: unknown): ChatReminder | null {
+function reminderOf(value: unknown): ChatDueReminder | null {
   if (!isRecord(value) || typeof value.id !== 'string' || typeof value.text !== 'string') {
     return null;
   }
-  return { id: value.id, text: value.text, dueAt: typeof value.dueAt === 'string' ? value.dueAt : '' };
+  const { id, text, dueAt } = value;
+  return { ...value, id, text, dueAt: typeof dueAt === 'string' ? dueAt : '', links: undefined };
 }
 
 /** The list a server answered, under any of the names servers use for it. */
@@ -246,8 +265,10 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
   async function respond(path: string, init: { method?: string; body?: unknown } = {}): Promise<Response> {
     const own = typeof headers === 'function' ? await headers({ run: false }) : headers;
     const sent = new Headers({ accept: 'application/json', ...own });
-    if (init.body !== undefined) {
-      sent.set('content-type', 'application/json');
+    const { body } = init;
+    const file = body instanceof Blob;
+    if (body !== undefined) {
+      sent.set('content-type', file ? body.type : 'application/json');
     }
     let response: Response;
     try {
@@ -255,14 +276,15 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
         method: init.method ?? 'GET',
         headers: sent,
         cache: 'no-store',
-        body: init.body === undefined ? null : JSON.stringify(init.body),
+        body: file || body === undefined ? (body ?? null) : JSON.stringify(body),
       });
     } catch {
       throw new ChatRequestError(0, 'NETWORK_ERROR');
     }
     if (!response.ok) {
-      const body: unknown = await response.json().catch(() => null);
-      const code = isRecord(body) && typeof body.code === 'string' ? body.code : 'SERVICE_UNAVAILABLE';
+      const refusal: unknown = await response.json().catch(() => null);
+      const code =
+        isRecord(refusal) && typeof refusal.code === 'string' ? refusal.code : 'SERVICE_UNAVAILABLE';
       throw new ChatRequestError(response.status, code);
     }
     return response;
@@ -349,7 +371,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
       return read;
     },
     /** The reminders due. */
-    async reminders(): Promise<ChatReminder[]> {
+    async reminders(): Promise<ChatDueReminder[]> {
       const answer = await call(need(paths.reminders));
       return listOf(answer, ['reminders', 'items']).flatMap((item) => reminderOf(item) ?? []);
     },
@@ -370,6 +392,53 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     /** Deletes a document. */
     async deleteDocument(id: string): Promise<void> {
       await call(need(paths.document)(id), { method: 'DELETE' });
+    },
+    /** Whether the assistant hears and speaks: a microphone that cannot work is not drawn. */
+    async voice(): Promise<boolean> {
+      const answer = await call(need(paths.voice));
+      return isRecord(answer) && answer.available === true;
+    },
+    /** A spoken question written down, for the person to read before sending it. */
+    async transcribe(audio: Blob): Promise<string> {
+      const answer = await call(`${need(paths.voice)}/dictation`, { method: 'POST', body: audio });
+      if (!isRecord(answer) || typeof answer.text !== 'string') {
+        throw new ChatRequestError(200, 'INVALID_RESPONSE');
+      }
+      return answer.text;
+    },
+    /** A piece of an answer read aloud (`createSpeech`'s `synthesize`), told what comes before and after it. */
+    async speak(
+      text: string,
+      { previous, next }: { previous?: string | undefined; next?: string | undefined } = {}
+    ): Promise<Blob> {
+      const response = await respond(`${need(paths.voice)}/speech`, {
+        method: 'POST',
+        body: { text, previousText: previous, nextText: next },
+      });
+      return await response.blob();
+    },
+    /** Whether the person lets the assistant work with their account. */
+    async consent(): Promise<ChatConsent> {
+      const answer = await call(`${need(paths.consent)}/status`, { method: 'POST' });
+      const read = isRecord(answer) ? answer : {};
+      return { granted: read.connected === true, needed: read.canDelegate !== false };
+    },
+    /** The address where the person gives it, in a tab of its own; it is always the assistant's. */
+    async startConsent(): Promise<string> {
+      const answer = await call(`${need(paths.consent)}/authorize`, { method: 'POST' });
+      const url = isRecord(answer) && typeof answer.url === 'string' ? answer.url : '';
+      if (!url.startsWith(`${origin}${paths.consent}/`)) {
+        throw new ChatRequestError(200, 'INVALID_RESPONSE');
+      }
+      return url;
+    },
+    /** Takes it back. */
+    async endConsent(): Promise<void> {
+      await call(`${need(paths.consent)}/revoke`, { method: 'POST' });
+    },
+    /** Keeps the person's access fresh while the assistant works. */
+    async renewAccess(): Promise<void> {
+      await call(need(paths.access), { method: 'POST' });
     },
   };
 }

@@ -89,7 +89,8 @@ function timesOf(view: SessionView) {
   return times;
 }
 
-function questionOf(question: ChatQuestionDraft): ChatMessage {
+/** A question on screen before the agent's own copy of it arrives. */
+export function questionOf(question: ChatQuestionDraft): ChatMessage {
   return {
     role: 'user',
     text: question.text,
