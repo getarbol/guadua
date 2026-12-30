@@ -1,6 +1,6 @@
 ---
 title: Assistant
-description: "@arbol-ai/guadua/chat/assistant: a product's whole assistant from its address. createAssistant says where it answers and who asks; AssistantPage is its page and AssistantChat the same chat beside any other work."
+description: "@arbol-ai/guadua/chat/assistant: a product's whole assistant from its address. createAssistant says where it answers and who asks; AssistantPage is its page, AssistantPanel the same beside any page and AssistantChat the chat alone."
 source: 'https://github.com/getarbol/guadua/blob/main/src/chat-assistant.ts'
 sidebar:
   order: 0
@@ -8,8 +8,8 @@ sidebar:
 
 Every product of Arbol talks to the same kind of assistant: an [eve](/chat/eve/) agent with a channel of its own beside
 its sessions. This entry is all of its chat. A product says where the assistant answers and who is signed in; the
-conversations, the versions of a changed question, the changes to approve, the voice, the reminders and the person's
-permission come from the assistant's server.
+conversations, the versions of a changed question, the changes to approve, the documents, what it remembers, the voice,
+the reminders and the person's permission come from the assistant's server.
 
 ## Installation
 
@@ -18,7 +18,13 @@ import { AssistantPage, AssistantProvider, createAssistant } from '@arbol-ai/gua
 ```
 
 Its entry needs `@tanstack/react-query` (^5.108), beside `eve`, `react-markdown` and `remark-gfm`
-([Installation](/start/installation/#peers)). It reads and caches through the product's own `QueryClient`.
+([Installation](/start/installation/#peers)). It reads and caches through the product's own `QueryClient`. A PDF is
+drawn with `pdfjs-dist` when the product gives its worker. Arbi's face moves with its own stylesheet, after
+`theme.css`:
+
+```css
+@import '@arbol-ai/guadua/arbi-face.css';
+```
 
 ## Usage
 
@@ -32,19 +38,19 @@ export const arbi = createAssistant({
   channel: 'clinic',
   // Read afresh before each request.
   token: getAccessToken,
-  // Where the product keeps the documents a question carries. Without it, the field takes words alone.
-  documents: { address: '/api/v1/arbi/documents', drawPages },
+  // The documents a question carries, kept by the assistant. Without them, the field takes words alone.
+  documents: { pdfWorker: async () => await import('pdfjs-dist/build/pdf.worker.min.mjs?url') },
 });
 
-/** The product's words, face and router, the same in every chat. */
+/** The product's words and router, the same in every chat. */
 export function Arbi({ children }: { children: ReactNode }) {
-  const { organizationId, userId } = useViewer();
+  const { organization, userId } = useViewer();
   return (
     <AssistantProvider
       assistant={arbi}
-      person={`${organizationId}:${userId}`}
+      person={`${organization.id}:${userId}`}
+      organization={organization.name}
       language="es"
-      face={ArbiFace}
       renderLink={routerLink}
     >
       {children}
@@ -70,12 +76,44 @@ Its page gives the addresses and what it says first:
 ```
 
 Keep it mounted while a new conversation receives its address (one route with an optional child), so the first question
-stays on screen.
+stays on screen. `isConversationId` says whether what the address has in its place names one.
+
+## Beside a page
+
+`AssistantPanel` is the assistant beside any page: a conversation under a bar with a new one, the history and the way to
+the assistant's own page. It draws no frame: it goes in the product's docked panel or in a
+[`ChatDrawer`](/chat/chat-drawer/) (`bare`). `createAssistantDock` keeps it as the person left it, in this browser, and
+opens it from anywhere, with nothing around it:
+
+```tsx
+export const dock = createAssistantDock('clinic.arbi.panel');
+
+// A button of any page
+<Button onClick={() => dock.open({ text: '¿Qué queda hoy?', send: true })}>Preguntar a Arbi</Button>;
+
+// The product's frame
+const { open, conversationId, request } = dock.use();
+
+<ChatDrawer bare open={open} onOpenChange={(next) => (next ? dock.open() : dock.close())}>
+  <AssistantPanel
+    conversationId={conversationId}
+    onOpen={dock.show}
+    request={request}
+    about={{ label: 'La agenda del martes', context: { page: '/agenda' } }}
+    hrefOf={(id) => `/arbi/${id}`}
+    onExpand={openPage}
+    onClose={dock.close}
+  />
+</ChatDrawer>;
+```
+
+`about` is what the person has on screen: it is said over the field, travels with the question, and they can leave it
+out.
 
 ## Beside other work
 
-`AssistantChat` is the same chat without its page: in a [`ChatDrawer`](/chat/chat-drawer/), beside a board, or beside a
-visit being recorded. `useRememberedConversation` keeps the conversation of each thing in this browser:
+`AssistantChat` is the same chat alone: beside a board, or beside a visit being recorded.
+`useRememberedConversation` keeps the conversation of each thing in this browser:
 
 ```tsx
 const [conversationId, open] = useRememberedConversation(`clinic.visit.${person}.${visitId}`);
@@ -100,6 +138,7 @@ const [conversationId, open] = useRememberedConversation(`clinic.visit.${person}
 | Save before a question goes             | `beforeSend`.                                                                            |
 | Ask something for the person            | `request`: a new object with `text`, written in the field, or asked at once with `send`. |
 | Read again what it may have changed     | `onWorking(false)`.                                                                      |
+| Leave a conversation that is gone       | `onGone`. Without it, a new one takes its place, and a notice says so.                   |
 | Show and answer a change where it lands | `onWaiting` and, for the line left in the chat, `elsewhere`.                             |
 | Keep a question's documents its own way | `attach`, and `compose` to say in words what a question carries.                         |
 
@@ -108,32 +147,44 @@ const [conversationId, open] = useRememberedConversation(`clinic.visit.${person}
 | `AssistantProvider`                 | What it is                                                                                                        |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `person`                            | Who is signed in and where. One person's history is never another's in the same browser.                          |
+| `organization`                      | Its name, said on every change it asks to make in Arbol: a person can work in several.                            |
 | `language`, `labels`                | Guadua's words in Spanish or English, and the ones the product says differently.                                  |
 | `describe`                          | How a change it asks to make in the product is told ([`describeApprovals`](/chat/approval-card/) with its names). |
 | `attach`                            | Whether the field takes documents here, where the assistant declares them. Default true.                          |
 | `kindOf`, `linksOf`                 | How an answer's calls are read ([eve](/chat/eve/)).                                                               |
 | `shortcuts`, `mentions`             | The «/» and `@` of the field.                                                                                     |
 | `reminderLinks`                     | Where a reminder due leads. Default the page it names, as `linksOf` says it, and the chat it was asked in.        |
-| `face`, `renderLink`, `readStep`, … | Everything a [`ChatProvider`](/chat/) takes.                                                                      |
+| `face`, `renderLink`, `readStep`, … | Everything a [`ChatProvider`](/chat/) takes. The face is Arbi's own by default (`ArbiFace`).                      |
 
 A microphone and a voice show only when the assistant's server says it hears and speaks, and the reminders due show
-above the history. What the assistant asks to change of its own (a reminder, a template of the person, what it keeps of
-how the organization works) is told in Guadua's words, the same in every product.
+above the history. At its foot are the documents it made, what it remembers, which the person can correct or delete, and
+the permission. What the assistant asks to change of its own (a reminder, a template of the person, what it keeps of how
+the organization works) and the steps every assistant of Arbol shares are told in Guadua's words, the same in every
+product.
+
+## Inside a page drawn otherwise
+
+Where the page is not drawn with Guadua, [`Guest`](/components/guest/) goes around the assistant, with `guest.css`
+instead of `theme.css`: Guadua's styles then reach only what is inside it.
 
 ## The documents of a question
 
-The product keeps them, and the assistant reads them there as the person who attached them. `documents.address` is a
-path of the page's own origin, or a whole address where the chat lives elsewhere, as in a browser extension:
+The assistant keeps them: PDF, photographs, spreadsheets, text and audio, up to 20 MB. Its server answers where to leave
+each file, for a few minutes, and the browser takes it there, so the page's Content-Security-Policy names that address
+in `connect-src`.
+
+A product that already keeps documents gives `documents.address`, and the assistant reads them there as the person who
+attached them. It is a path of the page's own origin, or a whole address where the chat lives elsewhere, as in a browser
+extension:
 
 | Route               | What it does                                                                                                                  |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `POST` `address`    | The file's bytes, with its `content-type` and its name, percent-encoded, in `x-file-name`. Answers `{ id, name, mediaType }`. |
 | `GET` `address/:id` | Its bytes, only for who attached it.                                                                                          |
 
-`drawPages` draws a PDF: its first page as the thumbnail, and its pages over the conversation
-([`@arbol-ai/guadua/pdf`](/start/installation/), with the product's own worker). `countPages` sends `x-page-count` to a
-product whose server does not open the file. A photograph a model could not look at is drawn again, smaller, before it
-is kept.
+`pdfWorker` is pdf.js's worker, from the product's own origin: with it a PDF shows its first page as the thumbnail, and
+its pages over the conversation. `countPages` sends `x-page-count` to a product whose server does not open the file. A
+photograph a model could not look at is drawn again, smaller, before it is kept.
 
 ## What the server answers
 

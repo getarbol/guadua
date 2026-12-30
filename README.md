@@ -44,12 +44,17 @@ import { Button, button, card, cardTitle, ConfirmDialog, Icon } from '@arbol-ai/
 
 ## Entries
 
-| Entry                        | What                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| `@arbol-ai/guadua`           | The components, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
-| `@arbol-ai/guadua/form`      | TanStack Form with Guadua's fields.                                                              |
-| `@arbol-ai/guadua/theme.css` | The faces, the tokens as Tailwind's theme, brand.css and the motion.                             |
-| `@arbol-ai/guadua/brand.css` | Arbol's tokens and `ui-*` classes as plain CSS.                                                  |
+| Entry                             | What                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `@arbol-ai/guadua`                | The components, the recipes (`button()`, `card`, `field`, `menuItem`…), the icons and the hooks. |
+| `@arbol-ai/guadua/form`           | TanStack Form with Guadua's fields.                                                              |
+| `@arbol-ai/guadua/chat`           | The pieces of a conversation with an assistant.                                                  |
+| `@arbol-ai/guadua/chat/assistant` | A product's whole assistant from its address: its page, its panel and its chat.                  |
+| `@arbol-ai/guadua/theme.css`      | The faces, the tokens as Tailwind's theme, brand.css and the motion.                             |
+| `@arbol-ai/guadua/brand.css`      | Arbol's tokens and `ui-*` classes as plain CSS.                                                  |
+| `@arbol-ai/guadua/guest.css`      | The whole look inside a page drawn otherwise, only within `Guest`.                               |
+
+The [package map](https://guadua.getarbol.com/start/package-map/) has every entry.
 
 ## The system
 
@@ -66,7 +71,7 @@ its own source: `bunx guadua-check src`, with what it skips, its drawn letters a
 
 Installing the package links its `guadua` skill into the project (`.agents/skills/guadua`, `.claude/skills/guadua`).
 Start at [For agents](https://guadua.getarbol.com/for-agents/) and the
-[package map](https://guadua.getarbol.com/get-started/package-map/). The site serves
+[package map](https://guadua.getarbol.com/start/package-map/). The site serves
 [llms.txt](https://guadua.getarbol.com/llms.txt), Markdown for every page and a read-only MCP server at
 `https://guadua.getarbol.com/mcp`.
 

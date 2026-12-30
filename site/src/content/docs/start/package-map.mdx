@@ -134,13 +134,22 @@ Every piece, live: [Chat](/chat/). Put together: [Chat screen](/blocks/screens/c
 
 ## `@arbol-ai/guadua/chat/eve`
 
-Needs `eve`. `useEveChat`, `eveTurnOf` and `createChatResources` (with `evePaths`, `amatePaths` and `arbiPaths`)
-connect the chat to an eve agent: [eve](/chat/eve/).
+Needs `eve`. `useEveChat`, `eveTurnOf` and `createChatResources` (with `evePaths`) connect the chat to an eve agent:
+[eve](/chat/eve/).
 
 ## `@arbol-ai/guadua/chat/assistant`
 
-Needs `eve` and `@tanstack/react-query`. `createAssistant`, `AssistantProvider`, `AssistantPage`, `AssistantChat` and
-`useRememberedConversation`: a product's whole assistant from its address, [Assistant](/chat/assistant/).
+Needs `eve` and `@tanstack/react-query`, and `pdfjs-dist` when it draws PDF files. A product's whole assistant from its
+address, [Assistant](/chat/assistant/):
+
+| Export                                          | Role                                                                   |
+| ----------------------------------------------- | ---------------------------------------------------------------------- |
+| `createAssistant`, `AssistantProvider`          | Where it answers and who asks; the product's words, face and router.   |
+| `AssistantPage`, `AssistantPanel`               | Its page, and the same beside any page.                                |
+| `AssistantChat`, `AssistantHistory`             | The chat alone, and the list of conversations with what it keeps.      |
+| `createAssistantDock`                           | The docked panel as the person left it, opened from anywhere.          |
+| `useRememberedConversation`, `isConversationId` | The conversation of each thing in this browser, and one in an address. |
+| `ArbiFace`                                      | Arbi's face, still until the pointer rests on what holds it.           |
 
 ## `@arbol-ai/guadua/audio`
 
@@ -164,7 +173,9 @@ ui-sdk's agent bridge (`createAgent`, `agentTools`, `registerTools`), so a produ
 @import '@arbol-ai/guadua/theme.css';
 ```
 
-`theme.css` is the default for Tailwind apps. `brand.css` alone is for a page that does not use Tailwind.
+`theme.css` is the default for Tailwind apps. `brand.css` alone is for a page that does not use Tailwind. `guest.css`
+takes the place of `theme.css` inside a page drawn otherwise, with [`Guest`](/components/guest/) around what is Guadua's.
+`arbi-face.css` moves Arbi's face, wherever the assistant is shown.
 
 ## Check the system in your app
 
