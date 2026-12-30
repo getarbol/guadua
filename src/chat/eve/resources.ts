@@ -284,7 +284,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
       for (let page = 0; page < MAX_PAGES; page += 1) {
         const query: string = cursor === null ? '' : `?${new URLSearchParams({ cursor }).toString()}`;
         // Each page names the next: they are read one after another.
-        // oxlint-disable-next-line no-await-in-loop
+        // eslint-disable-next-line no-await-in-loop
         const answer = await call(`${paths.conversations}${query}`);
         for (const item of listOf(answer, ['conversations', 'items'])) {
           const conversation = conversationOf(item);

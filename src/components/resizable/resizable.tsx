@@ -1,8 +1,8 @@
 import {
+  createResizableController,
   Resizable as ResizablePart,
   ResizableHandle as ResizableHandlePart,
   ResizablePanel as ResizablePanelPart,
-  createResizableController,
   resizableStorageKey,
 } from '@ui-sdk/react/resizable';
 import type { ComponentProps, ReactNode } from 'react';

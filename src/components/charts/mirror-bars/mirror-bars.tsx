@@ -109,7 +109,7 @@ function MirrorRow({
   const figures = row.quiet !== true;
   return (
     <li
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a row with a tip is a stop, so a keyboard reaches it as a pointer does
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a row with a tip is a stop, so a keyboard reaches it as a pointer does
       tabIndex={hasTip ? 0 : undefined}
       aria-label={said}
       onPointerEnter={hasTip ? open : undefined}

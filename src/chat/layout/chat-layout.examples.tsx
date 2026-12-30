@@ -1,6 +1,6 @@
 import type { ComponentDocs } from '../../docs/component-docs';
 import { ConversationList } from '../conversation-list/conversation-list';
-import { SAMPLE_CONVERSATIONS, SAMPLE_MESSAGES, later } from '../sample-conversation';
+import { later, SAMPLE_CONVERSATIONS, SAMPLE_MESSAGES } from '../sample-conversation';
 import { ChatThread } from '../thread/chat-thread';
 import { ChatLayout } from './chat-layout';
 

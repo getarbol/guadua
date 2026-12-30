@@ -15,8 +15,8 @@ import {
   ComboboxItem as ComboboxItemPart,
   ComboboxItemIcon,
   ComboboxItemIndicator as ComboboxItemIndicatorPart,
-  ComboboxItemText,
   ComboboxItems,
+  ComboboxItemText,
   ComboboxLabel,
   ComboboxList as ComboboxListPart,
   ComboboxSelectAll,
@@ -35,7 +35,7 @@ import { NO_AUTOFILL } from '../no-autofill';
 import { styledPart } from '../parts';
 import { field, menuSeparator, tag } from '../recipes';
 import { optionList, optionRow } from '../select/select';
-import { SEARCH_ANNOUNCEMENTS_ES, announceIn, labelMatches } from './search';
+import { announceIn, labelMatches, SEARCH_ANNOUNCEMENTS_ES } from './search';
 import type { SearchAnnouncements } from './search';
 
 /*
@@ -162,7 +162,7 @@ export function ComboboxOptionRow({ option }: { option: ComboboxOption }) {
  * narrows them in its state and leaves alone what its children draw, so a row has to come from there.
  */
 export function comboboxRows({ items }: { items: readonly unknown[] }): ReactNode {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the list hands back the options it was given
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the list hands back the options it was given
   return (items as ComboboxOption[]).map((option) => (
     <ComboboxOptionRow key={option.value} option={option} />
   ));

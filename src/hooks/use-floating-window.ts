@@ -100,7 +100,7 @@ export function useFloatingWindow({
       return;
     }
     // Not every TypeScript DOM lists the action yet; the browser that has the API takes it.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     const action = 'enterpictureinpicture' as MediaSessionAction;
     try {
       navigator.mediaSession.setActionHandler(action, () => {

@@ -1,7 +1,7 @@
 import {
   mount,
-  SHORTCUTS_CHANGE,
   setSingleKeyShortcutsEnabled,
+  SHORTCUTS_CHANGE,
   singleKeyShortcutsEnabled,
   syncShortcutHints,
 } from '@cloudflare/nimbus-docs/client';

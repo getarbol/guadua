@@ -12,6 +12,7 @@ import {
   createConfirm,
 } from '@ui-sdk/react/alert-dialog';
 import {
+  createDialogController,
   Dialog,
   DialogBackdrop as DialogBackdropPart,
   DialogClose,
@@ -20,7 +21,6 @@ import {
   DialogShortcut,
   DialogTitle as DialogTitlePart,
   DialogTrigger,
-  createDialogController,
 } from '@ui-sdk/react/dialog';
 import {
   Drawer,

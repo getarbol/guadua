@@ -1,6 +1,6 @@
 import type { ComponentDocs } from '../../docs/component-docs';
 import { SAMPLE_MESSAGES } from '../sample-conversation';
-import { StepsPanel, chatPanelGroups } from './steps-panel';
+import { chatPanelGroups, StepsPanel } from './steps-panel';
 
 export const docs: ComponentDocs = {
   title: 'StepsPanel',

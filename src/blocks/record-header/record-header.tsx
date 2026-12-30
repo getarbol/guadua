@@ -348,7 +348,7 @@ export function RecordHeader({
                 <p className="text-ink-2 m-0 mt-2 flex flex-wrap gap-x-1.5 text-[15px] leading-[1.5] lg:text-[16px]">
                   {metaShown.map((item, index) => (
                     // The facts are the caller's list, in its order: their place is their identity.
-                    // oxlint-disable-next-line react/no-array-index-key
+                    // eslint-disable-next-line react/no-array-index-key
                     <Fragment key={index}>
                       {index > 0 && <span aria-hidden="true">·</span>}
                       <span className="min-w-0">{item}</span>

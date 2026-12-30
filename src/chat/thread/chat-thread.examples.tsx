@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
 import { describeApprovals } from '../approval-card/describe-approvals';
-import { SAMPLE_MESSAGES, SAMPLE_TURN, later } from '../sample-conversation';
+import { later, SAMPLE_MESSAGES, SAMPLE_TURN } from '../sample-conversation';
 import type { ChatMessage } from '../types';
 import { ChatThread } from './chat-thread';
 

@@ -1,10 +1,10 @@
 import {
+  createTooltipController,
   Tooltip,
   TooltipArrow as TooltipArrowPart,
   TooltipContent as TooltipContentPart,
   TooltipShortcut,
   TooltipTrigger,
-  createTooltipController,
 } from '@ui-sdk/react/tooltip';
 import type { TooltipController } from '@ui-sdk/react/tooltip';
 import { useState } from 'react';

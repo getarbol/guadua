@@ -225,7 +225,7 @@ export function ChatDiagram({
       className="border-hairline my-4 overflow-x-auto rounded-xl border bg-white p-4 [&_svg]:mx-auto [&_svg]:max-w-none"
       // Mermaid's own output, drawn with `securityLevel: 'strict'`, which sanitizes it and keeps no HTML label,
       // link or script from the model's text.
-      // oxlint-disable-next-line react/no-danger
+      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: drawn.svg }}
     />
   );

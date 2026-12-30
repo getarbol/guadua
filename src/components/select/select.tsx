@@ -1,4 +1,5 @@
 import {
+  createSelectController,
   Select,
   SelectArrow,
   SelectClear,
@@ -10,8 +11,8 @@ import {
   SelectItem as SelectItemPart,
   SelectItemIcon,
   SelectItemIndicator as SelectItemIndicatorPart,
-  SelectItemText,
   SelectItems,
+  SelectItemText,
   SelectLabel,
   SelectList as SelectListPart,
   SelectSelectAll,
@@ -20,7 +21,6 @@ import {
   SelectTrigger as SelectTriggerPart,
   SelectValue as SelectValuePart,
   SelectValueIcon,
-  createSelectController,
 } from '@ui-sdk/react/select';
 import type { ReactNode } from 'react';
 

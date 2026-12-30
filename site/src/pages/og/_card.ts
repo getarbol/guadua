@@ -10,7 +10,7 @@
  *
  * The leading underscore keeps Astro from routing this file or `_fonts/`.
  */
-import { createCardRenderer, type CardNode, type CardTypography } from '@cloudflare/nimbus-docs/og';
+import { type CardNode, type CardTypography, createCardRenderer } from '@cloudflare/nimbus-docs/og';
 import { root } from 'astro:config/server';
 
 import { logo, type LogoStroke } from '@/components/logo';

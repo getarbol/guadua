@@ -99,7 +99,7 @@ export function BandBullets({
             return (
               <li
                 key={row.key}
-                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each line is a stop, so a keyboard reaches its tip as a pointer does
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each line is a stop, so a keyboard reaches its tip as a pointer does
                 tabIndex={0}
                 aria-label={`${row.label}: ${shown}, ${row.statusText}`}
                 onPointerEnter={open}

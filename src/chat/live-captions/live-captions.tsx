@@ -75,7 +75,7 @@ export function LiveCaptions({
       ) : (
         lines.map((line, index) => (
           // Lines only grow at the end: their place is who they are.
-          // oxlint-disable-next-line react/no-array-index-key
+          // eslint-disable-next-line react/no-array-index-key
           <p key={index} className="text-ink-2">
             {line}
           </p>

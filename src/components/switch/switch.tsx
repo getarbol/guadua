@@ -1,7 +1,7 @@
 import {
+  createSwitchController,
   Switch as SwitchPart,
   SwitchThumb as SwitchThumbPart,
-  createSwitchController,
 } from '@ui-sdk/react/switch';
 import type { ComponentProps, ReactNode } from 'react';
 

@@ -1,8 +1,10 @@
+/// <reference types="bun" />
+
 /**
  * What a day's heading says, and when it says the year. Every date is invented, and every case passes its own `now`,
  * so the answers do not change with the day the tests run or the machine's time zone.
  */
-import { describe, expect, it } from 'vite-plus/test';
+import { describe, expect, it } from 'bun:test';
 
 import { dayHeading, listDay, longDay, whenShort } from './dates';
 import { groupByDay } from './groups';

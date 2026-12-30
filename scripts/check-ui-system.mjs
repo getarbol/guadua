@@ -25,7 +25,7 @@
  *
  * A new size, a new duration or a new exception is a row in that document first, and then a value here.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 /** The scale: six sizes for text, five for titles. */

@@ -230,7 +230,7 @@ export class SpeechReader {
   }
 
   // Sentences are read one after another, each waiting for the one before: the awaits in this loop are the order.
-  /* oxlint-disable eslint/no-await-in-loop */
+  /* eslint-disable no-await-in-loop */
   private async read(run: number, key: string) {
     let index = 0;
     while (run === this.run) {
@@ -270,7 +270,7 @@ export class SpeechReader {
       index += 1;
     }
   }
-  /* oxlint-enable eslint/no-await-in-loop */
+  /* eslint-enable no-await-in-loop */
 
   private async audioOf(text: string, previous?: string, next?: string): Promise<Blob | null> {
     const kept = this.cache.get(text);

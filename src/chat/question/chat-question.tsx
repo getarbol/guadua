@@ -161,7 +161,7 @@ function QuestionFiles({ files, label }: { files: readonly ChatFile[]; label: st
       {files.map((file, index) => (
         <li
           // A name can repeat: two photos of the same page.
-          // oxlint-disable-next-line react/no-array-index-key
+          // eslint-disable-next-line react/no-array-index-key
           key={`${file.name}-${index}`}
         >
           {renderFile ? (

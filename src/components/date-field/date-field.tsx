@@ -1,12 +1,12 @@
 import {
+  createDateInputController,
   DateInput as DateInputPart,
   DateInputSegment as DateInputSegmentPart,
-  createDateInputController,
 } from '@ui-sdk/react/date-input';
 import {
+  createTimeInputController,
   TimeInput as TimeInputPart,
   TimeInputSegment as TimeInputSegmentPart,
-  createTimeInputController,
 } from '@ui-sdk/react/time-input';
 import type { ComponentProps } from 'react';
 

@@ -51,7 +51,7 @@ export function RankBars({ rows, label }: { rows: readonly RankBar[]; label: str
           return (
             <li
               key={row.key}
-              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each bar with a tip is a stop, so a keyboard reaches it as a pointer does
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each bar with a tip is a stop, so a keyboard reaches it as a pointer does
               tabIndex={0}
               aria-label={`${row.label}: ${row.valueText}`}
               onPointerEnter={open}

@@ -2,7 +2,7 @@
 /// <reference lib="dom" />
 // Parameter types are inline JSDoc. The audit runs inside the page (page.evaluate sends one function), so its
 // helpers live inside it and it is long; pictures are taken one after another, so a slow dev server keeps up.
-/* oxlint-disable complexity, no-await-in-loop, no-inline-comments, unicorn/consistent-function-scoping */
+/* eslint-disable complexity, no-await-in-loop, no-inline-comments, unicorn/consistent-function-scoping */
 /**
  * Pictures every screen a product lists in `guadua.shots.mjs`, in each of its states, at desk and phone width, light
  * and dark, and measures what a person would see as broken: text cut by its box, a page wider than the phone, a
