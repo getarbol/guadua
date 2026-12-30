@@ -92,7 +92,7 @@ export function AssistantConsent({ children }: { children: ReactNode }): ReactNo
       className="ui-reveal-late grid h-full min-h-0 w-full flex-1 place-content-center justify-items-center overflow-y-auto px-6 py-10 text-center"
       aria-busy={consent.isPending}
     >
-      <ChatFace className="size-16" />
+      <ChatFace alive className="size-16" />
       {consent.isPending ? (
         <p role="status" className="text-ink-2 mt-5 text-[16px]">
           {labels.consentOpening}

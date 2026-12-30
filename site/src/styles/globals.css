@@ -333,7 +333,7 @@ html {
 }
 
 /* Page titles — docs, API reference and the 404 — in Arbol Serif. */
-main h1:where(:not(.ui-scope *)) {
+main h1:where(:not([data-guadua-guest] *)) {
   font-family: var(--nb-heading-font);
 }
 

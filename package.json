@@ -93,6 +93,7 @@
     "./theme.css": "./dist/theme.css",
     "./brand.css": "./dist/brand.css",
     "./guest.css": "./dist/guest.css",
+    "./arbi-face.css": "./dist/arbi-face.css",
     "./brand/*": "./brand/*",
     "./package.json": "./package.json"
   },
@@ -110,17 +111,19 @@
     "fmt": "vp fmt",
     "lint": "vp lint",
     "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
-    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css ./guest.css ./audio/pcm-capture.worklet.js",
+    "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css ./guest.css ./arbi-face.css ./audio/pcm-capture.worklet.js",
     "prepare": "vp config",
     "postinstall": "node scripts/install-skills.mjs",
     "deploy": "vp run site:build && bun run --cwd site deploy",
     "release": "vp run verify && npm publish --access public"
   },
   "dependencies": {
+    "@blobatar/react": "^2.7.0",
     "@fontsource-variable/funnel-display": "^5.3.0",
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "blobatar": "^2.7.0",
     "bowser": "2.14.0"
   },
   "devDependencies": {

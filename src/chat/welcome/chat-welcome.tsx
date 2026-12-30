@@ -56,7 +56,7 @@ export function ChatWelcome({
   };
   return (
     <div className={centered ? 'flex flex-col items-center py-10 text-center' : 'pt-4 pb-8'}>
-      <ChatFace className={`${page ? 'size-16' : 'size-12'} in-[.in-window]:hidden`} />
+      <ChatFace alive className={`${page ? 'size-16' : 'size-12'} in-[.in-window]:hidden`} />
       <p
         className={`title-serif mt-5 leading-[1.15] tracking-[-0.02em] text-balance in-[.in-window]:hidden ${page ? 'text-[36px] lg:text-[44px]' : 'text-[28px]'}`}
       >

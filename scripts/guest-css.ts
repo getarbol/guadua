@@ -1,12 +1,13 @@
 /**
  * Guadua's look kept to one element of a page that is not drawn with it, a `Guest`: the page changes nothing in it and
  * it changes nothing in the page. `keepToGuest` does it to a stylesheet, and the documentation's examples are drawn
- * that way too; `buildGuestCss` writes dist/guest.css, theme.css as Tailwind compiles it, at every build of the package.
- * Nothing is written twice.
+ * that way too; `buildGuestCss` writes dist/guest.css, src/guest.css as Tailwind compiles it, at every build of the
+ * package. Nothing is written twice.
  *
  * Tailwind orders its rules with cascade layers, and any rule outside a layer wins over them all. The page's own loose
- * rules (`h1 { font-family: … }`) would then win over Guadua's, so the layers are written as specificity instead: each
- * one's rules start a step above the layer before.
+ * rules (`h1 { font-family: … }`) would then win over Guadua's, so its classes leave their layers and keep their order
+ * as specificity: each layer's start a step above the layer before. What it says of bare elements stays in the page's
+ * `base` layer, under the page's own classes, so a piece of the page inside the guest looks as it does outside.
  */
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -23,7 +24,9 @@ interface CssNode {
   params?: string;
   nodes?: readonly CssNode[];
   remove: () => void;
-  replaceWith: (nodes: readonly CssNode[]) => void;
+  replaceWith: (nodes: readonly CssNode[] | string) => void;
+  /** The rule as it is written. */
+  toString: () => string;
 }
 
 const isNode = (value: unknown): value is CssNode =>
@@ -32,18 +35,24 @@ const isNode = (value: unknown): value is CssNode =>
 const GUEST = '[data-guadua-guest]';
 
 /** Tailwind's layers, lowest first; what theme.css writes outside them goes last. */
-const LAYERS = ['properties', 'theme', 'base', 'components', 'utilities'];
+const LAYERS = ['properties', 'theme', 'components', 'utilities'];
 
 /** The guest, as strong as a layer: `#_` is an id no page has, so naming it matches nothing and lifts the selector. */
 const guestAt = (step: number) => (step === 0 ? GUEST : `:is(${GUEST}, ${'#_'.repeat(step)})`);
 
+const ROOT = /^(?::root|html|body)(?![\w-])/u;
+
+/** What is about the whole page, such as what a report's print leaves out, stays about the page. */
+const isPage = (selector: string) => selector.startsWith('body:has(');
+
+/** A rule about elements whatever their class: `a`, `h1`, `:focus-visible`. */
+const isBare = (selector: string) => !ROOT.test(selector) && !/[#.[]/u.test(selector);
+
 function keep(selector: string, step: number): string {
-  // What is about the whole page, such as what a report's print leaves out, stays about the page.
-  if (selector.startsWith('body:has(')) {
+  if (isPage(selector)) {
     return selector;
   }
-  const root = /^(?::root|html|body)(?![\w-])/u;
-  return root.test(selector) ? selector.replace(root, guestAt(step)) : `${guestAt(step)} ${selector}`;
+  return ROOT.test(selector) ? selector.replace(ROOT, guestAt(step)) : `${guestAt(step)} ${selector}`;
 }
 
 /** Keeps to the guest a rule and whatever a condition (`@media`, `@supports`) holds. */
@@ -54,14 +63,18 @@ function keepRules(nodes: readonly CssNode[] = [], step: number = LAYERS.length)
     if (node.selectors) {
       // `:host` is for a component of its own, which a guest is not. What is nested in a rule is already in the guest.
       const selectors = node.selectors.filter((selector) => selector !== ':host');
-      node.selectors = selectors.map((selector) => keep(selector, step));
+      const bare = step > 0 && selectors.every(isBare);
+      node.selectors = selectors.map((selector) => keep(selector, bare ? 0 : step));
+      if (bare) {
+        node.replaceWith(`@layer base {${node.toString()}}`);
+      }
     } else if (node.name === 'layer' && node.nodes) {
       keepRules(node.nodes, Math.max(LAYERS.indexOf(node.params ?? ''), 0));
       node.replaceWith(node.nodes);
     } else if (/^(?:media|supports|container)$/u.test(node.name ?? '')) {
       keepRules(node.nodes, step);
-    } else if (/^(?:layer|page|view-transition)$/u.test(node.name ?? '')) {
-      // How its pages change and print is the page's own.
+    } else if (/^(?:layer|page|view-transition)$/u.test(node.name ?? '') && node.params !== 'ui-sdk') {
+      // The layers are gone, but the one ui-sdk writes in; how its pages change and print is the page's own.
       node.remove();
     }
   }

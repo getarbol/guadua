@@ -11,6 +11,7 @@ export type { Assistant, AssistantOptions } from './chat/assistant/assistant';
 export type { AssistantDocuments } from './chat/assistant/documents';
 
 export { AssistantProvider } from './chat/assistant/assistant-provider';
+export { ArbiFace } from './chat/assistant/arbi-face';
 export { useAssistant } from './chat/assistant/assistant-context';
 export type { AssistantSettings } from './chat/assistant/assistant-context';
 

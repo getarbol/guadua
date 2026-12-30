@@ -27,8 +27,11 @@ export interface ChatSettings {
   labels?: Partial<ChatLabels> | undefined;
   /** Draws a link with the product's router. Default a plain anchor. */
   renderLink?: RenderLink | undefined;
-  /** The assistant's face, drawn at the size of its box (`className` sets it). Default a quiet gold disc. */
-  face?: ((props: { className: string }) => ReactElement) | undefined;
+  /**
+   * The assistant's face, drawn at the size of its box (`className` sets it); `alive` where it greets or opens the
+   * chat, for one that moves with the pointer. Default a quiet gold disc.
+   */
+  face?: ((props: { className: string; alive?: boolean }) => ReactElement) | undefined;
   /** The locale numbers, dates and times are written in. Default `es-CO`. */
   locale?: string | undefined;
   /** The voice that reads answers aloud (`createSpeech`); without one, answers have no read-aloud button. */
@@ -138,12 +141,12 @@ export function useChatSettings(labels?: Partial<ChatLabels>): ResolvedChatSetti
 }
 
 /** The assistant's face at a size; without the product's, a quiet disc of Arbol's gold keeps its place. */
-export function ChatFace({ className }: { className: string }) {
+export function ChatFace({ className, alive = false }: { className: string; alive?: boolean }) {
   const { face: Face } = useChatSettings();
   if (!Face) {
     return (
       <span aria-hidden="true" className={`bg-bloom-pale inline-block shrink-0 rounded-full ${className}`} />
     );
   }
-  return <Face className={className} />;
+  return <Face className={className} alive={alive} />;
 }

@@ -98,7 +98,7 @@ export default defineConfig({
     // Astro 7's Vite 8 bundler).
     plugins: [tailwindcss()],
     css: {
-      postcss: { plugins: [keepToGuest('/src/components/examples/examples.css')] },
+      postcss: { plugins: [keepToGuest('/src/guest.css')] },
     },
     // The examples import the library's source from ../src, whose packages
     // resolve from the repository's node_modules: one React for everything.

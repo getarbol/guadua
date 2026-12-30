@@ -158,7 +158,7 @@ export function ChatButton({
         open ? 'pointer-events-none scale-90 opacity-0' : ''
       }`}
     >
-      <ChatFace className="size-9" />
+      <ChatFace alive className="size-9" />
     </Button>
   );
 }

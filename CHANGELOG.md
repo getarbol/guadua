@@ -42,9 +42,16 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 - A change in Arbol's products, a case for support and its updates are told in words before they are approved, the first
   with what the assistant's server says it changes and the operations it goes through.
 
+- What an assistant does in every product is a step told in words, whatever the product: «Escribió el informe», «Leyó el
+  documento», «Calculó las cifras», «Hizo el cambio en Árbol». A product words only its own operations.
+
 - `Guest` and `@arbol-ai/guadua/guest.css`: a piece of Guadua, such as the assistant's chat, inside a product drawn with
   another library. Its whole look, already built and kept to that piece: no Tailwind to configure and no class that
   collides. Samán and Caoba draw Arbi this way.
+
+- `ArbiFace`: Arbi's face, which each product drew on its own, and the one an `AssistantProvider` shows unless told
+  another. With `alive` and `@arbol-ai/guadua/arbi-face.css` it breathes and looks around while the pointer rests on what
+  holds it.
 
 - `welcome.more`: what a product says first, under the suggestions, such as what waits for the person.
 

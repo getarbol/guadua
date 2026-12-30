@@ -1,5 +1,6 @@
 /**
- * What every live example renders inside: a guest of the site (`Guest`), so the library's stylesheet and the site's own
+ * What every live example renders inside: a guest of the site (`Guest`), as a product drawn with another library shows a
+ * piece of Guadua. The build keeps the library's stylesheet to it (astro.config.ts), so the library and the site's own
  * theme never restyle each other. Guadua draws in light, on white paper, whatever the site's mode: its examples
  * show it as a product shows it. The popups an example opens (ui-sdk's) stay where they are rendered, in the
  * browser's top layer, so they stay inside the guest too.
@@ -8,7 +9,7 @@
  * browser while rendering turns, through the Suspense boundary, into a client render of that example alone instead of
  * failing the page.
  */
-import './examples.css';
+import '../../../../src/guest.css';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 

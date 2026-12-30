@@ -12,10 +12,13 @@ import { ChatProvider } from '../chat-context';
 import type { ChatSettings } from '../chat-context';
 import { CHAT_ENGLISH, CHAT_SPANISH } from '../labels';
 import { saveFile } from '../save-file';
+import type { ChatStep } from '../types';
+import { ArbiFace } from './arbi-face';
 import { AssistantContext } from './assistant-context';
 import type { AssistantSettings } from './assistant-context';
 import { KeptThumb } from './assistant-documents';
 import { OWN, describeOwn } from './assistant-own';
+import { readSharedStep, sharedStepKind } from './assistant-steps';
 
 const WORDS = {
   es: {
@@ -50,7 +53,7 @@ const keptThumb: ChatSettings['renderFile'] = (file, { onRemove }) => (
  * A product's assistant around its chats: which one it is, who is signed in, and what every chat of the product shares.
  *
  * @example
- * <AssistantProvider assistant={arbi} person={`${organizationId}:${userId}`} face={ArbiFace} renderLink={routerLink}>
+ * <AssistantProvider assistant={arbi} person={`${organizationId}:${userId}`} renderLink={routerLink}>
  *   <AssistantPage conversationId={id} onOpen={open} onNew={leave} hrefOf={(each) => `/arbi/${each}`} />
  * </AssistantProvider>
  */
@@ -66,6 +69,7 @@ export function AssistantProvider({
   mentions,
   mentionHref,
   reminderLinks,
+  readStep,
   linkOf,
   labels,
   locale,
@@ -102,7 +106,7 @@ export function AssistantProvider({
           OWN.test(request.name) ? describeOwn(request, language, written) : describe([request])
         ),
       attach,
-      kindOf,
+      kindOf: sharedStepKind(kindOf),
       linksOf,
       shortcuts,
       mentions,
@@ -127,14 +131,21 @@ export function AssistantProvider({
     ]
   );
   const said = useMemo(() => ({ ...words.chat, ...labels }), [words, labels]);
+  const { reading } = chat;
+  const readAny = useCallback(
+    (step: ChatStep) => readStep?.(step) ?? readSharedStep(step, language, said, reading),
+    [readStep, language, said, reading]
+  );
   return (
     <AssistantContext value={shared}>
       <ChatProvider
         labels={said}
         locale={written}
         speech={voice.data ? assistant.speech : undefined}
+        face={ArbiFace}
         renderFile={assistant.documents && keptThumb}
         linkOf={linkTo}
+        readStep={readAny}
         {...chat}
       >
         {children}

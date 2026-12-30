@@ -71,6 +71,7 @@ export default defineConfig({
       { from: 'src/theme.css', to: 'dist' },
       { from: 'src/brand.css', to: 'dist' },
       { from: 'src/fonts.css', to: 'dist' },
+      { from: 'src/arbi-face.css', to: 'dist' },
     ],
     // The same look for a product drawn with another library: dist/guest.css.
     onSuccess: async () => {
