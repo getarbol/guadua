@@ -1,3 +1,4 @@
+import { csvFile } from '../cells';
 import type { ChatChartData, ChatChartPoint } from '../types';
 
 /** One row of a chart's table: its label, its figure and, when it compares, the other figure and the gap. */
@@ -89,42 +90,23 @@ export function reportTotal(chart: ChatChartData): { value: number; versus: numb
   return { value, versus };
 }
 
-/** A field of a CSV line, quoted when it holds a separator, a quote or a line break. */
-function csvField(value: string | number | undefined): string {
-  if (value === undefined) {
-    return '';
-  }
-  const text = String(value);
-  if (!/[",\n\r]/u.test(text)) {
-    return text;
-  }
-  return `"${text.replaceAll('"', '""')}"`;
-}
-
 /**
- * Every chart of an answer as one tidy CSV: a line per point with the chart it belongs to, so a spreadsheet filters
- * it. Figures keep a dot for decimals, as every spreadsheet reads them; the byte-order mark makes Excel read the
- * accents.
+ * Every chart of an answer as one tidy CSV: a line per point with the chart it belongs to, so a spreadsheet filters it.
  */
 export function reportCsv(
   charts: readonly ChatChartData[],
   header: { chart: string; label: string; value: string; versus: string }
-): string {
-  const lines = [[header.chart, header.label, header.value, header.versus].map(csvField).join(',')];
-  for (const chart of charts) {
-    for (const point of chart.points) {
-      lines.push([chart.title, point.label, point.value, point.versus].map(csvField).join(','));
-    }
-    // A small multiple's figures are its subjects', each line named by its subject and its period.
-    for (const group of chart.groups ?? []) {
-      for (const point of group.points) {
-        lines.push(
-          [chart.title, `${group.title} · ${point.label}`, point.value, undefined].map(csvField).join(',')
-        );
-      }
-    }
-  }
-  return `﻿${lines.join('\r\n')}\r\n`;
+): Blob {
+  return csvFile([
+    [header.chart, header.label, header.value, header.versus],
+    ...charts.flatMap(({ title, points, groups = [] }) => [
+      ...points.map((point) => [title, point.label, point.value, point.versus]),
+      // A small multiple's figures are its subjects', each line named by its subject and its period.
+      ...groups.flatMap((group) =>
+        group.points.map((point) => [title, `${group.title} · ${point.label}`, point.value, undefined])
+      ),
+    ]),
+  ]);
 }
 
 /** A file name from a title: lower case, no accents, words joined by hyphens. */

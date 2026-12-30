@@ -16,7 +16,7 @@ import { useAssistantHistory } from './use-assistant-history';
 
 /** The assistant beside a page: what its bar leads to, and everything its chat takes. */
 export interface AssistantPanelProps
-  extends Omit<AssistantChatProps, 'onOpen' | 'place'>, Pick<AssistantHistoryProps, 'hrefOf'> {
+  extends Omit<AssistantChatProps, 'onGone' | 'onOpen' | 'place'>, Pick<AssistantHistoryProps, 'hrefOf'> {
   /** Shows a conversation here; without its id, the start of a new one. */
   onOpen: (conversationId: string | undefined) => void;
   /** Goes on with it in the assistant's own page. Without it, the bar offers no way there. */
@@ -87,7 +87,7 @@ export function AssistantPanel({ hrefOf, onOpen, onExpand, onClose, ...chat }: A
         />
       )}
       <div className={history ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}>
-        <AssistantChat key={round} {...chat} place="narrow" onOpen={onOpen} />
+        <AssistantChat key={round} {...chat} place="narrow" onOpen={onOpen} onGone={startNew} />
       </div>
     </ChatPanel>
   );

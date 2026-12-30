@@ -1,3 +1,4 @@
+import { ClientError } from 'eve/client';
 import type { SendTurnOptions } from 'eve/client';
 import { APPROVE_OPTION_ID, DENY_OPTION_ID, openInteractions, turns } from 'eve/events';
 import type { SessionView } from 'eve/events';
@@ -107,6 +108,12 @@ export function questionOf(question: ChatQuestionDraft): ChatMessage {
 type EveAgent = ReturnType<typeof useEveAgent>;
 type EveAgentMessage = EveAgent['messages'][number];
 
+/** How a server refuses a conversation that is no longer the person's: deleted from another device, or never theirs. */
+const GONE: ReadonlySet<number> = new Set([403, 404]);
+
+/** A message the agent has: eve lists the ones that did not arrive among them. */
+const arrived = (message: EveAgentMessage) => message.metadata?.status !== 'failed';
+
 /** The words of a question as eve receives it: the words alone, or the words and each document's address. */
 function eveMessageOf(
   text: string,
@@ -200,7 +207,7 @@ function readConversation(chat: EveAgent, options: EveChatOptions, untitled: str
   const read: ChatMessage[] = [];
   const positions: (number | undefined)[] = [];
   let position = 0;
-  for (const message of chat.messages) {
+  for (const message of chat.messages.filter(arrived)) {
     const turnId = message.metadata?.turnId;
     // An answer shows when its turn ended, once: a turn's later messages join it.
     const first = message.role === 'assistant' && turnId !== undefined && !timed.has(turnId);
@@ -281,7 +288,7 @@ function readInteractions(view: SessionView) {
       id: item.interactionId,
       kind: 'question',
       title: request.title ?? request.prompt,
-      options: request.options?.map((option) => ({ id: option.id, label: option.label })),
+      options: request.options?.map(({ id, label, description }) => ({ id, label, description })),
     });
   }
   return { approvals, answered, interactions };
@@ -298,13 +305,79 @@ function statusOf(busy: boolean, resuming: boolean): ChatStatus {
   return 'idle';
 }
 
+/** The conversation's questions the agent has. */
+const askedIn = (chat: EveAgent) =>
+  chat.messages.filter((message) => message.role === 'user' && arrived(message));
+
+/**
+ * What the person asks: sent with where they are, shown at once until the agent's own copy arrives (`sending`), and kept
+ * when it never does (`lost`), to be asked again as it was written.
+ */
+function useAsk(chat: EveAgent, options: EveChatOptions) {
+  const { firstQuestion } = options;
+  const asked = askedIn(chat).length;
+  // eve keeps every message that did not arrive, whatever was asked since: one more than before is this one.
+  const undelivered = chat.messages.filter((message) => !arrived(message)).length;
+  const [sent, setSent] = useState<
+    (ChatQuestionDraft & { after: number; undelivered: number; refused?: boolean }) | null
+  >(null);
+  const lost = sent !== null && (sent.refused || undelivered > sent.undelivered) ? sent : null;
+  // The product's latest callbacks, read when a question is sent rather than when it was written.
+  const latest = useRef(options);
+  useEffect(() => {
+    latest.current = options;
+  });
+
+  const ask = (text: string, documents: readonly ChatSentDocument[] = []) => {
+    setSent({ text, documents, after: asked, undelivered });
+    const deliver = async () => {
+      const { current } = latest;
+      await current.beforeSend?.().catch(() => undefined);
+      const context = current.clientContext?.();
+      const message = eveMessageOf(text, documents, current.documentUrl);
+      await chat.send(message, context === undefined ? {} : { clientContext: context });
+      current.onSent?.(text);
+    };
+    deliver().catch(() => {
+      setSent((question) => question && { ...question, refused: true });
+    });
+  };
+
+  // The first question is sent once, when the session is ready.
+  const started = useRef(false);
+  const askFirst = useRef(ask);
+  useEffect(() => {
+    askFirst.current = ask;
+  });
+  const ready = chat.status === 'idle' && asked === 0;
+  useEffect(() => {
+    if (!firstQuestion || started.current || !ready) {
+      return;
+    }
+    started.current = true;
+    askFirst.current(firstQuestion.text, firstQuestion.documents);
+  }, [firstQuestion, ready]);
+
+  let sending: ChatQuestionDraft | null = null;
+  if (!lost && firstQuestion && asked === 0) {
+    sending = firstQuestion;
+  } else if (!lost && sent !== null && asked <= sent.after) {
+    sending = sent;
+  }
+  return { ask, sending, lost };
+}
+
+/** Whether the person has no such conversation: it was deleted, or it is not theirs. */
+const isGone = ({ error, messages }: EveAgent, first: ChatQuestionDraft | undefined) =>
+  !first && messages.length === 0 && ClientError.is(error) && GONE.has(error.status);
+
 /**
  * One conversation with an eve agent, in the chat's terms: the messages `ChatThread` draws (each answer's steps, sources
  * and chart read from its calls and its subagents', retries kept as versions, a changed question's branches), the
  * changes the agent waits on and those already answered, the sign-ins and questions it asks, and the actions.
  *
- * The question just sent shows at once, before the agent's own copy arrives. A note written with an answer to a change
- * goes to the agent as the next message.
+ * The question just sent shows at once, before the agent's own copy arrives; one that never does stays, to be asked
+ * again. A note written with an answer to a change goes to the agent as the next message.
  *
  * @example
  * const chat = useEveChat({ baseUrl: EVE_ORIGIN, headers: arbiHeaders, conversationId });
@@ -322,64 +395,20 @@ export function useEveChat(options: EveChatOptions) {
     followAgents: true,
     prewarm: true,
   });
-  const questionCount = chat.messages.filter((message) => message.role === 'user').length;
-  const [sent, setSent] = useState<(ChatQuestionDraft & { after: number }) | null>(null);
-  // The question on screen until the agent's own copy of it arrives.
-  const sending = sent !== null && questionCount <= sent.after ? sent : null;
-  // The product's latest callbacks, read when a question is sent rather than when it was written.
-  const latest = useRef(options);
-  useEffect(() => {
-    latest.current = options;
-  });
-
-  const ask = (text: string, documents: readonly ChatSentDocument[] = []) => {
-    setSent({ text, documents, after: questionCount });
-    const deliver = async () => {
-      const { current } = latest;
-      await current.beforeSend?.().catch(() => undefined);
-      const context = current.clientContext?.();
-      const message = eveMessageOf(text, documents, current.documentUrl);
-      await chat.send(message, context === undefined ? {} : { clientContext: context });
-      current.onSent?.(text);
-    };
-    deliver().catch(() => {
-      setSent(null);
-    });
-  };
-
-  const alreadyAsked = questionCount > 0;
-  const waitingFirst = Boolean(firstQuestion) && !alreadyAsked;
+  const { ask, sending, lost } = useAsk(chat, options);
   const loading = chat.status === 'resuming' && chat.messages.length === 0 && !firstQuestion;
-  const busy = chat.status === 'busy' || waitingFirst || sending !== null;
+  const busy = chat.status === 'busy' || sending !== null;
 
-  // The first question is sent once, when the session is ready.
-  const asked = useRef(false);
-  const askFirst = useRef(ask);
-  useEffect(() => {
-    askFirst.current = ask;
-  });
-  const ready = chat.status === 'idle';
-  useEffect(() => {
-    if (!firstQuestion || asked.current || !ready || alreadyAsked) {
-      return;
-    }
-    asked.current = true;
-    askFirst.current(firstQuestion.text, firstQuestion.documents);
-  }, [firstQuestion, ready, alreadyAsked]);
-
+  const isRetry = (question: { text: string } | null | undefined) =>
+    question?.text.startsWith(retryMarker) === true;
   const { read, positions } = readConversation(chat, options, labels.documents);
   const lastRead = read.at(-1);
-  const retryingNow = sending !== null && sending.text.startsWith(retryMarker);
-  const retryingRead = lastRead?.role === 'user' && lastRead.text.startsWith(retryMarker);
-  const retrying = retryingNow || retryingRead;
+  const retrying = isRetry(sending) || (lastRead?.role === 'user' && isRetry(lastRead));
   const branched = withBranches(read, positions, options.branches, options.onOpenBranch);
   const conversation = withVersions(branched, retrying, retryMarker);
-  let messages = conversation;
-  if (waitingFirst && firstQuestion) {
-    messages = [questionOf(firstQuestion)];
-  } else if (sending !== null && !retrying) {
-    messages = [...conversation, questionOf(sending)];
-  }
+  const pending = sending ?? lost;
+  const messages =
+    pending === null || isRetry(pending) ? conversation : [...conversation, questionOf(pending)];
   const transcript = conversation
     .map((message) => (message.role === 'user' ? `## ${message.text.trim()}` : message.text.trim()))
     .join('\n\n');
@@ -414,13 +443,26 @@ export function useEveChat(options: EveChatOptions) {
     chat.cancel().catch(() => undefined);
   };
 
+  const failed = Boolean(chat.error) || lost !== null;
+  const unanswered = conversation.at(-1);
+  /** Asks again the question that got no answer: one that never arrived, as it was written. */
+  let retry: (() => void) | undefined;
+  if (lost) {
+    retry = () => {
+      ask(lost.text, lost.documents);
+    };
+  } else if (failed && unanswered?.role === 'user') {
+    retry = () => {
+      regenerate(unanswered.text);
+    };
+  }
+
   const fork = options.onFork;
   /** Sends a question again, changed: the product forks the conversation from there. */
   let edit: ((messageId: string, text: string) => void) | undefined;
   if (fork) {
     edit = (messageId, text) => {
-      const questions = chat.messages.filter((message) => message.role === 'user');
-      const kept = questions.findIndex((message) => message.id === messageId);
+      const kept = askedIn(chat).findIndex((message) => message.id === messageId);
       if (kept !== -1) {
         fork(kept, text);
       }
@@ -434,8 +476,11 @@ export function useEveChat(options: EveChatOptions) {
     loading,
     /** The conversation lost its stream and is catching up. */
     reconnecting: chat.status === 'resuming' && chat.messages.length > 0,
-    /** The last question got no answer. */
-    failed: Boolean(chat.error),
+    /** The last question got no answer; `retry` asks it again. */
+    failed,
+    retry,
+    /** The person has no such conversation: it was deleted, or it is not theirs. */
+    gone: isGone(chat, firstQuestion),
     error: chat.error,
     approvals,
     answered,

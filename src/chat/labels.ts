@@ -13,6 +13,8 @@ export interface ChatLabels {
   // The thread
   thinking: string;
   unavailable: string;
+  /** The conversation asked for was deleted from another device. */
+  gone: string;
   retry: string;
   toLatest: string;
   loadingConversation: string;
@@ -31,6 +33,15 @@ export interface ChatLabels {
   // An answer
   copy: string;
   copied: string;
+  /** Copies a table's rows as the cells of a spreadsheet, or saves them as a CSV file, named `tableFile`. */
+  copyTable: string;
+  saveTable: string;
+  tableFile: string;
+  /** While a diagram is drawn; under its text, when it could not be; and saves the drawing, named `diagramFile`. */
+  diagramDrawing: string;
+  diagramFailed: string;
+  saveDiagram: string;
+  diagramFile: string;
   sources: string;
   answeredAt: (time: string) => string;
   answeredAtClock: string;
@@ -282,6 +293,7 @@ export const CHAT_SPANISH: ChatLabels = {
 
   thinking: 'Razonando',
   unavailable: 'Arbi no está disponible. Inténtalo de nuevo.',
+  gone: 'Esa conversación ya no existe.',
   retry: 'Intentar de nuevo',
   toLatest: 'Ir al final',
   loadingConversation: 'Cargando la conversación…',
@@ -298,6 +310,13 @@ export const CHAT_SPANISH: ChatLabels = {
 
   copy: 'Copiar',
   copied: 'Copiado',
+  copyTable: 'Copiar la tabla',
+  saveTable: 'Descargar la tabla en CSV',
+  tableFile: 'tabla',
+  diagramDrawing: 'Dibujando el diagrama…',
+  diagramFailed: 'No se pudo dibujar este diagrama: este es su texto.',
+  saveDiagram: 'Descargar el diagrama',
+  diagramFile: 'diagrama',
   sources: 'Fuentes',
   answeredAt: (time) => `Respuesta: ${time}`,
   answeredAtClock: 'Respondido a las',
@@ -537,6 +556,7 @@ export const CHAT_ENGLISH: ChatLabels = {
 
   thinking: 'Reasoning',
   unavailable: 'Arbi is unavailable. Try again.',
+  gone: 'That conversation no longer exists.',
   retry: 'Try again',
   toLatest: 'Go to latest',
   loadingConversation: 'Loading the conversation…',
@@ -553,6 +573,13 @@ export const CHAT_ENGLISH: ChatLabels = {
 
   copy: 'Copy',
   copied: 'Copied',
+  copyTable: 'Copy the table',
+  saveTable: 'Download the table as CSV',
+  tableFile: 'table',
+  diagramDrawing: 'Drawing the diagram…',
+  diagramFailed: 'This diagram could not be drawn: this is its text.',
+  saveDiagram: 'Download the diagram',
+  diagramFile: 'diagram',
   sources: 'Sources',
   answeredAt: (time) => `Answered: ${time}`,
   answeredAtClock: 'Answered at',

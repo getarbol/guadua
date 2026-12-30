@@ -22,8 +22,9 @@ interface OwnWords {
   daily: string;
   weekdays: string;
   weekly: (days: string) => string;
-  /** The operations a change in Arbol's products goes through. */
+  /** The operations a change in Arbol's products goes through, and the organization it is made in. */
   through: string;
+  where: string;
 }
 
 const SPANISH: OwnWords = {
@@ -72,6 +73,7 @@ const SPANISH: OwnWords = {
   weekdays: 'De lunes a viernes',
   weekly: (days) => `Cada ${days}`,
   through: 'Operaciones',
+  where: 'Organización',
 };
 
 const ENGLISH: OwnWords = {
@@ -120,6 +122,7 @@ const ENGLISH: OwnWords = {
   weekdays: 'Monday to Friday',
   weekly: (days) => `Every ${days}`,
   through: 'Operations',
+  where: 'Organization',
 };
 
 const WORDS = { es: SPANISH, en: ENGLISH };
@@ -190,13 +193,21 @@ function whenOf(expression: unknown, words: OwnWords, locale: string): string | 
  * says of itself, then names the operations it goes through, in italics, so the approval never rests on those words
  * alone.
  */
-function describeWrite(prompt: string, title: string, through: string): Omit<PendingApproval, 'id'> {
+function describeWrite(
+  prompt: string,
+  title: string,
+  words: OwnWords,
+  organization: string | undefined
+): Omit<PendingApproval, 'id'> {
   const [, ...told] = prompt.split('\n\n');
   const operations = told.find((part) => /^_.+_$/u.test(part))?.slice(1, -1);
   const change = told.filter((part) => part.slice(1, -1) !== operations).join(' ');
   return {
     title: change || title,
-    fields: operations ? [{ label: through, values: operations.split(', ') }] : [],
+    fields: [
+      ...(organization ? [{ label: words.where, values: [organization] }] : []),
+      ...(operations ? [{ label: words.through, values: operations.split(', ') }] : []),
+    ],
   };
 }
 
@@ -211,12 +222,13 @@ function describeWrite(prompt: string, title: string, through: string): Omit<Pen
 export function describeOwn(
   { id, name, input, prompt = '' }: ApprovalRequest,
   language: 'es' | 'en',
-  locale: string
+  locale: string,
+  organization?: string
 ): PendingApproval {
   const words = WORDS[language];
   const title = words.actions[name] ?? '';
   if (name === 'arbol__write') {
-    return { id, ...describeWrite(prompt, title, words.through) };
+    return { id, ...describeWrite(prompt, title, words, organization) };
   }
   if (!name.startsWith('schedule__')) {
     return { id, title, fields: fieldsOf(input, words) };

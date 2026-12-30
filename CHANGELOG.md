@@ -40,7 +40,16 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   an answer is a link to it instead of nothing: it still never loads on its own.
 
 - A change in Arbol's products, a case for support and its updates are told in words before they are approved, the first
-  with what the assistant's server says it changes and the operations it goes through.
+  with what the assistant's server says it changes, the operations it goes through and, with `organization`, where.
+
+- A question that does not reach the assistant stays with «Intentar de nuevo», which sends it as it was, also when it is
+  not the first. A conversation that was deleted from another device is said to be gone and gives way to a new one,
+  instead of failing at every question.
+
+- An answer's table is copied as the cells of a spreadsheet or saved as a CSV file, and a diagram is saved as a picture.
+  What a spreadsheet would run as a formula leaves as text, in a report's CSV too: an answer repeats what others wrote.
+
+- The options of a question the assistant asks say what each one means, and a sign-in opens a secure address only.
 
 - What an assistant does in every product is a step told in words, whatever the product: «Escribió el informe», «Leyó el
   documento», «Calculó las cifras», «Hizo el cambio en Árbol». A product words only its own operations.
@@ -57,10 +66,15 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `Toaster`: with several on the page, one says each toast.
 
+- `AnswerText` and `ChatDiagram` take their words from `ChatProvider`, as every other block, so they follow its language:
+  `labels`, `AnswerTextLabels` and `ChatDiagramLabels` are gone. So are `amatePaths`, `foliumPaths` and `arbiPaths`,
+  because every assistant answers under its own channel (`evePaths`), and the sentences of the refusals of the one that
+  did not (`chatErrorText`).
+
 - `createChatResources` also reaches the assistant's voice (`voice`, `transcribe`, `speak`), the person's permission
   (`consent`, `startConsent`, `endConsent`), their access (`renewAccess`) and what it remembers (`notes`,
-  `forgetNote`). A reminder keeps what else its server says
-  of it, such as the record it is about, for the product's links.
+  `forgetNote`). A reminder keeps what else its server says of it, such as the record it is about, for the product's
+  links.
 
 - The words of the chat, the approvals and the dictation are the ones Amate and Ámbar already said over Guadua's:
   «Razonando», «Arbi puede cometer errores. Verifica sus respuestas.», «Arbi requiere aprobación»… Each product kept the

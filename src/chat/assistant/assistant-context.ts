@@ -15,6 +15,8 @@ export interface AssistantSettings extends ChatSettings, Pick<EveTurnOptions, 'k
   assistant: Assistant;
   /** Who is signed in and where, such as `organization:user`: a history is theirs alone. */
   person: string;
+  /** The organization's name, said on every change it asks to make in Arbol: a person can work in several. */
+  organization?: string | undefined;
   /** The language of Guadua's words. Default Spanish; `labels` changes any of them. */
   language?: 'es' | 'en' | undefined;
   /**

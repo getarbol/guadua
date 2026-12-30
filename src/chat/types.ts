@@ -225,8 +225,8 @@ export interface ChatInteraction {
   service?: string | undefined;
   /** Where the person goes to answer it; only an `https:` address opens. */
   url?: string | undefined;
-  /** The answers it offers. */
-  options?: readonly { id: string; label: string }[] | undefined;
+  /** The answers it offers, each with what choosing it means when the assistant says so. */
+  options?: readonly { id: string; label: string; description?: string | undefined }[] | undefined;
 }
 
 /** One of the person's conversations, as the history lists it. */

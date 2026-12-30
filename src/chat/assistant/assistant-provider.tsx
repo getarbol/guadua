@@ -60,6 +60,7 @@ const keptThumb: ChatSettings['renderFile'] = (file, { onRemove }) => (
 export function AssistantProvider({
   assistant,
   person,
+  organization,
   language = 'es',
   describe = describeApprovals,
   attach = true,
@@ -103,7 +104,7 @@ export function AssistantProvider({
       person,
       describe: (requests: readonly ApprovalRequest[]) =>
         requests.flatMap((request) =>
-          OWN.test(request.name) ? describeOwn(request, language, written) : describe([request])
+          OWN.test(request.name) ? describeOwn(request, language, written, organization) : describe([request])
         ),
       attach,
       kindOf: sharedStepKind(kindOf),
@@ -117,6 +118,7 @@ export function AssistantProvider({
     [
       assistant,
       person,
+      organization,
       language,
       written,
       describe,

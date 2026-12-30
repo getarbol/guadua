@@ -2,19 +2,9 @@ import { useEffect, useId, useState } from 'react';
 
 import { useGround } from '../../components/guest/ground';
 import { Skeleton } from '../../components/skeleton/skeleton';
-
-/** The words a diagram says on its own. */
-export interface ChatDiagramLabels {
-  /** While the diagram is drawn, for a screen reader. */
-  drawing: string;
-  /** Under the diagram's text, when it could not be drawn. */
-  failed: string;
-}
-
-const SPANISH: ChatDiagramLabels = {
-  drawing: 'Dibujando el diagrama…',
-  failed: 'No se pudo dibujar este diagrama: este es su texto.',
-};
+import { AnswerTool, AnswerTools } from '../answer-text/answer-tools';
+import { useChatSettings } from '../chat-context';
+import { saveFile } from '../save-file';
 
 /** The height a diagram holds while it is drawn, so the answer does not jump twice. */
 const DRAWING_HEIGHT = 180;
@@ -91,7 +81,11 @@ function brandTheme(ground: HTMLElement | null) {
   };
 }
 
-type Drawn = { status: 'drawing' } | { status: 'drawn'; svg: string; css: string } | { status: 'failed' };
+type Drawn =
+  | { status: 'drawing' }
+  /** `file` is the drawing whole, as it is saved; the page shows its two parts apart. */
+  | { status: 'drawn'; file: string; svg: string; css: string }
+  | { status: 'failed' };
 
 /** Mermaid's `<style>` elements inside an SVG. */
 const STYLE_ELEMENT = /<style[^>]*>([\s\S]*?)<\/style>/gu;
@@ -140,7 +134,7 @@ async function draw(id: string, source: string, ground: HTMLElement | null): Pro
   });
   try {
     const { svg } = await mermaid.render(id, source);
-    return { status: 'drawn', ...splitStyles(svg) };
+    return { status: 'drawn', file: svg, ...splitStyles(svg) };
   } catch {
     return { status: 'failed' };
   }
@@ -157,8 +151,8 @@ async function drawInTurn(...drawing: Parameters<typeof draw>): Promise<Drawn> {
 /**
  * A diagram an answer draws from Mermaid's text: a flow, a sequence, a state, a timeline. It wears Arbol's look (white
  * boxes edged by a hairline, ink words, ink-2 arrows) in light and dark, and is drawn once its text is whole, so a
- * diagram that is still arriving holds its room instead of flickering. Text that is not a diagram stays readable as
- * the text it is. `mermaid` loads with the first diagram, never with the chat: a product that draws one installs it
+ * diagram that is still arriving holds its room instead of flickering. It can be saved as a picture. Text that is not a
+ * diagram stays readable as the text it is. `mermaid` loads with the first diagram, never with the chat: a product that draws one installs it
  * (an optional peer). `AnswerText` draws one for every ```mermaid block.
  *
  * @example
@@ -167,16 +161,13 @@ async function drawInTurn(...drawing: Parameters<typeof draw>): Promise<Drawn> {
 export function ChatDiagram({
   source,
   whole = true,
-  labels,
 }: {
   /** Mermaid's text. */
   source: string;
   /** The text is complete. While false, the diagram holds its room. Default true. */
   whole?: boolean;
-  /** The words it says on its own. Default Spanish (Colombia). */
-  labels?: Partial<ChatDiagramLabels>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const { labels } = useChatSettings();
   const id = `diagram-${useId().replaceAll(':', '')}`;
   const ground = useGround();
   const theme = useTheme(ground);
@@ -208,24 +199,35 @@ export function ChatDiagram({
         <pre className="bg-paper overflow-x-auto rounded-xl p-4 font-mono text-[13px] leading-[1.6]">
           {source}
         </pre>
-        <figcaption className="text-muted mt-2 text-[13px]">{words.failed}</figcaption>
+        <figcaption className="text-muted mt-2 text-[13px]">{labels.diagramFailed}</figcaption>
       </figure>
     );
   }
   if (drawn.status === 'drawing') {
     return (
-      <div role="status" aria-label={words.drawing} className="my-4">
+      <div role="status" aria-label={labels.diagramDrawing} className="my-4">
         <Skeleton height={DRAWING_HEIGHT} className="block rounded-xl" />
       </div>
     );
   }
   return (
-    <figure
-      className="border-hairline my-4 overflow-x-auto rounded-xl border bg-white p-4 [&_svg]:mx-auto [&_svg]:max-w-none"
-      // Mermaid's own output, drawn with `securityLevel: 'strict'`, which sanitizes it and keeps no HTML label,
-      // link or script from the model's text.
-      // oxlint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: drawn.svg }}
-    />
+    <figure className="my-4">
+      <div
+        className="border-hairline overflow-x-auto rounded-xl border bg-white p-4 [&_svg]:mx-auto [&_svg]:max-w-none"
+        // Mermaid's own output, drawn with `securityLevel: 'strict'`, which sanitizes it and keeps no HTML label,
+        // link or script from the model's text.
+        // oxlint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: drawn.svg }}
+      />
+      <AnswerTools>
+        <AnswerTool
+          icon="download"
+          label={labels.saveDiagram}
+          onClick={() => {
+            saveFile(new Blob([drawn.file], { type: 'image/svg+xml' }), `${labels.diagramFile}.svg`);
+          }}
+        />
+      </AnswerTools>
+    </figure>
   );
 }

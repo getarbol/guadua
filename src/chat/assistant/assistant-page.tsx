@@ -131,7 +131,7 @@ function Reminders({ hrefOf, onNavigate }: Pick<AssistantHistoryProps, 'hrefOf' 
 /** The assistant's own page: where it opens each thing, and everything its chat takes. */
 export interface AssistantPageProps
   extends
-    Omit<AssistantChatProps, 'onTranscript' | 'place' | 'request'>,
+    Omit<AssistantChatProps, 'onGone' | 'onTranscript' | 'place' | 'request'>,
     Pick<AssistantHistoryProps, 'hrefOf' | 'onShowArchived' | 'showArchived'> {
   /** Goes to a new conversation; `replace` when the open one was deleted, so Back does not return to it. */
   onNew: (options: { replace: boolean }) => void;
@@ -218,6 +218,9 @@ export function AssistantPage({
         key={round}
         {...chat}
         place="page"
+        onGone={() => {
+          onNew({ replace: true });
+        }}
         onTranscript={(text) => {
           transcript.current = text;
         }}

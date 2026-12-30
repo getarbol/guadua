@@ -30,13 +30,13 @@ function percent(value: number, locale: string, sign = false): string {
 
 /** Saves the charts' figures as one CSV named after the report. */
 function saveCsv(charts: readonly ChatChartData[], title: string, words: ChatLabels) {
-  const text = reportCsv(charts, {
+  const file = reportCsv(charts, {
     chart: words.reportChart,
     label: words.reportLabel,
     value: words.reportValue,
     versus: words.reportVersus,
   });
-  saveFile(new Blob([text], { type: 'text/csv;charset=utf-8' }), `${fileNameOf(title, 'informe')}.csv`);
+  saveFile(file, `${fileNameOf(title, 'informe')}.csv`);
 }
 
 /**

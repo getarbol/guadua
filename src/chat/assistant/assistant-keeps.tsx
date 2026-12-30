@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 import { useChatSettings } from '../chat-context';
 import { DocumentsDialog } from '../documents/documents-dialog';
-import { chatErrorText } from '../eve/resources';
 import { NotesDialog } from '../notes/notes-dialog';
 import { saveFile } from '../save-file';
 import { AssistantPermission } from './assistant-consent';
@@ -24,15 +23,11 @@ export function AssistantKeeps() {
   const close = () => {
     setOpen(null);
   };
-  /** Deletes one and reads its list again; a refusal says why. */
+  /** Deletes one. Its list is read again either way: somebody else may have deleted it first. */
   const remove = async (kept: 'library' | 'notes', work: Promise<void>) => {
-    try {
-      await work;
-    } catch (error) {
-      return chatErrorText(error);
-    }
+    const answer = await work.then(() => true as const).catch(() => labels.deleteFailed);
     await client.invalidateQueries({ queryKey: assistant[kept](person).queryKey });
-    return true as const;
+    return answer;
   };
   return (
     <div className="grid gap-0.5 p-3 pt-0">

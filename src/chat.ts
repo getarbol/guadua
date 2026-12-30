@@ -12,7 +12,7 @@ export {
   siteOf,
   useSmoothText,
 } from './chat/answer-text/answer-text';
-export type { AnswerSource, AnswerTextLabels } from './chat/answer-text/answer-text';
+export type { AnswerSource } from './chat/answer-text/answer-text';
 
 export {
   APPROVAL_ENGLISH,
@@ -102,7 +102,6 @@ export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-up
 export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
 export { ChatDiagram } from './chat/diagram/chat-diagram';
 export { ChatChartsReport, ChatReport } from './chat/report/chat-report';
-export type { ChatDiagramLabels } from './chat/diagram/chat-diagram';
 export {
   StepsPanel,
   chatPanelGroups,

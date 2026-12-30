@@ -63,61 +63,6 @@ export function evePaths(channel: string): ChatPaths & { attachments: string } {
   };
 }
 
-/** Amate's assistant (formerly Folium): its channel `amate`. */
-export const amatePaths: ChatPaths = evePaths('amate');
-
-/** The `folium` channel, for deployments that still serve it. */
-export const foliumPaths: ChatPaths = evePaths('folium');
-
-/** Arbi, Arbol's agent (`arbi.getarbol.com`): its routes under `/v1`. */
-export const arbiPaths: ChatPaths = {
-  conversations: '/v1/conversations',
-  conversation: (id) => `/v1/conversations/${escaped(id)}`,
-  documents: '/v1/documents',
-  document: (id) => `/v1/documents/${escaped(id)}`,
-};
-
-/** The stable codes a call to the assistant's server refuses with. */
-export type ChatErrorCode =
-  | 'ALREADY_DECIDED'
-  | 'CONVERSATION_ENDED'
-  | 'CONVERSATION_READ_ONLY'
-  | 'FORBIDDEN'
-  | 'INTERNAL_ERROR'
-  | 'INVALID_REQUEST'
-  | 'INVALID_RESPONSE'
-  | 'LIBRARY_UNAVAILABLE'
-  | 'MESSAGE_ALREADY_SENT'
-  | 'NETWORK_ERROR'
-  | 'NOT_FOUND'
-  | 'PAYLOAD_TOO_LARGE'
-  | 'RUN_FAILED'
-  | 'RUN_IN_PROGRESS'
-  | 'SERVICE_UNAVAILABLE'
-  | 'TOO_MANY_REQUESTS'
-  | 'UNAUTHORIZED';
-
-/** What each code means to the person, in Spanish (Colombia). A product passes its own to `chatErrorText`. */
-export const CHAT_ERRORS_SPANISH: Record<ChatErrorCode, string> = {
-  ALREADY_DECIDED: 'El cambio ya fue resuelto.',
-  CONVERSATION_ENDED: 'Conversación finalizada. Inicia una nueva.',
-  CONVERSATION_READ_ONLY: 'Esta conversación es solo de lectura.',
-  FORBIDDEN: 'Sin permiso para esta acción.',
-  INTERNAL_ERROR: 'Error interno. Inténtalo de nuevo.',
-  INVALID_REQUEST: 'No se pudo enviar. Revisa el mensaje.',
-  INVALID_RESPONSE: 'Respuesta incompleta. Inténtalo de nuevo.',
-  LIBRARY_UNAVAILABLE: 'Documentos no disponibles.',
-  MESSAGE_ALREADY_SENT: 'El mensaje ya se envió.',
-  NETWORK_ERROR: 'Sin conexión. Inténtalo de nuevo.',
-  NOT_FOUND: 'No se encontró.',
-  PAYLOAD_TOO_LARGE: 'El archivo es demasiado grande.',
-  RUN_FAILED: 'No se pudo terminar la respuesta. Inténtalo de nuevo.',
-  RUN_IN_PROGRESS: 'Hay una respuesta en curso.',
-  SERVICE_UNAVAILABLE: 'Asistente no disponible. Inténtalo de nuevo.',
-  TOO_MANY_REQUESTS: 'Demasiadas solicitudes. Inténtalo más tarde.',
-  UNAUTHORIZED: 'Sesión expirada. Inicia sesión de nuevo.',
-};
-
 /** A call to the assistant's server that was refused: its HTTP status (0 when it never arrived) and its code. */
 export class ChatRequestError extends Error {
   readonly status: number;
@@ -131,20 +76,6 @@ export class ChatRequestError extends Error {
   }
 }
 
-/**
- * What a refusal means to the person: its code's sentence, or the generic one for a code the product does not know.
- *
- * @example
- * say(chatErrorText(error));
- */
-export function chatErrorText(
-  error: unknown,
-  messages: Partial<Record<string, string>> = CHAT_ERRORS_SPANISH
-): string {
-  const code = error instanceof ChatRequestError ? error.code : 'INTERNAL_ERROR';
-  return messages[code] ?? messages.INTERNAL_ERROR ?? CHAT_ERRORS_SPANISH.INTERNAL_ERROR;
-}
-
 /** The headers of a request: the person's tokens, read afresh each time. `run` asks for the tokens a run needs too. */
 export type ChatHeaders =
   | Readonly<Record<string, string>>
@@ -156,7 +87,7 @@ export type ChatHeaders =
 export interface ChatResourceOptions {
   /** The server's origin, such as `https://arbi.getarbol.com`. */
   origin: string;
-  /** Its routes: `foliumPaths`, `arbiPaths` or the product's own. */
+  /** Its routes: `evePaths` for an eve channel, or the server's own. */
   paths: ChatPaths;
   /** The person's headers. */
   headers: ChatHeaders;
@@ -216,7 +147,6 @@ function documentOf(value: unknown): ChatDocument | null {
   if (!isRecord(value) || typeof value.id !== 'string' || typeof value.name !== 'string') {
     return null;
   }
-  const scope = value.scope ?? value.visibility;
   return {
     id: value.id,
     name: value.name,
@@ -224,7 +154,7 @@ function documentOf(value: unknown): ChatDocument | null {
     sizeBytes: typeof value.sizeBytes === 'number' ? value.sizeBytes : 0,
     createdAt: typeof value.createdAt === 'string' ? value.createdAt : '',
     summary: typeof value.summary === 'string' && value.summary ? value.summary : undefined,
-    scope: scope === 'organization' ? 'organization' : 'personal',
+    scope: value.visibility === 'organization' ? 'organization' : 'personal',
   };
 }
 
@@ -249,22 +179,14 @@ function reminderOf(value: unknown): ChatDueReminder | null {
   return { ...value, id, text, dueAt: typeof dueAt === 'string' ? dueAt : '', links: undefined };
 }
 
-/** The list a server answered, under any of the names servers use for it. */
-function listOf(value: unknown, names: readonly string[]): unknown[] {
-  if (Array.isArray(value)) {
-    return value;
-  }
-  if (!isRecord(value)) {
-    return [];
-  }
-  for (const name of names) {
-    const list = value[name];
-    if (Array.isArray(list)) {
-      return list;
-    }
-  }
-  return [];
+/** The list an answer holds under a name, each item as the chat reads it. */
+function listOf<T>(answer: unknown, name: string, read: (item: unknown) => T | null): T[] {
+  const list = isRecord(answer) ? answer[name] : undefined;
+  return Array.isArray(list) ? list.flatMap((item) => read(item) ?? []) : [];
 }
+
+/** The conversation an answer holds. */
+const conversationIn = (answer: unknown) => conversationOf(isRecord(answer) ? answer.conversation : null);
 
 /** A route the server has, or the refusal a server without it would answer. */
 function need<T>(path: T | undefined): T {
@@ -274,15 +196,12 @@ function need<T>(path: T | undefined): T {
   return path;
 }
 
-/** The most pages of conversations read at once: a history longer than this is read when it is reached. */
-const MAX_PAGES = 20;
-
 /**
  * Every call a chat makes to its assistant's server besides eve's own session API, with the person's headers and the
  * server's refusals as `ChatRequestError`. Guadua holds no cache: a product wraps these in its own queries.
  *
  * @example
- * const arbi = createChatResources({ origin: 'https://arbi.getarbol.com', paths: arbiPaths, headers: arbiHeaders });
+ * const arbi = createChatResources({ origin, paths: evePaths('clinic'), headers: arbiHeaders });
  * const conversations = await arbi.listConversations();
  */
 export function createChatResources({ origin, paths, headers, fetch: send = fetch }: ChatResourceOptions) {
@@ -323,35 +242,13 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
   }
 
   return {
-    /** The person's conversations, most recent first, every page read. */
+    /** The person's conversations, most recent first. */
     async listConversations(): Promise<ChatConversation[]> {
-      const conversations: ChatConversation[] = [];
-      let cursor: string | null = null;
-      for (let page = 0; page < MAX_PAGES; page += 1) {
-        const query: string = cursor === null ? '' : `?${new URLSearchParams({ cursor }).toString()}`;
-        // Each page names the next: they are read one after another.
-        // oxlint-disable-next-line no-await-in-loop
-        const answer = await call(`${paths.conversations}${query}`);
-        for (const item of listOf(answer, ['conversations', 'items'])) {
-          const conversation = conversationOf(item);
-          if (conversation) {
-            conversations.push(conversation);
-          }
-        }
-        const next = isRecord(answer) ? answer.nextCursor : null;
-        if (typeof next !== 'string' || !next) {
-          break;
-        }
-        cursor = next;
-      }
-      return conversations;
+      return listOf(await call(paths.conversations), 'conversations', conversationOf);
     },
-    /** Makes a conversation; `body` is what the server takes (Folium: `question`, `forkOf`, `kept`; Arbi: `title`). */
+    /** Makes a conversation; `body` is what the server takes, such as the one it goes on from (`forkOf`, `kept`). */
     async createConversation(body: Readonly<Record<string, unknown>> = {}): Promise<ChatConversation> {
-      const answer = await call(paths.conversations, { method: 'POST', body });
-      const conversation = conversationOf(
-        isRecord(answer) && 'conversation' in answer ? answer.conversation : answer
-      );
+      const conversation = conversationIn(await call(paths.conversations, { method: 'POST', body }));
       if (!conversation) {
         throw new ChatRequestError(200, 'INVALID_RESPONSE');
       }
@@ -359,8 +256,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** Names a conversation from its first question; answers it named, or null when it keeps no title yet. */
     async titleConversation(id: string, question: string): Promise<ChatConversation | null> {
-      const answer = await call(need(paths.title)(id), { method: 'POST', body: { question } });
-      return conversationOf(isRecord(answer) && 'conversation' in answer ? answer.conversation : answer);
+      return conversationIn(await call(need(paths.title)(id), { method: 'POST', body: { question } }));
     },
     /** Gives a conversation the name the person chose. */
     async renameConversation(id: string, title: string): Promise<void> {
@@ -396,8 +292,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** The reminders due. */
     async reminders(): Promise<ChatDueReminder[]> {
-      const answer = await call(need(paths.reminders));
-      return listOf(answer, ['reminders', 'items']).flatMap((item) => reminderOf(item) ?? []);
+      return listOf(await call(need(paths.reminders)), 'reminders', reminderOf);
     },
     /** Marks a reminder done. */
     async dismissReminder(id: string): Promise<void> {
@@ -405,8 +300,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** The documents the assistant made for the person and their organization. */
     async documents(): Promise<ChatDocument[]> {
-      const answer = await call(need(paths.documents));
-      return listOf(answer, ['documents', 'items']).flatMap((item) => documentOf(item) ?? []);
+      return listOf(await call(need(paths.documents)), 'documents', documentOf);
     },
     /** A document's bytes. */
     async readDocument(id: string): Promise<Blob> {
@@ -419,8 +313,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** What the assistant keeps of the person and of how their organization works, newest first. */
     async notes(): Promise<ChatNote[]> {
-      const answer = await call(need(paths.notes));
-      return listOf(answer, ['notes', 'items']).flatMap((item) => noteOf(item) ?? []);
+      return listOf(await call(need(paths.notes)), 'notes', noteOf);
     },
     /** Forgets one. */
     async forgetNote(id: string): Promise<void> {

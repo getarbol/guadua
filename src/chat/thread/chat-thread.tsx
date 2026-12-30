@@ -891,7 +891,7 @@ function ThreadPanel({
 
 /**
  * What the assistant waits on besides an approval, under its answer: a service to sign in to (a link that opens it),
- * or a question with options (a button each).
+ * or a question with options (a button each). Words of the person's own answer it too, written in the field.
  */
 export function ChatInteractions({
   interactions,
@@ -916,7 +916,7 @@ export function ChatInteractions({
               ? words.signInTitle(item.service ?? '')
               : (item.title ?? words.requestTitle)}
           </p>
-          {item.kind === 'sign-in' && item.url && (
+          {item.kind === 'sign-in' && item.url?.startsWith('https://') && (
             <a
               href={item.url}
               target="_blank"
@@ -935,9 +935,10 @@ export function ChatInteractions({
                   onClick={() => {
                     onAnswer(item.id, option.id);
                   }}
-                  className="shadow-control text-ink-2 hover:text-ink hover:bg-paper inline-flex h-8 items-center rounded-full bg-white px-3 text-[13px] transition-colors"
+                  className="shadow-control text-ink-2 hover:text-ink hover:bg-paper min-h-8 rounded-2xl bg-white px-3 py-1 text-start text-[13px] transition-colors"
                 >
                   {option.label}
+                  {option.description && <span className="text-muted block">{option.description}</span>}
                 </Button>
               ))}
             </div>

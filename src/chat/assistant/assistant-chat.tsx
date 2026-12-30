@@ -75,6 +75,8 @@ export interface AssistantChatProps {
   dictate?: boolean | undefined;
   /** Live help beside something being recorded. */
   live?: ChatLive | null | undefined;
+  /** The conversation open is no longer there, deleted from another device: the chat says so and starts a new one. */
+  onGone?: (() => void) | undefined;
 }
 
 const asWritten = (question: ChatQuestionDraft) => question;
@@ -97,8 +99,11 @@ export function AssistantChat(props: AssistantChatProps) {
   return assistant.consents === true ? <AssistantConsent key={person}>{chat}</AssistantConsent> : chat;
 }
 
-function Chat({ compose = asWritten, about, ...page }: AssistantChatProps) {
-  const { conversationId, onOpen } = page;
+function Chat({ compose = asWritten, about, conversationId: asked, onGone, ...page }: AssistantChatProps) {
+  const { onOpen } = page;
+  // One that is no longer there leaves its place to a new one, whatever the page still remembers.
+  const [gone, setGone] = useState<string>();
+  const conversationId = asked === gone ? undefined : asked;
   const { assistant, person } = useAssistant();
   const { labels } = useChatSettings();
   const history = useHistoryKeeper();
@@ -173,6 +178,11 @@ function Chat({ compose = asWritten, about, ...page }: AssistantChatProps) {
         compose={compose}
         first={first.get(conversationId)}
         onFork={(kept, text) => void fork(conversationId, kept, text)}
+        onGone={() => {
+          setGone(conversationId);
+          say(labels.gone);
+          onGone?.();
+        }}
       />
     );
   }
@@ -192,7 +202,7 @@ function Chat({ compose = asWritten, about, ...page }: AssistantChatProps) {
 }
 
 /** What a chat hands down: what its page gave it, with the record on screen as the field shows it. */
-type Handed = Omit<AssistantChatProps, 'about'> & { chip: ChatContext | null | undefined };
+type Handed = Omit<AssistantChatProps, 'about' | 'onGone'> & { chip: ChatContext | null | undefined };
 
 /** What the thread takes as the page gave it, before the first question and after. */
 const threadOf = ({
@@ -212,6 +222,7 @@ function Conversation({
   first,
   compose,
   onFork,
+  onGone,
   onOpen,
   context,
   beforeSend,
@@ -223,6 +234,7 @@ function Conversation({
   first: ChatQuestionDraft | undefined;
   compose: (question: ChatQuestionDraft) => ChatQuestionDraft;
   onFork: (kept: number, text: string) => void;
+  onGone: () => void;
 }) {
   const { assistant, person, describe, kindOf, linksOf, words } = useAssistant();
   const { labels } = useChatSettings();
@@ -249,6 +261,12 @@ function Conversation({
     labels,
   });
   const respond = usePage(chat, page);
+  const leave = useRef(onGone);
+  useEffect(() => {
+    if (chat.gone) {
+      leave.current();
+    }
+  }, [chat.gone]);
 
   const lines = new Map(chat.approvals.map((item) => [item.id, elsewhere?.(item)]));
   const docked = chat.approvals.filter((item) => !lines.get(item.id));
@@ -271,6 +289,7 @@ function Conversation({
       loading={chat.loading}
       reconnecting={chat.reconnecting}
       failed={chat.failed}
+      onRetry={chat.retry}
       onAsk={(text, files = []) => {
         const question = compose({ text, documents: files });
         chat.ask(question.text, question.documents);
