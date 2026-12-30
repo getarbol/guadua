@@ -252,6 +252,8 @@ function AnswerTable({ children }: { children?: ReactNode }) {
 
 /** A page of the web. Every other scheme a model might write, `javascript:` first, is dropped unless `linkOf` knows it. */
 const WEB = /^https?:\/\//iu;
+/** Another site written as a page of the product, which is how a browser reads `//host`: it leads nowhere. */
+const DISGUISED = /^[/\\]{2}/u;
 
 const PAGE_LINK =
   'text-ink decoration-line-2 hover:decoration-ink underline underline-offset-[3px] transition-colors';
@@ -262,7 +264,7 @@ function AnswerAnchor({ href = '', children }: { href?: string | undefined; chil
   if (WEB.test(href)) {
     return <Citation href={href} label={citationLabel(children, href)} />;
   }
-  const link = href ? linkOf?.(href) : undefined;
+  const link = href && !DISGUISED.test(href) ? linkOf?.(href) : undefined;
   if (!link) {
     return <span>{children}</span>;
   }

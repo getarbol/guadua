@@ -24,11 +24,13 @@ interface CssNode {
   name?: string;
   params?: string;
   nodes?: readonly CssNode[];
+  append: (node: CssNode) => void;
   remove: () => void;
-  replaceWith: (nodes: readonly CssNode[] | string) => void;
-  /** The rule as it is written. */
-  toString: () => string;
+  replaceWith: (nodes: readonly CssNode[]) => void;
 }
+
+/** How PostCSS lets a plugin write an at-rule. */
+type WriteAtRule = (rule: { name: string; params: string }) => unknown;
 
 const isNode = (value: unknown): value is CssNode =>
   typeof value === 'object' && value !== null && 'remove' in value;
@@ -84,8 +86,17 @@ function keep(selector: string, step: number): string {
     : `${guestAt(step)} ${leaveHostOut(selector)}`;
 }
 
+/** Leaves a rule in the page's `base` layer. */
+function toBase(rule: CssNode, atRule: WriteAtRule) {
+  const layer = atRule({ name: 'layer', params: 'base' });
+  if (isNode(layer)) {
+    rule.replaceWith([layer]);
+    layer.append(rule);
+  }
+}
+
 /** Keeps to the guest a rule and whatever a condition (`@media`, `@supports`) holds. */
-function keepRules(nodes: readonly CssNode[] = [], step: number = LAYERS.length) {
+function keepRules(atRule: WriteAtRule, nodes: readonly CssNode[] = [], step: number = LAYERS.length) {
   // Over a copy: a rule taken out of the list would make the loop skip the next one.
   const all = [...nodes];
   for (const node of all) {
@@ -95,13 +106,13 @@ function keepRules(nodes: readonly CssNode[] = [], step: number = LAYERS.length)
       const bare = step > 0 && selectors.every(isBare);
       node.selectors = selectors.map((selector) => keep(selector, bare ? 0 : step));
       if (bare) {
-        node.replaceWith(`@layer base {${node.toString()}}`);
+        toBase(node, atRule);
       }
     } else if (node.name === 'layer' && node.nodes) {
-      keepRules(node.nodes, Math.max(LAYERS.indexOf(node.params ?? ''), 0));
+      keepRules(atRule, node.nodes, Math.max(LAYERS.indexOf(node.params ?? ''), 0));
       node.replaceWith(node.nodes);
     } else if (/^(?:media|supports|container)$/u.test(node.name ?? '')) {
-      keepRules(node.nodes, step);
+      keepRules(atRule, node.nodes, step);
     } else if (/^(?:layer|page|view-transition)$/u.test(node.name ?? '') && node.params !== 'ui-sdk') {
       // The layers are gone, but the one ui-sdk writes in; how its pages change and print is the page's own.
       node.remove();
@@ -115,12 +126,12 @@ function keepRules(nodes: readonly CssNode[] = [], step: number = LAYERS.length)
  */
 export const keepToGuest = (only = '') => ({
   postcssPlugin: 'keep-to-guest',
-  OnceExit: (sheet: {
-    nodes: readonly unknown[];
-    source?: { input: { file?: string | undefined } } | undefined;
-  }) => {
+  OnceExit: (
+    sheet: { nodes: readonly unknown[]; source?: { input: { file?: string | undefined } } | undefined },
+    { atRule }: { atRule: WriteAtRule }
+  ) => {
     if (sheet.source?.input.file?.endsWith(only)) {
-      keepRules(sheet.nodes.filter(isNode));
+      keepRules(atRule, sheet.nodes.filter(isNode));
     }
   },
 });

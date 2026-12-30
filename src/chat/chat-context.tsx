@@ -51,7 +51,8 @@ export interface ChatSettings {
   reading?: ReadingOptions | undefined;
   /**
    * What the address of an answer's link means when it is no page of the web. The address comes from a model: answer
-   * only for the ones the product knows. For any other, and without it, the link's words are text.
+   * only for the ones the product knows. For any other, and without it, the link's words are text. `//host` is never
+   * asked about: it reads as a page of the product and a browser takes it elsewhere.
    */
   linkOf?: ((address: string) => AnswerLink | undefined) | undefined;
 }
