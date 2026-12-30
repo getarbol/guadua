@@ -19,12 +19,23 @@ export interface DocumentThumbLabels {
   pdf: string;
 }
 
-const SPANISH: DocumentThumbLabels = {
+/** A thumbnail's words in Spanish (Colombia), its default. */
+export const THUMB_SPANISH: DocumentThumbLabels = {
   list: 'Documentos',
   remove: (name) => `Quitar ${name}`,
   open: (name) => `Ver ${name}`,
   uploading: 'Subiendo…',
   failed: 'No se pudo subir',
+  pdf: 'PDF',
+};
+
+/** A thumbnail's words in English. */
+export const THUMB_ENGLISH: DocumentThumbLabels = {
+  list: 'Documents',
+  remove: (name) => `Remove ${name}`,
+  open: (name) => `View ${name}`,
+  uploading: 'Uploading…',
+  failed: 'Could not upload',
   pdf: 'PDF',
 };
 
@@ -55,7 +66,7 @@ export function AttachmentCards<Document extends KeptDocument>({
   if (attachments.length === 0) {
     return null;
   }
-  const words = { ...SPANISH, ...labels };
+  const words = { ...THUMB_SPANISH, ...labels };
   return (
     <ul aria-label={words.list} className="flex flex-wrap gap-2 pt-2 pb-1">
       {attachments.map((item) => {
@@ -126,7 +137,7 @@ export function DocumentThumb({
   /** The thumbnail's words. Default Spanish (Colombia). */
   labels?: Partial<DocumentThumbLabels>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const words = { ...THUMB_SPANISH, ...labels };
   const image = mediaType.startsWith('image/');
   const failed = state === 'failed';
   const turning = state === 'uploading' && (working ?? <Spinner />);

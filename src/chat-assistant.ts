@@ -8,10 +8,11 @@
  */
 export { createAssistant } from './chat/assistant/assistant';
 export type { Assistant, AssistantOptions } from './chat/assistant/assistant';
+export type { AssistantDocuments } from './chat/assistant/documents';
 
 export { AssistantProvider } from './chat/assistant/assistant-provider';
 export { useAssistant } from './chat/assistant/assistant-context';
-export type { AssistantDocuments, AssistantSettings } from './chat/assistant/assistant-context';
+export type { AssistantSettings } from './chat/assistant/assistant-context';
 
 export { AssistantChat, useRememberedConversation } from './chat/assistant/assistant-chat';
 export type { AnswerApprovals, AssistantChatProps, AssistantRequest } from './chat/assistant/assistant-chat';

@@ -10,10 +10,18 @@ export interface AttachmentRefusals {
   size: (name: string, megabytes: number) => string;
 }
 
-const SPANISH: AttachmentRefusals = {
+/** Why a file was not taken, in Spanish (Colombia), its default. */
+export const REFUSALS_SPANISH: AttachmentRefusals = {
   tooMany: (max) => `Hasta ${max} documentos por pregunta`,
   type: (name) => `«${name}»: tipo de archivo no admitido`,
   size: (name, megabytes) => `«${name}» supera ${megabytes} MB`,
+};
+
+/** Why a file was not taken, in English. */
+export const REFUSALS_ENGLISH: AttachmentRefusals = {
+  tooMany: (max) => `Up to ${max} documents per question`,
+  type: (name) => `“${name}”: this kind of file is not taken`,
+  size: (name, megabytes) => `“${name}” is larger than ${megabytes} MB`,
 };
 
 const TEN_MEGABYTES = 10 * 1024 * 1024;
@@ -70,7 +78,7 @@ export function useAttachments<Document extends KeptDocument>({
   /** The refusals' words. Default Spanish (Colombia). */
   labels?: Partial<AttachmentRefusals>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const words = { ...REFUSALS_SPANISH, ...labels };
   const [attachments, setAttachments] = useState<Attachment<Document>[]>([]);
   const [refusal, setRefusal] = useState<string | null>(null);
   // The previews still on screen, so they are let go when the field leaves the page.

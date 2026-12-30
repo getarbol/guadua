@@ -3,6 +3,8 @@ import { queryOptions } from '@tanstack/react-query';
 import { createSpeech } from '../../audio/use-speech';
 import { createChatResources, evePaths } from '../eve/resources';
 import type { ChatResourceOptions } from '../eve/resources';
+import { createDocuments } from './documents';
+import type { AssistantDocuments } from './documents';
 
 /** All a product says to have an assistant: where it answers, and who asks. */
 export interface AssistantOptions extends Pick<ChatResourceOptions, 'fetch'> {
@@ -12,11 +14,10 @@ export interface AssistantOptions extends Pick<ChatResourceOptions, 'fetch'> {
   channel: string;
   /** The token of whoever is signed in, read afresh before each request. */
   token: () => string | Promise<string>;
-  /**
-   * Its server works with the person's account: it asks their permission first (`/oauth`) and the page keeps their
-   * access fresh while it works (`/v1/workflow-authorization`). Default false.
-   */
+  /** It asks the person's permission before the first question, so it can work after they leave. Default false. */
   consent?: boolean | undefined;
+  /** The documents a question carries, where the product keeps them. Without them, the field takes words alone. */
+  documents?: AssistantDocuments | undefined;
 }
 
 /** How long what its server answered counts as current. */
@@ -34,7 +35,14 @@ const REMIND_MS = 5 * 60_000;
  * @example
  * export const arbi = createAssistant({ origin: 'https://arbi.getarbol.com/clinic', channel: 'clinic', token: getAccessToken });
  */
-export function createAssistant({ origin, channel, token, consent = false, fetch }: AssistantOptions) {
+export function createAssistant({
+  origin,
+  channel,
+  token,
+  consent = false,
+  documents,
+  fetch,
+}: AssistantOptions) {
   const headers = async () => ({ authorization: `Bearer ${await token()}` });
   const resources = createChatResources({
     origin,
@@ -42,7 +50,8 @@ export function createAssistant({ origin, channel, token, consent = false, fetch
     fetch,
     paths: {
       ...evePaths(channel),
-      ...(consent ? { consent: '/oauth', access: '/v1/workflow-authorization' } : {}),
+      access: '/v1/workflow-authorization',
+      ...(consent ? { consent: '/oauth' } : {}),
     },
   });
   const key = (...rest: readonly string[]) => ['assistant', origin, ...rest];
@@ -53,6 +62,8 @@ export function createAssistant({ origin, channel, token, consent = false, fetch
     resources,
     /** Whether it asks the person's permission. */
     consents: consent,
+    /** The documents its questions carry, read and kept in the product. */
+    documents: documents && createDocuments(documents, headers, fetch),
     /** The voice that reads its answers aloud, shared by every chat of the page. */
     speech: createSpeech({ synthesize: async (text, around) => await resources.speak(text, around) }),
     /** Whether it hears and speaks. */
@@ -82,6 +93,7 @@ export function createAssistant({ origin, channel, token, consent = false, fetch
       queryOptions({
         queryKey: key(person, 'reminders'),
         queryFn: async () => await resources.reminders(),
+        retry: false,
         staleTime: FRESH_MS,
         refetchInterval: REMIND_MS,
       }),
@@ -94,7 +106,10 @@ export function createAssistant({ origin, channel, token, consent = false, fetch
         staleTime: 0,
         refetchOnWindowFocus: true,
       }),
-    /** Keeps the person's access fresh while it is enabled; only that it was renewed is kept, never a token. */
+    /**
+     * Keeps the person's access fresh while the assistant works or waits for them: it acts as them, with their own
+     * short token. Only that it was renewed is kept, never the token.
+     */
     access: (person: string) =>
       queryOptions({
         queryKey: key(person, 'access'),

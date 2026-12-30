@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode, RefObject } from 'react';
 
@@ -11,9 +11,10 @@ import { questionOf, useEveChat } from '../eve/use-eve-chat';
 import type { ChatQuestionDraft, ChatSentDocument, EveChat, EveClientContext } from '../eve/use-eve-chat';
 import { ChatThread } from '../thread/chat-thread';
 import type { ChatPlace, ChatWelcomeContent } from '../thread/chat-thread';
-import type { ChatConversation, ChatLive } from '../types';
+import type { ChatConversation, ChatFile, ChatLive } from '../types';
 import { AssistantConsent } from './assistant-consent';
 import { useAssistant } from './assistant-context';
+import { attachOptions } from './assistant-documents';
 import { useHistoryKeeper } from './use-assistant-history';
 
 /**
@@ -195,7 +196,7 @@ function Conversation({
   compose: (question: ChatQuestionDraft) => ChatQuestionDraft;
   onFork: (kept: number, text: string) => void;
 }) {
-  const { assistant, person, describe, documents, kindOf, linksOf, words } = useAssistant();
+  const { assistant, person, describe, kindOf, linksOf, words } = useAssistant();
   const { labels } = useChatSettings();
   const { refresh } = useHistoryKeeper();
   const branches = useQuery(assistant.branches(person, conversationId));
@@ -210,8 +211,8 @@ function Conversation({
       refresh();
       onSent?.();
     },
-    documentUrl: documents?.urlOf,
-    documentIdOf: documents?.idOf,
+    documentUrl: assistant.documents?.urlOf,
+    documentIdOf: assistant.documents?.idOf,
     branches: branches.data,
     onOpenBranch: onOpen,
     onFork,
@@ -265,7 +266,7 @@ function usePage(
 ) {
   const { assistant, person } = useAssistant();
   const waits = approvals.length > 0;
-  useQuery({ ...assistant.access(person), enabled: assistant.consents && (busy || waits) });
+  useQuery({ ...assistant.access(person), enabled: busy || waits });
 
   const answer = async (ids: string[], approve: boolean, note?: string) => {
     const arrived = respond(ids, approve, note);
@@ -320,7 +321,9 @@ type ThreadProps = Omit<
 
 /** The thread with what every chat of the product shares: its voice, its documents, its shortcuts and mentions. */
 function Thread({ dictate = true, request, attach, onAsk, ...thread }: ThreadProps) {
-  const { assistant, documents, shortcuts, mentions, mentionHref, words } = useAssistant();
+  const { assistant, attach: takes, shortcuts, mentions, mentionHref, words } = useAssistant();
+  const { documents } = assistant;
+  const client = useQueryClient();
   const { data: speaks = false } = useQuery(assistant.voice());
   const composer = useRef<ChatComposerHandle<ChatSentDocument>>(null);
   const summon = useRequest(request, composer, onAsk);
@@ -329,9 +332,9 @@ function Thread({ dictate = true, request, attach, onAsk, ...thread }: ThreadPro
     <ChatThread<ChatSentDocument>
       {...thread}
       onAsk={onAsk}
-      attach={attach ?? documents?.attach}
-      readFile={documents?.read}
-      renderPages={documents?.pages}
+      attach={attach ?? (documents && takes ? attachOptions(documents, words.attach) : undefined)}
+      readFile={documents && (async ({ id = '' }: ChatFile) => await client.query(documents.bytes(id)))}
+      renderPages={documents?.pagesOf}
       transcribe={speaks && dictate ? transcribe : undefined}
       dictationLabels={words.dictation}
       approvalLabels={words.approval}

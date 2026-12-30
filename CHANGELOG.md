@@ -9,7 +9,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded. Amate, Ámbar and
   Manglar each kept their own copy of this: the first question that starts and names a conversation, its versions, the
   history and its changes, the person's permission and their access kept fresh while it works. It needs
-  `@tanstack/react-query`, a new optional peer.
+  `@tanstack/react-query` ^5.108, a new optional peer.
+
+- With only its address, the assistant's page also shows the reminders due and tells the assistant's own changes in
+  words (a reminder says what and when, «Llamar al laboratorio · Cada lunes y miércoles, 8:00 a. m.»). With `documents`,
+  the address where the product keeps them, a question carries PDFs and photographs, drawn and opened over the
+  conversation.
 
 - `createChatResources` also reaches the assistant's voice (`voice`, `transcribe`, `speak`), the person's permission
   (`consent`, `startConsent`, `endConsent`) and their access (`renewAccess`). A reminder keeps what else its server says
@@ -17,8 +22,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - The words of the chat, the approvals and the dictation are the ones Amate and Ámbar already said over Guadua's:
   «Razonando», «Arbi puede cometer errores. Verifica sus respuestas.», «Arbi requiere aprobación»… Each product kept the
-  same list of them; now neither needs one. `APPROVAL_ENGLISH`, `DICTATION_ENGLISH` and `DICTATION_SPANISH` say those of
-  the approvals and the dictation in both languages, as `CHAT_ENGLISH` does.
+  same list of them; now neither needs one. `APPROVAL_ENGLISH`, `DICTATION_ENGLISH`, `DICTATION_SPANISH`,
+  `REFUSALS_ENGLISH`, `REFUSALS_SPANISH`, `THUMB_ENGLISH` and `THUMB_SPANISH` say those of the approvals, the dictation
+  and the documents in both languages, as `CHAT_ENGLISH` does.
+
+- `eveStepKind`: an operation that saves or fills something is a write, and what the assistant keeps of its own (its
+  reminders, its notes, the person's templates) is no longer a read of the product.
 
 ## 0.8.40 (2026-12-26)
 

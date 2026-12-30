@@ -5,8 +5,10 @@ import type { ReactNode } from 'react';
 import { useChatSettings } from '../chat-context';
 import { ConversationList } from '../conversation-list/conversation-list';
 import type { ConversationDeletion } from '../conversation-list/conversation-list';
+import type { ChatDueReminder } from '../eve/resources';
 import { ChatLayout, downloadTranscript } from '../layout/chat-layout';
 import { ChatReminders } from '../reminders/chat-reminders';
+import type { ChatLink } from '../types';
 import { AssistantChat } from './assistant-chat';
 import type { AssistantChatProps } from './assistant-chat';
 import { AssistantConsentEnd } from './assistant-consent';
@@ -38,7 +40,7 @@ export interface AssistantHistoryProps {
  * <AssistantHistory activeId={id} hrefOf={(each) => `/arbi/${each}`} onNew={startNew} onLeave={startNew} />
  */
 export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...list }: AssistantHistoryProps) {
-  const { assistant, reminderLinks } = useAssistant();
+  const { assistant } = useAssistant();
   const history = useAssistantHistory();
   const remove = async (target: ConversationDeletion) => {
     const open = history.find(activeId);
@@ -67,7 +69,7 @@ export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...lis
           onRename={history.rename}
           onDelete={remove}
           onNavigate={onNavigate}
-          before={reminderLinks && <Reminders onNavigate={onNavigate} />}
+          before={<Reminders hrefOf={hrefOf} onNavigate={onNavigate} />}
         />
       </div>
       {assistant.consents && <AssistantConsentEnd />}
@@ -76,8 +78,9 @@ export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...lis
 }
 
 /** The reminders due, above the history. One marked done leaves at once; one the server refused says why it stays. */
-function Reminders({ onNavigate }: Pick<AssistantHistoryProps, 'onNavigate'>) {
-  const { assistant, person, reminderLinks } = useAssistant();
+function Reminders({ hrefOf, onNavigate }: Pick<AssistantHistoryProps, 'hrefOf' | 'onNavigate'>) {
+  const { assistant, person, linksOf, reminderLinks } = useAssistant();
+  const { labels } = useChatSettings();
   const client = useQueryClient();
   const options = assistant.reminders(person);
   const reminders = useQuery(options);
@@ -89,11 +92,18 @@ function Reminders({ onNavigate }: Pick<AssistantHistoryProps, 'onNavigate'>) {
       await client.invalidateQueries({ queryKey: options.queryKey });
     },
   });
+  /** The page the reminder names, as an answer's link to it, and the chat it was asked in. */
+  const linksTo = ({ conversationId, openPage }: ChatDueReminder): ChatLink[] => [
+    ...(linksOf?.({ openPage }) ?? []),
+    ...(typeof conversationId === 'string'
+      ? [{ href: hrefOf(conversationId), label: labels.reminderChat }]
+      : []),
+  ];
   const leaving = dismiss.isPending ? dismiss.variables : undefined;
   const due = (reminders.data ?? []).filter((reminder) => reminder.id !== leaving);
   return (
     <ChatReminders
-      reminders={due.map((reminder) => ({ ...reminder, links: reminderLinks?.(reminder) }))}
+      reminders={due.map((reminder) => ({ ...reminder, links: (reminderLinks ?? linksTo)(reminder) }))}
       onDismiss={(id) => {
         dismiss.mutate(id);
       }}

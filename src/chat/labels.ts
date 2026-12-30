@@ -208,6 +208,8 @@ export interface ChatLabels {
   // Reminders
   reminders: string;
   reminderDone: string;
+  /** Opens the conversation a reminder was asked in. */
+  reminderChat: string;
   reminderFailed: string;
 
   // Documents
@@ -444,6 +446,7 @@ export const CHAT_SPANISH: ChatLabels = {
 
   reminders: 'Recordatorios',
   reminderDone: 'Listo',
+  reminderChat: 'Ver el chat',
   reminderFailed: 'No se pudo marcar como listo',
 
   library: 'Documentos',
@@ -675,6 +678,7 @@ export const CHAT_ENGLISH: ChatLabels = {
 
   reminders: 'Reminders',
   reminderDone: 'Done',
+  reminderChat: 'Open the chat',
   reminderFailed: 'Could not mark as done',
 
   library: 'Documents',

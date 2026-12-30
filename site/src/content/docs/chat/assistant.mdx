@@ -17,7 +17,7 @@ permission come from the assistant's server.
 import { AssistantPage, AssistantProvider, createAssistant } from '@arbol-ai/guadua/chat/assistant';
 ```
 
-Its entry needs `@tanstack/react-query` (^5.90), beside `eve`, `react-markdown` and `remark-gfm`
+Its entry needs `@tanstack/react-query` (^5.108), beside `eve`, `react-markdown` and `remark-gfm`
 ([Installation](/start/installation/#peers)). It reads and caches through the product's own `QueryClient`.
 
 ## Usage
@@ -32,6 +32,8 @@ export const arbi = createAssistant({
   channel: 'clinic',
   // Read afresh before each request.
   token: getAccessToken,
+  // Where the product keeps the documents a question carries. Without it, the field takes words alone.
+  documents: { address: '/api/v1/arbi/documents', drawPages },
 });
 
 /** The product's words, face and router, the same in every chat. */
@@ -107,14 +109,31 @@ const [conversationId, open] = useRememberedConversation(`clinic.visit.${person}
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `person`                            | Who is signed in and where. One person's history is never another's in the same browser.                          |
 | `language`, `labels`                | Guadua's words in Spanish or English, and the ones the product says differently.                                  |
-| `describe`                          | How a change it asks to make is told ([`describeApprovals`](/chat/approval-card/) with the product's names).      |
-| `documents`                         | How a question's documents are kept, and where the assistant reads them. Without it, the field takes words alone. |
+| `describe`                          | How a change it asks to make in the product is told ([`describeApprovals`](/chat/approval-card/) with its names). |
+| `attach`                            | Whether the field takes documents here, where the assistant declares them. Default true.                          |
 | `kindOf`, `linksOf`                 | How an answer's calls are read ([eve](/chat/eve/)).                                                               |
 | `shortcuts`, `mentions`             | The «/» and `@` of the field.                                                                                     |
-| `reminderLinks`                     | Where each reminder due leads; with it, they show above the history.                                              |
+| `reminderLinks`                     | Where a reminder due leads. Default the page it names, as `linksOf` says it, and the chat it was asked in.        |
 | `face`, `renderLink`, `readStep`, … | Everything a [`ChatProvider`](/chat/) takes.                                                                      |
 
-A microphone and a voice show only when the assistant's server says it hears and speaks.
+A microphone and a voice show only when the assistant's server says it hears and speaks, and the reminders due show
+above the history. What the assistant asks to change of its own (a reminder, a template of the person, what it keeps of
+how the organization works) is told in Guadua's words, the same in every product.
+
+## The documents of a question
+
+The product keeps them, and the assistant reads them there as the person who attached them. `documents.address` is a
+path of the page's own origin, or a whole address where the chat lives elsewhere, as in a browser extension:
+
+| Route               | What it does                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `POST` `address`    | The file's bytes, with its `content-type` and its name, percent-encoded, in `x-file-name`. Answers `{ id, name, mediaType }`. |
+| `GET` `address/:id` | Its bytes, only for who attached it.                                                                                          |
+
+`drawPages` draws a PDF: its first page as the thumbnail, and its pages over the conversation
+([`@arbol-ai/guadua/pdf`](/start/installation/), with the product's own worker). `countPages` sends `x-page-count` to a
+product whose server does not open the file. A photograph a model could not look at is drawn again, smaller, before it
+is kept.
 
 ## What the server answers
 
@@ -130,6 +149,7 @@ The channel's routes are under `/eve/v1/<channel>`:
 | `GET` `/voice`, `POST` `/voice/dictation`, `/speech` | `{ available }`; audio in, `{ text }` out; `{ text, previousText, nextText }` in, audio out.                             |
 | `GET` `/reminders`, `POST` `/reminders/:id/dismiss`  | The reminders due, and one done.                                                                                         |
 
-With `consent`, the server also asks the person's permission to work with their account: `POST` `/oauth/status`
-(`{ connected, canDelegate }`), `/oauth/authorize` (`{ url }`) and `/oauth/revoke`, and `POST`
-`/v1/workflow-authorization`, which the page calls while an answer is written so the person's access stays fresh.
+The assistant acts as the person, with their own short token: while an answer is written or a change waits for them, the
+page calls `POST` `/v1/workflow-authorization` so that access stays fresh. With `consent`, the server also asks their
+permission to work once they leave: `POST` `/oauth/status` (`{ connected, canDelegate }`), `/oauth/authorize`
+(`{ url }`) and `/oauth/revoke`.

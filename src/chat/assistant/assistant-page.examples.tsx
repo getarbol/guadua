@@ -8,11 +8,21 @@ import { AssistantChat } from './assistant-chat';
 import { AssistantPage } from './assistant-page';
 import { AssistantProvider } from './assistant-provider';
 
-/** What an assistant's server knows, invented: a few conversations, and no agent behind them to answer. */
+/** What an assistant's server knows, invented: a few conversations and a reminder, and no agent behind to answer. */
 const server = async (address: RequestInfo | URL) => {
   const { pathname } = new URL(address instanceof Request ? address.url : address);
   const answers: Record<string, unknown> = {
     '/eve/v1/clinic/conversations': { conversations: SAMPLE_CONVERSATIONS },
+    '/eve/v1/clinic/reminders': {
+      reminders: [
+        {
+          id: 'laboratory',
+          text: 'Llamar al laboratorio',
+          dueAt: new Date().toISOString(),
+          openPage: '/patients',
+        },
+      ],
+    },
     '/oauth/status': { connected: false },
   };
   return await later(Response.json(answers[pathname] ?? {}), 300);
@@ -41,7 +51,13 @@ function WholePage() {
   const [archived, setArchived] = useState(false);
   return (
     <QueryClientProvider client={client}>
-      <AssistantProvider assistant={clinic} person="organization:ana">
+      <AssistantProvider
+        assistant={clinic}
+        person="organization:ana"
+        linksOf={({ openPage }) =>
+          openPage === '/patients' ? [{ href: '#patients', label: 'Pacientes' }] : undefined
+        }
+      >
         <div className="overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--color-hairline)]">
           <AssistantPage
             height="h-[640px]"

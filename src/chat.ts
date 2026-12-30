@@ -25,9 +25,19 @@ export type { ApprovalLabels, PendingApproval } from './chat/approval-card/appro
 export { HIDDEN_KEYS, fieldsOf, labelOf, nameOf, valuesOf } from './chat/approval-card/describe';
 export type { ApprovalField, DescribeOptions } from './chat/approval-card/describe';
 
-export { DOCUMENT_TYPES, useAttachments } from './chat/attachments/use-attachments';
+export {
+  DOCUMENT_TYPES,
+  REFUSALS_ENGLISH,
+  REFUSALS_SPANISH,
+  useAttachments,
+} from './chat/attachments/use-attachments';
 export type { Attachment, AttachmentRefusals, KeptDocument } from './chat/attachments/use-attachments';
-export { AttachmentCards, DocumentThumb } from './chat/attachments/attachment-cards';
+export {
+  AttachmentCards,
+  DocumentThumb,
+  THUMB_ENGLISH,
+  THUMB_SPANISH,
+} from './chat/attachments/attachment-cards';
 export type { DocumentThumbLabels } from './chat/attachments/attachment-cards';
 
 export { LiveCaptions } from './chat/live-captions/live-captions';
