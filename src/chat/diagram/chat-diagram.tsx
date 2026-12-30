@@ -118,21 +118,21 @@ function useDiagramStyles(css: string | undefined) {
 /** One drawing at a time: Mermaid keeps its settings in one place, so two diagrams drawn at once would share them. */
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Draws the source into an SVG with Arbol's look, or fails. */
+/** Draws the source into an SVG with Arbol's look, or fails: also when what draws it does not load. */
 async function draw(id: string, source: string, ground: HTMLElement | null): Promise<Drawn> {
-  const { default: mermaid } = await import('mermaid');
-  mermaid.initialize({
-    startOnLoad: false,
-    // The source comes from a model: no HTML in its labels, no links, no scripts.
-    securityLevel: 'strict',
-    htmlLabels: false,
-    theme: 'base',
-    themeVariables: brandTheme(ground),
-    // A diagram keeps its drawn size and scrolls sideways on a phone: shrunk to fit, its words fall below 12 px.
-    flowchart: { curve: 'linear', useMaxWidth: false },
-    sequence: { useMaxWidth: false, actorFontSize: 14, messageFontSize: 14, noteFontSize: 13 },
-  });
   try {
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      // The source comes from a model: no HTML in its labels, no links, no scripts.
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: brandTheme(ground),
+      // A diagram keeps its drawn size and scrolls sideways on a phone: shrunk to fit, its words fall below 12 px.
+      flowchart: { curve: 'linear', useMaxWidth: false },
+      sequence: { useMaxWidth: false, actorFontSize: 14, messageFontSize: 14, noteFontSize: 13 },
+    });
     const { svg } = await mermaid.render(id, source);
     return { status: 'drawn', file: svg, ...splitStyles(svg) };
   } catch {

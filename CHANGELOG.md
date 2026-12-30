@@ -77,6 +77,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - A button that lifts under the pointer no longer flickers when the pointer rests a pixel below it.
 
+- A diagram whose drawing code does not load shows its text. It held its room for ever, and so did every one after it.
+
 - `ChatThread`: the way to the latest message no longer shows under the first question of a conversation, whose answer is
   already in view, and the view follows that answer down as it does the next ones.
 
