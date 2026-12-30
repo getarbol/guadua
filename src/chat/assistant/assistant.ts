@@ -49,7 +49,7 @@ const REMIND_MS = 5 * 60_000;
  * `queryOptions` a route's loader can warm; `person` keeps one person's history from another's in the same browser.
  *
  * @example
- * export const arbi = createAssistant({ origin: 'https://arbi.getarbol.com/clinic', channel: 'clinic', token: getAccessToken });
+ * export const arbi = createAssistant({ origin: 'https://agent.example.com/clinic', channel: 'clinic', token: getAccessToken });
  */
 export function createAssistant({
   origin,
