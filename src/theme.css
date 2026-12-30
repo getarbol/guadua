@@ -458,6 +458,12 @@
     inset: -2px;
     border-radius: inherit;
   }
+  /* It lifts with the button: its lower edge reaches the pixel further that keeps it where it was. */
+  .steady-hit:hover::after,
+  .ui-btn:hover::after,
+  .ui-iconbtn:hover::after {
+    bottom: -3px;
+  }
 
   /*
    * A list arriving: its first rows rise into place one after another, a few hundredths apart, so a page of records

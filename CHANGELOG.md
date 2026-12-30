@@ -68,6 +68,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `Toaster`: with several on the page, one says each toast.
 
+- A button that lifts under the pointer no longer flickers when the pointer rests a pixel below it.
+
 - `AnswerText` and `ChatDiagram` take their words from `ChatProvider`, as every other block, so they follow its language:
   `labels`, `AnswerTextLabels` and `ChatDiagramLabels` are gone. So are `amatePaths`, `foliumPaths` and `arbiPaths`,
   because every assistant answers under its own channel (`evePaths`), and the sentences of the refusals of the one that
