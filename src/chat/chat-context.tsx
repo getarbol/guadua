@@ -7,7 +7,15 @@ import { plainLink } from '../components/shell/nav-link';
 import type { RenderLink } from '../components/shell/nav-link';
 import { CHAT_SPANISH } from './labels';
 import type { ChatLabels } from './labels';
-import type { ChatFile, ChatStep, StepReading } from './types';
+import type { ChatFile, ChatLink, ChatStep, StepReading } from './types';
+
+/** Where a link of an answer leads when it is no page of the web: a page of the product, or something to do. */
+export type AnswerLink =
+  | Pick<ChatLink, 'href' | 'preview'>
+  | {
+      /** Told the link's words, such as the name of the document it downloads. */
+      onPress: (words: string) => Promise<void>;
+    };
 
 /**
  * What every block of a chat shares: its words, the product's router, the assistant's face, the voice that reads
@@ -42,6 +50,11 @@ export interface ChatSettings {
   readSteps?: ((steps: readonly ChatStep[], title: string) => string | undefined) | undefined;
   /** How a step's record reads in its dialog: the product's field names and values. */
   reading?: ReadingOptions | undefined;
+  /**
+   * What the address of an answer's link means when it is no page of the web. The address comes from a model: answer
+   * only for the ones the product knows. For any other, and without it, the link's words are text.
+   */
+  linkOf?: ((address: string) => AnswerLink | undefined) | undefined;
 }
 
 /** The settings as the blocks read them: every word filled in. */
@@ -65,8 +78,19 @@ const ChatSettingsContext = createContext<ResolvedChatSettings>(DEFAULTS);
  */
 export function ChatProvider({ children, ...settings }: ChatSettings & { children: ReactNode }) {
   const outer = useContext(ChatSettingsContext);
-  const { labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading } =
-    settings;
+  const {
+    labels,
+    renderLink,
+    face,
+    locale,
+    speech,
+    renderFile,
+    openFile,
+    readStep,
+    readSteps,
+    reading,
+    linkOf,
+  } = settings;
   const value = useMemo<ResolvedChatSettings>(
     () => ({
       labels: labels ? { ...outer.labels, ...labels } : outer.labels,
@@ -79,8 +103,22 @@ export function ChatProvider({ children, ...settings }: ChatSettings & { childre
       readStep: readStep ?? outer.readStep,
       readSteps: readSteps ?? outer.readSteps,
       reading: reading ?? outer.reading,
+      linkOf: linkOf ?? outer.linkOf,
     }),
-    [outer, labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading]
+    [
+      outer,
+      labels,
+      renderLink,
+      face,
+      locale,
+      speech,
+      renderFile,
+      openFile,
+      readStep,
+      readSteps,
+      reading,
+      linkOf,
+    ]
   );
   return <ChatSettingsContext value={value}>{children}</ChatSettingsContext>;
 }

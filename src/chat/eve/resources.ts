@@ -1,4 +1,4 @@
-import type { ChatConversation, ChatDocument, ChatReminder } from '../types';
+import type { ChatConversation, ChatDocument, ChatNote, ChatReminder } from '../types';
 
 /**
  * Where an assistant's server keeps what lives beside its eve sessions: the conversations, and, where it has them, the
@@ -24,6 +24,12 @@ export interface ChatPaths {
   documents?: string | undefined;
   /** GET a document's bytes; DELETE it. */
   document?: ((id: string) => string) | undefined;
+  /** GET what the assistant keeps of the person and of how their organization works. */
+  notes?: string | undefined;
+  /** DELETE one. */
+  note?: ((id: string) => string) | undefined;
+  /** POST says which file a question will carry, and answers where the browser leaves it; GET `/<id>` its bytes. */
+  attachments?: string | undefined;
   /** GET whether the assistant hears and speaks; POST `/dictation` writes audio down, `/speech` reads a text aloud. */
   voice?: string | undefined;
   /** POST `/status`, `/authorize` and `/revoke`: the person's permission for the assistant to work with their account. */
@@ -36,9 +42,9 @@ const escaped = encodeURIComponent;
 
 /**
  * The routes of a product's own eve channel, `/eve/v1/<channel>`, beside eve's own: conversations, their titles and
- * branches, bulk changes, reminders and the voice.
+ * branches, bulk changes, reminders, the documents it makes, the ones it is given, what it remembers and the voice.
  */
-export function evePaths(channel: string): ChatPaths {
+export function evePaths(channel: string): ChatPaths & { attachments: string } {
   const root = `/eve/v1/${escaped(channel)}`;
   return {
     conversations: `${root}/conversations`,
@@ -48,6 +54,11 @@ export function evePaths(channel: string): ChatPaths {
     bulk: `${root}/conversations/bulk`,
     reminders: `${root}/reminders`,
     dismissReminder: (id) => `${root}/reminders/${escaped(id)}/dismiss`,
+    documents: `${root}/documents`,
+    document: (id) => `${root}/documents/${escaped(id)}`,
+    notes: `${root}/notes`,
+    note: (id) => `${root}/notes/${escaped(id)}`,
+    attachments: `${root}/attachments`,
     voice: `${root}/voice`,
   };
 }
@@ -213,6 +224,19 @@ function documentOf(value: unknown): ChatDocument | null {
     sizeBytes: typeof value.sizeBytes === 'number' ? value.sizeBytes : 0,
     createdAt: typeof value.createdAt === 'string' ? value.createdAt : '',
     summary: typeof value.summary === 'string' && value.summary ? value.summary : undefined,
+    scope: scope === 'organization' ? 'organization' : 'personal',
+  };
+}
+
+function noteOf(value: unknown): ChatNote | null {
+  if (!isRecord(value) || typeof value.id !== 'string' || typeof value.text !== 'string') {
+    return null;
+  }
+  const { id, text, createdAt, scope } = value;
+  return {
+    id,
+    text,
+    createdAt: typeof createdAt === 'string' ? createdAt : '',
     scope: scope === 'organization' ? 'organization' : 'personal',
   };
 }
@@ -392,6 +416,15 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     /** Deletes a document. */
     async deleteDocument(id: string): Promise<void> {
       await call(need(paths.document)(id), { method: 'DELETE' });
+    },
+    /** What the assistant keeps of the person and of how their organization works, newest first. */
+    async notes(): Promise<ChatNote[]> {
+      const answer = await call(need(paths.notes));
+      return listOf(answer, ['notes', 'items']).flatMap((item) => noteOf(item) ?? []);
+    },
+    /** Forgets one. */
+    async forgetNote(id: string): Promise<void> {
+      await call(need(paths.note)(id), { method: 'DELETE' });
     },
     /** Whether the assistant hears and speaks: a microphone that cannot work is not drawn. */
     async voice(): Promise<boolean> {

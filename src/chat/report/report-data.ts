@@ -138,17 +138,3 @@ export function fileNameOf(title: string, fallback: string): string {
     .slice(0, 60);
   return name || fallback;
 }
-
-/** Saves text as a file the browser downloads. */
-export function saveText(text: string, fileName: string, type: string) {
-  const blob = new Blob([text], { type });
-  const address = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = address;
-  link.download = fileName;
-  link.click();
-  // The click has handed the file to the browser; the address is no longer needed.
-  setTimeout(() => {
-    URL.revokeObjectURL(address);
-  }, 0);
-}

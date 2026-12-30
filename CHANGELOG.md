@@ -16,8 +16,43 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   the address where the product keeps them, a question carries PDFs and photographs, drawn and opened over the
   conversation.
 
+- `AssistantPanel`: the assistant beside any page, with the title of its conversation, a new one, the history and the way
+  to its own page, in the product's docked panel or in a `ChatDrawer` (`bare`). `createAssistantDock` remembers it in
+  this browser, open or closed, with its conversation and its width, for the button, the pages and the panel to share.
+  `ChatPanel` is its bar alone.
+
+- Under the history, what the assistant keeps: the documents it made, what it remembers of the person and of their
+  organization (`NotesDialog`, new), each one downloaded, deleted or forgotten, and the person's permission. `consent:
+  'offered'` leaves that permission there for an assistant that works without it, and `true` still asks first. It is
+  called a permission everywhere: «Dar permiso a Arbi», «Quitar permiso a Arbi».
+
+- A question's documents can be kept by the assistant itself: `documents` without `address`. It takes spreadsheets, text
+  and audio too, up to 20 MB.
+
+- `about` shows the record on screen over the field («En pantalla · Marta Gómez») and tells it with each question until
+  the person takes it off. `draftKey` keeps a question half written through a reload, for this visit.
+
+- `@` mentions from a server: `onQuery` says what is being looked for and `loading` that it is on its way; `kinds` heads
+  each kind of record, and `face` draws what stands for one.
+
+- An answer's links to the product's own pages, and to the documents the assistant made (`arbi://documents/…`): `linkOf`
+  says where an address that is no page of the web leads, with a preview of the record when it is rested on. A picture in
+  an answer is a link to it instead of nothing: it still never loads on its own.
+
+- A change in Arbol's products, a case for support and its updates are told in words before they are approved, the first
+  with what the assistant's server says it changes and the operations it goes through.
+
+- `Guest` and `@arbol-ai/guadua/guest.css`: a piece of Guadua, such as the assistant's chat, inside a product drawn with
+  another library. Its whole look, already built and kept to that piece: no Tailwind to configure and no class that
+  collides. Samán and Caoba draw Arbi this way.
+
+- `welcome.more`: what a product says first, under the suggestions, such as what waits for the person.
+
+- `Toaster`: with several on the page, one says each toast.
+
 - `createChatResources` also reaches the assistant's voice (`voice`, `transcribe`, `speak`), the person's permission
-  (`consent`, `startConsent`, `endConsent`) and their access (`renewAccess`). A reminder keeps what else its server says
+  (`consent`, `startConsent`, `endConsent`), their access (`renewAccess`) and what it remembers (`notes`,
+  `forgetNote`). A reminder keeps what else its server says
   of it, such as the record it is about, for the product's links.
 
 - The words of the chat, the approvals and the dictation are the ones Amate and Ámbar already said over Guadua's:

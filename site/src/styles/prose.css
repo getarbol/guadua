@@ -1,6 +1,6 @@
 /* Docs markdown styling scoped to docs content containers only. The live
-   examples (`.ui-scope`, src/components/examples/) are the library's own
-   rendering, so every element rule here skips them: `:where(:not(.ui-scope *))`
+   examples (`[data-guadua-guest]`, src/components/examples/) are the library's own
+   rendering, so every element rule here skips them: `:where(:not([data-guadua-guest] *))`
    keeps the specificity unchanged.
    Arbol Sans body at 16.5/26 (16 on phones) in the reading ink, small text
    14/24, headings from the --nb-h* tokens in globals.css. */
@@ -25,45 +25,45 @@
   margin-top: 1.25rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(ul:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(ul:not([class])) {
   padding-inline-start: 1.25rem;
   list-style-type: disc;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(ol:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(ol:not([class])) {
   padding-inline-start: 1.25rem;
   list-style-type: decimal;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(ul:not([class]) ul:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(ul:not([class]) ul:not([class])) {
   list-style-type: circle;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(ul:not([class]) ul:not([class]) ul:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(ul:not([class]) ul:not([class]) ul:not([class])) {
   list-style-type: square;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(li:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(li:not([class])) {
   margin: 0.25rem 0;
   padding-inline-start: 0.25rem;
 }
 
 /* Markers sit back a step so the text leads, not the bullet. */
-.docs-content :where(:not(.ui-scope *)):where(li:not([class]))::marker {
+.docs-content :where(:not([data-guadua-guest] *)):where(li:not([class]))::marker {
   color: var(--nb-muted-foreground);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(ol:not([class]) > li:not([class]))::marker {
+.docs-content :where(:not([data-guadua-guest] *)):where(ol:not([class]) > li:not([class]))::marker {
   font-variant-numeric: tabular-nums;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(blockquote:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(blockquote:not([class])) {
   padding-inline-start: 1rem;
   border-inline-start: 2px solid var(--nb-border-strong);
   color: var(--nb-muted-foreground);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(hr:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(hr:not([class])) {
   border: 0;
   border-top: 1px solid var(--nb-border);
   margin: 2.5rem 0;
@@ -71,7 +71,7 @@
 
 /* Component boundary — elements with a class attribute are component-owned.
    Markdown never adds classes to h1–h6 or p; components always do. */
-.docs-content :where(:not(.ui-scope *)):where(h1, h2, h3, h4, h5, h6, p):where([class]) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h1, h2, h3, h4, h5, h6, p):where([class]) {
   margin: 0;
   font-size: inherit;
 }
@@ -87,7 +87,7 @@
    Headings are ink; page titles and h2 are set in Arbol Serif (see the
    `main h1` rule in globals.css for titles outside the content). */
 .docs-content
-  :where(:not(.ui-scope *)):where(
+  :where(:not([data-guadua-guest] *)):where(
     h1:not([class]),
     h2:not([class]),
     h3:not([class]),
@@ -98,11 +98,11 @@
   color: var(--nb-foreground);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h1:not([class]), h2:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h1:not([class]), h2:not([class])) {
   font-family: var(--nb-heading-font);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h1:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h1:not([class])) {
   font-size: var(--nb-h1-size);
   line-height: var(--nb-h1-leading);
   font-weight: var(--nb-h1-weight);
@@ -110,7 +110,7 @@
   margin-top: 0;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h2:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h2:not([class])) {
   font-size: var(--nb-h2-size);
   line-height: var(--nb-h2-leading);
   font-weight: var(--nb-h2-weight);
@@ -118,7 +118,7 @@
   margin-top: 3rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h3:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h3:not([class])) {
   font-size: var(--nb-h3-size);
   line-height: var(--nb-h3-leading);
   font-weight: var(--nb-h3-weight);
@@ -126,7 +126,7 @@
   margin-top: 2.25rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h4:not([class]), h5:not([class]), h6:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h4:not([class]), h5:not([class]), h6:not([class])) {
   font-weight: var(--nb-h4-weight);
   margin-top: 1.75rem;
 }
@@ -137,15 +137,25 @@
 
 /* Clear the sticky header, plus the On this page bar below xl. */
 .docs-content
-  :where(:not(.ui-scope *)):where(h1:not([class]), h2:not([class]), h3:not([class]), h4:not([class])),
-.docs-content :where(:not(.ui-scope *)):where([data-footnote-ref][id], [data-footnotes] li[id]) {
+  :where(:not([data-guadua-guest] *)):where(
+    h1:not([class]),
+    h2:not([class]),
+    h3:not([class]),
+    h4:not([class])
+  ),
+.docs-content :where(:not([data-guadua-guest] *)):where([data-footnote-ref][id], [data-footnotes] li[id]) {
   scroll-margin-top: calc(var(--nb-header-height) + 4.5rem);
 }
 
 @media (min-width: 80rem) {
   .docs-content
-    :where(:not(.ui-scope *)):where(h1:not([class]), h2:not([class]), h3:not([class]), h4:not([class])),
-  .docs-content :where(:not(.ui-scope *)):where([data-footnote-ref][id], [data-footnotes] li[id]) {
+    :where(:not([data-guadua-guest] *)):where(
+      h1:not([class]),
+      h2:not([class]),
+      h3:not([class]),
+      h4:not([class])
+    ),
+  .docs-content :where(:not([data-guadua-guest] *)):where([data-footnote-ref][id], [data-footnotes] li[id]) {
     scroll-margin-top: calc(var(--nb-header-height) + 1.5rem);
   }
 }
@@ -154,15 +164,21 @@
    pretty-wrap body copy (no single-word last lines). Progressive
    enhancement; unsupported browsers ignore both. */
 .docs-content
-  :where(:not(.ui-scope *)):where(h1:not([class]), h2:not([class]), h3:not([class]), h4:not([class])) {
+  :where(:not([data-guadua-guest] *)):where(
+    h1:not([class]),
+    h2:not([class]),
+    h3:not([class]),
+    h4:not([class])
+  ) {
   text-wrap: balance;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(p:not([class]), li:not([class]), blockquote:not([class])) {
+.docs-content
+  :where(:not([data-guadua-guest] *)):where(p:not([class]), li:not([class]), blockquote:not([class])) {
   text-wrap: pretty;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h2[id], h3[id], h4[id]) {
+.docs-content :where(:not([data-guadua-guest] *)):where(h2[id], h3[id], h4[id]) {
   position: relative;
 }
 
@@ -176,7 +192,7 @@
     color 0.15s;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(h2[id], h3[id], h4[id]):hover .heading-anchor,
+.docs-content :where(:not([data-guadua-guest] *)):where(h2[id], h3[id], h4[id]):hover .heading-anchor,
 .docs-content .heading-anchor:focus-visible {
   opacity: 1;
 }
@@ -188,7 +204,7 @@
 /* Inline code: a quiet tint, no outline. Arbol Mono runs wide and dark, so
    it is set a step smaller and at its regular weight, and a run of code reads
    as part of the sentence rather than a row of buttons. */
-.docs-content :where(:not(.ui-scope *)):where(code:not([class])):not(:where(pre *)) {
+.docs-content :where(:not([data-guadua-guest] *)):where(code:not([class])):not(:where(pre *)) {
   font-family: var(--nb-font-mono);
   direction: ltr;
   unicode-bidi: isolate;
@@ -204,18 +220,18 @@
   box-decoration-break: clone;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(code:not([class])):not(:where(pre *))::before,
-.docs-content :where(:not(.ui-scope *)):where(code:not([class])):not(:where(pre *))::after {
+.docs-content :where(:not([data-guadua-guest] *)):where(code:not([class])):not(:where(pre *))::before,
+.docs-content :where(:not([data-guadua-guest] *)):where(code:not([class])):not(:where(pre *))::after {
   content: none;
 }
 
 /* Links that are code keep the link's underline, not a tint. */
-.docs-content :where(:not(.ui-scope *)):where(a:not([class])) :where(code:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(a:not([class])) :where(code:not([class])) {
   background: none;
   padding: 0;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(pre:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(pre:not([class])) {
   font-family: var(--nb-font-mono);
 }
 
@@ -229,11 +245,11 @@
 
 /* Inside a step, code follows its title closely: the step already spaces
    itself from its neighbours. */
-.docs-content :where(:not(.ui-scope *)):where([data-step] > div) > .nb-code-figure:first-child {
+.docs-content :where(:not([data-guadua-guest] *)):where([data-step] > div) > .nb-code-figure:first-child {
   margin-top: 0.75rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where([data-step] > div) > .nb-code-figure:last-child {
+.docs-content :where(:not([data-guadua-guest] *)):where([data-step] > div) > .nb-code-figure:last-child {
   margin-bottom: 0;
 }
 
@@ -258,7 +274,7 @@
    and lines only between rows. Fills its column; scroll is owned by the
    `.nb-table-scroll` wrapper (injected by the tableScroll() hast plugin),
    since `overflow` is ignored on a table. */
-.docs-content :where(:not(.ui-scope *)):where(table:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(table:not([class])) {
   display: table;
   width: 100%;
   max-width: 100%;
@@ -274,7 +290,7 @@
 
 /* Wide tables scroll within this box at all widths instead of overflowing the
    page; short tables still fill it via the inner `width: 100%`. */
-.docs-content :where(:not(.ui-scope *)):where(.nb-table-scroll) {
+.docs-content :where(:not([data-guadua-guest] *)):where(.nb-table-scroll) {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -282,15 +298,15 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(th:not([class])),
-.docs-content :where(:not(.ui-scope *)):where(td:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(th:not([class])),
+.docs-content :where(:not([data-guadua-guest] *)):where(td:not([class])) {
   padding: 0.625rem 0.875rem;
   text-align: start;
   vertical-align: top;
   border-bottom: 1px solid var(--nb-border);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(th:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(th:not([class])) {
   font-weight: 500;
   color: var(--nb-muted-foreground);
   white-space: nowrap;
@@ -298,15 +314,16 @@
 
 /* Code in a cell is usually an identifier: keep it whole and let the table
    scroll rather than break `RateLimit-Remaining` across two lines. */
-.docs-content :where(:not(.ui-scope *)):where(td:not([class])) :where(code:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(td:not([class])) :where(code:not([class])) {
   white-space: nowrap;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(tbody:not([class]) tr:not([class]):last-child td:not([class])) {
+.docs-content
+  :where(:not([data-guadua-guest] *)):where(tbody:not([class]) tr:not([class]):last-child td:not([class])) {
   border-bottom: none;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(a:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(a:not([class])) {
   color: var(--nb-foreground);
   text-decoration-line: underline;
   text-decoration-color: var(--nb-border-strong);
@@ -316,11 +333,11 @@
   transition: text-decoration-color 0.15s;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(a:not([class]):hover) {
+.docs-content :where(:not([data-guadua-guest] *)):where(a:not([class]):hover) {
   text-decoration-color: var(--nb-brand);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(strong:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(strong:not([class])) {
   color: var(--nb-foreground);
   font-weight: 600;
 }
@@ -332,7 +349,7 @@
 
 /* Keycaps: a 20px cap with a 1px pressed edge drawn by the shadow, so the
    key sits on the text baseline without changing the line height. */
-.docs-content :where(:not(.ui-scope *)):where(kbd:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(kbd:not([class])) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -356,7 +373,7 @@
 /* Inline highlight — the brand's highlighter mark, the same tint as
    ::selection. `box-decoration-break` keeps the tint coherent when the
    highlight wraps across lines. */
-.docs-content :where(:not(.ui-scope *)):where(mark:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(mark:not([class])) {
   background: var(--nb-highlight);
   color: var(--nb-foreground);
   line-height: 1;
@@ -369,13 +386,13 @@
 /* Native disclosure. Scope guard: FileTree builds classless <details>
    internally (`.file-tree :global(details)`), so exclude its subtree —
    without this the rows below would grow double carets and borders. */
-.docs-content :where(:not(.ui-scope *)):where(details:not([class]):not(.file-tree *)) {
+.docs-content :where(:not([data-guadua-guest] *)):where(details:not([class]):not(.file-tree *)) {
   border: 1px solid var(--nb-border);
   border-radius: var(--nb-radius);
   padding: 0.625rem 1rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(details:not([class]):not(.file-tree *) > summary) {
+.docs-content :where(:not([data-guadua-guest] *)):where(details:not([class]):not(.file-tree *) > summary) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -387,12 +404,15 @@
 }
 
 .docs-content
-  :where(:not(.ui-scope *)):where(details:not([class]):not(.file-tree *) > summary)::-webkit-details-marker {
+  :where(:not([data-guadua-guest] *)):where(
+    details:not([class]):not(.file-tree *) > summary
+  )::-webkit-details-marker {
   display: none;
 }
 
 /* Trailing chevron — label left, indicator right, matching Collapsible. */
-.docs-content :where(:not(.ui-scope *)):where(details:not([class]):not(.file-tree *) > summary)::after {
+.docs-content
+  :where(:not([data-guadua-guest] *)):where(details:not([class]):not(.file-tree *) > summary)::after {
   content: '';
   flex-shrink: 0;
   width: 0.4375em;
@@ -403,35 +423,37 @@
   transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(details[open]:not([class]):not(.file-tree *) > summary)::after {
+.docs-content
+  :where(:not([data-guadua-guest] *)):where(details[open]:not([class]):not(.file-tree *) > summary)::after {
   transform: rotate(-135deg) translateY(-0.125em);
 }
 
-.docs-content :where(:not(.ui-scope *)):where(details[open]:not([class]):not(.file-tree *) > summary) {
+.docs-content
+  :where(:not([data-guadua-guest] *)):where(details[open]:not([class]):not(.file-tree *) > summary) {
   margin-bottom: 0.5rem;
 }
 
 .docs-content
-  :where(:not(.ui-scope *)):where(details:not([class]):not(.file-tree *))
+  :where(:not([data-guadua-guest] *)):where(details:not([class]):not(.file-tree *))
   > :where(:not(summary)) {
   color: var(--nb-muted-foreground);
 }
 
 /* Definition lists — a term, then its description in secondary text. */
-.docs-content :where(:not(.ui-scope *)):where(dt:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(dt:not([class])) {
   font-weight: 600;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(dt:not([class]):not(:first-child)) {
+.docs-content :where(:not([data-guadua-guest] *)):where(dt:not([class]):not(:first-child)) {
   margin-top: 1rem;
 }
 
-.docs-content :where(:not(.ui-scope *)):where(dd:not([class])) {
+.docs-content :where(:not([data-guadua-guest] *)):where(dd:not([class])) {
   color: var(--nb-muted-foreground);
 }
 
 /* Footnotes: set apart below a rule, in small secondary text. */
-.docs-content :where(:not(.ui-scope *)):where([data-footnotes]) {
+.docs-content :where(:not([data-guadua-guest] *)):where([data-footnotes]) {
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--nb-border);
@@ -440,7 +462,7 @@
   color: var(--nb-muted-foreground);
 }
 
-.docs-content :where(:not(.ui-scope *)):where([data-footnote-ref]) {
+.docs-content :where(:not([data-guadua-guest] *)):where([data-footnote-ref]) {
   font-weight: 500;
   text-decoration: none;
   margin-inline-start: 0.0625rem;

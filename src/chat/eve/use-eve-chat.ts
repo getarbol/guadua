@@ -30,6 +30,8 @@ export interface ChatQuestionDraft {
 export interface AnsweredApproval {
   id: string;
   name: string;
+  /** The question it answered, when the assistant's server words its own. */
+  prompt?: string | undefined;
   approved: boolean;
 }
 
@@ -255,10 +257,11 @@ function readInteractions(view: SessionView) {
     if (request.kind === 'approval') {
       const name = item.call?.name ?? '';
       if (item.answer) {
-        answered.push({ id: item.interactionId, name, approved: item.answer.optionId === APPROVE_OPTION_ID });
+        const approved = item.answer.optionId === APPROVE_OPTION_ID;
+        answered.push({ id: item.interactionId, name, prompt: request.prompt, approved });
         continue;
       }
-      approvals.push({ id: item.interactionId, name, input: item.call?.input });
+      approvals.push({ id: item.interactionId, name, input: item.call?.input, prompt: request.prompt });
       continue;
     }
     if (item.answer || request.kind === 'budget') {

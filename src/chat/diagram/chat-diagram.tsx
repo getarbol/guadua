@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 
+import { useGround } from '../../components/guest/ground';
 import { Skeleton } from '../../components/skeleton/skeleton';
 
 /** The words a diagram says on its own. */
@@ -18,24 +19,21 @@ const SPANISH: ChatDiagramLabels = {
 /** The height a diagram holds while it is drawn, so the answer does not jump twice. */
 const DRAWING_HEIGHT = 180;
 
-/** What the page is now: Guadua's dark is `data-theme="dark"` on <html>. */
-function pageTheme(): 'light' | 'dark' {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-}
-
-/** The page's light or dark, followed as the person changes it. */
-function usePageTheme(): 'light' | 'dark' {
+/** Light or dark where the diagram is (`data-theme`, on <html> or on the guest it is in), followed as it changes. */
+function useTheme(ground: HTMLElement | null): 'light' | 'dark' {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   useEffect(() => {
-    setTheme(pageTheme());
-    const observer = new MutationObserver(() => {
-      setTheme(pageTheme());
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const root = ground ?? document.documentElement;
+    const read = () => {
+      setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [ground]);
   return theme;
 }
 
@@ -50,8 +48,8 @@ function token(style: CSSStyleDeclaration, name: string, fallback: string): stri
  * words in the product's face, ink-2 arrows, paper for a group. Nothing in colour: a diagram shows how things connect,
  * and its words say what each thing is.
  */
-function brandTheme() {
-  const style = getComputedStyle(document.documentElement);
+function brandTheme(ground: HTMLElement | null) {
+  const style = getComputedStyle(ground ?? document.documentElement);
   const ink = token(style, '--ink', '#121210');
   const ink2 = token(style, '--ink-2', '#3b3a36');
   const muted = token(style, '--muted', '#5f5e59');
@@ -127,7 +125,7 @@ function useDiagramStyles(css: string | undefined) {
 let queue: Promise<unknown> = Promise.resolve();
 
 /** Draws the source into an SVG with Arbol's look, or fails. */
-async function draw(id: string, source: string): Promise<Drawn> {
+async function draw(id: string, source: string, ground: HTMLElement | null): Promise<Drawn> {
   const { default: mermaid } = await import('mermaid');
   mermaid.initialize({
     startOnLoad: false,
@@ -135,7 +133,7 @@ async function draw(id: string, source: string): Promise<Drawn> {
     securityLevel: 'strict',
     htmlLabels: false,
     theme: 'base',
-    themeVariables: brandTheme(),
+    themeVariables: brandTheme(ground),
     // A diagram keeps its drawn size and scrolls sideways on a phone: shrunk to fit, its words fall below 12 px.
     flowchart: { curve: 'linear', useMaxWidth: false },
     sequence: { useMaxWidth: false, actorFontSize: 14, messageFontSize: 14, noteFontSize: 13 },
@@ -149,8 +147,8 @@ async function draw(id: string, source: string): Promise<Drawn> {
 }
 
 /** Draws after the diagrams before it have been drawn. */
-async function drawInTurn(id: string, source: string): Promise<Drawn> {
-  const turn = queue.then(async () => await draw(id, source));
+async function drawInTurn(...drawing: Parameters<typeof draw>): Promise<Drawn> {
+  const turn = queue.then(async () => await draw(...drawing));
   // `draw` never rejects, so the next drawing always follows this one.
   queue = turn;
   return await turn;
@@ -180,7 +178,8 @@ export function ChatDiagram({
 }) {
   const words = { ...SPANISH, ...labels };
   const id = `diagram-${useId().replaceAll(':', '')}`;
-  const theme = usePageTheme();
+  const ground = useGround();
+  const theme = useTheme(ground);
   const [drawn, setDrawn] = useState<Drawn>({ status: 'drawing' });
   useDiagramStyles(drawn.status === 'drawn' ? drawn.css : undefined);
 
@@ -192,7 +191,7 @@ export function ChatDiagram({
     let current = true;
     // A new theme draws it again, under a new id, with the page's colours of now.
     const show = async () => {
-      const result = await drawInTurn(`${id}-${theme}`, source);
+      const result = await drawInTurn(`${id}-${theme}`, source, ground);
       if (current) {
         setDrawn(result);
       }
@@ -201,7 +200,7 @@ export function ChatDiagram({
     return () => {
       current = false;
     };
-  }, [id, source, whole, theme]);
+  }, [id, source, whole, theme, ground]);
 
   if (drawn.status === 'failed') {
     return (

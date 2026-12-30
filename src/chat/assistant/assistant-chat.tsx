@@ -5,13 +5,14 @@ import type { ComponentProps, ReactNode, RefObject } from 'react';
 import { say } from '../../components/toast/toast';
 import { ApprovalAnswered } from '../approval-card/approval-card';
 import type { ApprovalRequest } from '../approval-card/describe-approvals';
+import { keepHere, readHere } from '../browser-keeps';
 import { useChatSettings } from '../chat-context';
 import type { ChatAttachOptions, ChatComposerHandle } from '../composer/chat-composer';
 import { questionOf, useEveChat } from '../eve/use-eve-chat';
 import type { ChatQuestionDraft, ChatSentDocument, EveChat, EveClientContext } from '../eve/use-eve-chat';
 import { ChatThread } from '../thread/chat-thread';
 import type { ChatPlace, ChatWelcomeContent } from '../thread/chat-thread';
-import type { ChatConversation, ChatFile, ChatLive } from '../types';
+import type { ChatContext, ChatConversation, ChatFile, ChatLive } from '../types';
 import { AssistantConsent } from './assistant-consent';
 import { useAssistant } from './assistant-context';
 import { attachOptions } from './assistant-documents';
@@ -42,6 +43,14 @@ export interface AssistantChatProps {
   placeholder?: string | undefined;
   /** What the assistant is told about where the person is, read when each question is sent. */
   context?: (() => EveClientContext | undefined) | undefined;
+  /**
+   * The record on screen: its name stands over the field, and what it says of itself goes with each question in the
+   * place of `context`, so «resume esta llamada» needs no more. The person can take it off; another record brings its
+   * own.
+   */
+  about?: { label: string; context: EveClientContext } | null | undefined;
+  /** Where this browser keeps a first question half written, for this visit. */
+  draftKey?: string | undefined;
   /** What a question becomes before it is sent, such as its documents named in words. */
   compose?: ((question: ChatQuestionDraft) => ChatQuestionDraft) | undefined;
   /** Runs before a question is sent, such as saving what the page has not saved. */
@@ -85,14 +94,28 @@ const asWritten = (question: ChatQuestionDraft) => question;
 export function AssistantChat(props: AssistantChatProps) {
   const { assistant, person } = useAssistant();
   const chat = <Chat {...props} />;
-  return assistant.consents ? <AssistantConsent key={person}>{chat}</AssistantConsent> : chat;
+  return assistant.consents === true ? <AssistantConsent key={person}>{chat}</AssistantConsent> : chat;
 }
 
-function Chat({ compose = asWritten, ...props }: AssistantChatProps) {
-  const { conversationId, onOpen } = props;
+function Chat({ compose = asWritten, about, ...page }: AssistantChatProps) {
+  const { conversationId, onOpen } = page;
   const { assistant, person } = useAssistant();
   const { labels } = useChatSettings();
   const history = useHistoryKeeper();
+  const [takenOff, takeOff] = useState<string>();
+  const screen = about && JSON.stringify(about.context);
+  const shown = screen === takenOff ? null : about;
+  const props = {
+    ...page,
+    context: shown ? () => shown.context : page.context,
+    chip: shown && {
+      label: shown.label,
+      lead: labels.onScreen,
+      onClear: () => {
+        takeOff(screen ?? undefined);
+      },
+    },
+  };
   const create = useMutation({
     mutationFn: async (body: Readonly<Record<string, unknown>>) =>
       await assistant.resources.createConversation(body),
@@ -101,10 +124,10 @@ function Chat({ compose = asWritten, ...props }: AssistantChatProps) {
   // The question that starts each conversation, until its session takes it.
   const [first] = useState(() => new Map<string, ChatQuestionDraft>());
   const [asking, setAsking] = useState<ChatQuestionDraft | null>(null);
-  const [shown, setShown] = useState(conversationId);
+  const [opened, setOpened] = useState(conversationId);
   // The question stays on screen until the conversation it started opens.
-  if (shown !== conversationId) {
-    setShown(conversationId);
+  if (opened !== conversationId) {
+    setOpened(conversationId);
     setAsking(null);
   }
 
@@ -157,6 +180,7 @@ function Chat({ compose = asWritten, ...props }: AssistantChatProps) {
   return (
     <Thread
       {...threadOf(props)}
+      draftKey={page.draftKey}
       messages={asking ? [questionOf(asking)] : []}
       busy={asking !== null && !failed}
       failed={failed}
@@ -167,6 +191,9 @@ function Chat({ compose = asWritten, ...props }: AssistantChatProps) {
   );
 }
 
+/** What a chat hands down: what its page gave it, with the record on screen as the field shows it. */
+type Handed = Omit<AssistantChatProps, 'about'> & { chip: ChatContext | null | undefined };
+
 /** What the thread takes as the page gave it, before the first question and after. */
 const threadOf = ({
   place = 'page',
@@ -176,7 +203,8 @@ const threadOf = ({
   attach,
   dictate,
   live,
-}: AssistantChatProps) => ({ place, welcome, placeholder, request, attach, dictate, live });
+  chip,
+}: Handed) => ({ place, welcome, placeholder, request, attach, dictate, live, about: chip });
 
 /** One conversation, streamed from the assistant. */
 function Conversation({
@@ -190,7 +218,7 @@ function Conversation({
   onSent,
   elsewhere,
   ...page
-}: AssistantChatProps & {
+}: Handed & {
   conversationId: string;
   first: ChatQuestionDraft | undefined;
   compose: (question: ChatQuestionDraft) => ChatQuestionDraft;
@@ -225,10 +253,10 @@ function Conversation({
   const lines = new Map(chat.approvals.map((item) => [item.id, elsewhere?.(item)]));
   const docked = chat.approvals.filter((item) => !lines.get(item.id));
   const trailing = [
-    ...chat.answered.map(({ id, name, approved }) => (
+    ...chat.answered.map(({ approved, id, ...change }) => (
       <ApprovalAnswered
         key={id}
-        title={describe([{ id, name, input: undefined }])[0]?.title ?? ''}
+        title={describe([{ id, ...change, input: undefined }])[0]?.title ?? ''}
         approved={approved}
         labels={words.approval}
       />
@@ -378,14 +406,6 @@ function useRequest(
   return count;
 }
 
-function readKept(key: string): string | undefined {
-  try {
-    return window.localStorage.getItem(key) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 /**
  * The conversation about something on the page (a board, a draft, a visit being recorded), remembered in this browser
  * under `key`, which names the person too. Opening `undefined` starts a new one; only its id is kept, never a word.
@@ -394,21 +414,14 @@ function readKept(key: string): string | undefined {
  * const [conversationId, open] = useRememberedConversation(`clinic.draft.${person}.${draftId}`);
  */
 export function useRememberedConversation(key: string) {
-  const [kept, keep] = useState(() => ({ key, id: readKept(key) }));
+  const read = () => ({ key, id: readHere('localStorage', key) ?? undefined });
+  const [kept, keep] = useState(read);
   if (kept.key !== key) {
-    keep({ key, id: readKept(key) });
+    keep(read());
   }
   const open = (id: string | undefined) => {
     keep({ key, id });
-    try {
-      if (id) {
-        window.localStorage.setItem(key, id);
-      } else {
-        window.localStorage.removeItem(key);
-      }
-    } catch {
-      // Without storage the conversation lasts as long as this page.
-    }
+    keepHere('localStorage', key, id ?? null);
   };
   return [kept.key === key ? kept.id : undefined, open] as const;
 }

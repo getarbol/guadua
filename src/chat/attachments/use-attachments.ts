@@ -29,6 +29,21 @@ const TEN_MEGABYTES = 10 * 1024 * 1024;
 /** PDFs and photographs: what an assistant usually reads. */
 export const DOCUMENT_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'] as const;
 
+/** The kinds a browser leaves unsaid where the computer has no program for them, by how the file's name ends. */
+const KINDS_BY_ENDING: Readonly<Record<string, string>> = {
+  csv: 'text/csv',
+  m4a: 'audio/x-m4a',
+  md: 'text/plain',
+  txt: 'text/plain',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+};
+
+/** A file with its kind said: as the browser named it, or by how its name ends. */
+function named(file: File): File {
+  const type = file.type || KINDS_BY_ENDING[file.name.split('.').at(-1)?.toLowerCase() ?? ''];
+  return type === file.type || !type ? file : new File([file], file.name, { type });
+}
+
 /** A document kept by the product: its id and, for one attached again, its name and kind. */
 export interface KeptDocument {
   id: string;
@@ -111,7 +126,7 @@ export function useAttachments<Document extends KeptDocument>({
     if (files.length > room) {
       setRefusal(words.tooMany(max));
     }
-    for (const file of files.slice(0, Math.max(0, room))) {
+    for (const file of files.slice(0, Math.max(0, room)).map(named)) {
       if (!accept.includes(file.type)) {
         setRefusal(words.type(file.name));
         continue;

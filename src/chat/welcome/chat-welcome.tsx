@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { chip } from '../../components/recipes';
@@ -18,6 +20,7 @@ export function ChatWelcome({
   title,
   text,
   suggestions,
+  more,
   onAsk,
   onWrite,
   ready = true,
@@ -30,6 +33,8 @@ export function ChatWelcome({
   text?: string | undefined;
   /** What to ask it first. */
   suggestions: readonly ChatSuggestion[];
+  /** What the product says first, under the suggestions, such as what waits for the person. */
+  more?: ReactNode;
   /** Asks a suggestion's question. */
   onAsk: (question: string) => void;
   /** Puts the cursor in the field, for a suggestion that is only a start. */
@@ -81,6 +86,7 @@ export function ChatWelcome({
           </Button>
         ))}
       </div>
+      {more && <div className="mt-8 w-full max-w-[640px] text-start in-[.in-window]:hidden">{more}</div>}
     </div>
   );
 }

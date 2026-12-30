@@ -86,7 +86,7 @@ function arrangeHistory(
 /**
  * The history of conversations with the assistant: a button for a new one, a search that finds archived ones too, the
  * pinned ones on top and the rest by age («Hoy», «Ayer»…), drawn fifty at a time. Each row opens its conversation
- * (`hrefOf`, through the product's router) and has a menu to pin, rename, archive or delete it; «⋯» beside the search
+ * (`hrefOf`, through the product's router; `onOpen` where it opens in place) and has a menu to pin, rename, archive or delete it; «⋯» beside the search
  * selects several at once or opens the history's settings (archive old ones, delete everything).
  *
  * Archiving and pinning move the list at once and say so, with a way back; a refusal is said in the same place.
@@ -99,6 +99,7 @@ export function ConversationList({
   conversations,
   activeId,
   hrefOf,
+  onOpen,
   onNew,
   creating = false,
   naming,
@@ -121,6 +122,8 @@ export function ConversationList({
   activeId?: string | undefined;
   /** Where a conversation opens. */
   hrefOf: (conversation: ChatConversation) => string;
+  /** Opens one here, as a docked panel does, instead of going to its address. */
+  onOpen?: ((conversation: ChatConversation) => void) | undefined;
   /** Starts a new conversation. */
   onNew: () => void;
   /** A new conversation is being made. Default false. */
@@ -263,6 +266,12 @@ export function ConversationList({
       key={conversation.id}
       title={titleOf(conversation)}
       href={hrefOf(conversation)}
+      onOpen={
+        onOpen &&
+        (() => {
+          onOpen(conversation);
+        })
+      }
       active={place === 'archived' ? conversation.id === activeId : isActive(conversation)}
       naming={conversation.id === naming || conversation.title === null}
       pinned={place === 'pinned'}
@@ -716,6 +725,7 @@ function HistoryStat({ value, label }: { value: number; label: string }) {
 function ConversationRow({
   title,
   href,
+  onOpen,
   active,
   naming,
   archived,
@@ -732,6 +742,7 @@ function ConversationRow({
 }: {
   title: string;
   href: string;
+  onOpen: (() => void) | undefined;
   active: boolean;
   naming: boolean;
   archived: boolean;
@@ -770,11 +781,9 @@ function ConversationRow({
       </li>
     );
   }
-  const link = renderLink({
-    href,
-    onClick: onNavigate,
-    'aria-current': active ? 'page' : undefined,
-    className: `min-w-0 flex-1 truncate py-2 pr-9 pl-2.5 text-[15px] outline-none focus-visible:underline ${
+  const opener = {
+    'aria-current': active ? ('page' as const) : undefined,
+    className: `min-w-0 flex-1 truncate py-2 pr-9 pl-2.5 text-start text-[15px] outline-none focus-visible:underline ${
       active ? 'text-ink' : 'text-ink-2'
     }`,
     children: naming ? (
@@ -787,14 +796,18 @@ function ConversationRow({
         {title}
       </span>
     ),
-  });
+  };
   return (
     <li
       className={`group motion-safe:animate-field-note relative flex h-10 items-center rounded-[10px] transition-colors duration-150 ${
         active ? 'shadow-hairline bg-white' : 'hover:bg-ghost'
       }`}
     >
-      {link}
+      {onOpen ? (
+        <Button {...opener} onClick={onOpen} />
+      ) : (
+        renderLink({ ...opener, href, onClick: onNavigate })
+      )}
       {pinned && !active && (
         <span
           aria-hidden

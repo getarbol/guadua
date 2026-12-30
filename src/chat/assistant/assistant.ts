@@ -14,9 +14,13 @@ export interface AssistantOptions extends Pick<ChatResourceOptions, 'fetch'> {
   channel: string;
   /** The token of whoever is signed in, read afresh before each request. */
   token: () => string | Promise<string>;
-  /** It asks the person's permission before the first question, so it can work after they leave. Default false. */
-  consent?: boolean | undefined;
-  /** The documents a question carries, where the product keeps them. Without them, the field takes words alone. */
+  /**
+   * The person's permission, so it can work after they leave and in Arbol's other products: `true` asks for it before
+   * the first question, and `offered` leaves it at the foot of the history, for an assistant that works without it.
+   * Default false.
+   */
+  consent?: boolean | 'offered' | undefined;
+  /** The documents a question carries. Without them, the field takes words alone. */
   documents?: AssistantDocuments | undefined;
 }
 
@@ -44,12 +48,13 @@ export function createAssistant({
   fetch,
 }: AssistantOptions) {
   const headers = async () => ({ authorization: `Bearer ${await token()}` });
+  const paths = evePaths(channel);
   const resources = createChatResources({
     origin,
     headers,
     fetch,
     paths: {
-      ...evePaths(channel),
+      ...paths,
       access: '/v1/workflow-authorization',
       ...(consent ? { consent: '/oauth' } : {}),
     },
@@ -60,10 +65,10 @@ export function createAssistant({
     headers,
     /** Every request to its server, for what the blocks do not cover. */
     resources,
-    /** Whether it asks the person's permission. */
+    /** Whether it asks the person's permission, or only offers it. */
     consents: consent,
-    /** The documents its questions carry, read and kept in the product. */
-    documents: documents && createDocuments(documents, headers, fetch),
+    /** The documents its questions carry, read and kept in the product, or by the assistant itself. */
+    documents: documents && createDocuments(documents, `${origin}${paths.attachments}`, headers, fetch),
     /** The voice that reads its answers aloud, shared by every chat of the page. */
     speech: createSpeech({ synthesize: async (text, around) => await resources.speak(text, around) }),
     /** Whether it hears and speaks. */
@@ -96,6 +101,22 @@ export function createAssistant({
         retry: false,
         staleTime: FRESH_MS,
         refetchInterval: REMIND_MS,
+      }),
+    /** The documents it made for the person and their organization, newest first. */
+    library: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'library'),
+        queryFn: async () => await resources.documents(),
+        retry: false,
+        staleTime: FRESH_MS,
+      }),
+    /** What it remembers of the person and of how their organization works, newest first. */
+    notes: (person: string) =>
+      queryOptions({
+        queryKey: key(person, 'notes'),
+        queryFn: async () => await resources.notes(),
+        retry: false,
+        staleTime: FRESH_MS,
       }),
     /** Whether the person lets it work with their account, read again on coming back: it can be taken elsewhere. */
     consent: (person: string) =>

@@ -28,6 +28,7 @@ import { ALL_ANSWERS, ChatSideContext } from '../layout/chat-side';
 import { ChatQuestion } from '../question/chat-question';
 import { StepsPanel, chatPanelGroups } from '../steps/steps-panel';
 import type {
+  ChatContext,
   ChatFile,
   ChatInteraction,
   ChatLive,
@@ -54,6 +55,8 @@ export interface ChatWelcomeContent {
   title: string;
   text?: string | undefined;
   suggestions: readonly ChatSuggestion[];
+  /** What the product says first, under the suggestions, such as what waits for the person. */
+  more?: ReactNode;
 }
 
 /**
@@ -96,8 +99,10 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
   shortcuts,
   mentions,
   mentionHref,
+  about,
   live,
   placeholder,
+  draftKey,
   readFile,
   renderPages,
   summon,
@@ -154,10 +159,14 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
   mentions?: ChatMentionOptions | undefined;
   /** Where a mentioned record opens. */
   mentionHref?: ((mention: { id: string; kind: string; label: string }) => string | undefined) | undefined;
+  /** What the question is about, such as the record on screen, until the person takes it off. */
+  about?: ChatContext | null | undefined;
   /** Live help beside something being recorded. */
   live?: ChatLive | null | undefined;
   /** What the empty field says. */
   placeholder?: string | undefined;
+  /** Where this browser keeps a question half written, for this visit. */
+  draftKey?: string | undefined;
   /** Reads a document's bytes, so the chat's documents open in place. Without it, they open by their `href`. */
   readFile?: ((file: ChatFile) => Promise<Blob>) | undefined;
   /** Draws a PDF's pages (`drawPages`). */
@@ -368,7 +377,9 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
                   mentions={mentions}
                   suggestion={suggestion}
                   placeholder={placeholder}
+                  about={about}
                   live={layout.narrow ? live : undefined}
+                  draftKey={draftKey}
                   frequent={welcome?.suggestions}
                   started={!empty}
                   floating={layout.page}
@@ -498,6 +509,7 @@ function ThreadWelcome({
       title={welcome.title}
       text={welcome.text}
       suggestions={welcome.suggestions}
+      more={welcome.more}
       page={layout.page}
       centered={layout.centered}
       onAsk={onAsk}

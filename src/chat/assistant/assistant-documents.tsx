@@ -16,6 +16,7 @@ export function attachOptions(
 ): ChatAttachOptions<ChatSentDocument> {
   return {
     upload: documents.keep,
+    ...documents.takes,
     ...words,
     fromFile: ({ id, name, mediaType }) => (id === undefined ? undefined : { id, name, mediaType }),
   };
@@ -27,7 +28,9 @@ export function KeptThumb({ file, onRemove }: { file: ChatFile; onRemove?: (() =
   const { openFile } = useChatSettings();
   const { documents } = assistant;
   const id = file.id ?? '';
-  const shown = file.mediaType.startsWith('image/') || documents?.thumbnailOf !== undefined;
+  const shown =
+    file.mediaType.startsWith('image/') ||
+    (file.mediaType === 'application/pdf' && documents?.thumbnailOf !== undefined);
   const bytes = documents?.bytes(id);
   const stored = useQuery({
     queryKey: bytes?.queryKey ?? ['assistant', 'no-document'],

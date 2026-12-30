@@ -143,6 +143,8 @@ export interface ChatChartData {
 export interface ChatLink {
   label: string;
   href: string;
+  /** What the page holds, drawn when the person rests on the link in an answer: spans, as it is in a sentence. */
+  preview?: (() => ReactNode) | undefined;
 }
 
 /** What the assistant did for one answer and where its facts come from. */
@@ -268,6 +270,16 @@ export interface ChatDocument {
   scope: 'personal' | 'organization';
 }
 
+/** Something the assistant keeps because the person asked it to: a preference of theirs, or how their organization works. */
+export interface ChatNote {
+  id: string;
+  text: string;
+  /** When it was saved, as an ISO instant. */
+  createdAt: string;
+  /** The person's alone, or everyone's in their organization. */
+  scope: 'personal' | 'organization';
+}
+
 /** A record the composer's `@` menu offers, and the mention it leaves in a question. */
 export interface ChatMention {
   id: string;
@@ -277,6 +289,17 @@ export interface ChatMention {
   label: string;
   /** A second line saying what it is. */
   detail?: string | undefined;
+  /** What stands for it in the menu, such as a person's face. */
+  face?: ReactNode;
+}
+
+/** What the question is about, over the field, with a way to take it off. */
+export interface ChatContext {
+  /** Its name: the part of the page pointed at, the record on screen. */
+  label: string;
+  /** What it is, in a word or two before its name («En pantalla»). */
+  lead?: string | undefined;
+  onClear: () => void;
 }
 
 /** A shortcut a question that starts with «/» offers: its key and the words it writes. */
@@ -310,7 +333,7 @@ export interface ChatLive {
   /** Whether the room is being heard: off, nothing pulses as if listening. Default true. */
   listening?: boolean | undefined;
   /** The part of the page the person pointed at, shown in the field until taken off. */
-  context?: { label: string; onClear: () => void } | null | undefined;
+  context?: ChatContext | null | undefined;
 }
 
 /** One question of the conversation in the side panel: what the assistant did for its answer. */

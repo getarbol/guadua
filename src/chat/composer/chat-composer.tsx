@@ -1,5 +1,6 @@
-import { useId, useImperativeHandle, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactElement, Ref } from 'react';
+import { useSelector } from '@tanstack/react-form';
+import { Fragment, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import type { KeyboardEvent, ReactElement, ReactNode, Ref } from 'react';
 
 import { useDictation } from '../../audio/use-dictation';
 import type { DictationLabels } from '../../audio/use-dictation';
@@ -7,6 +8,7 @@ import { Button } from '../../components/button/button';
 import { FileDropzone, FilePicker, FilePickerTrigger } from '../../components/file-picker/file-picker';
 import { Icon } from '../../components/icon/icon';
 import { NO_AUTOFILL } from '../../components/no-autofill';
+import { SkeletonRows } from '../../components/skeleton/skeleton';
 import { InlineTextArea } from '../../components/text-area/text-area';
 import { Orbit } from '../../components/working-indicator/working-indicator';
 import { useAppForm } from '../../form/form';
@@ -23,7 +25,8 @@ import type { ChatLabels } from '../labels';
 import { ChatLiveBar } from '../live-bar/chat-live-bar';
 import { MENTION_SCHEME, mentionAt, serializeMentions } from '../mentions/mentions';
 import { QUESTION_LIMIT } from '../question/chat-question';
-import type { ChatFile, ChatLive, ChatMention, ChatShortcut, ChatSuggestion } from '../types';
+import type { ChatContext, ChatFile, ChatLive, ChatMention, ChatShortcut, ChatSuggestion } from '../types';
+import { keepDraft, readDraft } from './draft';
 
 /** What a product can do to the field from outside it: a section's button that asks the assistant, a document to ask about. */
 export interface ChatComposerHandle<Document extends KeptDocument = KeptDocument> {
@@ -60,6 +63,15 @@ export interface ChatAttachOptions<Document extends KeptDocument = KeptDocument>
 export interface ChatMentionOptions {
   /** The records a query names, best first; the product filters what it already holds. */
   find: (query: string) => readonly ChatMention[];
+  /**
+   * What is being looked for, each time it changes, for a product that asks its server and then answers `find`; null
+   * when nothing is. It must keep its identity from one render to the next.
+   */
+  onQuery?: ((query: string | null) => void) | undefined;
+  /** The records are on their way: the menu waits, instead of saying there are none. Default false. */
+  loading?: boolean | undefined;
+  /** What each kind is called, as a heading over its records, for a product that offers several. */
+  kinds?: Readonly<Record<string, string>> | undefined;
   /** The scheme of the links written into the question. Default `record`. */
   scheme?: string | undefined;
 }
@@ -126,11 +138,13 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   mentions,
   suggestion,
   placeholder,
+  about,
   live,
   frequent,
   started = true,
   floating = false,
   centered = false,
+  draftKey,
   onDraft,
   handle,
   labels,
@@ -165,6 +179,8 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   suggestion?: string | undefined;
   /** What the empty field says. Default `labels.placeholder`. */
   placeholder?: string | undefined;
+  /** What the question is about, such as the record on screen, until the person takes it off. */
+  about?: ChatContext | null | undefined;
   /** Live help beside something being recorded, right above the field. */
   live?: ChatLive | null | undefined;
   /** The frequent questions live help offers while it has heard nothing. */
@@ -175,6 +191,8 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   floating?: boolean;
   /** The reminder under the field is centered. Default false. */
   centered?: boolean;
+  /** Where this browser keeps a question half written, for this visit. Without it, a reload forgets it. */
+  draftKey?: string | undefined;
   /** The person started writing, so what a question needs can be prepared before it is sent. */
   onDraft?: (() => void) | undefined;
   /** What the product can do to the field from outside it. */
@@ -188,7 +206,8 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   const online = useOnline();
   const files = useAttachments<Document>(attach ?? { upload: NEVER_KEPT });
   const thumbLabels = attach?.thumbLabels;
-  const [chosen, setChosen] = useState<readonly ChatMention[]>([]);
+  const [draft] = useState(() => readDraft(draftKey));
+  const [chosen, setChosen] = useState<readonly ChatMention[]>(draft.mentions);
   const [caret, setCaret] = useState(0);
   const [menuIndex, setMenuIndex] = useState(0);
   const ready = connected && !busy;
@@ -196,11 +215,19 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   const awaiting = waitingIds.length > 0 && Boolean(onApprovals);
 
   const form = useAppForm({
-    defaultValues: { question: '' },
+    defaultValues: { question: draft.text },
     onSubmit: ({ value }) => {
       submit(value.question);
     },
   });
+  /** Not `reset`, which would bring a kept draft back. */
+  const empty = () => {
+    form.setFieldValue('question', '');
+  };
+  useWatched(
+    useSelector(form.store, (state) => state.values.question),
+    { caret, chosen, draftKey, mentions }
+  );
 
   const voice = useDictation({
     transcribe: transcribe ?? NEVER_HEARD,
@@ -231,7 +258,7 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
   async function answerApprovals(ids: string[], approve: boolean): Promise<boolean> {
     const note = form.getFieldValue('question').trim();
     if (note) {
-      form.reset();
+      empty();
     }
     return await (onApprovals?.(ids, approve, note || undefined) ?? Promise.resolve(false));
   }
@@ -242,7 +269,7 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
     // While a change waits, a reply in the field answers it: «dale» approves, «no» declines, and anything else
     // declines with those words, so the assistant reads them and tries again.
     if (awaiting && text && documents.length === 0) {
-      form.reset();
+      empty();
       if (YES.test(text)) {
         void onApprovals?.(waitingIds, true);
         return;
@@ -257,11 +284,11 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
     if (!ready || files.uploading || (!text && documents.length === 0)) {
       return;
     }
-    const written = mentions ? serializeMentions(text, chosen, mentions.scheme ?? MENTION_SCHEME) : text;
-    form.reset();
+    const sent = mentions ? serializeMentions(text, chosen, mentions.scheme ?? MENTION_SCHEME) : text;
+    empty();
     files.clear();
     setChosen([]);
-    onSend(written, documents);
+    onSend(sent, documents);
   }
 
   const takeShortcut = (shortcut: ChatShortcut) => {
@@ -270,7 +297,7 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
     input.current?.focus();
   };
 
-  const mentionQuery = (text: string) => (mentions ? mentionAt(text, caret) : null);
+  const mentionQuery = (text: string) => (mentions ? lookedFor(text, caret, chosen) : null);
 
   const takeMention = (mention: ChatMention) => {
     const text = form.getFieldValue('question');
@@ -373,8 +400,9 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
                     <FieldMenu
                       title={menu.kind === 'shortcut' ? words.shortcuts : words.mentions}
                       empty={menu.kind === 'shortcut' ? words.noShortcut : words.noMention}
+                      loading={menu.kind === 'mention' && mentions?.loading === true}
                       selected={Math.min(menuIndex, Math.max(menu.items.length - 1, 0))}
-                      items={menuRows(menu)}
+                      items={menuRows(menu, mentions?.kinds)}
                       onPick={(index) => {
                         pick(menu, index);
                       }}
@@ -382,7 +410,7 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
                   );
                 }}
               </form.Subscribe>
-              <ContextChip context={live?.context} labels={words} />
+              <ContextChip context={about ?? live?.context} labels={words} />
               <AttachmentCards
                 attachments={files.attachments}
                 onRemove={files.remove}
@@ -472,6 +500,37 @@ export function ChatComposer<Document extends KeptDocument = KeptDocument>({
       </form.Form>
     </form.AppForm>
   );
+}
+
+/** The `@` being written at the caret, until it is one of the records picked: what follows one is words again. */
+function lookedFor(text: string, caret: number, chosen: readonly ChatMention[]) {
+  const found = mentionAt(text, caret);
+  return found && chosen.some(({ label }) => `${found.query} `.startsWith(`${label} `)) ? null : found;
+}
+
+/** What follows the question as it is written: this browser keeps it, and the product hears what its `@` looks for. */
+function useWatched(
+  question: string,
+  {
+    caret,
+    chosen,
+    draftKey,
+    mentions,
+  }: {
+    caret: number;
+    chosen: readonly ChatMention[];
+    draftKey: string | undefined;
+    mentions: ChatMentionOptions | undefined;
+  }
+) {
+  useEffect(() => {
+    keepDraft(draftKey, { text: question, mentions: chosen });
+  }, [draftKey, question, chosen]);
+  const looked = mentions ? (lookedFor(question, caret, chosen)?.query ?? null) : null;
+  const onQuery = mentions?.onQuery;
+  useEffect(() => {
+    onQuery?.(looked);
+  }, [onQuery, looked]);
 }
 
 /** The words waiting in the empty field: what to add to an answer, the expected question, or the product's own. */
@@ -590,19 +649,31 @@ function SendControl({
   );
 }
 
+/** A row of the menu over the field, with the heading that starts there, if any. */
+interface FieldMenuRow {
+  key: string;
+  title: string;
+  detail?: string | undefined;
+  face?: ReactNode;
+  heading?: string | undefined;
+}
+
 /** The rows of the menu over the field, as it lists them. */
 function menuRows(
   menu:
     | { kind: 'shortcut'; items: readonly ChatShortcut[] }
-    | { kind: 'mention'; items: readonly ChatMention[] }
-) {
+    | { kind: 'mention'; items: readonly ChatMention[] },
+  kinds: ChatMentionOptions['kinds']
+): FieldMenuRow[] {
   if (menu.kind === 'shortcut') {
     return menu.items.map((item) => ({ key: item.key, title: item.key, detail: item.text }));
   }
-  return menu.items.map((item) => ({
+  return menu.items.map((item, index) => ({
     key: `${item.kind}/${item.id}`,
     title: item.label,
     detail: item.detail,
+    face: item.face,
+    heading: item.kind === menu.items[index - 1]?.kind ? undefined : kinds?.[item.kind],
   }));
 }
 
@@ -654,13 +725,20 @@ function ConnectionLine({
 }
 
 /** What the question is about, set by the screen beside it, with a way to take it off. */
-function ContextChip({ context, labels: words }: { context: ChatLive['context']; labels: ChatLabels }) {
+function ContextChip({
+  context,
+  labels: words,
+}: {
+  context: ChatContext | null | undefined;
+  labels: ChatLabels;
+}) {
   if (!context) {
     return null;
   }
   return (
     <span className="bg-paper text-ink-2 motion-safe:animate-field-note mb-1 -ml-1.5 inline-flex h-7 max-w-full min-w-0 items-center gap-1.5 self-start rounded-full ps-2.5 pe-1 text-[13px]">
-      <Icon name="text-quote" className="text-muted shrink-0" />
+      <Icon name={context.lead ? 'eye' : 'text-quote'} className="text-muted shrink-0" />
+      {context.lead && <span className="text-muted shrink-0">{context.lead}</span>}
       <span className="truncate">{context.label}</span>
       <Button
         aria-label={words.removeContext(context.label)}
@@ -759,13 +837,15 @@ function ComposerNotes({
 function FieldMenu({
   title,
   empty,
+  loading,
   items,
   selected,
   onPick,
 }: {
   title: string;
   empty: string;
-  items: readonly { key: string; title: string; detail?: string | undefined }[];
+  loading: boolean;
+  items: readonly FieldMenuRow[];
   selected: number;
   onPick: (index: number) => void;
 }) {
@@ -773,28 +853,53 @@ function FieldMenu({
     <div
       role="listbox"
       aria-label={title}
-      className="raised shadow-dialog absolute inset-x-2 bottom-[calc(100%+8px)] z-20 origin-bottom-left rounded-2xl bg-white p-1.5 motion-safe:animate-[ui-enter_250ms_var(--ease)]"
+      aria-busy={loading}
+      className="raised shadow-dialog absolute inset-x-2 bottom-[calc(100%+8px)] z-20 max-h-[min(340px,50dvh)] origin-bottom-left overflow-y-auto rounded-2xl bg-white p-1.5 motion-safe:animate-[ui-enter_250ms_var(--ease)]"
     >
-      <p className="text-faint px-2.5 pt-1 pb-1.5 text-[12px]">{title}</p>
-      {items.length === 0 && <p className="text-faint px-2.5 py-2 text-[14px]">{empty}</p>}
+      {!items[0]?.heading && <MenuHeading>{title}</MenuHeading>}
+      {items.length === 0 && loading && (
+        <ul className="px-2.5">
+          <SkeletonRows as="li" rows={2} widths={['60%']} />
+        </ul>
+      )}
+      {items.length === 0 && !loading && <p className="text-faint px-2.5 py-2 text-[14px]">{empty}</p>}
       {items.map((item, index) => (
-        <Button
-          key={item.key}
-          role="option"
-          aria-selected={index === selected}
-          // The field keeps focus: the pick happens on press, before the field would blur.
-          onMouseDown={(event) => {
-            event.preventDefault();
-          }}
-          onClick={() => {
-            onPick(index);
-          }}
-          className="aria-selected:bg-paper flex w-full items-baseline gap-3 rounded-[10px] px-2.5 py-2 text-left"
-        >
-          <b className="text-ink shrink-0 text-[14px] font-medium">{item.title}</b>
-          {item.detail && <span className="text-faint min-w-0 truncate text-[13px]">{item.detail}</span>}
-        </Button>
+        <Fragment key={item.key}>
+          {item.heading && <MenuHeading>{item.heading}</MenuHeading>}
+          <Button
+            // The arrows walk the list while the field keeps focus: the row they reach is brought into view.
+            ref={index === selected ? intoView : undefined}
+            role="option"
+            aria-selected={index === selected}
+            // The pick happens on press, before the field would blur.
+            onMouseDown={(event) => {
+              event.preventDefault();
+            }}
+            onClick={() => {
+              onPick(index);
+            }}
+            className={`aria-selected:bg-paper flex w-full gap-3 rounded-[10px] px-2.5 py-2 text-left ${
+              item.face ? 'items-center' : 'items-baseline'
+            }`}
+          >
+            {item.face}
+            <b className="text-ink max-w-[70%] shrink-0 truncate text-[14px] font-medium">{item.title}</b>
+            {item.detail && <span className="text-faint min-w-0 truncate text-[13px]">{item.detail}</span>}
+          </Button>
+        </Fragment>
       ))}
     </div>
   );
 }
+
+function MenuHeading({ children }: { children: string }) {
+  return (
+    <p role="presentation" className="text-faint px-2.5 pt-1 pb-1.5 text-[12px]">
+      {children}
+    </p>
+  );
+}
+
+const intoView = (row: HTMLElement | null) => {
+  row?.scrollIntoView({ block: 'nearest' });
+};

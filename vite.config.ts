@@ -4,7 +4,7 @@
  *
  * - `vp check`: Oxfmt, then Oxlint with Ultracite's presets and type-aware rules, then the type check.
  * - `vp pack`: tsdown bundles each public entry into one ESM file with its declarations under dist/, keeps
- *   every dependency and peer as an import, and copies the two stylesheets beside them.
+ *   every dependency and peer as an import, and puts the stylesheets beside them.
  * - `vp fmt`: Oxfmt over the library and the documentation site, generated pages aside.
  * - `vp staged`: the pre-commit hook (.vite-hooks/pre-commit, installed by `vp config` on `bun install`) checks
  *   and fixes the staged files.
@@ -15,6 +15,8 @@ import ultraciteFormat from 'ultracite/oxfmt';
 import core from 'ultracite/oxlint/core';
 import reactRules from 'ultracite/oxlint/react';
 import { defineConfig } from 'vite-plus';
+
+import { buildGuestCss } from './scripts/guest-css';
 
 /** Generated and vendored files that neither lint nor format touch. */
 const GENERATED = [
@@ -68,7 +70,12 @@ export default defineConfig({
     copy: [
       { from: 'src/theme.css', to: 'dist' },
       { from: 'src/brand.css', to: 'dist' },
+      { from: 'src/fonts.css', to: 'dist' },
     ],
+    // The same look for a product drawn with another library: dist/guest.css.
+    onSuccess: async () => {
+      await buildGuestCss();
+    },
     sourcemap: true,
     minify: false,
   },

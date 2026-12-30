@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 import { DICTATION_ENGLISH, DICTATION_SPANISH } from '../../audio/use-dictation';
@@ -11,6 +11,7 @@ import { REFUSALS_ENGLISH, REFUSALS_SPANISH } from '../attachments/use-attachmen
 import { ChatProvider } from '../chat-context';
 import type { ChatSettings } from '../chat-context';
 import { CHAT_ENGLISH, CHAT_SPANISH } from '../labels';
+import { saveFile } from '../save-file';
 import { AssistantContext } from './assistant-context';
 import type { AssistantSettings } from './assistant-context';
 import { KeptThumb } from './assistant-documents';
@@ -37,6 +38,9 @@ const WORDS = {
   },
 };
 
+/** How the assistant writes, in an answer, the address of a document it made: read with the person's token, it opens for nobody else. */
+const MADE = /^arbi:\/\/documents\/([\w-]{1,100})$/u;
+
 /** A document of the conversation, read back from the product to draw it. */
 const keptThumb: ChatSettings['renderFile'] = (file, { onRemove }) => (
   <KeptThumb file={file} onRemove={onRemove} />
@@ -62,6 +66,7 @@ export function AssistantProvider({
   mentions,
   mentionHref,
   reminderLinks,
+  linkOf,
   labels,
   locale,
   children,
@@ -70,6 +75,24 @@ export function AssistantProvider({
   const words = WORDS[language];
   const written = locale ?? words.locale;
   const voice = useQuery(assistant.voice());
+  const client = useQueryClient();
+  const linkTo = useCallback(
+    (address: string) => {
+      const [, id] = MADE.exec(address) ?? [];
+      return id === undefined
+        ? linkOf?.(address)
+        : {
+            onPress: async (name: string) => {
+              const file = await assistant.resources.readDocument(id);
+              const made = client
+                .getQueryData(assistant.library(person).queryKey)
+                ?.find((each) => each.id === id);
+              saveFile(file, made?.name ?? name);
+            },
+          };
+    },
+    [assistant, person, client, linkOf]
+  );
   const shared = useMemo(
     () => ({
       assistant,
@@ -111,6 +134,7 @@ export function AssistantProvider({
         locale={written}
         speech={voice.data ? assistant.speech : undefined}
         renderFile={assistant.documents && keptThumb}
+        linkOf={linkTo}
         {...chat}
       >
         {children}

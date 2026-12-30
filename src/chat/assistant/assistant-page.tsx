@@ -11,8 +11,8 @@ import { ChatReminders } from '../reminders/chat-reminders';
 import type { ChatLink } from '../types';
 import { AssistantChat } from './assistant-chat';
 import type { AssistantChatProps } from './assistant-chat';
-import { AssistantConsentEnd } from './assistant-consent';
 import { useAssistant } from './assistant-context';
+import { AssistantKeeps } from './assistant-keeps';
 import { useAssistantHistory } from './use-assistant-history';
 
 /** What the history needs of the page it is on. */
@@ -21,6 +21,8 @@ export interface AssistantHistoryProps {
   activeId?: string | undefined;
   /** Where a conversation opens. */
   hrefOf: (conversationId: string) => string;
+  /** Opens one here, as a docked panel does, instead of going to its address. */
+  onOpen?: ((conversationId: string) => void) | undefined;
   /** Starts a new conversation. */
   onNew: () => void;
   /** The open conversation was deleted: the page leaves it. */
@@ -34,13 +36,20 @@ export interface AssistantHistoryProps {
 
 /**
  * The person's conversations with the assistant, each renamed, pinned, archived or deleted from its menu, with the
- * reminders due above them. At its foot, the way to take back the permission of an assistant that asks for one.
+ * reminders due above them. At its foot, what the assistant keeps: the documents it made, what it remembers, and the
+ * person's permission.
  *
  * @example
  * <AssistantHistory activeId={id} hrefOf={(each) => `/arbi/${each}`} onNew={startNew} onLeave={startNew} />
  */
-export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...list }: AssistantHistoryProps) {
-  const { assistant } = useAssistant();
+export function AssistantHistory({
+  activeId,
+  hrefOf,
+  onOpen,
+  onLeave,
+  onNavigate,
+  ...list
+}: AssistantHistoryProps) {
   const history = useAssistantHistory();
   const remove = async (target: ConversationDeletion) => {
     const open = history.find(activeId);
@@ -60,6 +69,12 @@ export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...lis
           conversations={history.conversations}
           activeId={activeId}
           hrefOf={(conversation) => hrefOf(conversation.id)}
+          onOpen={
+            onOpen &&
+            ((conversation) => {
+              onOpen(conversation.id);
+            })
+          }
           naming={history.naming}
           loading={history.loading}
           failed={history.failed}
@@ -72,7 +87,7 @@ export function AssistantHistory({ activeId, hrefOf, onLeave, onNavigate, ...lis
           before={<Reminders hrefOf={hrefOf} onNavigate={onNavigate} />}
         />
       </div>
-      {assistant.consents && <AssistantConsentEnd />}
+      <AssistantKeeps />
     </div>
   );
 }

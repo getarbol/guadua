@@ -3,10 +3,12 @@ import { fieldsOf } from '../approval-card/describe';
 import type { ApprovalRequest } from '../approval-card/describe-approvals';
 
 /**
- * What an assistant asks to change of its own, the same in every product: its reminders, the person's templates and
- * what it keeps of how the organization works. A product names only its own changes.
+ * What an assistant asks to change of its own, the same in every product: its reminders, the person's templates, what
+ * it keeps of how the organization works, a case for Arbol's support, and a change in any of Arbol's products through
+ * the connection they share. A product names only its own changes.
  */
-export const OWN = /^(?:personal|schedule|shared)__/u;
+export const OWN =
+  /^(?:(?:personal|schedule|shared)__|arbol__write$|report_to_support$|set_support_notifications$)/u;
 
 /** The words of those changes. */
 interface OwnWords {
@@ -20,6 +22,8 @@ interface OwnWords {
   daily: string;
   weekdays: string;
   weekly: (days: string) => string;
+  /** The operations a change in Arbol's products goes through. */
+  through: string;
 }
 
 const SPANISH: OwnWords = {
@@ -36,22 +40,38 @@ const SPANISH: OwnWords = {
     personal__remove: 'Eliminar tu plantilla',
     shared__save_memory: 'Recordarlo para toda la organización',
     shared__forget_memory: 'Olvidarlo en toda la organización',
+    arbol__write: 'Hacer un cambio en Árbol',
+    report_to_support: 'Enviar un caso a soporte',
+    set_support_notifications: 'Cambiar los avisos del caso por WhatsApp',
   },
   names: {
     applicationMode: 'Cuándo se usa',
     description: 'Para qué sirve',
+    details: 'Detalles',
+    enabled: 'Recibir avisos',
     instructions: 'Qué dice',
+    kind: 'Tipo',
     mode: 'Cuándo se usa',
     name: 'Nombre',
+    reference: 'Caso',
     skills: 'Plantillas',
     text: 'Qué recordar',
+    title: 'Título',
   },
-  values: { always: 'Siempre', 'on-demand': 'Cuando haga falta', deferred: 'Solo si la pides' },
+  values: {
+    always: 'Siempre',
+    'on-demand': 'Cuando haga falta',
+    deferred: 'Solo si la pides',
+    bug: 'Error',
+    improvement: 'Mejora',
+    question: 'Consulta',
+  },
   what: 'Qué',
   when: 'Cuándo',
   daily: 'Cada día',
   weekdays: 'De lunes a viernes',
   weekly: (days) => `Cada ${days}`,
+  through: 'Operaciones',
 };
 
 const ENGLISH: OwnWords = {
@@ -68,22 +88,38 @@ const ENGLISH: OwnWords = {
     personal__remove: 'Delete your template',
     shared__save_memory: 'Remember it for the whole organization',
     shared__forget_memory: 'Forget it in the whole organization',
+    arbol__write: 'Make a change in Arbol',
+    report_to_support: 'Send a case to support',
+    set_support_notifications: 'Change the case’s updates on WhatsApp',
   },
   names: {
     applicationMode: 'When it is used',
     description: 'What it is for',
+    details: 'Details',
+    enabled: 'Get updates',
     instructions: 'What it says',
+    kind: 'Kind',
     mode: 'When it is used',
     name: 'Name',
+    reference: 'Case',
     skills: 'Templates',
     text: 'What to remember',
+    title: 'Title',
   },
-  values: { always: 'Always', 'on-demand': 'When it is needed', deferred: 'Only when you ask for it' },
+  values: {
+    always: 'Always',
+    'on-demand': 'When it is needed',
+    deferred: 'Only when you ask for it',
+    bug: 'Bug',
+    improvement: 'Improvement',
+    question: 'Question',
+  },
   what: 'What',
   when: 'When',
   daily: 'Every day',
   weekdays: 'Monday to Friday',
   weekly: (days) => `Every ${days}`,
+  through: 'Operations',
 };
 
 const WORDS = { es: SPANISH, en: ENGLISH };
@@ -150,6 +186,21 @@ function whenOf(expression: unknown, words: OwnWords, locale: string): string | 
 }
 
 /**
+ * A change in Arbol's products, which the assistant writes as a program: its server asks for it in the words the program
+ * says of itself, then names the operations it goes through, in italics, so the approval never rests on those words
+ * alone.
+ */
+function describeWrite(prompt: string, title: string, through: string): Omit<PendingApproval, 'id'> {
+  const [, ...told] = prompt.split('\n\n');
+  const operations = told.find((part) => /^_.+_$/u.test(part))?.slice(1, -1);
+  const change = told.filter((part) => part.slice(1, -1) !== operations).join(' ');
+  return {
+    title: change || title,
+    fields: operations ? [{ label: through, values: operations.split(', ') }] : [],
+  };
+}
+
+/**
  * One of the assistant's own changes as the person approves it. A reminder says what to do and when, never the name
  * the assistant files it under.
  *
@@ -158,12 +209,15 @@ function whenOf(expression: unknown, words: OwnWords, locale: string): string | 
  * // { title: 'Crear un recordatorio', fields: [{ label: 'Qué', … }, { label: 'Cuándo', … }] }
  */
 export function describeOwn(
-  { id, name, input }: ApprovalRequest,
+  { id, name, input, prompt = '' }: ApprovalRequest,
   language: 'es' | 'en',
   locale: string
 ): PendingApproval {
   const words = WORDS[language];
   const title = words.actions[name] ?? '';
+  if (name === 'arbol__write') {
+    return { id, ...describeWrite(prompt, title, words.through) };
+  }
   if (!name.startsWith('schedule__')) {
     return { id, title, fields: fieldsOf(input, words) };
   }

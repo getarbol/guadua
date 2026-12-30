@@ -1,0 +1,5 @@
+/* What scripts/guest-css.ts builds dist/guest.css from: the look as a product drawn with Guadua imports it. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss' source(none);
+@import './theme.css';
+@source not './**/*.examples.tsx';

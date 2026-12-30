@@ -2,7 +2,15 @@
  * An invented conversation the chat's documentation draws: a clinician asks an assistant about a made-up patient.
  * Every name, number and record here is fictional.
  */
-import type { ChatConversation, ChatDocument, ChatMessage, ChatReminder, ChatStep, ChatTurn } from './types';
+import type {
+  ChatConversation,
+  ChatDocument,
+  ChatMessage,
+  ChatNote,
+  ChatReminder,
+  ChatStep,
+  ChatTurn,
+} from './types';
 
 const MINUTE = 60_000;
 
@@ -135,6 +143,21 @@ export const SAMPLE_DOCUMENTS: ChatDocument[] = [
     mediaType: 'application/pdf',
     sizeBytes: 420_000,
     createdAt: new Date(minutesAgo(60 * 24 * 3)).toISOString(),
+    scope: 'organization',
+  },
+];
+
+export const SAMPLE_NOTES: ChatNote[] = [
+  {
+    id: 'n1',
+    text: 'Prefiere los resúmenes en una tabla.',
+    createdAt: new Date(minutesAgo(60 * 24)).toISOString(),
+    scope: 'personal',
+  },
+  {
+    id: 'n2',
+    text: 'La sede del norte no atiende los sábados.',
+    createdAt: new Date(minutesAgo(60 * 24 * 6)).toISOString(),
     scope: 'organization',
   },
 ];

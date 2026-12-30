@@ -4,10 +4,10 @@ import type { ReactNode } from 'react';
 
 import { Button } from '../../components/button/button';
 import { ConfirmDialog } from '../../components/confirm-dialog/confirm-dialog';
-import { Icon } from '../../components/icon/icon';
 import { button } from '../../components/recipes';
 import { ChatFace, useChatSettings } from '../chat-context';
 import { useAssistant } from './assistant-context';
+import { FootButton } from './foot-button';
 
 /** How often the page looks whether the person finished in the other tab, and for how long. */
 const LOOK_MS = 2500;
@@ -53,7 +53,19 @@ function useConsent() {
       setWaiting(true);
     },
   });
-  return { consent, waiting, start };
+  return {
+    consent,
+    waiting,
+    start,
+    /** Asks for it in a tab opened by the press itself, so the browser accepts it, and with no way back to this one. */
+    ask: () => {
+      const tab = window.open('about:blank', '_blank');
+      if (tab) {
+        tab.opener = null;
+      }
+      start.mutate(tab);
+    },
+  };
 }
 
 /**
@@ -63,22 +75,10 @@ function useConsent() {
  */
 export function AssistantConsent({ children }: { children: ReactNode }): ReactNode {
   const { labels } = useChatSettings();
-  const { consent, waiting, start } = useConsent();
+  const { consent, waiting, start, ask } = useConsent();
   if (consent.data && (consent.data.granted || !consent.data.needed)) {
     return children;
   }
-  const ask = () => {
-    if (consent.isError) {
-      void consent.refetch();
-      return;
-    }
-    // Opened on the click so the browser accepts it, and never given a way back to this window.
-    const tab = window.open('about:blank', '_blank');
-    if (tab) {
-      tab.opener = null;
-    }
-    start.mutate(tab);
-  };
   const failed = consent.isError || start.isError;
   let text = labels.consentText;
   if (waiting) {
@@ -106,7 +106,7 @@ export function AssistantConsent({ children }: { children: ReactNode }): ReactNo
           <Button
             className={`mt-6 ${button({ tone: 'ink', size: 'lg' })}`}
             loading={start.isPending}
-            onClick={ask}
+            onClick={consent.isError ? () => void consent.refetch() : ask}
           >
             {failed || waiting ? labels.retry : labels.consentStart}
           </Button>
@@ -117,16 +117,64 @@ export function AssistantConsent({ children }: { children: ReactNode }): ReactNo
 }
 
 /**
- * Takes the person's permission back, in words at the foot of the history: as a bare icon beside the chat it read as
- * signing out of the product.
+ * The person's permission at the foot of the history, in words: given where the assistant works without it, and taken
+ * back everywhere. As a bare icon beside the chat, taking it back read as signing out of the product.
  */
-export function AssistantConsentEnd() {
+export function AssistantPermission() {
+  const { assistant } = useAssistant();
+  const permission = useConsent();
+  const { granted, needed } = permission.consent.data ?? {};
+  if (granted) {
+    return <TakeBack />;
+  }
+  // A person whose role allows none has none to give, and one who is asked for it gives it where the chat goes.
+  return needed && assistant.consents === 'offered' ? <Give {...permission} /> : null;
+}
+
+/** Offers what the assistant can do with it, and asks for it. */
+function Give({ waiting, start, ask }: ReturnType<typeof useConsent>) {
+  const { labels } = useChatSettings();
+  const [asking, setAsking] = useState(false);
+  let text = labels.consentOfferText;
+  if (waiting) {
+    text = labels.consentWaiting;
+  }
+  if (start.isError) {
+    text = labels.consentFailed;
+  }
+  return (
+    <>
+      <FootButton
+        icon="lock"
+        onClick={() => {
+          start.reset();
+          setAsking(true);
+        }}
+      >
+        {labels.consentOffer}
+      </FootButton>
+      <ConfirmDialog
+        open={asking}
+        title={labels.consentOffer}
+        description={text}
+        busy={start.isPending}
+        confirmLabel={waiting || start.isError ? labels.retry : labels.consentStart}
+        cancelLabel={labels.cancel}
+        onCancel={() => {
+          setAsking(false);
+        }}
+        onConfirm={ask}
+      />
+    </>
+  );
+}
+
+function TakeBack() {
   const { assistant, person } = useAssistant();
   const { labels } = useChatSettings();
   const client = useQueryClient();
   const [asking, setAsking] = useState(false);
-  const { queryKey, queryFn } = assistant.consent(person);
-  const consent = useQuery({ queryKey, queryFn, enabled: false });
+  const { queryKey } = assistant.consent(person);
   const end = useMutation({
     mutationFn: async () => {
       await assistant.resources.endConsent();
@@ -137,27 +185,23 @@ export function AssistantConsentEnd() {
       client.setQueryData(queryKey, { granted: false, needed: true });
     },
   });
-  if (!consent.data?.granted) {
-    return null;
-  }
   return (
-    <div className="px-3 pb-3">
-      <Button
-        className={button({ tone: 'ghost', size: 'sm' })}
+    <>
+      <FootButton
+        icon="lock"
         onClick={() => {
           end.reset();
           setAsking(true);
         }}
       >
-        <Icon name="log-out" />
         {labels.consentEnd}
-      </Button>
+      </FootButton>
       <ConfirmDialog
         open={asking}
         title={labels.consentEndTitle}
         description={end.isError ? labels.consentEndFailed : labels.consentEndText}
         busy={end.isPending}
-        confirmLabel={labels.consentEnd}
+        confirmLabel={labels.consentEndConfirm}
         cancelLabel={labels.cancel}
         onCancel={() => {
           setAsking(false);
@@ -166,6 +210,6 @@ export function AssistantConsentEnd() {
           end.mutate();
         }}
       />
-    </div>
+    </>
   );
 }

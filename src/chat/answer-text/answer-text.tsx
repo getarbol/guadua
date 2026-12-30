@@ -1,6 +1,6 @@
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@ui-sdk/react/hover-card';
 import { createContext, isValidElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +8,8 @@ import remarkGfm from 'remark-gfm';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import type { IconSize } from '../../components/icon/icon';
+import { say } from '../../components/toast/toast';
+import { useChatSettings } from '../chat-context';
 import { ChatDiagram } from '../diagram/chat-diagram';
 
 /** The words an answer says on its own: the copy button of a code block, before and after it copies. */
@@ -122,6 +124,10 @@ export function siteOf(url: string): string {
   }
 }
 
+/** The card that previews a link rested on. */
+const PREVIEW =
+  'raised shadow-dialog z-50 w-[300px] origin-[var(--transform-origin)] rounded-2xl bg-white p-3.5 transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0';
+
 function plainText(children: ReactNode): string {
   if (typeof children === 'string') {
     return children;
@@ -185,12 +191,10 @@ function markdownComponents(labels: AnswerTextLabels): Components {
       </th>
     ),
     td: ({ children }) => <td className="border-hairline border-b py-2.5 pe-6 align-top">{children}</td>,
-    a: ({ href, children }) => {
-      if (!href) {
-        return <span>{children}</span>;
-      }
-      return <Citation href={href} label={citationLabel(children, href)} />;
-    },
+    a: ({ href, children }) => <AnswerAnchor href={href}>{children}</AnswerAnchor>,
+    // A picture is never loaded: the text comes from a model, and its address could carry out what it read. It is a
+    // link the person opens, named as the answer names it.
+    img: ({ src, alt }) => <AnswerAnchor href={src}>{[alt, src && siteOf(src)].find(Boolean)}</AnswerAnchor>,
   };
 }
 
@@ -216,9 +220,73 @@ function AnswerDiagram({ source }: { source: string }) {
 
 const SPANISH_COMPONENTS = markdownComponents(SPANISH);
 
-/** Only web addresses become links: `javascript:` and every other scheme a model might write is dropped. */
-function webOnly(url: string): string | undefined {
-  return /^https?:\/\//iu.test(url) ? url : undefined;
+/** A page of the web. Every other scheme a model might write, `javascript:` first, is dropped unless `linkOf` knows it. */
+const WEB = /^https?:\/\//iu;
+
+const PAGE_LINK =
+  'text-ink decoration-line-2 hover:decoration-ink underline underline-offset-[3px] transition-colors';
+
+/** A link of the answer: a page of the web is a citation, and what `linkOf` knows is the product's own. */
+function AnswerAnchor({ href = '', children }: { href?: string | undefined; children?: ReactNode }) {
+  const { linkOf, renderLink } = useChatSettings();
+  if (WEB.test(href)) {
+    return <Citation href={href} label={citationLabel(children, href)} />;
+  }
+  const link = href ? linkOf?.(href) : undefined;
+  if (!link) {
+    return <span>{children}</span>;
+  }
+  if ('onPress' in link) {
+    return <AnswerAction onPress={link.onPress}>{children}</AnswerAction>;
+  }
+  const page = renderLink({ href: link.href, className: PAGE_LINK, children });
+  return link.preview ? <PreviewedLink link={page} preview={link.preview} /> : page;
+}
+
+/** A page of the product whose record is drawn when rested on, and not before. */
+function PreviewedLink({ link, preview }: { link: ReactElement; preview: () => ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <HoverCard open={open} onOpenChange={setOpen}>
+      <HoverCardTrigger render={link} />
+      {/* Inside a sentence there is room only for spans. */}
+      <HoverCardContent side="top" sideOffset={8} className={`${PREVIEW} block`} render={<span />}>
+        {open && preview()}
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
+/** Something an answer hands over, such as the report it made: pressed, it does it, and says so when it cannot. */
+function AnswerAction({
+  onPress,
+  children,
+}: {
+  onPress: (words: string) => Promise<void>;
+  children?: ReactNode;
+}) {
+  const { labels } = useChatSettings();
+  const [busy, setBusy] = useState(false);
+  const press = async () => {
+    setBusy(true);
+    await onPress(textOf(children)).catch(() => {
+      say(labels.viewerUnavailable);
+    });
+    setBusy(false);
+  };
+  return (
+    <Button
+      aria-busy={busy}
+      disabled={busy}
+      onClick={() => {
+        void press();
+      }}
+      className="bg-paper text-ink hover:bg-ghost inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 align-middle text-[14px] transition-colors"
+    >
+      <Icon name="download" className="text-muted shrink-0" />
+      <span className="truncate">{children}</span>
+    </Button>
+  );
 }
 
 // A paragraph keeps its element as words join it, so each one fades in once, when it appears (`ui-enter`, brand.css).
@@ -252,8 +320,9 @@ const ENTERING =
  * An assistant's answer, written in Markdown (with GitHub's tables and lists), as a person reads it: headings scaled to
  * the 15 px text, code blocks with a copy button, a ```mermaid block drawn as a diagram (`ChatDiagram`), and every link
  * a quiet citation pill named after its site. While
- * `streaming`, the text flows in a few words at a time and each new paragraph fades in once. Raw HTML and images in the
- * text are never drawn, and only `http(s)` links are kept: the text comes from a model.
+ * `streaming`, the text flows in a few words at a time and each new paragraph fades in once. Raw HTML is never drawn, a
+ * picture is a link to it, and only `http(s)` links are kept, and those the product knows (`linkOf`): the text comes
+ * from a model.
  *
  * @example
  * <AnswerSources.Provider value={sources}>
@@ -273,6 +342,7 @@ export function AnswerText({
   labels?: Partial<AnswerTextLabels>;
 }) {
   const shown = useSmoothText(text, streaming);
+  const { linkOf } = useChatSettings();
   const copy = labels?.copy;
   const copied = labels?.copied;
   const components = useMemo(
@@ -292,8 +362,7 @@ export function AnswerText({
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkPercentWhole]}
           skipHtml
-          disallowedElements={['img']}
-          urlTransform={webOnly}
+          urlTransform={(address) => (WEB.test(address) || linkOf?.(address) ? address : undefined)}
           components={components}
         >
           {shown}
@@ -354,11 +423,7 @@ export function Citation({ href, label }: { href: string; label: string }) {
       >
         <span className="truncate">{label}</span>
       </HoverCardTrigger>
-      <HoverCardContent
-        side="top"
-        sideOffset={8}
-        className="raised shadow-dialog z-50 w-[300px] origin-[var(--transform-origin)] rounded-2xl bg-white p-3.5 transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
-      >
+      <HoverCardContent side="top" sideOffset={8} className={PREVIEW}>
         <a href={href} target="_blank" rel="noopener noreferrer" className="block no-underline">
           <span className="text-muted flex items-center gap-1.5 text-[12px]">
             <SiteIcon url={href} size={14} />

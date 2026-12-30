@@ -102,6 +102,8 @@ export interface ChatLabels {
   shortcuts: string;
   noShortcut: string;
   removeContext: (part: string) => string;
+  /** Before the name of the record on screen, over the field. */
+  onScreen: string;
   mentions: string;
   noMention: string;
 
@@ -230,6 +232,22 @@ export interface ChatLabels {
   viewerUnavailable: string;
   viewerPage: (name: string, page: number) => string;
 
+  // What it remembers
+  memory: string;
+  memoryDetail: string;
+  memoryMine: string;
+  memoryMineDetail: string;
+  memoryShared: string;
+  memorySharedDetail: string;
+  memoryEmpty: string;
+  memoryUnavailable: string;
+  forget: string;
+  forgetNote: (text: string) => string;
+  forgetNoteTitle: string;
+  forgetNoteBody: string;
+  forgetSharedNoteBody: string;
+  forgetNoteAgent: string;
+
   // Requests other than an approval
   signInTitle: (service: string) => string;
   signInAction: string;
@@ -238,6 +256,8 @@ export interface ChatLabels {
   // The docked chat
   openChat: string;
   closeChat: string;
+  /** Goes on with the docked conversation in the assistant's own page. */
+  openPage: string;
 
   // The person's permission for the assistant to work with their account
   consentTitle: string;
@@ -246,9 +266,13 @@ export interface ChatLabels {
   consentOpening: string;
   consentWaiting: string;
   consentFailed: string;
+  /** Offered where the assistant works without it: the button, and what it adds. */
+  consentOffer: string;
+  consentOfferText: string;
   consentEnd: string;
   consentEndTitle: string;
   consentEndText: string;
+  consentEndConfirm: string;
   consentEndFailed: string;
 }
 
@@ -332,6 +356,7 @@ export const CHAT_SPANISH: ChatLabels = {
   shortcuts: 'Atajos',
   noShortcut: 'Ningún atajo con ese nombre',
   removeContext: (part) => `Quitar «${part}» de la pregunta`,
+  onScreen: 'En pantalla',
   mentions: 'Mencionar',
   noMention: 'Nada con ese nombre',
 
@@ -466,23 +491,44 @@ export const CHAT_SPANISH: ChatLabels = {
   viewerUnavailable: 'No se pudo abrir el documento. Inténtalo de nuevo.',
   viewerPage: (name, page) => `${name}, página ${page}`,
 
+  memory: 'Memoria',
+  memoryDetail: 'Notas que Arbi conserva entre conversaciones, a solicitud tuya.',
+  memoryMine: 'Tus notas',
+  memoryMineDetail: 'Solo tú las ves',
+  memoryShared: 'De tu organización',
+  memorySharedDetail: 'Arbi las usa con todo tu equipo',
+  memoryEmpty: 'Sin notas guardadas',
+  memoryUnavailable: 'No se pudo cargar la memoria',
+  forget: 'Olvidar',
+  forgetNote: (text) => `Olvidar «${text}»`,
+  forgetNoteTitle: '¿Olvidar esta nota?',
+  forgetNoteBody: 'Arbi deja de usarla en tus conversaciones nuevas.',
+  forgetSharedNoteBody: 'Arbi deja de usarla con todo tu equipo.',
+  forgetNoteAgent: 'Olvidar la nota de forma permanente',
+
   signInTitle: (service) => `Falta conectar ${service}`,
   signInAction: 'Conectar',
   requestTitle: 'Respuesta requerida',
 
   openChat: 'Arbi',
   closeChat: 'Cerrar Arbi',
+  openPage: 'Abrir en la página de Arbi',
 
-  consentTitle: 'Acceso de Arbi pendiente',
+  consentTitle: 'Permiso de Arbi pendiente',
   consentText: 'Arbi trabaja con tu cuenta en esta organización.',
-  consentStart: 'Iniciar sesión',
+  consentStart: 'Dar permiso',
   consentOpening: 'Abriendo Arbi…',
-  consentWaiting: 'Inicio de sesión abierto en otra pestaña.',
-  consentFailed: 'No se pudo iniciar sesión. El navegador no abrió la otra pestaña.',
-  consentEnd: 'Cerrar sesión en Arbi',
-  consentEndTitle: '¿Cerrar sesión en Arbi?',
-  consentEndText: 'Arbi deja de actuar con tu cuenta en esta organización. El historial se conserva.',
-  consentEndFailed: 'No se pudo cerrar la sesión. Inténtalo de nuevo.',
+  consentWaiting: 'Permiso abierto en otra pestaña.',
+  consentFailed: 'No se pudo dar el permiso. El navegador no abrió la otra pestaña.',
+  consentOffer: 'Dar permiso a Arbi',
+  consentOfferText:
+    'Con tu permiso, Arbi consulta también los demás productos de Árbol que usas en esta organización y sigue una tarea cuando cierras la página.',
+  consentEnd: 'Quitar permiso a Arbi',
+  consentEndTitle: '¿Quitar el permiso a Arbi?',
+  consentEndText:
+    'Arbi deja de trabajar con tu cuenta en esta organización, en todos los productos y en WhatsApp. El historial se conserva.',
+  consentEndConfirm: 'Quitar permiso',
+  consentEndFailed: 'No se pudo quitar el permiso. Inténtalo de nuevo.',
 };
 
 /** The chat's words in English. */
@@ -564,6 +610,7 @@ export const CHAT_ENGLISH: ChatLabels = {
   shortcuts: 'Shortcuts',
   noShortcut: 'No shortcut by that name',
   removeContext: (part) => `Remove «${part}» from the question`,
+  onScreen: 'On screen',
   mentions: 'Mention',
   noMention: 'Nothing by that name',
 
@@ -698,21 +745,42 @@ export const CHAT_ENGLISH: ChatLabels = {
   viewerUnavailable: 'The document could not be opened. Try again.',
   viewerPage: (name, page) => `${name}, page ${page}`,
 
+  memory: 'Memory',
+  memoryDetail: 'Notes Arbi keeps from one conversation to the next, at your request.',
+  memoryMine: 'Your notes',
+  memoryMineDetail: 'Only you see them',
+  memoryShared: 'Your organization’s',
+  memorySharedDetail: 'Arbi uses them with your whole team',
+  memoryEmpty: 'No saved notes',
+  memoryUnavailable: 'The memory could not be loaded',
+  forget: 'Forget',
+  forgetNote: (text) => `Forget “${text}”`,
+  forgetNoteTitle: 'Forget this note?',
+  forgetNoteBody: 'Arbi stops using it in your new conversations.',
+  forgetSharedNoteBody: 'Arbi stops using it with your whole team.',
+  forgetNoteAgent: 'Forget the note for good',
+
   signInTitle: (service) => `${service} is not connected`,
   signInAction: 'Connect',
   requestTitle: 'Response required',
 
   openChat: 'Arbi',
   closeChat: 'Close Arbi',
+  openPage: 'Open on Arbi’s page',
 
-  consentTitle: 'Arbi access pending',
+  consentTitle: 'Arbi needs your permission',
   consentText: 'Arbi works with your account in this organization.',
-  consentStart: 'Sign in',
+  consentStart: 'Give permission',
   consentOpening: 'Opening Arbi…',
-  consentWaiting: 'Sign-in is open in another tab.',
-  consentFailed: 'Could not sign in. The browser did not open the other tab.',
-  consentEnd: 'Sign out of Arbi',
-  consentEndTitle: 'Sign out of Arbi?',
-  consentEndText: 'Arbi stops acting with your account in this organization. The history is kept.',
-  consentEndFailed: 'Could not sign out. Try again.',
+  consentWaiting: 'The permission is open in another tab.',
+  consentFailed: 'Could not give permission. The browser did not open the other tab.',
+  consentOffer: 'Give Arbi permission',
+  consentOfferText:
+    'With your permission, Arbi also reads the other Arbol products you use in this organization, and goes on with a task when you close the page.',
+  consentEnd: 'Take back Arbi’s permission',
+  consentEndTitle: 'Take back Arbi’s permission?',
+  consentEndText:
+    'Arbi stops working with your account in this organization, in every product and on WhatsApp. The history is kept.',
+  consentEndConfirm: 'Take it back',
+  consentEndFailed: 'Could not take the permission back. Try again.',
 };

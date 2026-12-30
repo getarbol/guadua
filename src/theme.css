@@ -18,11 +18,7 @@
  * - `@source`: Tailwind scans Guadua's own files, so the classes its components use are generated.
  */
 
-/* Arbol's open typefaces (getarbol.com/design.md), bundled by the application and served from its origin. */
-@import '@fontsource-variable/schibsted-grotesk';
-@import '@fontsource-variable/newsreader';
-@import '@fontsource-variable/funnel-display';
-@import '@fontsource-variable/martian-mono';
+@import './fonts.css';
 
 @import './brand.css' layer(components);
 
@@ -109,26 +105,6 @@
   --shadow-hairline: inset 0 0 0 1px var(--hairline);
 }
 
-/*
- * A number in one face (docs/ui-system.md, "One face for a number"). `Arbol Digits` is Funnel Display limited to the
- * ten digits, placed first in the sans: the browser takes digits from it and every other sign from the face behind
- * it, so a number looks the same in a row, a field, a table or a paragraph with nothing to ask for. It is sized to
- * the sans (a Funnel digit is 0.695 em tall, a Schibsted one 0.727) and carries its line metrics, so a line with a
- * number is as tall as one without.
- */
-@font-face {
-  font-family: 'Arbol Digits';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 800;
-  src: url('@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range: U+30-39;
-  size-adjust: 104.6%;
-  ascent-override: 97.66%;
-  descent-override: 25.78%;
-  line-gap-override: 0%;
-}
 /* The serif keeps its own digits: beside its light strokes Funnel's read as bold ("One face for a number"). */
 :root {
   --sans: 'Arbol Digits', 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, Helvetica, sans-serif;

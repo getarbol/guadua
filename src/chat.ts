@@ -46,7 +46,7 @@ export type { LiveCaptionsLabels } from './chat/live-captions/live-captions';
 export { CHAT_ENGLISH, CHAT_SPANISH } from './chat/labels';
 export type { ChatLabels } from './chat/labels';
 export { ChatFace, ChatProvider, useChatSettings } from './chat/chat-context';
-export type { ChatSettings, ResolvedChatSettings } from './chat/chat-context';
+export type { AnswerLink, ChatSettings, ResolvedChatSettings } from './chat/chat-context';
 export type {
   ChatApproval,
   ChatBranch,
@@ -54,6 +54,7 @@ export type {
   ChatChartData,
   ChatChartGroup,
   ChatChartPoint,
+  ChatContext,
   ChatConversation,
   ChatDocument,
   ChatFile,
@@ -62,6 +63,7 @@ export type {
   ChatLive,
   ChatMention,
   ChatMessage,
+  ChatNote,
   ChatPanelGroup,
   ChatReminder,
   ChatRole,
@@ -116,10 +118,11 @@ export { ConversationList } from './chat/conversation-list/conversation-list';
 export type { ConversationDeletion } from './chat/conversation-list/conversation-list';
 export { ChatReminders } from './chat/reminders/chat-reminders';
 export { DocumentsDialog } from './chat/documents/documents-dialog';
+export { NotesDialog } from './chat/notes/notes-dialog';
 export { ChatLayout, downloadTranscript, transcriptOf } from './chat/layout/chat-layout';
 export { ALL_ANSWERS, ChatSideContext } from './chat/layout/chat-side';
 export type { ChatSide } from './chat/layout/chat-side';
-export { ChatButton, ChatDrawer } from './chat/drawer/chat-drawer';
+export { ChatButton, ChatDrawer, ChatPanel } from './chat/drawer/chat-drawer';
 export {
   MENTION_SCHEME,
   draftPieces,
