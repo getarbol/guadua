@@ -19,14 +19,18 @@ import { OWN, describeOwn } from './assistant-own';
 const WORDS = {
   es: {
     locale: 'es-CO',
-    chat: CHAT_SPANISH,
+    // What it reminds the person of outlives the conversation it was asked in.
+    chat: {
+      ...CHAT_SPANISH,
+      deleteAllBody: 'Se eliminan los mensajes. Los recordatorios se conservan.',
+    },
     approval: APPROVAL_SPANISH,
     attach: { labels: REFUSALS_SPANISH, thumbLabels: THUMB_SPANISH },
     dictation: DICTATION_SPANISH,
   },
   en: {
     locale: 'en',
-    chat: CHAT_ENGLISH,
+    chat: { ...CHAT_ENGLISH, deleteAllBody: 'Messages are deleted. Reminders are kept.' },
     approval: APPROVAL_ENGLISH,
     attach: { labels: REFUSALS_ENGLISH, thumbLabels: THUMB_ENGLISH },
     dictation: DICTATION_ENGLISH,
