@@ -50,11 +50,11 @@ function queryOf(input: unknown): string | undefined {
 }
 
 /**
- * How Guadua reads a step when the product gives no `readStep`: its kind's words (`labels.stepRunning`,
+ * How Guadua reads a step the product's `readStep` does not: its kind's words (`labels.stepRunning`,
  * `labels.stepDone`), and as its detail the words it searched with, the record it read, or how many it found.
  *
  * @example
- * readStep={(step) => foliumReading(step) ?? defaultStepReading(step, labels)}
+ * defaultStepReading(step, CHAT_SPANISH); // { kind: 'web', title: 'Buscó en internet', detail: 'dosis de metformina' }
  */
 export function defaultStepReading(
   step: ChatStep,
@@ -92,7 +92,7 @@ export function stepTitleOf(reading: StepReading, step: ChatStep, labels: ChatLa
 export function useStepTitle(): (step: ChatStep) => string {
   const { labels, readStep, reading } = useChatSettings();
   return (step) => {
-    const read = readStep ? readStep(step) : defaultStepReading(step, labels, reading);
+    const read = readStep?.(step) ?? defaultStepReading(step, labels, reading);
     return stepTitleOf(read, step, labels);
   };
 }
@@ -130,8 +130,11 @@ export function chatPanelGroups(messages: readonly ChatMessage[], untitled = '')
   return groups;
 }
 
-/** Reads a step into words. */
-export type ReadStep = (step: ChatStep) => StepReading;
+/** Reads a step into words. Return undefined to keep Guadua's reading (`defaultStepReading`). */
+export type ReadStep = (step: ChatStep) => StepReading | undefined;
+
+/** A step already read, by the product or by Guadua. */
+type Read = (step: ChatStep) => StepReading;
 
 /**
  * Names several steps in a row that read alike as one line: eight reads of a consultation are «Revisó 8 consultas».
@@ -172,7 +175,7 @@ export function StepsPanel({
    * closed, at the same pace, so their hairlines are one line as the panel opens. Default false.
    */
   compact?: boolean;
-  /** Reads a step into words. Default the provider's `readStep`, then `defaultStepReading`. */
+  /** Reads a step into words. Default the provider's `readStep`; what neither reads, `defaultStepReading` does. */
   readStep?: ReadStep | undefined;
   /** Names a line of several steps. */
   readSteps?: ReadSteps | undefined;
@@ -193,8 +196,8 @@ export function StepsPanel({
     const found = scroller.current?.querySelector<HTMLElement>(`[data-group="${CSS.escape(target)}"]`);
     found?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [target]);
-  const read: ReadStep =
-    readStep ?? settings.readStep ?? ((step) => defaultStepReading(step, words, stepReading));
+  const own = readStep ?? settings.readStep;
+  const read: Read = (step) => own?.(step) ?? defaultStepReading(step, words, stepReading);
   const readLine = readSteps ?? settings.readSteps;
   return (
     <div className="flex h-full flex-col">
@@ -279,7 +282,7 @@ function TurnContents({
   labels,
 }: {
   turn: ChatTurn;
-  read: ReadStep;
+  read: Read;
   readSteps: ReadSteps | undefined;
   reading: ReadingOptions | undefined;
   labels: ChatLabels;
@@ -399,7 +402,7 @@ interface StepLine {
 
 function stepLines(
   steps: readonly ChatStep[],
-  read: ReadStep,
+  read: Read,
   readSteps: ReadSteps | undefined,
   labels: ChatLabels
 ): StepLine[] {
@@ -541,7 +544,7 @@ function StepList({
   labels,
 }: {
   steps: readonly ChatStep[];
-  read: ReadStep;
+  read: Read;
   readSteps: ReadSteps | undefined;
   reading: ReadingOptions | undefined;
   labels: ChatLabels;

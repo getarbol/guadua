@@ -26,6 +26,12 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   `REFUSALS_ENGLISH`, `REFUSALS_SPANISH`, `THUMB_ENGLISH` and `THUMB_SPANISH` say those of the approvals, the dictation
   and the documents in both languages, as `CHAT_ENGLISH` does.
 
+- `readStep` may return undefined for a step the product has no words for, and Guadua reads it from its kind: «Buscó en
+  internet · dosis de metformina». Those words say what the assistant did («Revisó los datos», «Consultó a un
+  especialista») instead of naming it («Datos revisados», «Consulta a especialista»), as every product already said.
+
+- `ChatReminders`: the links of a reminder that do not fit in its line go on to the next one instead of being cut.
+
 - `eveStepKind`: an operation that saves or fills something is a write, and what the assistant keeps of its own (its
   reminders, its notes, the person's templates) is no longer a read of the product.
 

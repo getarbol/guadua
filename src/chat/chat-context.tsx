@@ -33,10 +33,11 @@ export interface ChatSettings {
   /** Opens a document over the conversation. `ChatThread` sets it when it is given `readFile`. */
   openFile?: ((file: ChatFile) => void) | undefined;
   /**
-   * Reads one of the assistant's steps into words: what it did and on what («Revisó la consulta · 12 de marzo»).
-   * Default `defaultStepReading`, from the step's kind. Guadua never shows a tool's name.
+   * Reads one of the assistant's steps into words: what it did and on what («Revisó la consulta · 12 de marzo»). What
+   * it returns undefined for, and without it, reads as `defaultStepReading` says, from the step's kind. Guadua never
+   * shows a tool's name.
    */
-  readStep?: ((step: ChatStep) => StepReading) | undefined;
+  readStep?: ((step: ChatStep) => StepReading | undefined) | undefined;
   /** Names several steps in a row that read alike as one line («Revisó 8 consultas»). */
   readSteps?: ((steps: readonly ChatStep[], title: string) => string | undefined) | undefined;
   /** How a step's record reads in its dialog: the product's field names and values. */
