@@ -104,12 +104,12 @@
     "fix": "bun lint --fix && bun fmt",
     "fmt": "bun fmt",
     "lint": "bun lint",
-    "verify": "vp run typecheck && vp run check && vp pack && vp run site:build && vp run site:check && vp run verify:package",
+    "verify": "bun run typecheck && bun run check && bun run build && bun run site:build && bun run site:check && bun run verify:package",
     "verify:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./theme.css ./brand.css ./audio/pcm-capture.worklet.js",
     "prepare": "vp config",
     "postinstall": "node scripts/install-skills.mjs",
     "deploy": "vp run site:build && bun run --cwd site deploy",
-    "release": "vp run verify && npm publish --access public",
+    "release": "bun run verify && npm publish --access public",
     "test": "bun test"
   },
   "dependencies": {

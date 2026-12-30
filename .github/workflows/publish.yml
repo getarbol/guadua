@@ -59,7 +59,7 @@ jobs:
           node-version: '24.22.x'
           registry-url: https://registry.npmjs.org
       - run: bun install --frozen-lockfile --ignore-scripts
-      # Types, lint, design rules, package build, site build and static package checks. No test suites.
+      # Publishing runs static and build checks. Test runs require an explicit request.
       - run: bun run verify
 
       - name: Find the last GitHub release

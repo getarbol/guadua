@@ -21,7 +21,7 @@ You need [Bun](https://bun.sh) 1.5 and Node.js 22.18 or later. Bun formats, lint
 3. Before opening a pull request:
 
    ```bash
-   bun run verify          # types, Bun checks, the system's check, vp pack, the site build and the package checks
+   bun run verify          # types, formatting, lint, design rules, and package and site builds and checks
    ```
 
 4. Describe user-visible changes under `## Unreleased` at the top of `CHANGELOG.md`. Leave the version to the workflow.

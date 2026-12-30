@@ -74,7 +74,7 @@ bun run dev          # the documentation site
 bun run typecheck
 bun run check        # Bun formatting, typed lint and the design-system check
 bun run fix
-bun run verify       # everything above, vp pack, the site build and the package checks
+bun run verify       # static checks, the package and site builds and checks
 bun run release      # verify, then npm publish from this machine: only when the workflow cannot (it asks for 2FA)
 bun run deploy       # build the site and deploy it to Cloudflare (Worker project-arbol-guadua)
 ```
@@ -84,5 +84,4 @@ Astro's Cloudflare adapter. On `main`, `.github/workflows/publish.yml` verifies 
 the installed files and public manifest against the last release, records the new version and dated changelog
 when needed, publishes via npm trusted publishing with provenance and creates the corresponding GitHub release.
 The production Git connection in Workers Builds publishes the site from main. Keep the
-workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to resume an interrupted package publication. To publish only prose, start a production build in Cloudflare. The only automated tests are `src/format/dates.test.ts`
-(`bun test`), which neither `verify` nor a workflow starts. Never run tests unless a person asks for that run.
+workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to resume an interrupted package publication. To publish only prose, start a production build in Cloudflare. When a person requests the date-format suite, run `bun run verify && bun test`. The publish workflow runs `verify` on its own.
