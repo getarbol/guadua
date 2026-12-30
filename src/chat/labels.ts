@@ -392,7 +392,7 @@ export const CHAT_SPANISH: ChatLabels = {
   panelEmpty: 'Sin fuentes ni pasos',
   web: 'Web',
   steps: 'Pasos',
-  results: (total) => `${total} resultados`,
+  results: (total) => (total === 1 ? '1 resultado' : `${total} resultados`),
   more: (total) => `+${total} más`,
   stepRunning: {
     web: 'Buscando en internet',
@@ -654,7 +654,7 @@ export const CHAT_ENGLISH: ChatLabels = {
   panelEmpty: 'No sources or steps',
   web: 'Web',
   steps: 'Steps',
-  results: (total) => `${total} results`,
+  results: (total) => (total === 1 ? '1 result' : `${total} results`),
   more: (total) => `+${total} more`,
   stepRunning: {
     web: 'Searching the web',

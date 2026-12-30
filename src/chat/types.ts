@@ -58,6 +58,14 @@ export interface StepReading {
   detail?: string | undefined;
 }
 
+/**
+ * Reads one of the product's own steps into words: its line is enough («Revisó la consulta»). What it leaves out, and
+ * every step it returns undefined for, reads as `defaultStepReading` says. Guadua never shows a tool's name.
+ */
+export type ReadStep = (
+  step: ChatStep
+) => (Pick<StepReading, 'title'> & Partial<Omit<StepReading, 'title'>>) | undefined;
+
 /** One labelled number of a chart. */
 export interface ChatChartPoint {
   label: string;

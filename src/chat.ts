@@ -74,6 +74,7 @@ export type {
   ChatStepKind,
   ChatSuggestion,
   ChatTurn,
+  ReadStep,
   StepReading,
 } from './chat/types';
 
@@ -104,12 +105,13 @@ export { ChatDiagram } from './chat/diagram/chat-diagram';
 export { ChatChartsReport, ChatReport } from './chat/report/chat-report';
 export {
   StepsPanel,
+  askedWith,
   chatPanelGroups,
   defaultStepReading,
   stepTitleOf,
   useStepTitle,
 } from './chat/steps/steps-panel';
-export type { ReadStep, ReadSteps } from './chat/steps/steps-panel';
+export type { ReadSteps } from './chat/steps/steps-panel';
 export { ChatFileViewer } from './chat/file-viewer/chat-file-viewer';
 export { describeApprovals } from './chat/approval-card/describe-approvals';
 export type { ApprovalRequest, DescribeApprovalsOptions } from './chat/approval-card/describe-approvals';

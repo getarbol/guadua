@@ -95,7 +95,7 @@ export function DataInspector({
   const words = { ...LABELS, ...labels };
   const [view, setView] = useState<View>('summary');
   const sent = readableFields(input, reading);
-  const items = itemsOf(output);
+  const items = itemsOf(output, reading);
   const answer = items ? [] : readableFields(output, reading);
   const summarized = failed || sent.length > 0 || items !== undefined || answer.length > 0;
   return (

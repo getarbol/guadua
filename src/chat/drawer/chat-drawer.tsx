@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
+import { iconButton } from '../../components/recipes';
+import { Tip } from '../../components/tip/tip';
 import { useShortcut } from '../../hooks/use-shortcut';
 import { ChatFace, useChatSettings } from '../chat-context';
 import type { ChatLabels } from '../labels';
@@ -44,14 +46,11 @@ export function ChatPanel({
           {title ?? words.assistant}
         </h2>
         {actions}
-        <Button
-          aria-label={words.closeChat}
-          title={words.closeChat}
-          onClick={onClose}
-          className="text-muted hover:bg-ghost hover:text-ink grid size-9 place-items-center rounded-full transition-colors"
-        >
-          <Icon name="x" size={18} />
-        </Button>
+        <Tip label={words.closeChat} side="bottom">
+          <Button aria-label={words.closeChat} className={iconButton} onClick={onClose}>
+            <Icon name="x" size={18} />
+          </Button>
+        </Tip>
       </header>
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
     </>

@@ -56,7 +56,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `Guest` and `@arbol-ai/guadua/guest.css`: a piece of Guadua, such as the assistant's chat, inside a product drawn with
   another library. Its whole look, already built and kept to that piece: no Tailwind to configure and no class that
-  collides. Samán and Caoba draw Arbi this way.
+  collides. What the product puts inside it, such as its menu's button, goes in a `Host` and looks as it does outside.
+  Samán and Caoba draw Arbi this way.
 
 - `ArbiFace`: Arbi's face, which each product drew on its own, and the one an `AssistantProvider` shows unless told
   another. With `alive` and `@arbol-ai/guadua/arbi-face.css` it breathes and looks around while the pointer rests on what
@@ -67,6 +68,10 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   header, for a product whose frame draws none on that page.
 
 - `Toaster`: with several on the page, one says each toast.
+
+- `readStep` says only what a step did («Revisó la consulta»): Guadua adds what tells it from the others on its line, the
+  record it read before the words it searched with, and how many it found. `lists` in `ReadingOptions` names the fields in
+  which a product's lists come, and `askedWith` reads the words a call searched with.
 
 - `greeting` in `@arbol-ai/guadua/format`: «Buenos días, Ana», by the hour of the time zone.
 

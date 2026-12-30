@@ -11,6 +11,8 @@ export interface ReadingOptions extends FormatOptions {
   fieldLabels?: Record<string, string | null>;
   /** A value's words: the API's `active` as «En uso». */
   valueWords?: Record<string, string>;
+  /** The fields in which the product's lists come, beside `data`, `results` and `items`: `['rows', 'entries']`. */
+  lists?: readonly string[];
   /** Names a record in one line («Marta Gómez · 7 dic · General»); falls back on its name, title or label. */
   subjectOf?: (value: Record<string, unknown>) => string | undefined;
   /** How a true and a false are said. Default «Sí» and «No». */
@@ -91,8 +93,8 @@ export function subjectOf(value: unknown, options: ReadingOptions = {}): string 
   return options.subjectOf?.(value) ?? nameOf(value);
 }
 
-/** The items of a list answer: an array, or the `data`, `results` or `items` of a page. */
-export function itemsOf(value: unknown): unknown[] | undefined {
+/** The items of a list answer: an array, the `data`, `results` or `items` of a page, or one of the product's `lists`. */
+export function itemsOf(value: unknown, { lists = [] }: ReadingOptions = {}): unknown[] | undefined {
   if (Array.isArray(value)) {
     const list: unknown[] = value;
     return list;
@@ -100,7 +102,7 @@ export function itemsOf(value: unknown): unknown[] | undefined {
   if (!isRecord(value)) {
     return undefined;
   }
-  for (const entry of [value.data, value.results, value.items]) {
+  for (const entry of ['data', 'results', 'items', ...lists].map((field) => value[field])) {
     if (Array.isArray(entry)) {
       const list: unknown[] = entry;
       return list;

@@ -5,6 +5,7 @@ import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import type { IconName } from '../../components/icon/icon';
 import { iconButton } from '../../components/recipes';
+import { Tip } from '../../components/tip/tip';
 import { useChatSettings } from '../chat-context';
 import { ChatPanel } from '../drawer/chat-drawer';
 import { AssistantChat } from './assistant-chat';
@@ -114,8 +115,10 @@ function BarButton({
   onClick: () => void;
 }) {
   return (
-    <Button aria-label={label} aria-expanded={open} title={label} className={iconButton} onClick={onClick}>
-      <Icon name={icon} size={18} />
-    </Button>
+    <Tip label={label} side="bottom">
+      <Button aria-label={label} aria-expanded={open} className={iconButton} onClick={onClick}>
+        <Icon name={icon} size={18} />
+      </Button>
+    </Tip>
   );
 }

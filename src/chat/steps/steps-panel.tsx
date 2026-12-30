@@ -8,7 +8,7 @@ import {
   CollapsibleTrigger,
 } from '../../components/collapsible/collapsible';
 import { DataInspector } from '../../components/data-inspector/data-inspector';
-import { isRecord, itemsOf, subjectOf } from '../../components/data-inspector/reading';
+import { isRecord, itemsOf, plainValue, subjectOf } from '../../components/data-inspector/reading';
 import type { ReadingOptions } from '../../components/data-inspector/reading';
 import { Icon } from '../../components/icon/icon';
 import type { IconName } from '../../components/icon/icon';
@@ -22,6 +22,7 @@ import type {
   ChatStep,
   ChatStepKind,
   ChatTurn,
+  ReadStep,
   StepReading,
 } from '../types';
 
@@ -35,8 +36,13 @@ const ICONS: Record<ChatStepKind, IconName> = {
 
 const QUERY_FIELDS = ['query', 'q', 'search', 'objective', 'question', 'url'];
 
-/** The words a call searched with, from its input or the body it sent. */
-function queryOf(input: unknown): string | undefined {
+/**
+ * The words a call searched with, from its input or the body it sent.
+ *
+ * @example
+ * askedWith({ body: { search: 'hipertensión' } }); // 'hipertensión'
+ */
+export function askedWith(input: unknown): string | undefined {
   if (!isRecord(input)) {
     return undefined;
   }
@@ -46,12 +52,20 @@ function queryOf(input: unknown): string | undefined {
       return value.trim();
     }
   }
-  return input.body ? queryOf(input.body) : undefined;
+  return input.body ? askedWith(input.body) : undefined;
+}
+
+/** What tells a step from the others on its line: the record it read, the words it searched with, or how many it found. */
+function detailOf({ input, output }: ChatStep, labels: ChatLabels, reading: ReadingOptions) {
+  const items = itemsOf(output, reading);
+  const record = isRecord(output) && !items ? subjectOf(output, reading) : undefined;
+  const found = items ? labels.results(items.length) : plainValue(output, reading);
+  return record ?? askedWith(input) ?? found;
 }
 
 /**
  * How Guadua reads a step the product's `readStep` does not: its kind's words (`labels.stepRunning`,
- * `labels.stepDone`), and as its detail the words it searched with, the record it read, or how many it found.
+ * `labels.stepDone`), and as its detail the record it read, the words it searched with, or how many it found.
  *
  * @example
  * defaultStepReading(step, CHAT_SPANISH); // { kind: 'web', title: 'Buscó en internet', detail: 'dosis de metformina' }
@@ -63,15 +77,7 @@ export function defaultStepReading(
 ): StepReading {
   const kind = step.kind ?? 'other';
   const title = step.live ? labels.stepRunning[kind] : labels.stepDone[kind];
-  const query = queryOf(step.input);
-  if (query) {
-    return { kind, title, detail: query };
-  }
-  const items = itemsOf(step.output);
-  if (items) {
-    return { kind, title, detail: labels.results(items.length) };
-  }
-  return { kind, title, detail: subjectOf(step.output, reading) };
+  return { kind, title, detail: detailOf(step, labels, reading) };
 }
 
 /** The line a step is read by: what it did, what it is doing, or that it could not. */
@@ -92,7 +98,7 @@ export function stepTitleOf(reading: StepReading, step: ChatStep, labels: ChatLa
 export function useStepTitle(): (step: ChatStep) => string {
   const { labels, readStep, reading } = useChatSettings();
   return (step) => {
-    const read = readStep?.(step) ?? defaultStepReading(step, labels, reading);
+    const read = { ...defaultStepReading(step, labels, reading), ...readStep?.(step) };
     return stepTitleOf(read, step, labels);
   };
 }
@@ -129,9 +135,6 @@ export function chatPanelGroups(messages: readonly ChatMessage[], untitled = '')
   }
   return groups;
 }
-
-/** Reads a step into words. Return undefined to keep Guadua's reading (`defaultStepReading`). */
-export type ReadStep = (step: ChatStep) => StepReading | undefined;
 
 /** A step already read, by the product or by Guadua. */
 type Read = (step: ChatStep) => StepReading;
@@ -175,7 +178,7 @@ export function StepsPanel({
    * closed, at the same pace, so their hairlines are one line as the panel opens. Default false.
    */
   compact?: boolean;
-  /** Reads a step into words. Default the provider's `readStep`; what neither reads, `defaultStepReading` does. */
+  /** Reads a step into words. Default the provider's `readStep`; what neither says, `defaultStepReading` does. */
   readStep?: ReadStep | undefined;
   /** Names a line of several steps. */
   readSteps?: ReadSteps | undefined;
@@ -197,7 +200,7 @@ export function StepsPanel({
     found?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [target]);
   const own = readStep ?? settings.readStep;
-  const read: Read = (step) => own?.(step) ?? defaultStepReading(step, words, stepReading);
+  const read: Read = (step) => ({ ...defaultStepReading(step, words, stepReading), ...own?.(step) });
   const readLine = readSteps ?? settings.readSteps;
   return (
     <div className="flex h-full flex-col">

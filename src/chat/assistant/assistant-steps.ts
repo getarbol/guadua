@@ -1,9 +1,6 @@
-import type { ReadingOptions } from '../../components/data-inspector/reading';
 import { eveStepKind } from '../eve/turn';
 import type { EveTurnOptions } from '../eve/turn';
-import type { ChatLabels } from '../labels';
-import { defaultStepReading } from '../steps/steps-panel';
-import type { ChatStep, ChatStepKind, StepReading } from '../types';
+import type { ChatStep, ChatStepKind } from '../types';
 
 /** A step's words: done, and while it runs. */
 type Words = readonly [done: string, running: string];
@@ -92,13 +89,8 @@ export const sharedStepKind =
   (part) =>
     SHARED[part.name]?.kind ?? kindOf(part);
 
-/** One of those steps in words, with what Guadua says of any step beside them; undefined for the rest. */
-export function readSharedStep(
-  step: ChatStep,
-  language: 'es' | 'en',
-  labels: ChatLabels,
-  reading: ReadingOptions | undefined
-): StepReading | undefined {
-  const words = SHARED[step.name]?.[language];
-  return words && { ...defaultStepReading(step, labels, reading), title: words[step.live ? 1 : 0] };
+/** One of those steps in words; undefined for the rest. */
+export function readSharedStep({ live, name }: ChatStep, language: 'es' | 'en') {
+  const words = SHARED[name]?.[language];
+  return words && { title: words[live ? 1 : 0] };
 }

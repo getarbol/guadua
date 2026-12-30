@@ -133,10 +133,9 @@ export function AssistantProvider({
     ]
   );
   const said = useMemo(() => ({ ...words.chat, ...labels }), [words, labels]);
-  const { reading } = chat;
   const readAny = useCallback(
-    (step: ChatStep) => readStep?.(step) ?? readSharedStep(step, language, said, reading),
-    [readStep, language, said, reading]
+    (step: ChatStep) => readStep?.(step) ?? readSharedStep(step, language),
+    [readStep, language]
   );
   return (
     <AssistantContext value={shared}>
