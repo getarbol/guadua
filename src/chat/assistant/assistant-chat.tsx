@@ -323,6 +323,8 @@ type ThreadProps = Omit<
 function Thread({ dictate = true, request, attach, onAsk, ...thread }: ThreadProps) {
   const { assistant, attach: takes, shortcuts, mentions, mentionHref, words } = useAssistant();
   const { documents } = assistant;
+  // A chat that keeps its documents its own way says only what is its own: the words are the chat's.
+  const own = attach && { ...words.attach, ...attach, labels: { ...words.attach.labels, ...attach.labels } };
   const client = useQueryClient();
   const { data: speaks = false } = useQuery(assistant.voice());
   const composer = useRef<ChatComposerHandle<ChatSentDocument>>(null);
@@ -332,7 +334,7 @@ function Thread({ dictate = true, request, attach, onAsk, ...thread }: ThreadPro
     <ChatThread<ChatSentDocument>
       {...thread}
       onAsk={onAsk}
-      attach={attach ?? (documents && takes ? attachOptions(documents, words.attach) : undefined)}
+      attach={own ?? (documents && takes ? attachOptions(documents, words.attach) : undefined)}
       readFile={documents && (async ({ id = '' }: ChatFile) => await client.query(documents.bytes(id)))}
       renderPages={documents?.pagesOf}
       transcribe={speaks && dictate ? transcribe : undefined}
