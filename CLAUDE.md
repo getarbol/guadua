@@ -83,7 +83,6 @@ The toolchain is Vite+ (`vp`): Oxlint and Oxfmt through Ultracite, tsdown for th
 Astro's Cloudflare adapter. On `main`, `.github/workflows/publish.yml` verifies the package and site. It compares
 the installed files and public manifest against the last release, records the new version and dated changelog
 when needed, publishes via npm trusted publishing with provenance and creates the corresponding GitHub release.
-It submits the same release commit to Workers Builds after the package and GitHub release steps, then waits for the production result. Keep the
-workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to deploy
-prose alone or resume an interrupted publication. The only automated tests are `src/format/dates.test.ts`
+The production Git connection in Workers Builds publishes the site from main. Keep the
+workflow filename, which npm trusts. Documentation-only pushes skip it. Dispatch Publish on `main` to resume an interrupted package publication. To publish only prose, start a production build in Cloudflare. The only automated tests are `src/format/dates.test.ts`
 (`bunx vp test`), which neither `verify` nor a workflow starts. Never run tests unless a person asks for that run.
