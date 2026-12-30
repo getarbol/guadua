@@ -1,7 +1,7 @@
 import type { ComponentDocs } from '../../docs/component-docs';
 import { Button } from '../button/button';
 import { button } from '../recipes';
-import { Guest } from './guest';
+import { Guest, Host } from './guest';
 
 export const docs: ComponentDocs = {
   title: 'Guest',
@@ -17,6 +17,19 @@ export const docs: ComponentDocs = {
             <h3 className="title-serif text-[28px] leading-tight">Hola, Ana</h3>
             <p className="text-muted text-[15px]">Tienes 3 consultas pendientes de hoy.</p>
             <Button className={button({ tone: 'ink' })}>Ver las consultas</Button>
+          </div>
+        </Guest>
+      ),
+    },
+    {
+      title: 'What the page puts inside, with the page’s own look',
+      render: () => (
+        <Guest>
+          <div className="shadow-hairline flex items-center gap-3 rounded-2xl bg-white p-5">
+            <Host>
+              <a href="/components/">Todos los componentes</a>
+            </Host>
+            <p className="text-muted text-[15px]">El enlace es de esta página; el texto, de Guadua.</p>
           </div>
         </Guest>
       ),

@@ -7,7 +7,8 @@
  * Tailwind orders its rules with cascade layers, and any rule outside a layer wins over them all. The page's own loose
  * rules (`h1 { font-family: … }`) would then win over Guadua's, so its classes leave their layers and keep their order
  * as specificity: each layer's start a step above the layer before. What it says of bare elements stays in the page's
- * `base` layer, under the page's own classes, so a piece of the page inside the guest looks as it does outside.
+ * `base` layer, under the page's own classes. A piece of the page inside the guest, in a `Host`, is left out of every
+ * rule: the same class (`hidden`) can be in both stylesheets, and there it means the page's.
  */
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -40,6 +41,32 @@ const LAYERS = ['properties', 'theme', 'components', 'utilities'];
 /** The guest, as strong as a layer: `#_` is an id no page has, so naming it matches nothing and lifts the selector. */
 const guestAt = (step: number) => (step === 0 ? GUEST : `:is(${GUEST}, ${'#_'.repeat(step)})`);
 
+const HOST = '[data-guadua-host]';
+/** Anything but the host's pieces. `:where` leaves the selector as strong as it was. */
+const OURS = `:where(:not(${HOST}, ${HOST} *))`;
+
+/** What a selector is made of: an escape, a bracket, what joins two elements, a pseudo-class or element, a name. */
+const PIECE = /\\(?:[\da-f]{1,6}\s?|.)|[()[\]]|[\s>+~]+|::?[\w-]*|[^\\()[\]\s>+~:]+/giu;
+const PSEUDO_ELEMENT = /^(?:::|:(?:before|after|first-line|first-letter)$)/u;
+
+/** The selector with `OURS` on the element it is about: at the end of its last part, before a pseudo-element. */
+function leaveHostOut(selector: string): string {
+  let depth = 0;
+  let end = selector.length;
+  for (const { 0: piece, index } of selector.matchAll(PIECE)) {
+    if (piece === '(' || piece === '[') {
+      depth += 1;
+    } else if (piece === ')' || piece === ']') {
+      depth -= 1;
+    } else if (depth === 0 && /^[\s>+~]/u.test(piece)) {
+      end = selector.length;
+    } else if (depth === 0 && end === selector.length && PSEUDO_ELEMENT.test(piece)) {
+      end = index;
+    }
+  }
+  return selector.slice(0, end) + OURS + selector.slice(end);
+}
+
 const ROOT = /^(?::root|html|body)(?![\w-])/u;
 
 /** What is about the whole page, such as what a report's print leaves out, stays about the page. */
@@ -52,7 +79,9 @@ function keep(selector: string, step: number): string {
   if (isPage(selector)) {
     return selector;
   }
-  return ROOT.test(selector) ? selector.replace(ROOT, guestAt(step)) : `${guestAt(step)} ${selector}`;
+  return ROOT.test(selector)
+    ? selector.replace(ROOT, guestAt(step))
+    : `${guestAt(step)} ${leaveHostOut(selector)}`;
 }
 
 /** Keeps to the guest a rule and whatever a condition (`@media`, `@supports`) holds. */
