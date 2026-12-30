@@ -84,8 +84,11 @@ export function AssistantConsent({ children }: { children: ReactNode }): ReactNo
   if (waiting) {
     text = labels.consentWaiting;
   }
-  if (failed) {
+  if (start.isError) {
     text = labels.consentFailed;
+  }
+  if (consent.isError) {
+    text = labels.unavailable;
   }
   return (
     <div
@@ -99,7 +102,10 @@ export function AssistantConsent({ children }: { children: ReactNode }): ReactNo
         </p>
       ) : (
         <>
-          <h2 className="title-serif mt-5 text-[28px] leading-tight">{labels.consentTitle}</h2>
+          {/* While it is not known whether they gave it, nothing says it is missing. */}
+          {!consent.isError && (
+            <h2 className="title-serif mt-5 text-[28px] leading-tight">{labels.consentTitle}</h2>
+          )}
           <p role="status" className="text-muted mt-2 max-w-sm text-[14px] leading-6 text-pretty">
             {text}
           </p>

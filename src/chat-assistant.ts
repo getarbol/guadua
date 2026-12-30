@@ -6,7 +6,7 @@
  * voice, the reminders and the person's permission come from the assistant's server. Its own entry because it reads
  * that server through `@tanstack/react-query`, beside the `eve` peer of `@arbol-ai/guadua/chat/eve`.
  */
-export { createAssistant } from './chat/assistant/assistant';
+export { createAssistant, isConversationId } from './chat/assistant/assistant';
 export type { Assistant, AssistantOptions } from './chat/assistant/assistant';
 export type { AssistantDocuments } from './chat/assistant/documents';
 

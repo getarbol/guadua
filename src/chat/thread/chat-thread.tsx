@@ -53,7 +53,7 @@ export type ChatPlace = 'page' | 'column' | 'narrow';
 /** What the assistant says before the first question. */
 export interface ChatWelcomeContent {
   title: string;
-  text?: string | undefined;
+  text?: ReactNode;
   suggestions: readonly ChatSuggestion[];
   /** What the product says first, under the suggestions, such as what waits for the person. */
   more?: ReactNode;

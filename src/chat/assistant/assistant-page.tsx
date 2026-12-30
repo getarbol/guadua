@@ -131,7 +131,7 @@ function Reminders({ hrefOf, onNavigate }: Pick<AssistantHistoryProps, 'hrefOf' 
 /** The assistant's own page: where it opens each thing, and everything its chat takes. */
 export interface AssistantPageProps
   extends
-    Omit<AssistantChatProps, 'onGone' | 'onTranscript' | 'place' | 'request'>,
+    Omit<AssistantChatProps, 'onGone' | 'onTranscript' | 'place'>,
     Pick<AssistantHistoryProps, 'hrefOf' | 'onShowArchived' | 'showArchived'> {
   /** Goes to a new conversation; `replace` when the open one was deleted, so Back does not return to it. */
   onNew: (options: { replace: boolean }) => void;
@@ -139,6 +139,8 @@ export interface AssistantPageProps
   foldKey?: string | undefined;
   /** The page's height, as a class. Default the whole screen (`h-dvh`). */
   height?: string | undefined;
+  /** What goes first in the header where the product's frame draws none: its menu on a phone, a way back. */
+  lead?: ReactNode;
   /** More buttons in the header. */
   actions?: ReactNode;
 }
@@ -164,6 +166,7 @@ export function AssistantPage({
   onShowArchived,
   foldKey,
   height,
+  lead,
   actions,
   ...chat
 }: AssistantPageProps) {
@@ -212,6 +215,7 @@ export function AssistantPage({
       }}
       foldKey={foldKey}
       height={height}
+      lead={lead}
       actions={actions}
     >
       <AssistantChat

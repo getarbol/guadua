@@ -32,7 +32,8 @@ export function ArbiFace({
     <span
       aria-hidden="true"
       className={`arbi-face ${className}`}
-      style={{ position: 'relative', display: 'inline-block', flexShrink: 0 }}
+      // A menu dims its icons: the face keeps its own colours.
+      style={{ position: 'relative', display: 'inline-block', flexShrink: 0, opacity: 1 }}
     >
       {alive ? <Blobatar {...FACE} animate="hover" /> : <Blobatar {...FACE} />}
     </span>

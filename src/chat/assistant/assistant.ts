@@ -6,6 +6,18 @@ import type { ChatResourceOptions } from '../eve/resources';
 import { createDocuments } from './documents';
 import type { AssistantDocuments } from './documents';
 
+/** An id as the assistant's server gives it. */
+const CONVERSATION_ID = /^[\w-]{1,160}$/u;
+
+/**
+ * Whether an address names a conversation, for the route of the assistant's page: anything else in its place is none.
+ *
+ * @example
+ * const id = isConversationId(params.id) ? params.id : undefined;
+ */
+export const isConversationId = (value: unknown): value is string =>
+  typeof value === 'string' && CONVERSATION_ID.test(value);
+
 /** All a product says to have an assistant: where it answers, and who asks. */
 export interface AssistantOptions extends Pick<ChatResourceOptions, 'fetch'> {
   /** Its address, such as `https://agent.example.com/clinic`. */

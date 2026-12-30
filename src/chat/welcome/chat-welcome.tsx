@@ -29,8 +29,8 @@ export function ChatWelcome({
 }: {
   /** The greeting. */
   title: string;
-  /** What the assistant reads and does, in a sentence. */
-  text?: string | undefined;
+  /** What the assistant reads and does, or how the day goes, in a sentence. */
+  text?: ReactNode;
   /** What to ask it first. */
   suggestions: readonly ChatSuggestion[];
   /** What the product says first, under the suggestions, such as what waits for the person. */

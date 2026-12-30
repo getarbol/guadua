@@ -6,15 +6,15 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
 
 - `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says
   where it answers and who asks; `AssistantProvider` gives it the product's words, face and router; `AssistantPage` is
-  its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded. Amate, Ámbar and
-  Manglar each kept their own copy of this: the first question that starts and names a conversation, its versions, the
+  its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded; `isConversationId` reads
+  an address. Amate, Ámbar and Manglar each kept their own copy of this: the first question that starts and names a conversation, its versions, the
   history and its changes, the person's permission and their access kept fresh while it works. It needs
   `@tanstack/react-query` ^5.108, a new optional peer.
 
 - With only its address, the assistant's page also shows the reminders due and tells the assistant's own changes in
   words (a reminder says what and when, «Llamar al laboratorio · Cada lunes y miércoles, 8:00 a. m.»). With `documents`,
-  the address where the product keeps them, a question carries PDFs and photographs, drawn and opened over the
-  conversation.
+  the address where the product keeps them and its `pdfWorker`, a question carries PDFs and photographs, drawn and opened
+  over the conversation.
 
 - `AssistantPanel`: the assistant beside any page, with the title of its conversation, a new one, the history and the way
   to its own page, in the product's docked panel or in a `ChatDrawer` (`bare`). `createAssistantDock` remembers it in
@@ -62,7 +62,9 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   another. With `alive` and `@arbol-ai/guadua/arbi-face.css` it breathes and looks around while the pointer rests on what
   holds it.
 
-- `welcome.more`: what a product says first, under the suggestions, such as what waits for the person.
+- `welcome.more`: what a product says first, under the suggestions, such as what waits for the person. `welcome.text`
+  takes more than plain words, such as the day's figures. `ChatLayout` and `AssistantPage` take a `lead`, first in their
+  header, for a product whose frame draws none on that page.
 
 - `Toaster`: with several on the page, one says each toast.
 

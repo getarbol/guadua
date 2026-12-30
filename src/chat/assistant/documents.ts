@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 
+import { drawPages } from '../../pdf/draw-pages';
 import { DOCUMENT_TYPES } from '../attachments/use-attachments';
 import { ChatRequestError } from '../eve/resources';
 import type { ChatSentDocument } from '../eve/use-eve-chat';
@@ -14,8 +15,11 @@ export interface AssistantDocuments {
    * to where the assistant's server says to leave them.
    */
   address?: string | undefined;
-  /** Draws a PDF's pages (`drawPages` with the product's worker). Without it, a PDF shows its icon. */
-  drawPages?: ((data: Blob, options: { width: number; limit: number }) => Promise<Blob[]>) | undefined;
+  /**
+   * pdf.js's worker, served from the product's own origin as its policy requires; it loads with the first PDF drawn.
+   * With Vite: `() => import('pdfjs-dist/build/pdf.worker.min.mjs?url')`. Without it, a PDF shows its icon.
+   */
+  pdfWorker?: (() => Promise<{ default: string }>) | undefined;
   /** How many pages a file has, sent in `x-page-count` to a product whose server does not open it. */
   countPages?: ((file: File) => Promise<number | undefined>) | undefined;
 }
@@ -85,7 +89,7 @@ function keptOf(answer: unknown): ChatSentDocument | null {
  * assistant's, where the product keeps none.
  */
 export function createDocuments(
-  { address: product, drawPages, countPages }: AssistantDocuments,
+  { address: product, pdfWorker, countPages }: AssistantDocuments,
   own: string,
   headers: () => Promise<Readonly<Record<string, string>>>,
   send: typeof fetch = fetch
@@ -138,6 +142,12 @@ export function createDocuments(
     }
     return keptOf(answer);
   };
+  const draw =
+    pdfWorker &&
+    (async (data: Blob, size: typeof PAGES) => {
+      const { default: workerSrc } = await pdfWorker();
+      return await drawPages(data, { workerSrc, ...size });
+    });
   return {
     /** What the field takes, where it is not Guadua's default. */
     takes: product === undefined ? KEPT_BY_ASSISTANT : undefined,
@@ -165,14 +175,14 @@ export function createDocuments(
         staleTime: Infinity,
       }),
     /** A picture of one: a photograph is its own, and a PDF's is its first page. */
-    thumbnailOf: drawPages
+    thumbnailOf: draw
       ? async (data: Blob) => {
-          const [first] = data.type.startsWith('image/') ? [data] : await drawPages(data, THUMBNAIL);
+          const [first] = data.type.startsWith('image/') ? [data] : await draw(data, THUMBNAIL);
           return first;
         }
       : undefined,
     /** A PDF's pages, to read it in place. */
-    pagesOf: drawPages && (async (data: Blob) => await drawPages(data, PAGES)),
+    pagesOf: draw && (async (data: Blob) => await draw(data, PAGES)),
   };
 }
 

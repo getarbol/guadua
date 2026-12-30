@@ -39,6 +39,7 @@ export function ChatLayout({
   conversationKey,
   onNew,
   onDownload,
+  lead,
   actions,
   foldKey,
   height = 'h-dvh',
@@ -55,6 +56,8 @@ export function ChatLayout({
   onNew?: (() => void) | undefined;
   /** Saves the conversation as a file (`downloadTranscript`); without it, the header offers none. */
   onDownload?: (() => void) | undefined;
+  /** What the product's frame puts first in the header where it draws none of its own: its menu on a phone, a way back. */
+  lead?: ReactNode;
   /** More buttons in the header, after the product's own. */
   actions?: ReactNode;
   /** Where the history's fold is remembered in the browser. Without it, it opens on every visit. */
@@ -131,6 +134,7 @@ export function ChatLayout({
               panelOpen ? 'h-12 lg:px-5' : 'h-14 lg:h-16'
             }`}
           >
+            {lead}
             <Button
               className={`${iconButton} lg:hidden`}
               aria-label={words.history}
