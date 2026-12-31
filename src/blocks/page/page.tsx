@@ -51,7 +51,7 @@ export function pageFrame(width: PageWidth = 'list'): string {
 }
 
 /**
- * The frame every page of a product sits in: the gutter Folium measured (16 px on a phone, 32 px on a computer), the
+ * The frame every page of a product sits in: the gutter Amate measured (16 px on a phone, 32 px on a computer), the
  * room under the phone's bar and at the foot, and the width of what it holds (`list`, `read`, `form`, `full`). A page
  * starts with it so its edges line up with every other page and a sticky bar can bleed to the screen's edges with
  * {@link pageBleed}. Content of a narrower width starts at the left, under the title, never centred.

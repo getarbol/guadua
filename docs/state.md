@@ -1,6 +1,6 @@
 # Where state lives: TanStack Router, Query and Form
 
-Guadua draws; it holds no data. A product drawn with it keeps its state where Folium keeps it, with the TanStack
+Guadua draws; it holds no data. A product drawn with it keeps its state where Amate keeps it, with the TanStack
 libraries, and every piece of state has exactly one owner. A value with two owners (a record in the address and in a
 `useState`, a save's error in the cache and in a `useState`) drifts: one copy changes and the other stays behind, and
 the screen shows both. Before adding state, find its row below; when two rows seem to fit, the one higher up wins.

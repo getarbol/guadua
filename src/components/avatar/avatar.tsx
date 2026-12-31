@@ -50,7 +50,7 @@ export function Avatar({
 }
 
 /**
- * A person's initials in a round 40 px tile, with no photo: the shorthand Folium's settings used.
+ * A person's initials in a round 40 px tile, with no photo: the shorthand Amate's settings used.
  *
  * @example
  * <PersonInitial name="Dra. Ana Gómez" tone="ink" />

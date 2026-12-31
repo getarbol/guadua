@@ -1,5 +1,5 @@
 /* Arbol's design system as plain CSS: the tokens, the base type and the `ui-*` classes every product shares. It
-   began as the file Folium and the SumiMedical dashboard drew from, and Guadua is now its home.
+   began as the file Amate and the SumiMedical dashboard drew from, and Guadua is now its home.
    Source of truth for the brand: https://www.getarbol.com/design.md (ink on white paper, one gold accent, hairline
    rules, a light serif for titles and a plain grotesk for everything else). Guadua's own rules, sizes and reasons
    are in docs/ui-system.md; theme.css puts this file in Tailwind's `components` layer and adds Guadua's scale. */
@@ -2635,7 +2635,7 @@ mark.ui-hl {
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
- * Scenes and motion classes that came from Folium (docs/ui-system.md, "Motion": each is a scene of its list).
+ * Scenes and motion classes that came from Amate (docs/ui-system.md, "Motion": each is a scene of its list).
  * Everything still under prefers-reduced-motion: what was animated arrives in place.
  * ------------------------------------------------------------------------------------------------------------------ */
 

@@ -61,7 +61,7 @@ type View = 'summary' | 'json';
  * <DataInspector
  *   open={step !== null}
  *   onClose={() => setStep(null)}
- *   title="Revisó Folium"
+ *   title="Revisó Amate"
  *   input={step?.input}
  *   output={step?.output}
  *   reading={{ fieldLabels: { documentNumber: 'Documento', limit: null } }}

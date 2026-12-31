@@ -286,7 +286,7 @@ function check(file, text) {
 }
 
 /**
- * What the check leaves out. In Guadua: the documentation pages' types, and brand.css, which Folium and the SumiMedical
+ * What the check leaves out. In Guadua: the documentation pages' types, and brand.css, which Amate and the SumiMedical
  * dashboard share as it is; theme.css brings its few sizes back onto the scale. In a product: its `ignore`.
  */
 const NOT_THE_APP = own ? ['src/docs/', 'src/brand.css'] : exceptions.ignore;

@@ -35,7 +35,7 @@ export type ChatStepKind = 'web' | 'read' | 'write' | 'expert' | 'other';
 export interface ChatStep {
   /** The call's id. */
   id: string;
-  /** The tool's name (`web_search`, `folium__getConsultation`). */
+  /** The tool's name (`web_search`, `amate__getConsultation`). */
   name: string;
   /** What kind of step it is, when the source already knows; otherwise `readStep` decides. */
   kind?: ChatStepKind | undefined;

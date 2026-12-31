@@ -4,15 +4,15 @@ How every screen drawn with Guadua is drawn, and why: the faces and their sizes,
 colour means, the sidebar, cards, forms, charts and motion. A new screen starts here: it picks from these tables and
 adds nothing to them without a proof.
 
-Guadua was born in Folium, Arbol's clinical workspace, and this study was made there, on its screens, for the people
-who read them; the examples and the pictures are Folium's. [design.md](design.md) holds the principles a product
+Guadua was born in Amate, Arbol's clinical workspace, and this study was made there, on its screens, for the people
+who read them; the examples and the pictures are Amate's. [design.md](design.md) holds the principles a product
 drawn with Guadua keeps. This file holds the rules every screen shares and the study behind them. `bun run check`
 refuses, in Guadua's own source, a text size outside the scale (in a class, a declaration, the `font:` shorthand, a
 `clamp()`'s bounds and an SVG's `fontSize`), a duration outside the four (in a class, a `transition`, an `animation`
 or a `*-duration`) and `tabular-nums` (`scripts/check-ui-system.mjs`); a product runs the same check over its own source with `guadua-check src`, so the system
 holds without anyone remembering it.
 
-The pictures are in [`ui-system/`](ui-system/), captured from Folium with invented patients. Each is 1440 px wide at
+The pictures are in [`ui-system/`](ui-system/), captured from Amate with invented patients. Each is 1440 px wide at
 scale 2, made so that two captures of the same screen are the same picture: the server answered inside the browser by
 invented patients («Marta Lucía Gómez Restrepo», CC 12.345.678), every request off the machine refused, the clock fixed
 on one day, and reduced motion so nothing is caught half drawn. `type.png`, `colour.png`, `icons.png` and
@@ -25,7 +25,7 @@ The rest of the system: [waiting.md](waiting.md) (which signal each wait gets), 
 
 Where this file names a piece of Guadua, it is in this repository: the recipes in `src/components/recipes.ts`, the
 icons in `src/components/icon/`, the stylesheets in `src/theme.css` and `src/brand.css`. Where it names a screen or a
-file of Folium (the sidebar, the trend, Arbi's answers), that piece lives in Folium and is described here as the
+file of Amate (the sidebar, the trend, Arbi's answers), that piece lives in Amate and is described here as the
 example the rule was measured on.
 
 ## Who reads the screen
@@ -38,7 +38,7 @@ it too. Three things follow, and every rule below comes from one of them:
    well people read, and the typeface, among well-made ones, does not: Chatrangsan and Petrie (2019) measured it with
    younger and older adults, and Beier and others (2021) found that wider letters and more space between them help a
    weak eye while the family did not change reading speed. Older readers choose larger sizes when asked (Hou and
-   others, 2022). So Folium keeps its letters and makes them larger and fewer.
+   others, 2022). So Amate keeps its letters and makes them larger and fewer.
 2. **A number is read, not recognised.** A wrong word is noticed; a wrong digit is not. A number must look the same
    wherever it appears, never be confused with a letter, and always carry its unit.
 3. **The screen is still.** Nothing moves unless the person did something, or something they wait for arrived.
@@ -56,7 +56,7 @@ it too. Three things follow, and every rule below comes from one of them:
 | Funnel Display         | `--figures` | Every number in text and in data.                                  |
 | Martian Mono           | `--mono`    | Codes a person copies letter by letter: CIE-10, ATC, LOINC, a key. |
 
-They are Arbol's open faces (getarbol.com/design.md), served from this origin. Folium does not use Arbol Serif
+They are Arbol's open faces (getarbol.com/design.md), served from this origin. Amate does not use Arbol Serif
 (Faire Octave), which is licensed for getarbol.com alone.
 
 ### One face for a number
@@ -135,13 +135,13 @@ around it, 1.6 and 1.3 times, because that text is shown at 15 or at 16 px and t
 
 A field is 16 px on a touch screen whatever the table says: under that, iOS zooms into it.
 
-Before, Folium had 36 sizes, ten of them between 11 and 16 px, half a pixel apart. Half a pixel is not a step
+Before, Amate had 36 sizes, ten of them between 11 and 16 px, half a pixel apart. Half a pixel is not a step
 anyone sees: it is two people choosing by eye. Every half step went up to the next whole one, never down. On the
 patients list and a patient's page, with the same invented patients, the characters painted under 14 px went from
 37.6 % to 27.1 %, those under 12 px from 3.1 % to none, and the sizes on those two pages from fifteen to seven.
 
-**Larger text is the browser's zoom.** Folium is laid out to take it: at 110 % and at 125 % a patient's page keeps
-its two columns and nothing is cut (seen at 1152 px, the width a 1440 px screen has at 125 %). A setting of Folium's
+**Larger text is the browser's zoom.** Amate is laid out to take it: at 110 % and at 125 % a patient's page keeps
+its two columns and nothing is cut (seen at 1152 px, the width a 1440 px screen has at 125 %). A setting of Amate's
 own that enlarges the page was tried and left out; see "The study".
 
 ### Weight, spacing and line
@@ -159,7 +159,7 @@ own that enlarges the page was tried and left out; see "The study".
 ![The palette, what each colour means and its contrast](ui-system/colour.png)
 
 Ink on white paper, one gold accent, amber for what waits and coral for what is critical. The values live in
-`src/brand.css`, the file Folium and the SumiMedical dashboard drew from; `src/theme.css` gives them to Tailwind.
+`src/brand.css`, the file Amate and the SumiMedical dashboard drew from; `src/theme.css` gives them to Tailwind.
 
 | Token       | Value     | Means                                           | Contrast on white | Use                                        |
 | ----------- | --------- | ----------------------------------------------- | ----------------- | ------------------------------------------ |
@@ -167,7 +167,7 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 | `ink-2`     | `#3b3a36` | Text that follows a title                       | 11.4              | Anything                                   |
 | `muted`     | `#5f5e59` | What supports: a label, a date, a unit          | 6.5               | Text of any size                           |
 | `faint`     | `#75746e` | What can be missed: a placeholder, a row number | 4.7               | On white only; on paper it falls to 4.3    |
-| `paper`     | `#f6f5f1` | A card Folium wrote; a row under the pointer    |                   | Surfaces                                   |
+| `paper`     | `#f6f5f1` | A card Amate wrote; a row under the pointer     |                   | Surfaces                                   |
 | `hairline`  | `#e8e6e0` | The edge of a card, the line between rows       |                   | Lines, never text                          |
 | `bloom`     | `#f4b938` | Arbol: where you are, what Arbi is doing        | 1.8               | A dot or a ring; on ink it reaches 10.6    |
 | `amber-ink` | `#8a5d06` | Pending: «Por revisar», «Por confirmar»         | 5.1 on its soft   | With its word, on `amber-soft`; its dot    |
@@ -179,7 +179,7 @@ Ink on white paper, one gold accent, amber for what waits and coral for what is 
 - **Gold is never text and never data.** On white it has a contrast of 1.8. It marks Arbol itself: the page you are
   on in the sidebar, Arbi at work, a ring around what a first step explains. A patient's measure is the patient's
   fact, so its marks are ink.
-- **No green.** Folium does not say a value is good. Nothing here knows the target for this patient, and a green
+- **No green.** Amate does not say a value is good. Nothing here knows the target for this patient, and a green
   number would be a clinical opinion nobody signed. One exception, because there the target is signed: the band an
   agreement allows (a contract's 90 % to 110 %) is a pale green wash behind a chart (`chart-band`). It is the band,
   never a mark, a figure or a word, and its range is always written beside it.
@@ -203,7 +203,7 @@ looked at its screens in it. Print stays light.
 | `faint`      | `#75746e` | `#918e85`  | 5.6 · 5.3 · 4.8                      | Holds 4.5 on paper too, which light does not                  |
 | `white`      | `#ffffff` | `#141412`  | page                                 | Warm near-black, the ink's own hue; never `#000`              |
 | `raised`     | `#ffffff` | `#1b1a17`  | dialogs, menus, popovers             | One step of light: in dark a shadow does not show             |
-| `paper`      | `#f6f5f1` | `#24231f`  | a card Folium wrote, a hover         | One step more                                                 |
+| `paper`      | `#f6f5f1` | `#24231f`  | a card Amate wrote, a hover          | One step more                                                 |
 | `hairline`   | `#e8e6e0` | `#2a2925`  |                                      |                                                               |
 | `line`       | ink 9 %   | ivory 10 % |                                      |                                                               |
 | `bloom`      | `#f4b938` | `#f4b938`  | 10.4 · 9.8 · 8.9                     | Unchanged; it shines more in dark, so it is used no more      |
@@ -390,14 +390,14 @@ Every form is TanStack Form through `@arbol-ai/guadua/form` (`src/form/form.tsx`
 
 ## Charts
 
-A chart in Folium answers one question a doctor already has. Most of them are «is it going up or down, and since
+A chart in Amate answers one question a doctor already has. Most of them are «is it going up or down, and since
 when?».
 
 ### The trend of a measure
 
 ![The trend over one measure, a day, a month, a year and several years](ui-system/trend-ranges.png)
 
-Folium's `src/features/chart/trend.tsx`, on a patient's summary and in their «Medidas» tab. Beside it, the latest value as a
+Amate's `src/features/chart/trend.tsx`, on a patient's summary and in their «Medidas» tab. Beside it, the latest value as a
 figure with its unit, when it was taken, and how much it changed since the measure before.
 
 - **The line** is ink-2, 1.5 px, straight from point to point. A curve would draw values nobody measured.
@@ -424,7 +424,7 @@ figure with its unit, when it was taken, and how much it changed since the measu
   el 14 sept», «+7/+4 desde el 14 sept», «Sin cambio desde el 18 jun»; between two measures of one day, «−41 desde
   las 09:10». It has no colour and no arrow (see "Colour").
 - **The pointer names a measure.** Over the plot, the measure nearest the pointer grows inside a white ring that
-  lifts it off the line, a hairline marks its day and Folium's tip stands over it with the value and, quieter, when:
+  lifts it off the line, a hairline marks its day and Amate's tip stands over it with the value and, quieter, when:
   «139/88 mmHg · 18 jun», the hour instead of the day when the measures are of one day. Nobody has to hit a 3 px
   dot: the whole plot answers, and the tip slides from one measure to the next. Under a finger it shows while the
   finger is down. It is help, never the only place a value lives: the «Medidas» tab lists the earlier values with
@@ -433,7 +433,7 @@ figure with its unit, when it was taken, and how much it changed since the measu
   ![The pointer over a trend names the nearest measure](ui-system/trend-pointer.png)
 
 - **Nothing moves.** A chart that grows on arrival asks to be watched; a doctor wants to read it.
-- **No target band.** Folium draws a normal range only where a template defines one for that measure, and none does
+- **No target band.** Amate draws a normal range only where a template defines one for that measure, and none does
   today.
 - A screen reader hears the measure, its values from the oldest to the latest, and the period.
 
@@ -562,7 +562,7 @@ Mermaid cannot read stays visible as its text, with one quiet line that says so.
    `chart-secondary`, dashed, with its name written at its end, never a legend to match by colour. Gold only for
    what Arbol did, coral only for what is critical.
 3. Label directly: the value on the mark or at the end of the line, the unit in the title or beside the figure.
-   What the pointer asks about a mark is answered in Folium's tip (`tooltipLook`, `src/components/tip/tooltip-styles.ts`): the
+   What the pointer asks about a mark is answered in Amate's tip (`tooltipLook`, `src/components/tip/tooltip-styles.ts`): the
    value, its unit and, quieter, when (`tooltipAside`), on one line. A chart never draws a tip of its own.
 4. Start a bar at zero. A line may start where the values do, and then it says its scale.
 5. Text in a chart follows the scale: 12 px for ticks and labels, never smaller.
@@ -601,7 +601,7 @@ state's drawing floating; a problem's tree drawing itself (`problem-draw` in `th
 toast's time. A new scene needs a recording as its proof and its name here. The check passes a loop (`infinite`)
 and what a product names in `guaduaCheck.scenes` (a file, or `file:animation`).
 
-Before, Folium had about thirty durations between 90 ms and 1.8 s, chosen one at a time.
+Before, Amate had about thirty durations between 90 ms and 1.8 s, chosen one at a time.
 
 ## What Guadua does not use
 
@@ -642,7 +642,7 @@ heights at once; 248 icons, two in three asking for one of twelve sizes from 11 
 button painted at 18 px, because the brand's sheet sets an icon's size after the icon does.
 
 **What was compared.** Seven systems on the same clinical screen, then two on the running application: this one,
-which keeps Folium's faces, and a single family (Saans) for everything. A measure of how alike the confusable pairs
+which keeps Amate's faces, and a single family (Saans) for everything. A measure of how alike the confusable pairs
 are (1 and l, 0 and O, 5 and S, 8 and B, 2 and Z) put both within a few hundredths of each other and of Inter and
 Geist: between well-made families the difference is taste. The size, the weight and one shape for every digit are
 what changed the screen, and they do not need a new family.
@@ -650,16 +650,16 @@ what changed the screen, and they do not need a new family.
 **What was left out, and why.**
 
 - _The single family._ It is what Agenda, Account, Meristemo and Identity carry as «Arbol Sans». The files in those
-  repositories are the foundry's trial fonts. Folium does not copy them; whether Arbol holds the licence is a
+  repositories are the foundry's trial fonts. Amate does not copy them; whether Arbol holds the licence is a
   question for the CTO before any workspace ships them.
 - _Funnel's digits in serif titles._ Drawn at 22 and 36 px beside the serif's own: they read as bold ("One face for
   a number").
 - _A «texto cómodo» setting that enlarges the page by a tenth._ The one way to enlarge every size at once is `zoom`
   on the page, and under it a height taken from the screen is a tenth taller than the screen: a page of 900 px
-  scrolled to 990. More than fifty places in Folium take a height from the screen, the brand's dialogs among them.
-  The browser's own zoom has no such fault, a person's browser remembers it for Folium, and the layout holds under
+  scrolled to 990. More than fifty places in Amate take a height from the screen, the brand's dialogs among them.
+  The browser's own zoom has no such fault, a person's browser remembers it for Amate, and the layout holds under
   it.
-- _A normal range behind a trend, and green or red for a change._ Nothing in Folium knows this patient's target
+- _A normal range behind a trend, and green or red for a change._ Nothing in Amate knows this patient's target
   ("Colour").
 - _An icon's line at one weight whatever its size._ `vector-effect: non-scaling-stroke` would keep the line at one
   width at every size, and it was not proven in Safari. The line thins with the icon, as the brand draws it

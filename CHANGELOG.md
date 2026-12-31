@@ -2,6 +2,11 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- The package's description, documentation, examples and agent skill call Amate by its current name, and the README
+  links to its address, https://amate.getarbol.com. No export, class or default changes.
+
 ## 0.8.41 (2026-12-31)
 
 - `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says

@@ -10,7 +10,7 @@ import { joinClasses } from '../../components/parts';
  *   an institution's settings.
  * - `inline`: label and value on one line, the value at the end, rows divided by hairlines: an invoice's dates and
  *   totals, a side panel's facts.
- * - `row`: the facts under a record's name, as Folium's chart heads write them: a small-caps label over each value,
+ * - `row`: the facts under a record's name, as Amate's chart heads write them: a small-caps label over each value,
  *   in pairs while the list is narrow and on one line divided by hairlines once it has 600 px.
  */
 export type PropertyListLayout = 'stacked' | 'inline' | 'row';

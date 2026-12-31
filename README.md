@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@arbol-ai/guadua)](https://www.npmjs.com/package/@arbol-ai/guadua)
 
-Arbol's calm, legible interface: the React components and CSS [Folium](https://folium.getarbol.com) is drawn with,
+Arbol's calm, legible interface: the React components and CSS [Amate](https://amate.getarbol.com) is drawn with,
 on [ui-sdk](https://ui-sdk.dev) and [Tailwind CSS v4](https://tailwindcss.com), with the rules and the reasons
 behind every size, colour, face and duration. Open source under the MIT license.
 

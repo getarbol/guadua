@@ -28,7 +28,7 @@ import { ALL_ANSWERS, ChatSideContext } from './chat-side';
  *   conversationKey={conversationId}
  *   onNew={startNew}
  *   onDownload={() => downloadTranscript(title, chat.transcript)}
- *   foldKey="folium.arbi.history"
+ *   foldKey="amate.arbi.history"
  * >
  *   <ChatThread place="page" … />
  * </ChatLayout>
