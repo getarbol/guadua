@@ -2,7 +2,7 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
-## Unreleased
+## 0.8.41 (2026-12-31)
 
 - `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says
   where it answers and who asks; `AssistantProvider` gives it the product's words, face and router; `AssistantPage` is
