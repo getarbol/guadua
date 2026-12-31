@@ -28,6 +28,7 @@ import { ALL_ANSWERS, ChatSideContext } from '../layout/chat-side';
 import { ChatQuestion } from '../question/chat-question';
 import { chatPanelGroups, StepsPanel } from '../steps/steps-panel';
 import type {
+  ChatContext,
   ChatFile,
   ChatInteraction,
   ChatLive,
@@ -52,8 +53,10 @@ export type ChatPlace = 'page' | 'column' | 'narrow';
 /** What the assistant says before the first question. */
 export interface ChatWelcomeContent {
   title: string;
-  text?: string | undefined;
+  text?: ReactNode;
   suggestions: readonly ChatSuggestion[];
+  /** What the product says first, under the suggestions, such as what waits for the person. */
+  more?: ReactNode;
 }
 
 /**
@@ -96,8 +99,10 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
   shortcuts,
   mentions,
   mentionHref,
+  about,
   live,
   placeholder,
+  draftKey,
   readFile,
   renderPages,
   summon,
@@ -154,10 +159,14 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
   mentions?: ChatMentionOptions | undefined;
   /** Where a mentioned record opens. */
   mentionHref?: ((mention: { id: string; kind: string; label: string }) => string | undefined) | undefined;
+  /** What the question is about, such as the record on screen, until the person takes it off. */
+  about?: ChatContext | null | undefined;
   /** Live help beside something being recorded. */
   live?: ChatLive | null | undefined;
   /** What the empty field says. */
   placeholder?: string | undefined;
+  /** Where this browser keeps a question half written, for this visit. */
+  draftKey?: string | undefined;
   /** Reads a document's bytes, so the chat's documents open in place. Without it, they open by their `href`. */
   readFile?: ((file: ChatFile) => Promise<Blob>) | undefined;
   /** Draws a PDF's pages (`drawPages`). */
@@ -368,7 +377,9 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
                   mentions={mentions}
                   suggestion={suggestion}
                   placeholder={placeholder}
+                  about={about}
                   live={layout.narrow ? live : undefined}
+                  draftKey={draftKey}
                   frequent={welcome?.suggestions}
                   started={!empty}
                   floating={layout.page}
@@ -498,6 +509,7 @@ function ThreadWelcome({
       title={welcome.title}
       text={welcome.text}
       suggestions={welcome.suggestions}
+      more={welcome.more}
       page={layout.page}
       centered={layout.centered}
       onAsk={onAsk}
@@ -635,12 +647,21 @@ function useThreadView(messages: readonly ChatMessage[]) {
       observer.disconnect();
     };
   }, [holding]);
+  /** Whether the end is in view, measured to the last message and not to the room held under a new question. */
+  const look = () => {
+    const box = scroller.current;
+    if (box) {
+      setFollowing(box.scrollHeight - room - box.scrollTop - box.clientHeight < 80);
+    }
+  };
   // After every render: a question just sent is brought to the top once; otherwise the end stays in view while
   // the person follows it.
   useEffect(() => {
     if (anchored.current) {
       anchored.current = false;
       lastQuestion.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      // The first question is at the top already: nothing scrolls, so nothing else would say its answer is in view.
+      look();
       return;
     }
     if (following && room === 0) {
@@ -668,15 +689,7 @@ function useThreadView(messages: readonly ChatMessage[]) {
       anchored.current = true;
       setFollowing(false);
     },
-    onScroll: () => {
-      const box = scroller.current;
-      if (!box) {
-        return;
-      }
-      // Measured to the last message, not to the room held under a new question.
-      const fromEnd = box.scrollHeight - room - box.scrollTop - box.clientHeight;
-      setFollowing(fromEnd < 80);
-    },
+    onScroll: look,
     toLatest: () => {
       setFollowing(true);
       const box = scroller.current;
@@ -879,7 +892,7 @@ function ThreadPanel({
 
 /**
  * What the assistant waits on besides an approval, under its answer: a service to sign in to (a link that opens it),
- * or a question with options (a button each).
+ * or a question with options (a button each). Words of the person's own answer it too, written in the field.
  */
 export function ChatInteractions({
   interactions,
@@ -904,7 +917,7 @@ export function ChatInteractions({
               ? words.signInTitle(item.service ?? '')
               : (item.title ?? words.requestTitle)}
           </p>
-          {item.kind === 'sign-in' && item.url && (
+          {item.kind === 'sign-in' && item.url?.startsWith('https://') && (
             <a
               href={item.url}
               target="_blank"
@@ -923,9 +936,10 @@ export function ChatInteractions({
                   onClick={() => {
                     onAnswer(item.id, option.id);
                   }}
-                  className="shadow-control text-ink-2 hover:text-ink hover:bg-paper inline-flex h-8 items-center rounded-full bg-white px-3 text-[13px] transition-colors"
+                  className="shadow-control text-ink-2 hover:text-ink hover:bg-paper min-h-8 rounded-2xl bg-white px-3 py-1 text-start text-[13px] transition-colors"
                 >
                   {option.label}
+                  {option.description && <span className="text-muted block">{option.description}</span>}
                 </Button>
               ))}
             </div>

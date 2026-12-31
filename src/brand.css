@@ -3099,7 +3099,9 @@ body:has([data-dragging]:not(.ui-drop-veil)) .ui-drop-veil {
   @page {
     margin: 14mm;
   }
-  body:has(> .ui-report-print) > :not(.ui-report-print) {
+  /* From a product that has Guadua as a guest, the copy arrives in a guest of its own (`Guest`). */
+  body:has(> .ui-report-print, > [data-guadua-guest] > .ui-report-print)
+    > :not(.ui-report-print, :has(> .ui-report-print)) {
     display: none !important;
   }
   .ui-report-print {

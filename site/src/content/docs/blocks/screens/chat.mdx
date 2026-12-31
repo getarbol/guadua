@@ -13,6 +13,9 @@ download. The history is a [`ConversationList`](/chat/conversation-list/); the c
 waiting for approval and the composer. An eve agent feeds it through
 [`@arbol-ai/guadua/chat/eve`](/chat/eve/).
 
+When the agent keeps its conversations as Arbi's do, [`AssistantPage`](/chat/assistant/) is this whole page already: the
+product gives its address. What follows puts it together by hand, for an agent that keeps them another way.
+
 ```tsx title="src/routes/_app/arbi.$conversationId.tsx"
 import { ChatLayout, ChatThread, ConversationList, describeApprovals } from '@arbol-ai/guadua/chat';
 import { createChatResources, evePaths, useEveChat } from '@arbol-ai/guadua/chat/eve';

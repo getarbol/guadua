@@ -10,16 +10,39 @@ export interface AttachmentRefusals {
   size: (name: string, megabytes: number) => string;
 }
 
-const SPANISH: AttachmentRefusals = {
+/** Why a file was not taken, in Spanish (Colombia), its default. */
+export const REFUSALS_SPANISH: AttachmentRefusals = {
   tooMany: (max) => `Hasta ${max} documentos por pregunta`,
   type: (name) => `«${name}»: tipo de archivo no admitido`,
   size: (name, megabytes) => `«${name}» supera ${megabytes} MB`,
+};
+
+/** Why a file was not taken, in English. */
+export const REFUSALS_ENGLISH: AttachmentRefusals = {
+  tooMany: (max) => `Up to ${max} documents per question`,
+  type: (name) => `“${name}”: this kind of file is not taken`,
+  size: (name, megabytes) => `“${name}” is larger than ${megabytes} MB`,
 };
 
 const TEN_MEGABYTES = 10 * 1024 * 1024;
 
 /** PDFs and photographs: what an assistant usually reads. */
 export const DOCUMENT_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'] as const;
+
+/** The kinds a browser leaves unsaid where the computer has no program for them, by how the file's name ends. */
+const KINDS_BY_ENDING: Readonly<Record<string, string>> = {
+  csv: 'text/csv',
+  m4a: 'audio/x-m4a',
+  md: 'text/plain',
+  txt: 'text/plain',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+};
+
+/** A file with its kind said: as the browser named it, or by how its name ends. */
+function named(file: File): File {
+  const type = file.type || KINDS_BY_ENDING[file.name.split('.').at(-1)?.toLowerCase() ?? ''];
+  return type === file.type || !type ? file : new File([file], file.name, { type });
+}
 
 /** A document kept by the product: its id and, for one attached again, its name and kind. */
 export interface KeptDocument {
@@ -70,7 +93,7 @@ export function useAttachments<Document extends KeptDocument>({
   /** The refusals' words. Default Spanish (Colombia). */
   labels?: Partial<AttachmentRefusals>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const words = { ...REFUSALS_SPANISH, ...labels };
   const [attachments, setAttachments] = useState<Attachment<Document>[]>([]);
   const [refusal, setRefusal] = useState<string | null>(null);
   // The previews still on screen, so they are let go when the field leaves the page.
@@ -103,7 +126,7 @@ export function useAttachments<Document extends KeptDocument>({
     if (files.length > room) {
       setRefusal(words.tooMany(max));
     }
-    for (const file of files.slice(0, Math.max(0, room))) {
+    for (const file of files.slice(0, Math.max(0, room)).map(named)) {
       if (!accept.includes(file.type)) {
         setRefusal(words.type(file.name));
         continue;

@@ -1,7 +1,9 @@
-/** Vite bundles the public entries and copies the package stylesheets. */
+/** Vite bundles the public entries and puts the package stylesheets beside them. */
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
+
+import { buildGuestCss } from './scripts/guest-css';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -14,6 +16,7 @@ export default defineConfig({
       pdf: 'src/pdf.ts',
       chat: 'src/chat.ts',
       'chat-eve': 'src/chat-eve.ts',
+      'chat-assistant': 'src/chat-assistant.ts',
       audio: 'src/audio.ts',
       agent: 'src/agent.ts',
       // The worklet is loaded by address (`new URL(…, import.meta.url)`), never imported, so it is an entry of its
@@ -34,7 +37,13 @@ export default defineConfig({
     copy: [
       { from: 'src/theme.css', to: 'dist' },
       { from: 'src/brand.css', to: 'dist' },
+      { from: 'src/fonts.css', to: 'dist' },
+      { from: 'src/arbi-face.css', to: 'dist' },
     ],
+    // The same look for a product drawn with another library: dist/guest.css.
+    onSuccess: async () => {
+      await buildGuestCss();
+    },
     sourcemap: true,
     minify: false,
   },

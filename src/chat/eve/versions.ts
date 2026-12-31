@@ -41,9 +41,10 @@ export function withVersions(
       shown.push(message);
       continue;
     }
-    const previousIndex = shown.findLastIndex((entry) => entry.role === 'assistant');
+    // The answer to this question alone: one that got none has no versions, and an earlier question's stays as it is.
+    const previousIndex = shown.length - 1;
     const previous = shown[previousIndex];
-    if (state === 'none' || !previous) {
+    if (state === 'none' || previous?.role !== 'assistant') {
       shown.push(message);
       continue;
     }

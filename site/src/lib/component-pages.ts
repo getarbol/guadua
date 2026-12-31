@@ -42,6 +42,7 @@ const ENTRIES = (
     ['src/format.ts', '@arbol-ai/guadua/format'],
     ['src/chat.ts', '@arbol-ai/guadua/chat'],
     ['src/chat-eve.ts', '@arbol-ai/guadua/chat/eve'],
+    ['src/chat-assistant.ts', '@arbol-ai/guadua/chat/assistant'],
     ['src/agent.ts', '@arbol-ai/guadua/agent'],
     ['src/audio.ts', '@arbol-ai/guadua/audio'],
     ['src/pdf.ts', '@arbol-ai/guadua/pdf'],
@@ -64,12 +65,12 @@ const sectionOf = (file: string): Section => {
 
 /**
  * The pages of a generated folder written by hand, which the generator keeps: the Blocks overview and its whole
- * screens (`blocks/screens/`, a folder of its own), and the chat's page about eve.
+ * screens (`blocks/screens/`, a folder of its own), and the chat's pages about its two entries for an agent.
  */
 const KEPT: Record<Section, string[]> = {
   components: [],
   blocks: ['index.mdx', 'screens'],
-  chat: ['eve.mdx'],
+  chat: ['assistant.mdx', 'eve.mdx'],
 };
 
 /** The optional peers an entry needs beyond React, ui-sdk and Tailwind, for a page's Installation section. */
@@ -85,6 +86,7 @@ const ENTRY_PEERS: Record<string, string[]> = {
   ],
   '@arbol-ai/guadua/chat': ['react-markdown', 'remark-gfm'],
   '@arbol-ai/guadua/chat/eve': ['eve'],
+  '@arbol-ai/guadua/chat/assistant': ['@tanstack/react-query', 'eve', 'react-markdown', 'remark-gfm'],
   '@arbol-ai/guadua/pdf': ['pdfjs-dist'],
 };
 

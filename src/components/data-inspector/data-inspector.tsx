@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { useCopy } from '../../hooks/use-copy';
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
 import { Modal } from '../modal/modal';
@@ -94,7 +95,7 @@ export function DataInspector({
   const words = { ...LABELS, ...labels };
   const [view, setView] = useState<View>('summary');
   const sent = readableFields(input, reading);
-  const items = itemsOf(output);
+  const items = itemsOf(output, reading);
   const answer = items ? [] : readableFields(output, reading);
   const summarized = failed || sent.length > 0 || items !== undefined || answer.length > 0;
   return (
@@ -179,25 +180,14 @@ function Fields({ fields }: { fields: readonly [string, string][] }) {
   );
 }
 
-/** Copies to the clipboard; false where the browser has none or refuses. */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function Raw({ text, copy, copied: copiedLabel }: { text: string; copy: string; copied: string }) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy: take } = useCopy();
   return (
     <div className="relative">
       <Button
         className="text-muted hover:text-ink hover:bg-ghost absolute top-2 right-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-white/90 px-3 text-[13px] transition-colors duration-150"
-        onClick={async () => {
-          const done = await copyText(text);
-          setCopied(done);
+        onClick={() => {
+          void take(text);
         }}
       >
         <Icon name={copied ? 'check' : 'copy'} />

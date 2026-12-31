@@ -27,7 +27,7 @@ export function ChatWorking({
   label,
   since,
 }: {
-  /** What it is doing. Default «Pensando». */
+  /** What it is doing. Default «Razonando». */
   label?: string | undefined;
   /** When it started, in milliseconds. Default the answer's start. */
   since?: number | null | undefined;

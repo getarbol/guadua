@@ -93,6 +93,23 @@ export function timeOf(instant: Instant, options?: FormatOptions): string {
   );
 }
 
+/**
+ * The greeting for the hour, by name when there is one: «Buenos días» from five, «Buenas tardes» from noon and «Buenas
+ * noches» from seven until dawn, as who is on duty says it (`Good morning, Ana`).
+ *
+ * @example
+ * greeting('Ana'); // 'Buenos días, Ana'
+ */
+export function greeting(name?: string, options: RelativeOptions = {}): string {
+  const [morning, afternoon, night] = isSpanish(resolved(options).locale)
+    ? ['Buenos días', 'Buenas tardes', 'Buenas noches']
+    : ['Good morning', 'Good afternoon', 'Good evening'];
+  const hour = Number(timeOf(options.now ?? new Date(), options).slice(0, 2));
+  const day = hour < 12 ? morning : afternoon;
+  const words = hour >= 5 && hour < 19 ? day : night;
+  return name ? `${words}, ${name}` : words;
+}
+
 const SHORT_SHAPE: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
 
 /** The day, the short month without its full stop and the year of a date. */

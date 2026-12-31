@@ -12,9 +12,10 @@ export {
   siteOf,
   useSmoothText,
 } from './chat/answer-text/answer-text';
-export type { AnswerSource, AnswerTextLabels } from './chat/answer-text/answer-text';
+export type { AnswerSource } from './chat/answer-text/answer-text';
 
 export {
+  APPROVAL_ENGLISH,
   APPROVAL_SPANISH,
   ApprovalAnswered,
   ApprovalCard,
@@ -24,9 +25,19 @@ export type { ApprovalLabels, PendingApproval } from './chat/approval-card/appro
 export { HIDDEN_KEYS, fieldsOf, labelOf, nameOf, valuesOf } from './chat/approval-card/describe';
 export type { ApprovalField, DescribeOptions } from './chat/approval-card/describe';
 
-export { DOCUMENT_TYPES, useAttachments } from './chat/attachments/use-attachments';
+export {
+  DOCUMENT_TYPES,
+  REFUSALS_ENGLISH,
+  REFUSALS_SPANISH,
+  useAttachments,
+} from './chat/attachments/use-attachments';
 export type { Attachment, AttachmentRefusals, KeptDocument } from './chat/attachments/use-attachments';
-export { AttachmentCards, DocumentThumb } from './chat/attachments/attachment-cards';
+export {
+  AttachmentCards,
+  DocumentThumb,
+  THUMB_ENGLISH,
+  THUMB_SPANISH,
+} from './chat/attachments/attachment-cards';
 export type { DocumentThumbLabels } from './chat/attachments/attachment-cards';
 
 export { LiveCaptions } from './chat/live-captions/live-captions';
@@ -35,7 +46,7 @@ export type { LiveCaptionsLabels } from './chat/live-captions/live-captions';
 export { CHAT_ENGLISH, CHAT_SPANISH } from './chat/labels';
 export type { ChatLabels } from './chat/labels';
 export { ChatFace, ChatProvider, useChatSettings } from './chat/chat-context';
-export type { ChatSettings, ResolvedChatSettings } from './chat/chat-context';
+export type { AnswerLink, ChatSettings, ResolvedChatSettings } from './chat/chat-context';
 export type {
   ChatApproval,
   ChatBranch,
@@ -43,6 +54,7 @@ export type {
   ChatChartData,
   ChatChartGroup,
   ChatChartPoint,
+  ChatContext,
   ChatConversation,
   ChatDocument,
   ChatFile,
@@ -51,6 +63,7 @@ export type {
   ChatLive,
   ChatMention,
   ChatMessage,
+  ChatNote,
   ChatPanelGroup,
   ChatReminder,
   ChatRole,
@@ -61,6 +74,7 @@ export type {
   ChatStepKind,
   ChatSuggestion,
   ChatTurn,
+  ReadStep,
   StepReading,
 } from './chat/types';
 
@@ -89,15 +103,15 @@ export { ChatFollowUps, ChatTurnDetails } from './chat/follow-ups/chat-follow-up
 export { ChatChart, ChatCharts } from './chat/chart/chat-chart';
 export { ChatDiagram } from './chat/diagram/chat-diagram';
 export { ChatChartsReport, ChatReport } from './chat/report/chat-report';
-export type { ChatDiagramLabels } from './chat/diagram/chat-diagram';
 export {
   StepsPanel,
+  askedWith,
   chatPanelGroups,
   defaultStepReading,
   stepTitleOf,
   useStepTitle,
 } from './chat/steps/steps-panel';
-export type { ReadStep, ReadSteps } from './chat/steps/steps-panel';
+export type { ReadSteps } from './chat/steps/steps-panel';
 export { ChatFileViewer } from './chat/file-viewer/chat-file-viewer';
 export { describeApprovals } from './chat/approval-card/describe-approvals';
 export type { ApprovalRequest, DescribeApprovalsOptions } from './chat/approval-card/describe-approvals';
@@ -105,10 +119,11 @@ export { ConversationList } from './chat/conversation-list/conversation-list';
 export type { ConversationDeletion } from './chat/conversation-list/conversation-list';
 export { ChatReminders } from './chat/reminders/chat-reminders';
 export { DocumentsDialog } from './chat/documents/documents-dialog';
+export { NotesDialog } from './chat/notes/notes-dialog';
 export { ChatLayout, downloadTranscript, transcriptOf } from './chat/layout/chat-layout';
 export { ALL_ANSWERS, ChatSideContext } from './chat/layout/chat-side';
 export type { ChatSide } from './chat/layout/chat-side';
-export { ChatButton, ChatDrawer } from './chat/drawer/chat-drawer';
+export { ChatButton, ChatDrawer, ChatPanel } from './chat/drawer/chat-drawer';
 export {
   MENTION_SCHEME,
   draftPieces,

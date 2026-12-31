@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
 import { chip } from '../../components/recipes';
@@ -18,6 +20,7 @@ export function ChatWelcome({
   title,
   text,
   suggestions,
+  more,
   onAsk,
   onWrite,
   ready = true,
@@ -26,10 +29,12 @@ export function ChatWelcome({
 }: {
   /** The greeting. */
   title: string;
-  /** What the assistant reads and does, in a sentence. */
-  text?: string | undefined;
+  /** What the assistant reads and does, or how the day goes, in a sentence. */
+  text?: ReactNode;
   /** What to ask it first. */
   suggestions: readonly ChatSuggestion[];
+  /** What the product says first, under the suggestions, such as what waits for the person. */
+  more?: ReactNode;
   /** Asks a suggestion's question. */
   onAsk: (question: string) => void;
   /** Puts the cursor in the field, for a suggestion that is only a start. */
@@ -51,7 +56,7 @@ export function ChatWelcome({
   };
   return (
     <div className={centered ? 'flex flex-col items-center py-10 text-center' : 'pt-4 pb-8'}>
-      <ChatFace className={`${page ? 'size-16' : 'size-12'} in-[.in-window]:hidden`} />
+      <ChatFace alive className={`${page ? 'size-16' : 'size-12'} in-[.in-window]:hidden`} />
       <p
         className={`title-serif mt-5 leading-[1.15] tracking-[-0.02em] text-balance in-[.in-window]:hidden ${page ? 'text-[36px] lg:text-[44px]' : 'text-[28px]'}`}
       >
@@ -81,6 +86,7 @@ export function ChatWelcome({
           </Button>
         ))}
       </div>
+      {more && <div className="mt-8 w-full max-w-[640px] text-start in-[.in-window]:hidden">{more}</div>}
     </div>
   );
 }

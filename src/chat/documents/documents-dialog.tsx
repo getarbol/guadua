@@ -1,16 +1,11 @@
-import { useId, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useState } from 'react';
 
-import { Button } from '../../components/button/button';
-import { ConfirmDialog } from '../../components/confirm-dialog/confirm-dialog';
-import { Icon } from '../../components/icon/icon';
-import { Modal } from '../../components/modal/modal';
-import { SkeletonRows } from '../../components/skeleton/skeleton';
 import { shortDate } from '../../format/dates';
 import { sizeOf } from '../../format/numbers';
 import { useChatSettings } from '../chat-context';
 import type { ChatLabels } from '../labels';
 import type { ChatDocument } from '../types';
+import { KeptDialog, RowButton } from './kept-dialog';
 
 /**
  * The person's document library: the documents the assistant made for them (its reports), which it reads again when
@@ -46,9 +41,6 @@ export function DocumentsDialog({
   labels?: Partial<ChatLabels> | undefined;
 }) {
   const { labels: words, locale } = useChatSettings(labels);
-  const [pending, setPending] = useState<ChatDocument | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
   const [downloadFailed, setDownloadFailed] = useState(false);
   const download = async (document: ChatDocument) => {
     setDownloadFailed(false);
@@ -56,152 +48,51 @@ export function DocumentsDialog({
       setDownloadFailed(true);
     });
   };
-  const sections = [
-    { scope: 'personal', title: words.libraryMine, detail: words.libraryMineDetail },
-    { scope: 'organization', title: words.libraryShared, detail: words.librarySharedDetail },
-  ] as const;
-  let listing: ReactNode = <SkeletonRows rows={2} widths={['60%', '40%']} />;
+  let problem = downloadFailed ? words.viewerUnavailable : undefined;
   if (failed) {
-    listing = (
-      <p role="alert" className="text-coral-ink text-[14px]">
-        {words.libraryUnavailable}
-      </p>
-    );
-  } else if (documents) {
-    listing = (
-      <div className="grid gap-6">
-        {sections.map((section) => (
-          <DocumentSection
-            key={section.scope}
-            title={section.title}
-            detail={section.detail}
-            documents={documents.filter((item) => item.scope === section.scope)}
-            locale={locale}
-            onDownload={(item) => void download(item)}
-            onDelete={(item) => {
-              setRefusal(null);
-              setPending(item);
-            }}
-            labels={words}
-          />
-        ))}
-      </div>
-    );
+    problem = words.libraryUnavailable;
   }
-  /** Deletes the document waiting for confirmation; a refusal stays on the dialog. */
-  const remove = async () => {
-    if (!pending) {
-      return;
-    }
-    setDeleting(true);
-    const answer = await onDelete(pending).catch(() => words.viewerUnavailable);
-    setDeleting(false);
-    if (answer === true) {
-      setPending(null);
-      return;
-    }
-    setRefusal(answer);
-  };
-
   return (
-    <>
-      <Modal open={open && pending === null} onClose={onClose} title={words.library}>
-        {downloadFailed && (
-          <p role="alert" className="text-coral-ink mb-3 text-[14px]">
-            {words.viewerUnavailable}
-          </p>
-        )}
-        {listing}
-      </Modal>
-      <ConfirmDialog
-        open={open && pending !== null}
-        title={words.deleteDocumentTitle}
-        description={refusal ?? words.deleteDocumentBody(pending?.name ?? '')}
-        confirmLabel={words.delete}
-        cancelLabel={words.cancel}
-        agentConfirm={words.deleteDocumentAgent}
-        danger
-        busy={deleting}
-        onCancel={() => {
-          setRefusal(null);
-          setPending(null);
-        }}
-        onConfirm={() => void remove()}
-      />
-    </>
-  );
-}
-
-function DocumentSection({
-  title,
-  detail,
-  documents,
-  locale,
-  onDownload,
-  onDelete,
-  labels,
-}: {
-  title: string;
-  detail: string;
-  documents: readonly ChatDocument[];
-  locale: string;
-  onDownload: (document: ChatDocument) => void;
-  onDelete: (document: ChatDocument) => void;
-  labels: ChatLabels;
-}) {
-  const headingId = useId();
-  return (
-    // Named by its heading: each list is a region a screen reader can jump to.
-    <section aria-labelledby={headingId}>
-      <h3 id={headingId} className="text-ink text-[14px] font-medium">
-        {title}
-      </h3>
-      <p className="text-faint mb-2 text-[13px]">{detail}</p>
-      {documents.length === 0 ? (
-        <p className="text-faint shadow-hairline rounded-2xl px-4 py-4 text-center text-[13px]">
-          {labels.libraryEmpty}
-        </p>
-      ) : (
-        <ul className="shadow-hairline rounded-2xl">
-          {documents.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center gap-3 px-4 py-3 [&+&]:shadow-[inset_0_1px_0_var(--color-hairline)]"
-            >
-              <Icon
-                name={item.mediaType === 'application/pdf' ? 'file-text' : 'file'}
-                className="text-muted shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                {/* A name people chose: shown as text only. */}
-                <p className="text-ink truncate text-[14px] font-medium">{item.name}</p>
-                {item.summary && <p className="text-muted truncate text-[13px]">{item.summary}</p>}
-                <p className="text-faint text-[12px]">
-                  {sizeOf(item.sizeBytes, locale)} · {shortDate(item.createdAt, { locale })}
-                </p>
-              </div>
-              <Button
-                aria-label={labels.downloadDocument(item.name)}
-                onClick={() => {
-                  onDownload(item);
-                }}
-                className="text-muted hover:text-ink hover:bg-ghost grid size-8 shrink-0 place-items-center rounded-lg transition-colors"
-              >
-                <Icon name="download" size={16} />
-              </Button>
-              <Button
-                aria-label={labels.deleteDocument(item.name)}
-                onClick={() => {
-                  onDelete(item);
-                }}
-                className="text-muted hover:text-coral-ink hover:bg-ghost grid size-8 shrink-0 place-items-center rounded-lg transition-colors"
-              >
-                <Icon name="trash-2" size={16} />
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+    <KeptDialog
+      open={open}
+      onClose={onClose}
+      title={words.library}
+      sections={[
+        { scope: 'personal', title: words.libraryMine, detail: words.libraryMineDetail },
+        { scope: 'organization', title: words.libraryShared, detail: words.librarySharedDetail },
+      ]}
+      empty={words.libraryEmpty}
+      items={failed ? undefined : documents}
+      problem={problem}
+      renderRow={(item) => ({
+        icon: item.mediaType === 'application/pdf' ? 'file-text' : 'file',
+        text: (
+          <>
+            {/* A name people chose: shown as text only. */}
+            <p className="text-ink truncate text-[14px] font-medium">{item.name}</p>
+            {item.summary && <p className="text-muted truncate text-[13px]">{item.summary}</p>}
+            <p className="text-faint text-[12px]">
+              {sizeOf(item.sizeBytes, locale)} · {shortDate(item.createdAt, { locale })}
+            </p>
+          </>
+        ),
+        actions: (
+          <RowButton
+            icon="download"
+            label={words.downloadDocument(item.name)}
+            onClick={() => void download(item)}
+          />
+        ),
+      })}
+      deletion={({ name }) => ({
+        label: words.deleteDocument(name),
+        title: words.deleteDocumentTitle,
+        body: words.deleteDocumentBody(name),
+        confirm: words.delete,
+        agent: words.deleteDocumentAgent,
+      })}
+      onDelete={onDelete}
+      labels={words}
+    />
   );
 }

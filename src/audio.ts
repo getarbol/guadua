@@ -19,7 +19,7 @@ export type { MicrophoneProblem } from './audio/microphone';
 export { canShareTabAudio, recordingBrowser } from './audio/recording-browser';
 export type { RecordingBrowser } from './audio/recording-browser';
 
-export { useDictation } from './audio/use-dictation';
+export { DICTATION_ENGLISH, DICTATION_SPANISH, useDictation } from './audio/use-dictation';
 export type { DictationLabels, DictationState } from './audio/use-dictation';
 
 export {

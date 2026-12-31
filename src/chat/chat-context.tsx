@@ -7,7 +7,15 @@ import { plainLink } from '../components/shell/nav-link';
 import type { RenderLink } from '../components/shell/nav-link';
 import { CHAT_SPANISH } from './labels';
 import type { ChatLabels } from './labels';
-import type { ChatFile, ChatStep, StepReading } from './types';
+import type { ChatFile, ChatLink, ChatStep, ReadStep } from './types';
+
+/** Where a link of an answer leads when it is no page of the web: a page of the product, or something to do. */
+export type AnswerLink =
+  | Pick<ChatLink, 'href' | 'preview'>
+  | {
+      /** Told the link's words, such as the name of the document it downloads. */
+      onPress: (words: string) => Promise<void>;
+    };
 
 /**
  * What every block of a chat shares: its words, the product's router, the assistant's face, the voice that reads
@@ -19,8 +27,11 @@ export interface ChatSettings {
   labels?: Partial<ChatLabels> | undefined;
   /** Draws a link with the product's router. Default a plain anchor. */
   renderLink?: RenderLink | undefined;
-  /** The assistant's face, drawn at the size of its box (`className` sets it). Default a quiet gold disc. */
-  face?: ((props: { className: string }) => ReactElement) | undefined;
+  /**
+   * The assistant's face, drawn at the size of its box (`className` sets it); `alive` where it greets or opens the
+   * chat, for one that moves with the pointer. Default a quiet gold disc.
+   */
+  face?: ((props: { className: string; alive?: boolean }) => ReactElement) | undefined;
   /** The locale numbers, dates and times are written in. Default `es-CO`. */
   locale?: string | undefined;
   /** The voice that reads answers aloud (`createSpeech`); without one, answers have no read-aloud button. */
@@ -32,15 +43,18 @@ export interface ChatSettings {
   renderFile?: ((file: ChatFile, options: { onRemove?: (() => void) | undefined }) => ReactNode) | undefined;
   /** Opens a document over the conversation. `ChatThread` sets it when it is given `readFile`. */
   openFile?: ((file: ChatFile) => void) | undefined;
-  /**
-   * Reads one of the assistant's steps into words: what it did and on what («Revisó la consulta · 12 de marzo»).
-   * Default `defaultStepReading`, from the step's kind. Guadua never shows a tool's name.
-   */
-  readStep?: ((step: ChatStep) => StepReading) | undefined;
+  /** Reads one of the assistant's steps into words. */
+  readStep?: ReadStep | undefined;
   /** Names several steps in a row that read alike as one line («Revisó 8 consultas»). */
   readSteps?: ((steps: readonly ChatStep[], title: string) => string | undefined) | undefined;
   /** How a step's record reads in its dialog: the product's field names and values. */
   reading?: ReadingOptions | undefined;
+  /**
+   * What the address of an answer's link means when it is no page of the web. The address comes from a model: answer
+   * only for the ones the product knows. For any other, and without it, the link's words are text. `//host` is never
+   * asked about: it reads as a page of the product and a browser takes it elsewhere.
+   */
+  linkOf?: ((address: string) => AnswerLink | undefined) | undefined;
 }
 
 /** The settings as the blocks read them: every word filled in. */
@@ -64,8 +78,19 @@ const ChatSettingsContext = createContext<ResolvedChatSettings>(DEFAULTS);
  */
 export function ChatProvider({ children, ...settings }: ChatSettings & { children: ReactNode }) {
   const outer = useContext(ChatSettingsContext);
-  const { labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading } =
-    settings;
+  const {
+    labels,
+    renderLink,
+    face,
+    locale,
+    speech,
+    renderFile,
+    openFile,
+    readStep,
+    readSteps,
+    reading,
+    linkOf,
+  } = settings;
   const value = useMemo<ResolvedChatSettings>(
     () => ({
       labels: labels ? { ...outer.labels, ...labels } : outer.labels,
@@ -78,8 +103,22 @@ export function ChatProvider({ children, ...settings }: ChatSettings & { childre
       readStep: readStep ?? outer.readStep,
       readSteps: readSteps ?? outer.readSteps,
       reading: reading ?? outer.reading,
+      linkOf: linkOf ?? outer.linkOf,
     }),
-    [outer, labels, renderLink, face, locale, speech, renderFile, openFile, readStep, readSteps, reading]
+    [
+      outer,
+      labels,
+      renderLink,
+      face,
+      locale,
+      speech,
+      renderFile,
+      openFile,
+      readStep,
+      readSteps,
+      reading,
+      linkOf,
+    ]
   );
   return <ChatSettingsContext value={value}>{children}</ChatSettingsContext>;
 }
@@ -99,12 +138,12 @@ export function useChatSettings(labels?: Partial<ChatLabels>): ResolvedChatSetti
 }
 
 /** The assistant's face at a size; without the product's, a quiet disc of Arbol's gold keeps its place. */
-export function ChatFace({ className }: { className: string }) {
+export function ChatFace({ className, alive = false }: { className: string; alive?: boolean }) {
   const { face: Face } = useChatSettings();
   if (!Face) {
     return (
       <span aria-hidden="true" className={`bg-bloom-pale inline-block shrink-0 rounded-full ${className}`} />
     );
   }
-  return <Face className={className} />;
+  return <Face className={className} alive={alive} />;
 }

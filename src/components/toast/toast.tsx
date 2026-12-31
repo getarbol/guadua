@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
@@ -83,13 +83,36 @@ function dismiss(which: Said) {
   }
 }
 
-/** Where `say` is read. Mounted once, at the root of the app. */
+/** The places mounted where a toast can be read, the first of which says them. */
+const places: object[] = [];
+
+/** Whether this place says the toasts: a page and a guest of Guadua's in it, or two guests, never say one twice. */
+function useSpeaks() {
+  const [place] = useState(() => ({}));
+  useEffect(() => {
+    places.push(place);
+    tell();
+    return () => {
+      places.splice(places.indexOf(place), 1);
+      tell();
+    };
+  }, [place]);
+  return useSyncExternalStore(
+    subscribe,
+    () => places[0] === place,
+    () => false
+  );
+}
+
+/** Where `say` is read. Mounted at the root of the app; a `Guest` brings its own. */
 export function Toaster() {
-  const current = useSyncExternalStore(
+  const speaks = useSpeaks();
+  const last = useSyncExternalStore(
     subscribe,
     () => said,
     () => null
   );
+  const current = speaks ? last : null;
   useEffect(() => {
     if (!current) {
       return;

@@ -5,8 +5,8 @@ import { tableScroll } from '@cloudflare/nimbus-docs/markdown';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
+import { keepToGuest } from '../scripts/guest-css';
 import { generateComponentPages } from './src/lib/component-pages';
-import { scopeExamplesCss } from './src/lib/scope-examples-css';
 
 // The component, Foundations and Patterns pages come from the library's
 // *.examples.tsx files and docs/, written before Astro reads the content
@@ -98,7 +98,7 @@ export default defineConfig({
     // Astro 7's Vite 8 bundler).
     plugins: [tailwindcss()],
     css: {
-      postcss: { plugins: [scopeExamplesCss('/src/components/examples/examples.css')] },
+      postcss: { plugins: [keepToGuest('/src/guest.css')] },
     },
     // The examples import the library's source from ../src, whose packages
     // resolve from the repository's node_modules: one React for everything.

@@ -1,4 +1,4 @@
-import type { ChatConversation, ChatDocument, ChatReminder } from '../types';
+import type { ChatConversation, ChatDocument, ChatNote, ChatReminder } from '../types';
 
 /**
  * Where an assistant's server keeps what lives beside its eve sessions: the conversations, and, where it has them, the
@@ -24,15 +24,27 @@ export interface ChatPaths {
   documents?: string | undefined;
   /** GET a document's bytes; DELETE it. */
   document?: ((id: string) => string) | undefined;
+  /** GET what the assistant keeps of the person and of how their organization works. */
+  notes?: string | undefined;
+  /** DELETE one. */
+  note?: ((id: string) => string) | undefined;
+  /** POST says which file a question will carry, and answers where the browser leaves it; GET `/<id>` its bytes. */
+  attachments?: string | undefined;
+  /** GET whether the assistant hears and speaks; POST `/dictation` writes audio down, `/speech` reads a text aloud. */
+  voice?: string | undefined;
+  /** POST `/status`, `/authorize` and `/revoke`: the person's permission for the assistant to work with their account. */
+  consent?: string | undefined;
+  /** POST keeps the person's access fresh while the assistant works. */
+  access?: string | undefined;
 }
 
 const escaped = encodeURIComponent;
 
 /**
  * The routes of a product's own eve channel, `/eve/v1/<channel>`, beside eve's own: conversations, their titles and
- * branches, bulk changes and reminders.
+ * branches, bulk changes, reminders, the documents it makes, the ones it is given, what it remembers and the voice.
  */
-export function evePaths(channel: string): ChatPaths {
+export function evePaths(channel: string): ChatPaths & { attachments: string } {
   const root = `/eve/v1/${escaped(channel)}`;
   return {
     conversations: `${root}/conversations`,
@@ -42,63 +54,14 @@ export function evePaths(channel: string): ChatPaths {
     bulk: `${root}/conversations/bulk`,
     reminders: `${root}/reminders`,
     dismissReminder: (id) => `${root}/reminders/${escaped(id)}/dismiss`,
+    documents: `${root}/documents`,
+    document: (id) => `${root}/documents/${escaped(id)}`,
+    notes: `${root}/notes`,
+    note: (id) => `${root}/notes/${escaped(id)}`,
+    attachments: `${root}/attachments`,
+    voice: `${root}/voice`,
   };
 }
-
-/** Amate's assistant (formerly Folium): its channel `amate`. */
-export const amatePaths: ChatPaths = evePaths('amate');
-
-/** The `folium` channel, for deployments that still serve it. */
-export const foliumPaths: ChatPaths = evePaths('folium');
-
-/** Arbi, Arbol's agent (`arbi.getarbol.com`): its routes under `/v1`. */
-export const arbiPaths: ChatPaths = {
-  conversations: '/v1/conversations',
-  conversation: (id) => `/v1/conversations/${escaped(id)}`,
-  documents: '/v1/documents',
-  document: (id) => `/v1/documents/${escaped(id)}`,
-};
-
-/** The stable codes a call to the assistant's server refuses with. */
-export type ChatErrorCode =
-  | 'ALREADY_DECIDED'
-  | 'CONVERSATION_ENDED'
-  | 'CONVERSATION_READ_ONLY'
-  | 'FORBIDDEN'
-  | 'INTERNAL_ERROR'
-  | 'INVALID_REQUEST'
-  | 'INVALID_RESPONSE'
-  | 'LIBRARY_UNAVAILABLE'
-  | 'MESSAGE_ALREADY_SENT'
-  | 'NETWORK_ERROR'
-  | 'NOT_FOUND'
-  | 'PAYLOAD_TOO_LARGE'
-  | 'RUN_FAILED'
-  | 'RUN_IN_PROGRESS'
-  | 'SERVICE_UNAVAILABLE'
-  | 'TOO_MANY_REQUESTS'
-  | 'UNAUTHORIZED';
-
-/** What each code means to the person, in Spanish (Colombia). A product passes its own to `chatErrorText`. */
-export const CHAT_ERRORS_SPANISH: Record<ChatErrorCode, string> = {
-  ALREADY_DECIDED: 'El cambio ya fue resuelto.',
-  CONVERSATION_ENDED: 'Conversación finalizada. Inicia una nueva.',
-  CONVERSATION_READ_ONLY: 'Esta conversación es solo de lectura.',
-  FORBIDDEN: 'Sin permiso para esta acción.',
-  INTERNAL_ERROR: 'Error interno. Inténtalo de nuevo.',
-  INVALID_REQUEST: 'No se pudo enviar. Revisa el mensaje.',
-  INVALID_RESPONSE: 'Respuesta incompleta. Inténtalo de nuevo.',
-  LIBRARY_UNAVAILABLE: 'Documentos no disponibles.',
-  MESSAGE_ALREADY_SENT: 'El mensaje ya se envió.',
-  NETWORK_ERROR: 'Sin conexión. Inténtalo de nuevo.',
-  NOT_FOUND: 'No se encontró.',
-  PAYLOAD_TOO_LARGE: 'El archivo es demasiado grande.',
-  RUN_FAILED: 'No se pudo terminar la respuesta. Inténtalo de nuevo.',
-  RUN_IN_PROGRESS: 'Hay una respuesta en curso.',
-  SERVICE_UNAVAILABLE: 'Asistente no disponible. Inténtalo de nuevo.',
-  TOO_MANY_REQUESTS: 'Demasiadas solicitudes. Inténtalo más tarde.',
-  UNAUTHORIZED: 'Sesión expirada. Inicia sesión de nuevo.',
-};
 
 /** A call to the assistant's server that was refused: its HTTP status (0 when it never arrived) and its code. */
 export class ChatRequestError extends Error {
@@ -113,20 +76,6 @@ export class ChatRequestError extends Error {
   }
 }
 
-/**
- * What a refusal means to the person: its code's sentence, or the generic one for a code the product does not know.
- *
- * @example
- * say(chatErrorText(error));
- */
-export function chatErrorText(
-  error: unknown,
-  messages: Partial<Record<string, string>> = CHAT_ERRORS_SPANISH
-): string {
-  const code = error instanceof ChatRequestError ? error.code : 'INTERNAL_ERROR';
-  return messages[code] ?? messages.INTERNAL_ERROR ?? CHAT_ERRORS_SPANISH.INTERNAL_ERROR;
-}
-
 /** The headers of a request: the person's tokens, read afresh each time. `run` asks for the tokens a run needs too. */
 export type ChatHeaders =
   | Readonly<Record<string, string>>
@@ -138,12 +87,12 @@ export type ChatHeaders =
 export interface ChatResourceOptions {
   /** The server's origin, such as `https://arbi.getarbol.com`. */
   origin: string;
-  /** Its routes: `foliumPaths`, `arbiPaths` or the product's own. */
+  /** Its routes: `evePaths` for an eve channel, or the server's own. */
   paths: ChatPaths;
   /** The person's headers. */
   headers: ChatHeaders;
   /** The fetch to use. Default the page's. */
-  fetch?: typeof fetch | undefined;
+  fetch?: Window['fetch'] | undefined;
 }
 
 /** Placing a conversation: pinned or not, archived or not. */
@@ -156,6 +105,17 @@ export interface ChatPlacement {
 export type ChatBulk =
   | { action: 'archive' | 'unarchive' | 'delete'; ids: readonly string[] }
   | { action: 'archive' | 'delete'; all: true; olderThanDays?: number | undefined };
+
+/** A reminder due, with whatever else the server says of it, such as the record it is about, for the product's links. */
+export type ChatDueReminder = ChatReminder & Readonly<Record<string, unknown>>;
+
+/** Whether the person lets the assistant work with their account. */
+export interface ChatConsent {
+  /** They do. */
+  granted: boolean;
+  /** It is theirs to give: a person whose role allows none chats without it. */
+  needed: boolean;
+}
 
 /** The versions of a changed question: the conversations that answer it, oldest first, and the one open. */
 export interface ChatBranches {
@@ -187,7 +147,6 @@ function documentOf(value: unknown): ChatDocument | null {
   if (!isRecord(value) || typeof value.id !== 'string' || typeof value.name !== 'string') {
     return null;
   }
-  const scope = value.scope ?? value.visibility;
   return {
     id: value.id,
     name: value.name,
@@ -195,33 +154,39 @@ function documentOf(value: unknown): ChatDocument | null {
     sizeBytes: typeof value.sizeBytes === 'number' ? value.sizeBytes : 0,
     createdAt: typeof value.createdAt === 'string' ? value.createdAt : '',
     summary: typeof value.summary === 'string' && value.summary ? value.summary : undefined,
+    scope: value.visibility === 'organization' ? 'organization' : 'personal',
+  };
+}
+
+function noteOf(value: unknown): ChatNote | null {
+  if (!isRecord(value) || typeof value.id !== 'string' || typeof value.text !== 'string') {
+    return null;
+  }
+  const { id, text, createdAt, scope } = value;
+  return {
+    id,
+    text,
+    createdAt: typeof createdAt === 'string' ? createdAt : '',
     scope: scope === 'organization' ? 'organization' : 'personal',
   };
 }
 
-function reminderOf(value: unknown): ChatReminder | null {
+function reminderOf(value: unknown): ChatDueReminder | null {
   if (!isRecord(value) || typeof value.id !== 'string' || typeof value.text !== 'string') {
     return null;
   }
-  return { id: value.id, text: value.text, dueAt: typeof value.dueAt === 'string' ? value.dueAt : '' };
+  const { id, text, dueAt } = value;
+  return { ...value, id, text, dueAt: typeof dueAt === 'string' ? dueAt : '', links: undefined };
 }
 
-/** The list a server answered, under any of the names servers use for it. */
-function listOf(value: unknown, names: readonly string[]): unknown[] {
-  if (Array.isArray(value)) {
-    return value;
-  }
-  if (!isRecord(value)) {
-    return [];
-  }
-  for (const name of names) {
-    const list = value[name];
-    if (Array.isArray(list)) {
-      return list;
-    }
-  }
-  return [];
+/** The list an answer holds under a name, each item as the chat reads it. */
+function listOf<T>(answer: unknown, name: string, read: (item: unknown) => T | null): T[] {
+  const list = isRecord(answer) ? answer[name] : undefined;
+  return Array.isArray(list) ? list.flatMap((item) => read(item) ?? []) : [];
 }
+
+/** The conversation an answer holds. */
+const conversationIn = (answer: unknown) => conversationOf(isRecord(answer) ? answer.conversation : null);
 
 /** A route the server has, or the refusal a server without it would answer. */
 function need<T>(path: T | undefined): T {
@@ -231,23 +196,22 @@ function need<T>(path: T | undefined): T {
   return path;
 }
 
-/** The most pages of conversations read at once: a history longer than this is read when it is reached. */
-const MAX_PAGES = 20;
-
 /**
  * Every call a chat makes to its assistant's server besides eve's own session API, with the person's headers and the
  * server's refusals as `ChatRequestError`. Guadua holds no cache: a product wraps these in its own queries.
  *
  * @example
- * const arbi = createChatResources({ origin: 'https://arbi.getarbol.com', paths: arbiPaths, headers: arbiHeaders });
+ * const arbi = createChatResources({ origin, paths: evePaths('clinic'), headers: arbiHeaders });
  * const conversations = await arbi.listConversations();
  */
 export function createChatResources({ origin, paths, headers, fetch: send = fetch }: ChatResourceOptions) {
   async function respond(path: string, init: { method?: string; body?: unknown } = {}): Promise<Response> {
     const own = typeof headers === 'function' ? await headers({ run: false }) : headers;
     const sent = new Headers({ accept: 'application/json', ...own });
-    if (init.body !== undefined) {
-      sent.set('content-type', 'application/json');
+    const { body } = init;
+    const file = body instanceof Blob;
+    if (body !== undefined) {
+      sent.set('content-type', file ? body.type : 'application/json');
     }
     let response: Response;
     try {
@@ -255,14 +219,15 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
         method: init.method ?? 'GET',
         headers: sent,
         cache: 'no-store',
-        body: init.body === undefined ? null : JSON.stringify(init.body),
+        body: file || body === undefined ? (body ?? null) : JSON.stringify(body),
       });
     } catch {
       throw new ChatRequestError(0, 'NETWORK_ERROR');
     }
     if (!response.ok) {
-      const body: unknown = await response.json().catch(() => null);
-      const code = isRecord(body) && typeof body.code === 'string' ? body.code : 'SERVICE_UNAVAILABLE';
+      const refusal: unknown = await response.json().catch(() => null);
+      const code =
+        isRecord(refusal) && typeof refusal.code === 'string' ? refusal.code : 'SERVICE_UNAVAILABLE';
       throw new ChatRequestError(response.status, code);
     }
     return response;
@@ -277,35 +242,13 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
   }
 
   return {
-    /** The person's conversations, most recent first, every page read. */
+    /** The person's conversations, most recent first. */
     async listConversations(): Promise<ChatConversation[]> {
-      const conversations: ChatConversation[] = [];
-      let cursor: string | null = null;
-      for (let page = 0; page < MAX_PAGES; page += 1) {
-        const query: string = cursor === null ? '' : `?${new URLSearchParams({ cursor }).toString()}`;
-        // Each page names the next: they are read one after another.
-        // eslint-disable-next-line no-await-in-loop
-        const answer = await call(`${paths.conversations}${query}`);
-        for (const item of listOf(answer, ['conversations', 'items'])) {
-          const conversation = conversationOf(item);
-          if (conversation) {
-            conversations.push(conversation);
-          }
-        }
-        const next = isRecord(answer) ? answer.nextCursor : null;
-        if (typeof next !== 'string' || !next) {
-          break;
-        }
-        cursor = next;
-      }
-      return conversations;
+      return listOf(await call(paths.conversations), 'conversations', conversationOf);
     },
-    /** Makes a conversation; `body` is what the server takes (Folium: `question`, `forkOf`, `kept`; Arbi: `title`). */
+    /** Makes a conversation; `body` is what the server takes, such as the one it goes on from (`forkOf`, `kept`). */
     async createConversation(body: Readonly<Record<string, unknown>> = {}): Promise<ChatConversation> {
-      const answer = await call(paths.conversations, { method: 'POST', body });
-      const conversation = conversationOf(
-        isRecord(answer) && 'conversation' in answer ? answer.conversation : answer
-      );
+      const conversation = conversationIn(await call(paths.conversations, { method: 'POST', body }));
       if (!conversation) {
         throw new ChatRequestError(200, 'INVALID_RESPONSE');
       }
@@ -313,8 +256,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** Names a conversation from its first question; answers it named, or null when it keeps no title yet. */
     async titleConversation(id: string, question: string): Promise<ChatConversation | null> {
-      const answer = await call(need(paths.title)(id), { method: 'POST', body: { question } });
-      return conversationOf(isRecord(answer) && 'conversation' in answer ? answer.conversation : answer);
+      return conversationIn(await call(need(paths.title)(id), { method: 'POST', body: { question } }));
     },
     /** Gives a conversation the name the person chose. */
     async renameConversation(id: string, title: string): Promise<void> {
@@ -349,9 +291,8 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
       return read;
     },
     /** The reminders due. */
-    async reminders(): Promise<ChatReminder[]> {
-      const answer = await call(need(paths.reminders));
-      return listOf(answer, ['reminders', 'items']).flatMap((item) => reminderOf(item) ?? []);
+    async reminders(): Promise<ChatDueReminder[]> {
+      return listOf(await call(need(paths.reminders)), 'reminders', reminderOf);
     },
     /** Marks a reminder done. */
     async dismissReminder(id: string): Promise<void> {
@@ -359,8 +300,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     },
     /** The documents the assistant made for the person and their organization. */
     async documents(): Promise<ChatDocument[]> {
-      const answer = await call(need(paths.documents));
-      return listOf(answer, ['documents', 'items']).flatMap((item) => documentOf(item) ?? []);
+      return listOf(await call(need(paths.documents)), 'documents', documentOf);
     },
     /** A document's bytes. */
     async readDocument(id: string): Promise<Blob> {
@@ -370,6 +310,61 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
     /** Deletes a document. */
     async deleteDocument(id: string): Promise<void> {
       await call(need(paths.document)(id), { method: 'DELETE' });
+    },
+    /** What the assistant keeps of the person and of how their organization works, newest first. */
+    async notes(): Promise<ChatNote[]> {
+      return listOf(await call(need(paths.notes)), 'notes', noteOf);
+    },
+    /** Forgets one. */
+    async forgetNote(id: string): Promise<void> {
+      await call(need(paths.note)(id), { method: 'DELETE' });
+    },
+    /** Whether the assistant hears and speaks: a microphone that cannot work is not drawn. */
+    async voice(): Promise<boolean> {
+      const answer = await call(need(paths.voice));
+      return isRecord(answer) && answer.available === true;
+    },
+    /** A spoken question written down, for the person to read before sending it. */
+    async transcribe(audio: Blob): Promise<string> {
+      const answer = await call(`${need(paths.voice)}/dictation`, { method: 'POST', body: audio });
+      if (!isRecord(answer) || typeof answer.text !== 'string') {
+        throw new ChatRequestError(200, 'INVALID_RESPONSE');
+      }
+      return answer.text;
+    },
+    /** A piece of an answer read aloud (`createSpeech`'s `synthesize`), told what comes before and after it. */
+    async speak(
+      text: string,
+      { previous, next }: { previous?: string | undefined; next?: string | undefined } = {}
+    ): Promise<Blob> {
+      const response = await respond(`${need(paths.voice)}/speech`, {
+        method: 'POST',
+        body: { text, previousText: previous, nextText: next },
+      });
+      return await response.blob();
+    },
+    /** Whether the person lets the assistant work with their account. */
+    async consent(): Promise<ChatConsent> {
+      const answer = await call(`${need(paths.consent)}/status`, { method: 'POST' });
+      const read = isRecord(answer) ? answer : {};
+      return { granted: read.connected === true, needed: read.canDelegate !== false };
+    },
+    /** The address where the person gives it, in a tab of its own; it is always the assistant's. */
+    async startConsent(): Promise<string> {
+      const answer = await call(`${need(paths.consent)}/authorize`, { method: 'POST' });
+      const url = isRecord(answer) && typeof answer.url === 'string' ? answer.url : '';
+      if (!url.startsWith(`${origin}${paths.consent}/`)) {
+        throw new ChatRequestError(200, 'INVALID_RESPONSE');
+      }
+      return url;
+    },
+    /** Takes it back. */
+    async endConsent(): Promise<void> {
+      await call(`${need(paths.consent)}/revoke`, { method: 'POST' });
+    },
+    /** Keeps the person's access fresh while the assistant works. */
+    async renewAccess(): Promise<void> {
+      await call(need(paths.access), { method: 'POST' });
     },
   };
 }

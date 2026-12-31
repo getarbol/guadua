@@ -29,7 +29,10 @@ export const FAILED_STATES: ReadonlySet<string> = new Set(['rejected', 'cancelle
 export const WEB_TOOLS: ReadonlySet<string> = new Set(['research', 'search-web', 'web_search', 'fetch']);
 
 /** An operation's name that changes something: everything else a connection does is a read. */
-const WRITE = /^(create|update|delete|rewrite|register|record|send|remove)/u;
+const WRITE = /^(create|save|update|fill|delete|rewrite|register|record|send|remove)/u;
+
+/** The assistant's own bookkeeping: its reminders, its notes, the person's templates and eve's searches. */
+const OWN = /^(?:eve|personal|schedule|shared)__/u;
 
 /**
  * What kind of step a call is, as Guadua guesses it from its name: the web, an expert (a subagent), a read or a write
@@ -46,7 +49,7 @@ export function eveStepKind(part: EveToolPart): ChatStepKind {
     return 'expert';
   }
   const separator = part.name.lastIndexOf('__');
-  if (separator === -1) {
+  if (separator === -1 || OWN.test(part.name)) {
     return 'other';
   }
   return WRITE.test(part.name.slice(separator + 2)) ? 'write' : 'read';

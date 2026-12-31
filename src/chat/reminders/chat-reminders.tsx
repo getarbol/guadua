@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { AgoTime } from '../../components/ago-time/ago-time';
 import { Button } from '../../components/button/button';
 import { Icon } from '../../components/icon/icon';
@@ -49,20 +51,18 @@ export function ChatReminders({
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-ink line-clamp-2 text-[15px] leading-[1.35]">{reminder.text}</p>
-              <p className="text-faint mt-0.5 flex min-w-0 items-center gap-1.5 text-[12px]">
-                <span className="shrink-0 whitespace-nowrap">
-                  <AgoTime at={Date.parse(reminder.dueAt)} locale={locale} />
-                </span>
+              <p className="text-faint mt-0.5 text-[12px] wrap-anywhere">
+                <AgoTime at={Date.parse(reminder.dueAt)} locale={locale} />
                 {reminder.links?.map((link) => (
-                  <span key={link.href} className="flex min-w-0 items-center gap-1.5">
-                    <span aria-hidden="true">·</span>
+                  <Fragment key={link.href}>
+                    <span aria-hidden="true"> · </span>
                     {renderLink({
                       href: link.href,
                       onClick: onNavigate,
-                      className: 'hover:text-ink truncate underline-offset-[3px] hover:underline',
+                      className: 'hover:text-ink underline-offset-[3px] hover:underline',
                       children: link.label,
                     })}
-                  </span>
+                  </Fragment>
                 ))}
               </p>
             </div>
