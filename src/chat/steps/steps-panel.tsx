@@ -154,7 +154,7 @@ export type ReadSteps = (steps: readonly ChatStep[], title: string) => string | 
  * The product reads its own steps into words (`readStep`, `readSteps`): Guadua never shows a tool's name.
  *
  * @example
- * <StepsPanel groups={chatPanelGroups(messages)} focus={panelFor} onClose={close} readStep={foliumStep} />
+ * <StepsPanel groups={chatPanelGroups(messages)} focus={panelFor} onClose={close} readStep={amateStep} />
  */
 export function StepsPanel({
   groups,

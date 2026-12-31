@@ -5,7 +5,7 @@ consultation, a person on the phone with a customer. It must never ask them to l
 is on screen stays readable and in place until its replacement is ready. Each wait gets the one signal that fits it,
 and only once it has lasted long enough to be noticed.
 
-Folium wrote these rules first; every product drawn with Guadua keeps them.
+Amate wrote these rules first; every product drawn with Guadua keeps them.
 
 ## The thresholds
 

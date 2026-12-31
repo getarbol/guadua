@@ -21,7 +21,7 @@ const TabContext = createContext<TabApi | null>(null);
 /** No marks: the tab only ever shows names. */
 const NO_MARKS: Record<string, TabMark> = {};
 
-/** The title a tab shows for a name: «Pacientes · Folium», or the brand alone. */
+/** The title a tab shows for a name: «Pacientes · Amate», or the brand alone. */
 function titled(name: string | undefined, brand: string, separator: string): string {
   const trimmed = name?.trim();
   return trimmed ? `${trimmed}${separator}${brand}` : brand;
@@ -59,7 +59,7 @@ function paintIcon(
 /**
  * The browser tab of a signed-in product: one place writes its title and its icon. The title is the route's name
  * (`page`), or a screen's own name while it is open ({@link useTabTitle}: a patient, a template), then the brand:
- * «Marta Gómez · Folium». A state that must be seen from another tab ({@link useTabMark}: «Grabando») replaces the
+ * «Marta Gómez · Amate». A state that must be seen from another tab ({@link useTabMark}: «Grabando») replaces the
  * name and can swap the icon. A later screen's claim wins, so a screen that closes cannot wipe the name the next one
  * just set. Mount it once around the shell.
  *
@@ -67,7 +67,7 @@ function paintIcon(
  * mark's icon, and `fallbackIconLinkId` (a PNG for browsers without SVG icons) is hidden while a mark shows.
  *
  * @example
- * <BrowserTab brand="Folium" page={routeTitle} icon="/favicon.svg" marks={{ recording: { title: 'Grabando', icon: '/favicon-recording.svg' } }}>
+ * <BrowserTab brand="Amate" page={routeTitle} icon="/favicon.svg" marks={{ recording: { title: 'Grabando', icon: '/favicon-recording.svg' } }}>
  *   <AppShell … />
  * </BrowserTab>
  */
@@ -153,7 +153,7 @@ export function BrowserTab({
 }
 
 /**
- * Names the tab after this screen while it is open («Marta Gómez · Folium»). An empty name leaves the route's.
+ * Names the tab after this screen while it is open («Marta Gómez · Amate»). An empty name leaves the route's.
  *
  * @example
  * useTabTitle(patient ? patient.name : undefined);
@@ -173,7 +173,7 @@ export function useTabTitle(label: string | undefined): void {
 
 /**
  * Shows one of {@link BrowserTab}'s marks while this screen holds it (`null` for none): the tab says «Grabando ·
- * Folium» and shows its icon, so a recording is seen from another tab.
+ * Amate» and shows its icon, so a recording is seen from another tab.
  *
  * @example
  * useTabMark(state === 'recording' ? 'recording' : null);
@@ -195,7 +195,7 @@ export function useTabMark(mark: string | null): void {
  * Names the tab from a page outside the shell (a printed document), and puts the previous title back when it closes.
  *
  * @example
- * useDocumentTitle(report.title, { brand: 'Folium' });
+ * useDocumentTitle(report.title, { brand: 'Amate' });
  */
 export function useDocumentTitle(
   name: string | undefined,

@@ -31,8 +31,8 @@ ships are open (SIL OFL, from Fontsource); Arbol's licensed faces never enter it
 
 ## What this is
 
-Guadua is the interface Arbol draws its products with, published to npm as `@arbol-ai/guadua`. It was born in Folium
-(`getarbol/project-arbol-folium`), and Folium's `src/ui/` and `src/styles/brand.css` are where its pieces came from.
+Guadua is the interface Arbol draws its products with, published to npm as `@arbol-ai/guadua`. It was born in Amate
+(`getarbol/project-arbol-amate`), and Amate's `src/ui/` and `src/styles/brand.css` are where its pieces came from.
 It is ui-sdk's behaviour (`@ui-sdk/react`, `@ui-sdk/core`, pinned to the exact beta) with Arbol's look on Tailwind
 CSS v4, plus the system that decides every size, colour, face and duration: [docs/ui-system.md](docs/ui-system.md)
 and [docs/design.md](docs/design.md). It holds presentation only: no API calls, routes, permissions or product copy.
@@ -51,7 +51,7 @@ Raíz, Agenda and Account.
 | `src/form/` | `@arbol-ai/guadua/form`: TanStack Form and its fields. |
 | `src/hooks/` | Small hooks the components share and products use. |
 | `src/theme.css`, `src/brand.css` | The stylesheet for Tailwind v4, and the plain-CSS tokens and `ui-*` classes. |
-| `docs/` | The system (ui-system, design, waiting, forms, state, address) and its reference pictures, captured from Folium with invented patients. |
+| `docs/` | The system (ui-system, design, waiting, forms, state, address) and its reference pictures, captured from Amate with invented patients. |
 | `scripts/check-ui-system.mjs` | Refuses a text size or duration outside the system. |
 | `skills/guadua/` | The agent skill shipped with the package and linked into a project on install. |
 | `site/` | The documentation site (Nimbus on Astro), at https://guadua.getarbol.com. |

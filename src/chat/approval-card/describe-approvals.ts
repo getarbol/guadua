@@ -5,7 +5,7 @@ import type { DescribeOptions } from './describe';
 /** A change the assistant waits on, as it arrives: which call, and what it would send. */
 export interface ApprovalRequest {
   id: string;
-  /** The call's name, such as `folium__updatePatient`. */
+  /** The call's name, such as `amate__updatePatient`. */
   name: string;
   input: unknown;
   /** The question the assistant's server asks for it, when it words its own: what changes, in the person's language. */
@@ -18,7 +18,7 @@ export interface DescribeApprovalsOptions extends DescribeOptions {
   actions?: Readonly<Record<string, string>>;
   /** What a call the product does not name is called. Default «Cambio». */
   generic?: string;
-  /** The connection's prefix taken off a name before it is looked up, such as `folium__`. */
+  /** The connection's prefix taken off a name before it is looked up, such as `amate__`. */
   prefix?: string | RegExp;
   /** Draws what a call would change, as a diff, beside its fields. */
   preview?: ((request: ApprovalRequest) => PendingApproval['diff']) | undefined;
@@ -29,7 +29,7 @@ export interface DescribeApprovalsOptions extends DescribeOptions {
  * fields in words. The product names its own calls and fields; a call it does not name reads as `generic`.
  *
  * @example
- * <ChatThread approvals={describeApprovals(chat.approvals, { actions: ACTIONS, names: FIELDS, prefix: 'folium__' })} />
+ * <ChatThread approvals={describeApprovals(chat.approvals, { actions: ACTIONS, names: FIELDS, prefix: 'amate__' })} />
  */
 export function describeApprovals(
   requests: readonly ApprovalRequest[],

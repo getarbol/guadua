@@ -4,7 +4,7 @@ The address bar is part of the interface. Whatever a person would expect to keep
 link in a new tab or send it to a colleague lives in the URL: the search they typed, the filters, the page of a list,
 the section of a record, the view, the dialog that is open. Whatever only makes sense for the next few seconds does not.
 This is the pattern [nuqs](https://nuqs.dev) made popular, written on TanStack Router's typed search params, so the
-route stays the one owner of its address. Folium works this way; [state.md](state.md) says where every other kind of
+route stays the one owner of its address. Amate works this way; [state.md](state.md) says where every other kind of
 state lives.
 
 ## What lives in the address

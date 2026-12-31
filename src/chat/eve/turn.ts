@@ -39,7 +39,7 @@ const OWN = /^(?:eve|personal|schedule|shared)__/u;
  * through a connection (`<connection>__<operation>`), or other (the assistant's own bookkeeping, left out by default).
  *
  * @example
- * eveStepKind(part) // 'read' for `folium__listPatients`
+ * eveStepKind(part) // 'read' for `amate__listPatients`
  */
 export function eveStepKind(part: EveToolPart): ChatStepKind {
   if (WEB_TOOLS.has(part.name)) {

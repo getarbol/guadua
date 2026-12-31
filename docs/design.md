@@ -63,7 +63,7 @@ Do not invent a layout from a glance. Before proposing a design change:
 
 1. **Study the current screen pixel by pixel.** Why is this spacing here? Why is this type this size? Why does this
    control sit on paper instead of white? Write that down for yourself.
-2. **Look at the approved neighbours.** Folium's screens first, the product Guadua was drawn for, then the pictures in
+2. **Look at the approved neighbours.** Amate's screens first, the product Guadua was drawn for, then the pictures in
    [ui-system/](ui-system/). Match their quiet density, not a generic dashboard kit.
 3. **Run a short proof.** A branch, a screenshot pair, or a throwaway composition that proves the change at the real
    sizes (desktop and phone). If the proof does not beat the current screen on calmness and clarity, do not ship it.

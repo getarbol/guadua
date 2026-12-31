@@ -1,6 +1,6 @@
 ---
 name: guadua
-description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Folium). Use when installing or configuring the package, setting a product up so agents must picture and review screens before finishing (guadua-shots, the guadua-ui-gate hooks after each edit and at the end), building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
+description: Draw or change a screen with @arbol-ai/guadua, Arbol's calm, legible interface (born in Amate). Use when installing or configuring the package, setting a product up so agents must picture and review screens before finishing (guadua-shots, the guadua-ui-gate hooks after each edit and at the end), building a page, picking a size, colour, icon or duration, using its components, blocks, chat or recipes, or proposing a change to how a screen looks.
 ---
 
 # Guadua
@@ -310,6 +310,6 @@ pictures. The reviewer reports findings ranked, each with its picture and the ru
 
 ## Before changing the look
 
-Study the current screen pixel by pixel, compare with Folium's screens and the reference pictures, prove the change
+Study the current screen pixel by pixel, compare with Amate's screens and the reference pictures, prove the change
 at real sizes, then propose it as a new row in `docs/ui-system.md` with its reason. `bun run check` / `guadua-check`
 refuses a size or a duration outside the system.
