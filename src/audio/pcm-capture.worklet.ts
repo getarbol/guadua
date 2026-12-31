@@ -11,7 +11,7 @@ interface WorkletScope {
 }
 
 // The AudioWorklet global scope is not in TypeScript's DOM library; these are the three names this file uses.
-// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the worklet scope has no type of its own
+// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the worklet scope has no type of its own
 const scope = globalThis as unknown as WorkletScope;
 
 const TARGET_RATE = 16_000;
@@ -38,7 +38,7 @@ class PcmCapture extends scope.AudioWorkletProcessor {
         this.paused = false;
       } else if (type === 'flush') {
         this.post();
-        // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
+        // eslint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
         this.port.postMessage({ type: 'flushed' });
       }
     });
@@ -79,7 +79,7 @@ class PcmCapture extends scope.AudioWorkletProcessor {
       return;
     }
     const piece = this.frame.slice(0, this.filled);
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
+    // eslint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
     this.port.postMessage({ type: 'pcm', samples: piece }, [piece.buffer]);
     this.frame = new Int16Array(FRAME_SAMPLES);
     this.filled = 0;

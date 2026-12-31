@@ -35,7 +35,7 @@ export async function drawPages(
     const pages: Blob[] = [];
     for (let number = 1; number <= count; number += 1) {
       // Pages are drawn one after another: pdf.js shares one worker, and memory stays at one canvas.
-      // oxlint-disable-next-line no-await-in-loop
+      // eslint-disable-next-line no-await-in-loop
       const page = await document.getPage(number);
       const natural = page.getViewport({ scale: 1 });
       const scale = (width * Math.min(window.devicePixelRatio || 1, 2)) / natural.width;
@@ -43,9 +43,9 @@ export async function drawPages(
       const canvas = window.document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      // oxlint-disable-next-line no-await-in-loop
+      // eslint-disable-next-line no-await-in-loop
       await page.render({ canvas, viewport }).promise;
-      // oxlint-disable-next-line no-await-in-loop
+      // eslint-disable-next-line no-await-in-loop
       const picture = await new Promise<Blob | null>((resolve) => {
         canvas.toBlob(resolve, 'image/png');
       });

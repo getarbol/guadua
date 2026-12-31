@@ -47,7 +47,7 @@ export function NotesDialog({
       empty={words.memoryEmpty}
       items={failed ? undefined : notes}
       problem={failed ? words.memoryUnavailable : undefined}
-      row={({ text, createdAt }) => ({
+      renderRow={({ text, createdAt }) => ({
         icon: 'text-quote',
         text: (
           <>

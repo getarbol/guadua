@@ -46,7 +46,7 @@ export function KeptDialog<Item extends Kept>({
   empty,
   items,
   problem,
-  row,
+  renderRow,
   deletion,
   onDelete,
   labels: words,
@@ -63,7 +63,7 @@ export function KeptDialog<Item extends Kept>({
   /** What went wrong, over the lists, or in their place when there are none. */
   problem?: string | undefined;
   /** An item's icon, its words and its own buttons. */
-  row: (item: Item) => { icon: IconName; text: ReactNode; actions?: ReactNode };
+  renderRow: (item: Item) => { icon: IconName; text: ReactNode; actions?: ReactNode };
   deletion: (item: Item) => KeptDeletion;
   /** Deletes one; resolves whether it was deleted, or a sentence saying why not. */
   onDelete: (item: Item) => Promise<true | string>;
@@ -104,7 +104,7 @@ export function KeptDialog<Item extends Kept>({
                 {items
                   .filter((item) => item.scope === scope)
                   .map((item) => {
-                    const { icon, text, actions } = row(item);
+                    const { icon, text, actions } = renderRow(item);
                     return (
                       <li
                         key={item.id}

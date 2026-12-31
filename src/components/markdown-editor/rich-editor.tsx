@@ -16,7 +16,7 @@ import { Caption } from './caption';
 import { bodyOf, countOf, frameOf } from './frame';
 import type { FieldVariant } from './frame';
 import type { MarkdownEditorLabels } from './labels';
-import { Formats, KEPT_AS_TEXT, isAddress, markdownOf } from './markdown-text';
+import { Formats, isAddress, KEPT_AS_TEXT, markdownOf } from './markdown-text';
 import { WrittenAt } from './written-at';
 import type { LineTimes } from './written-at';
 

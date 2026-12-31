@@ -48,7 +48,7 @@ function Tile({ tile }: { tile: TrendTile }) {
           return (
             <span
               key={period.key}
-              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each bar is a stop, so a keyboard reaches its words as a pointer does
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- each bar is a stop, so a keyboard reaches its words as a pointer does
               tabIndex={0}
               role="img"
               aria-label={period.description}

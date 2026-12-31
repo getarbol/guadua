@@ -103,7 +103,7 @@ export function SaveBar({
             'shadow-float ring-hairline motion-safe:animate-form-problem pointer-events-auto rounded-[18px] bg-white px-4 py-3 ring-1'
         )}
       >
-        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an <output> belongs to a form, whose reset would replace it. */}
+        {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- an <output> belongs to a form, whose reset would replace it. */}
         <p role="status" className="text-muted m-0 mr-auto text-[14px] leading-[1.45]">
           {refused ? null : status}
         </p>

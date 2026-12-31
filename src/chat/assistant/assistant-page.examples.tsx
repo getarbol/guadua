@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '../../components/button/button';
 import { button } from '../../components/recipes';
 import type { ComponentDocs } from '../../docs/component-docs';
-import { SAMPLE_CONVERSATIONS, SAMPLE_DOCUMENTS, SAMPLE_NOTES, later } from '../sample-conversation';
+import { later, SAMPLE_CONVERSATIONS, SAMPLE_DOCUMENTS, SAMPLE_NOTES } from '../sample-conversation';
 import { createAssistant } from './assistant';
 import { AssistantChat } from './assistant-chat';
 import { createAssistantDock } from './assistant-dock';

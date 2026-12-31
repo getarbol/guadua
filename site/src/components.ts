@@ -16,7 +16,7 @@ import { LinkCard } from './components/ui/link-card';
 import { PackageManagers } from './components/ui/package-managers';
 import { Step, Steps } from './components/ui/steps';
 import { Switch } from './components/ui/switch';
-import { Tabs, TabItem } from './components/ui/tabs';
+import { TabItem, Tabs } from './components/ui/tabs';
 
 export const components = {
   Accordion,

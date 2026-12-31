@@ -139,7 +139,7 @@ export function DataInspector({
                 <ul className="divide-hairline divide-y">
                   {items.slice(0, LISTED).map((item, index) => (
                     // Rows of an answer have no key a person reads; their place is their identity here.
-                    // oxlint-disable-next-line react/no-array-index-key
+                    // eslint-disable-next-line react/no-array-index-key
                     <li key={index} className="text-ink py-2 text-[14px] break-words">
                       {subjectOf(item, reading) ?? words.item(index + 1)}
                     </li>
@@ -170,7 +170,7 @@ function Fields({ fields }: { fields: readonly [string, string][] }) {
     <dl className="divide-hairline divide-y">
       {fields.map(([label, value], index) => (
         // A label can repeat: two fields of the same name in a request body.
-        // oxlint-disable-next-line react/no-array-index-key
+        // eslint-disable-next-line react/no-array-index-key
         <div key={`${label}-${index}`} className="grid gap-0.5 py-2.5 sm:grid-cols-[150px_1fr] sm:gap-4">
           <dt className="text-muted text-[13px]">{label}</dt>
           <dd className="text-ink text-[14px] leading-[1.5] break-words whitespace-pre-line">{value}</dd>

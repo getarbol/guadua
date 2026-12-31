@@ -4,7 +4,7 @@
  */
 import type { Breadcrumb, SidebarItem } from '@cloudflare/nimbus-docs/types';
 
-import { isHomeHref, sectionOf, type SectionId } from './sections';
+import { isHomeHref, type SectionId, sectionOf } from './sections';
 
 const trim = (href: string) => href.replace(/\/$/, '') || '/';
 

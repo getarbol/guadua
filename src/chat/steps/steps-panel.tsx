@@ -302,7 +302,7 @@ function TurnContents({
             {turn.documents.map((file, index) => (
               <li
                 // A name can repeat: two photos of the same page.
-                // oxlint-disable-next-line react/no-array-index-key
+                // eslint-disable-next-line react/no-array-index-key
                 key={`${file.name}-${index}`}
               >
                 {renderFile ? (

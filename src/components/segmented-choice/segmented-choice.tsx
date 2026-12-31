@@ -1,8 +1,8 @@
 import {
+  createSegmentedControlController,
   SegmentedControl,
   SegmentedControlIndicator as SegmentedControlIndicatorPart,
   SegmentedControlItem as SegmentedControlItemPart,
-  createSegmentedControlController,
 } from '@ui-sdk/react/segmented-control';
 
 import { styledPart } from '../parts';

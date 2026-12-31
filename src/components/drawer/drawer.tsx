@@ -1,4 +1,5 @@
 import {
+  createDrawerController,
   Drawer as DrawerPart,
   DrawerBackdrop as DrawerBackdropPart,
   DrawerClose,
@@ -9,7 +10,6 @@ import {
   DrawerShortcut,
   DrawerTitle as DrawerTitlePart,
   DrawerTrigger,
-  createDrawerController,
   sheetPhysics,
 } from '@ui-sdk/react/drawer';
 import type { DrawerProps } from '@ui-sdk/react/drawer';

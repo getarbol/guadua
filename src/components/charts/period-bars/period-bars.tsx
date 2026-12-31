@@ -175,7 +175,7 @@ export function PeriodBars({
   return (
     <div
       ref={ref}
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the plot is one stop that the arrow keys walk, period by period
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the plot is one stop that the arrow keys walk, period by period
       tabIndex={0}
       role="group"
       aria-label={label}

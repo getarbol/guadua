@@ -64,7 +64,7 @@ export function DocumentsDialog({
       empty={words.libraryEmpty}
       items={failed ? undefined : documents}
       problem={problem}
-      row={(item) => ({
+      renderRow={(item) => ({
         icon: item.mediaType === 'application/pdf' ? 'file-text' : 'file',
         text: (
           <>

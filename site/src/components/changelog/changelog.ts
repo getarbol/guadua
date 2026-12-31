@@ -5,7 +5,7 @@ import { entryRouteKey } from '@cloudflare/nimbus-docs/runtime';
  * on the list pages. Pages read their slice from it; nothing else sorts the
  * collection.
  */
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry, getCollection } from 'astro:content';
 import { config } from 'virtual:nimbus/config';
 
 export type Release = CollectionEntry<'changelog'>;

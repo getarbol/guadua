@@ -39,7 +39,7 @@ export function styledPart<Part extends (props: never) => ReactNode>(
   base: string,
   defaults: Record<string, unknown> = {}
 ): Part {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the part renders with the props it was given
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the part renders with the props it was given
   const Render = part as unknown as ComponentType<Record<string, unknown>>;
   function Styled(props: Record<string, unknown>) {
     const given = props.className;
@@ -47,6 +47,6 @@ export function styledPart<Part extends (props: never) => ReactNode>(
     return createElement(Render, { ...defaults, ...props, className });
   }
   Styled.displayName = `Guadua(${part.name})`;
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the styled part takes exactly the part's props
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the styled part takes exactly the part's props
   return Styled as unknown as Part;
 }

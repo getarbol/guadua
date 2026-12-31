@@ -4,7 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/f
 import { Input } from '@ui-sdk/react/input';
 import { Textarea } from '@ui-sdk/react/textarea';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import type { FocusEvent, KeyboardEvent, SyntheticEvent, ReactElement, ReactNode } from 'react';
+import type { FocusEvent, KeyboardEvent, ReactElement, ReactNode, SyntheticEvent } from 'react';
 
 import { Button } from '../components/button/button';
 import { DateField, TimeField } from '../components/date-field/date-field';

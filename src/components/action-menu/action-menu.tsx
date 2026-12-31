@@ -1,4 +1,5 @@
 import {
+  createMenuController,
   Menu,
   MenuCheckboxItem as MenuCheckboxItemPart,
   MenuContent as MenuContentPart,
@@ -17,7 +18,6 @@ import {
   MenuSubContent as MenuSubContentPart,
   MenuSubTrigger as MenuSubTriggerPart,
   MenuTrigger,
-  createMenuController,
 } from '@ui-sdk/react/menu';
 import { isValidElement } from 'react';
 import type { ReactElement } from 'react';

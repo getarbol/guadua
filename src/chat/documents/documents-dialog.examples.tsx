@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button } from '../../components/button/button';
 import { button } from '../../components/recipes';
 import type { ComponentDocs } from '../../docs/component-docs';
-import { SAMPLE_DOCUMENTS, later } from '../sample-conversation';
+import { later, SAMPLE_DOCUMENTS } from '../sample-conversation';
 import { DocumentsDialog } from './documents-dialog';
 
 function Library() {

@@ -150,7 +150,7 @@ export function ApprovalCard({
                   <ol className="marker:text-faint list-decimal space-y-0.5 ps-5">
                     {field.values.map((value, index) => (
                       // A field's values are listed once, in their order.
-                      // oxlint-disable-next-line react/no-array-index-key
+                      // eslint-disable-next-line react/no-array-index-key
                       <li key={index}>{value}</li>
                     ))}
                   </ol>

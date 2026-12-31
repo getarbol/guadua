@@ -1,6 +1,6 @@
 import { usePart, usePrimitive } from '@ui-sdk/react/primitive';
 import { Textarea } from '@ui-sdk/react/textarea';
-import { Component, Suspense, lazy } from 'react';
+import { Component, lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 
 import { NO_AUTOFILL } from '../no-autofill';

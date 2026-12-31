@@ -1,9 +1,9 @@
 import {
+  createHoverCardController,
   HoverCard as HoverCardPart,
   HoverCardArrow as HoverCardArrowPart,
   HoverCardContent as HoverCardContentPart,
   HoverCardTrigger as HoverCardTriggerPart,
-  createHoverCardController,
 } from '@ui-sdk/react/hover-card';
 import type { HoverCardProps } from '@ui-sdk/react/hover-card';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';

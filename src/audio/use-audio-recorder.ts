@@ -174,7 +174,7 @@ async function flushCapture(capture: AudioWorkletNode | null): Promise<void> {
         resolve();
       }
     });
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
+    // eslint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
     capture.port.postMessage({ type: 'flush' });
   });
 }
@@ -313,7 +313,7 @@ export function useAudioRecorder({
     if (current.recorder.state === 'recording') {
       current.recorder.pause();
     }
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
+    // eslint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
     current.capture?.port.postMessage({ type: 'pause' });
     setPhase('paused');
     if (reason) {
@@ -562,6 +562,7 @@ export function useAudioRecorder({
         current.input = source;
         current.microphone = next;
 
+        // eslint-disable-next-line react-hooks/todo -- the recorder works without React Compiler optimization.
         current.localEnded ||= !mix;
         watchMicrophone(next);
         setMicrophoneChanged(true);
@@ -614,7 +615,7 @@ export function useAudioRecorder({
     }
 
     void current.context.resume().catch(() => undefined);
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
+    // eslint-disable-next-line unicorn/require-post-message-target-origin -- a MessagePort takes no origin
     current.capture?.port.postMessage({ type: 'resume' });
     current.since = performance.now();
     setPhase('recording');

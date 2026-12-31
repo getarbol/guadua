@@ -17,7 +17,7 @@ import { ArbiFace } from './arbi-face';
 import { AssistantContext } from './assistant-context';
 import type { AssistantSettings } from './assistant-context';
 import { KeptThumb } from './assistant-documents';
-import { OWN, describeOwn } from './assistant-own';
+import { describeOwn, OWN } from './assistant-own';
 import { readSharedStep, sharedStepKind } from './assistant-steps';
 
 const WORDS = {

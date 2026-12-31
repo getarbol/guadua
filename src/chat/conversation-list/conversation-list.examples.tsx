@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
 import { ChatReminders } from '../reminders/chat-reminders';
-import { SAMPLE_CONVERSATIONS, SAMPLE_REMINDERS, later } from '../sample-conversation';
+import { later, SAMPLE_CONVERSATIONS, SAMPLE_REMINDERS } from '../sample-conversation';
 import type { ChatConversation } from '../types';
 import { ConversationList } from './conversation-list';
 

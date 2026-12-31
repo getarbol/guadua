@@ -1,11 +1,11 @@
 import {
+  createTabsController,
   Tabs as TabsPart,
   TabsIndicator as TabsIndicatorPart,
   TabsList as TabsListPart,
   TabsPanel,
   TabsTab as TabsTabPart,
   TabsTabIcon,
-  createTabsController,
 } from '@ui-sdk/react/tabs';
 import { useEffect, useRef } from 'react';
 import type { ComponentProps, CSSProperties, ReactElement, ReactNode, RefObject } from 'react';

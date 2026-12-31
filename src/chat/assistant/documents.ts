@@ -92,7 +92,7 @@ export function createDocuments(
   { address: product, pdfWorker, countPages }: AssistantDocuments,
   own: string,
   headers: () => Promise<Readonly<Record<string, string>>>,
-  send: typeof fetch = fetch
+  send: Window['fetch'] = fetch
 ) {
   const address = product ?? own;
   // Read when it is used: a page drawn first on a server has no origin there.

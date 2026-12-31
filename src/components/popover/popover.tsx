@@ -1,4 +1,5 @@
 import {
+  createPopoverController,
   Popover as PopoverPart,
   PopoverArrow as PopoverArrowPart,
   PopoverClose as PopoverClosePart,
@@ -7,7 +8,6 @@ import {
   PopoverShortcut,
   PopoverTitle as PopoverTitlePart,
   PopoverTrigger as PopoverTriggerPart,
-  createPopoverController,
 } from '@ui-sdk/react/popover';
 import type { PopoverProps } from '@ui-sdk/react/popover';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';

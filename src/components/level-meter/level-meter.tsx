@@ -63,7 +63,7 @@ export function LevelMeter({
       {BARS.map((share, index) => (
         <span
           // The bars have no identity: each place takes its share of the loudness.
-          // oxlint-disable-next-line react/no-array-index-key
+          // eslint-disable-next-line react/no-array-index-key
           key={index}
           className={`w-[2.5px] rounded-full transition-[height] duration-100 ${active ? 'bg-ink' : 'bg-line-2'}`}
           style={{ height: `${Math.round(4 + share * 8 + loudness * share * 10)}px` }}

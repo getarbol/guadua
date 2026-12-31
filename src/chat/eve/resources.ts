@@ -92,7 +92,7 @@ export interface ChatResourceOptions {
   /** The person's headers. */
   headers: ChatHeaders;
   /** The fetch to use. Default the page's. */
-  fetch?: typeof fetch | undefined;
+  fetch?: Window['fetch'] | undefined;
 }
 
 /** Placing a conversation: pinned or not, archived or not. */

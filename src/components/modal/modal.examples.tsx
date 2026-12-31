@@ -4,17 +4,17 @@ import type { ComponentDocs } from '../../docs/component-docs';
 import { Button } from '../button/button';
 import { button } from '../recipes';
 import {
+  DialogBackdrop,
   DialogBody,
+  DialogClose,
   DialogCloseX,
   DialogContent,
-  DialogBackdrop,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogRoot,
   DialogTitle,
   DialogTrigger,
-  DialogClose,
   Modal,
 } from './modal';
 

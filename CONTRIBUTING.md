@@ -9,8 +9,7 @@ bun install
 bun run dev        # the documentation site at http://localhost:5173
 ```
 
-You need [Bun](https://bun.sh) 1.4 and Node.js 22.18 or later. The toolchain is [Vite+](https://viteplus.dev)
-(`vp`, installed with the project).
+You need [Bun](https://bun.sh) 1.5 and Node.js 22.18 or later. Bun formats, lints and tests the source. [Vite+](https://viteplus.dev) packages the library.
 
 ## Making a change
 
@@ -22,7 +21,7 @@ You need [Bun](https://bun.sh) 1.4 and Node.js 22.18 or later. The toolchain is 
 3. Before opening a pull request:
 
    ```bash
-   bun run verify          # types, vp check, the system's check, vp pack, the site build and the package checks
+   bun run verify          # types, formatting, lint, design rules, and package and site builds and checks
    ```
 
 4. Describe user-visible changes under `## Unreleased` at the top of `CHANGELOG.md`. Leave the version to the workflow.

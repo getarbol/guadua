@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button } from '../../components/button/button';
 import { button } from '../../components/recipes';
 import type { ComponentDocs } from '../../docs/component-docs';
-import { SAMPLE_NOTES, later } from '../sample-conversation';
+import { later, SAMPLE_NOTES } from '../sample-conversation';
 import { NotesDialog } from './notes-dialog';
 
 function Memory() {

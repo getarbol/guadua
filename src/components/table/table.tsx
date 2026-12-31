@@ -157,7 +157,7 @@ export function Table({
         {/* A row on paper under the pointer would touch the head's paper and read as one piece with it. */}
         <tr aria-hidden="true">
           {/* It is the row's first cell too: it never wears the sticky column's edge, which drew a tick at its end. */}
-          {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- an empty spacer, hidden from readers */}
+          {/* eslint-disable-next-line jsx-a11y/control-has-associated-label -- an empty spacer, hidden from readers */}
           <td colSpan={head.length} className="h-1.5 p-0 shadow-none!" />
         </tr>
       </thead>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { ComponentDocs } from '../../docs/component-docs';
-import { SAMPLE_ANSWER, SAMPLE_TURN, minutesAgo } from '../sample-conversation';
+import { minutesAgo, SAMPLE_ANSWER, SAMPLE_TURN } from '../sample-conversation';
 import { ChatAnswer } from './chat-answer';
 import { VersionSwitch } from './version-switch';
 

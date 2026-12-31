@@ -102,9 +102,9 @@ that draws a whole page in a component, and never a `try`/`catch` around a read.
    `router.invalidate()` to run the loaders again; `ensureQueryData` then reads what failed afresh:
 
 ```tsx
-import { ProblemState, problemKindOf } from '@arbol-ai/guadua';
+import { problemKindOf, ProblemState } from '@arbol-ai/guadua';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
-import { useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { type ErrorComponentProps, useRouter } from '@tanstack/react-router';
 
 export function PageError({ error }: ErrorComponentProps) {
   const router = useRouter();

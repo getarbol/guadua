@@ -6,12 +6,12 @@ import {
   ComboboxEmpty,
   ComboboxList,
   ComboboxRoot,
+  comboboxRows,
   ComboboxSearchInput,
   ComboboxTrigger,
-  comboboxRows,
 } from '../combobox/combobox';
 import type { ComboboxOption } from '../combobox/combobox';
-import { SEARCH_ANNOUNCEMENTS_ES, announceIn, labelMatches } from '../combobox/search';
+import { announceIn, labelMatches, SEARCH_ANNOUNCEMENTS_ES } from '../combobox/search';
 import type { SearchAnnouncements } from '../combobox/search';
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';

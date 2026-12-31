@@ -9,8 +9,8 @@ import {
   AutocompleteInput as AutocompleteInputPart,
   AutocompleteItem as AutocompleteItemPart,
   AutocompleteItemIcon,
-  AutocompleteItemText,
   AutocompleteItems,
+  AutocompleteItemText,
   AutocompleteLabel,
   AutocompleteList as AutocompleteListPart,
   AutocompleteSeparator as AutocompleteSeparatorPart,
@@ -20,7 +20,7 @@ import {
 } from '@ui-sdk/react/autocomplete';
 import type { AutocompleteProps } from '@ui-sdk/react/autocomplete';
 
-import { SEARCH_ANNOUNCEMENTS_ES, announceIn } from '../combobox/search';
+import { announceIn, SEARCH_ANNOUNCEMENTS_ES } from '../combobox/search';
 import type { SearchAnnouncements } from '../combobox/search';
 import { NO_AUTOFILL } from '../no-autofill';
 import { styledPart } from '../parts';

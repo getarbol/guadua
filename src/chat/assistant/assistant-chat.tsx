@@ -137,11 +137,14 @@ function Chat({ compose = asWritten, about, conversationId: asked, onGone, ...pa
   }
 
   const prepare = async () => {
-    prepared.current ??= create.mutateAsync({}).catch(() => {
-      prepared.current = null;
-      return null;
-    });
-    return await prepared.current;
+    const conversation =
+      prepared.current ??
+      create.mutateAsync({}).catch(() => {
+        prepared.current = null;
+        return null;
+      });
+    prepared.current = conversation;
+    return await conversation;
   };
 
   const start = async (question: ChatQuestionDraft) => {

@@ -26,7 +26,7 @@ import { ChatFileViewer } from '../file-viewer/chat-file-viewer';
 import type { ChatLabels } from '../labels';
 import { ALL_ANSWERS, ChatSideContext } from '../layout/chat-side';
 import { ChatQuestion } from '../question/chat-question';
-import { StepsPanel, chatPanelGroups } from '../steps/steps-panel';
+import { chatPanelGroups, StepsPanel } from '../steps/steps-panel';
 import type {
   ChatContext,
   ChatFile,
@@ -317,7 +317,7 @@ export function ChatThread<Document extends KeptDocument = KeptDocument>({
                         <ThreadEntry
                           // Positions are stable as a conversation grows: keyed by them, a message that gets its id
                           // from the server, or a retry that replaces an answer, never mounts again or flashes.
-                          // oxlint-disable-next-line react/no-array-index-key
+                          // eslint-disable-next-line react/no-array-index-key
                           key={index}
                           message={message}
                           index={index}
