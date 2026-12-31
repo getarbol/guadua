@@ -25,7 +25,7 @@ The rest of the system: [waiting.md](waiting.md) (which signal each wait gets), 
 
 Where this file names a piece of Guadua, it is in this repository: the recipes in `src/components/recipes.ts`, the
 icons in `src/components/icon/`, the stylesheets in `src/theme.css` and `src/brand.css`. Where it names a screen or a
-file of Amate (the sidebar, the trend, Arbi's answers), that piece lives in Amate and is described here as the
+file of Amate (the sidebar, Arbi's answers), that piece lives in Amate and is described here as the
 example the rule was measured on.
 
 ## Who reads the screen
@@ -397,8 +397,9 @@ when?».
 
 ![The trend over one measure, a day, a month, a year and several years](ui-system/trend-ranges.png)
 
-Amate's `src/features/chart/trend.tsx`, on a patient's summary and in their «Medidas» tab. Beside it, the latest value as a
-figure with its unit, when it was taken, and how much it changed since the measure before.
+`Sparkline` (`src/components/sparkline/sparkline.tsx`), as Amate shows it on a patient's summary and in their «Medidas»
+tab. Beside it, the latest value as a figure with its unit, when it was taken, and how much it changed since the measure
+before.
 
 - **The line** is ink-2, 1.5 px, straight from point to point. A curve would draw values nobody measured.
 - **Every measure is a dot**, and the latest one is larger and ink. A reader sees how many measures there are and
