@@ -14,5 +14,23 @@
   // Empty block so Workers Builds / `wrangler preview` can publish a branch Preview
   // without copying production routes. Compatibility, assets and placement stay above.
   "previews": {},
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": false,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true,
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+    },
+    "issues": {
+      "enabled": true,
+    },
+  },
 }
