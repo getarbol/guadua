@@ -8,6 +8,8 @@ export interface ApprovalRequest {
   /** The call's name, such as `folium__updatePatient`. */
   name: string;
   input: unknown;
+  /** The question the assistant's server asks for it, when it words its own: what changes, in the person's language. */
+  prompt?: string | undefined;
 }
 
 /** How a product names its changes. */

@@ -14,8 +14,9 @@ the screen shows both. Before adding state, find its row below; when two rows se
 | A preference of this device                                                  | `localStorage`                       | Beside the shell that reads it (a folded sidebar)                |
 | Everything else: a menu open, «Copiado», a drag, a recording in progress     | The component (`useState`, `useRef`) | Beside the markup it moves                                       |
 
-None of these libraries is a dependency of Guadua's components: they take values and callbacks. Only
-`@arbol-ai/guadua/form` needs `@tanstack/react-form`, as an optional peer.
+None of these libraries is a dependency of Guadua's components: they take values and callbacks. Two entries need one,
+as an optional peer: `@arbol-ai/guadua/form` needs `@tanstack/react-form`, and `@arbol-ai/guadua/chat/assistant` needs
+`@tanstack/react-query`, since it reads the assistant's own server, through the product's client.
 
 ## The address: TanStack Router
 

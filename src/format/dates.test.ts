@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vite-plus/test';
 
-import { dayHeading, listDay, longDay, whenShort } from './dates';
+import { dayHeading, greeting, listDay, longDay, whenShort } from './dates';
 import { groupByDay } from './groups';
 
 /** Saturday, December 12, 2026, 10:00 in Bogotá. */
@@ -89,6 +89,23 @@ describe('the functions beside it', () => {
   it('listDay says the year by the same rule', () => {
     expect(listDay('2026-06-05T15:00:00Z', { now: NOW })).not.toContain('2026');
     expect(listDay('2025-06-05T15:00:00Z', { now: NOW })).toContain('2025');
+  });
+
+  it('greeting follows the hour of the time zone', () => {
+    expect(
+      ['04:59', '05:00', '11:59', '12:00', '18:59', '19:00'].map((hour) =>
+        greeting('Ana', { now: new Date(`2026-12-12T${hour}:00-05:00`) })
+      )
+    ).toStrictEqual([
+      'Buenas noches, Ana',
+      'Buenos días, Ana',
+      'Buenos días, Ana',
+      'Buenas tardes, Ana',
+      'Buenas tardes, Ana',
+      'Buenas noches, Ana',
+    ]);
+    expect(greeting('Ana', { now: NOW, locale: 'en-US' })).toBe('Good morning, Ana');
+    expect(greeting(undefined, { now: NOW })).not.toContain(',');
   });
 
   it('whenShort keeps its short date', () => {

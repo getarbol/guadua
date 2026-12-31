@@ -2,6 +2,111 @@
 
 Every change users of `@arbol-ai/guadua` can see. A version gets its dated section here when it is published.
 
+## Unreleased
+
+- `@arbol-ai/guadua/chat/assistant`, a new entry: a product's whole assistant from its address. `createAssistant` says
+  where it answers and who asks; `AssistantProvider` gives it the product's words, face and router; `AssistantPage` is
+  its page and `AssistantChat` the same chat beside a board, a draft or a visit being recorded; `isConversationId` reads
+  an address. Amate, Ámbar and Manglar each kept their own copy of this: the first question that starts and names a
+  conversation, its versions, the history and its changes, the person's permission and their access kept fresh while it
+  works. It needs `@tanstack/react-query` ^5.108, a new optional peer.
+
+- With only its address, the assistant's page also shows the reminders due and tells the assistant's own changes in
+  words (a reminder says what and when, «Llamar al laboratorio · Cada lunes y miércoles, 8:00 a. m.»). With `documents`,
+  the address where the product keeps them and its `pdfWorker`, a question carries PDFs and photographs, drawn and opened
+  over the conversation.
+
+- `AssistantPanel`: the assistant beside any page, with the title of its conversation, a new one, the history and the way
+  to its own page, in the product's docked panel or in a `ChatDrawer` (`bare`). `createAssistantDock` remembers it in
+  this browser, open or closed, with its conversation and its width, for the button, the pages and the panel to share.
+  `ChatPanel` is its bar alone.
+
+- Under the history, what the assistant keeps: the documents it made, what it remembers of the person and of their
+  organization (`NotesDialog`, new), each one downloaded, deleted or forgotten, and the person's permission. `consent:
+  'offered'` leaves that permission there for an assistant that works without it, and `true` still asks first. It is
+  called a permission everywhere: «Dar permiso a Arbi», «Quitar permiso a Arbi».
+
+- A question's documents can be kept by the assistant itself: `documents` without `address`. It takes spreadsheets, text
+  and audio too, up to 20 MB.
+
+- `about` shows the record on screen over the field («En pantalla · Marta Gómez») and tells it with each question until
+  the person takes it off. `draftKey` keeps a question half written through a reload, for this visit.
+
+- `@` mentions from a server: `onQuery` says what is being looked for and `loading` that it is on its way; `kinds` heads
+  each kind of record, and `face` draws what stands for one.
+
+- An answer's links to the product's own pages, and to the documents the assistant made (`arbi://documents/…`): `linkOf`
+  says where an address that is no page of the web leads, with a preview of the record when it is rested on. A picture in
+  an answer is a link to it instead of nothing: it still never loads on its own.
+
+- A change in Arbol's products, a case for support and its updates are told in words before they are approved, the first
+  with what the assistant's server says it changes, the operations it goes through and, with `organization`, where.
+
+- A question that does not reach the assistant stays with «Intentar de nuevo», which sends it as it was, also when it is
+  not the first. A conversation that was deleted from another device is said to be gone and gives way to a new one,
+  instead of failing at every question.
+
+- An answer's table is copied as the cells of a spreadsheet or saved as a CSV file, and a diagram is saved as a picture.
+  What a spreadsheet would run as a formula leaves as text, in a report's CSV too: an answer repeats what others wrote.
+
+- The options of a question the assistant asks say what each one means, and a sign-in opens a secure address only.
+
+- What an assistant does in every product is a step told in words, whatever the product: «Escribió el informe», «Leyó el
+  documento», «Calculó las cifras», «Hizo el cambio en Árbol». A product words only its own operations.
+
+- `Guest` and `@arbol-ai/guadua/guest.css`: a piece of Guadua, such as the assistant's chat, inside a product drawn with
+  another library. Its whole look, already built and kept to that piece: no Tailwind to configure and no class that
+  collides. What the product puts inside it, such as its menu's button, goes in a `Host` and looks as it does outside.
+  Samán and Caoba draw Arbi this way.
+
+- `ArbiFace`: Arbi's face, which each product drew on its own, and the one an `AssistantProvider` shows unless told
+  another. With `alive` and `@arbol-ai/guadua/arbi-face.css` it breathes and looks around while the pointer rests on what
+  holds it.
+
+- `welcome.more`: what a product says first, under the suggestions, such as what waits for the person. `welcome.text`
+  takes more than plain words, such as the day's figures. `ChatLayout` and `AssistantPage` take a `lead`, first in their
+  header, for a product whose frame draws none on that page.
+
+- `Toaster`: with several on the page, one says each toast.
+
+- `readStep` says only what a step did («Revisó la consulta»): Guadua adds what tells it from the others on its line, the
+  record it read before the words it searched with, and how many it found. `lists` in `ReadingOptions` names the fields in
+  which a product's lists come, and `askedWith` reads the words a call searched with.
+
+- `greeting` in `@arbol-ai/guadua/format`: «Buenos días, Ana», by the hour of the time zone.
+
+- A button that lifts under the pointer no longer flickers when the pointer rests a pixel below it.
+
+- A diagram whose drawing code does not load shows its text. It held its room for ever, and so did every one after it.
+
+- `ChatThread`: the way to the latest message no longer shows under the first question of a conversation, whose answer is
+  already in view, and the view follows that answer down as it does the next ones.
+
+- `AnswerText` and `ChatDiagram` take their words from `ChatProvider`, as every other block, so they follow its language:
+  `labels`, `AnswerTextLabels` and `ChatDiagramLabels` are gone. So are `amatePaths`, `foliumPaths` and `arbiPaths`,
+  because every assistant answers under its own channel (`evePaths`), and the sentences of the refusals of the one that
+  did not (`chatErrorText`).
+
+- `createChatResources` also reaches the assistant's voice (`voice`, `transcribe`, `speak`), the person's permission
+  (`consent`, `startConsent`, `endConsent`), their access (`renewAccess`) and what it remembers (`notes`,
+  `forgetNote`). A reminder keeps what else its server says of it, such as the record it is about, for the product's
+  links.
+
+- The words of the chat, the approvals and the dictation are the ones Amate and Ámbar already said over Guadua's:
+  «Razonando», «Arbi puede cometer errores. Verifica sus respuestas.», «Arbi requiere aprobación»… Each product kept the
+  same list of them; now neither needs one. `APPROVAL_ENGLISH`, `DICTATION_ENGLISH`, `DICTATION_SPANISH`,
+  `REFUSALS_ENGLISH`, `REFUSALS_SPANISH`, `THUMB_ENGLISH` and `THUMB_SPANISH` say those of the approvals, the dictation
+  and the documents in both languages, as `CHAT_ENGLISH` does.
+
+- `readStep` may return undefined for a step the product has no words for, and Guadua reads it from its kind: «Buscó en
+  internet · dosis de metformina». Those words say what the assistant did («Revisó los datos», «Consultó a un
+  especialista») instead of naming it («Datos revisados», «Consulta a especialista»), as every product already said.
+
+- `ChatReminders`: the links of a reminder that do not fit in its line go on to the next one instead of being cut.
+
+- `eveStepKind`: an operation that saves or fills something is a write, and what the assistant keeps of its own (its
+  reminders, its notes, the person's templates) is no longer a read of the product.
+
 ## 0.8.40 (2026-12-26)
 
 - `MarkdownEditor`: the Markdown it gives reads as it was typed. It wrote `&lt;`, `&amp;` and a backslash before

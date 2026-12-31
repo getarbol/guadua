@@ -1,0 +1,10 @@
+/*
+ * What a `Guest` wears, before scripts/guest-css.ts keeps it to the guest: dist/guest.css for a product drawn with
+ * another library, and the documentation's examples. Tailwind's reset comes from the page around it.
+ */
+@layer ui-sdk;
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './theme.css';
+@import './arbi-face.css' layer(components);

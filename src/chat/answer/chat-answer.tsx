@@ -10,6 +10,7 @@ import { Icon } from '../../components/icon/icon';
 import { SpeakingBars } from '../../components/level-meter/level-meter';
 import { useNarrowScreen } from '../../hooks/use-narrow-screen';
 import { AnswerSources, AnswerText, SiteIcon } from '../answer-text/answer-text';
+import { CopyTool } from '../answer-text/answer-tools';
 import { turnCharts } from '../chart/turn-charts';
 import { ChatFace, useChatSettings } from '../chat-context';
 import { ChatTurnDetails } from '../follow-ups/chat-follow-ups';
@@ -164,7 +165,7 @@ function AnswerBody({
         {!narrow && (
           <AnswerLead message={message} done={done} hasPanel={hasPanel} onPanel={onPanel} labels={words} />
         )}
-        <AnswerWords text={text} sources={turn?.sources} done={done} labels={words} />
+        <AnswerWords text={text} sources={turn?.sources} done={done} />
         <AnswerVoice voice={voice} text={text} done={done} labels={words} />
         {turn && <ChatTurnDetails turn={turn} latest={latest} busy={!done} onAsk={onAsk} onPanel={onPanel} />}
         {details}
@@ -352,12 +353,10 @@ function AnswerWords({
   text,
   sources,
   done,
-  labels: words,
 }: {
   text: string;
   sources: NonNullable<ChatMessage['turn']>['sources'] | undefined;
   done: boolean;
-  labels: ChatLabels;
 }) {
   const cited = useMemo(() => [...(sources ?? [])], [sources]);
   if (!text) {
@@ -365,7 +364,7 @@ function AnswerWords({
   }
   return (
     <AnswerSources.Provider value={cited}>
-      <AnswerText text={text} streaming={!done} labels={{ copy: words.copy, copied: words.copied }} />
+      <AnswerText text={text} streaming={!done} />
     </AnswerSources.Provider>
   );
 }
@@ -414,7 +413,7 @@ function AnswerActions({
   return (
     <div className="text-muted -ms-1.5 -mt-2 flex h-8 items-center gap-0.5">
       {versions && <VersionSwitch {...versions} labels={labels} />}
-      <CopyAnswer text={text} labels={words} />
+      <CopyTool label={words.copy} text={() => text} />
       {voice && (
         <VoiceControl speech={voice.speech} voiceKey={voice.voiceKey} text={text} done labels={words} />
       )}
@@ -603,39 +602,6 @@ function VoiceControl({
       }`}
     >
       {reading ? <SpeakingBars playing={voice.status === 'playing'} /> : <Icon name="volume-2" size={14} />}
-    </Button>
-  );
-}
-
-/** Copies the answer's words, and says so for a moment. */
-function CopyAnswer({ text, labels }: { text: string; labels: ChatLabels }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      // A browser that refuses the clipboard leaves the button as it was: the text can still be selected.
-    }
-  };
-  useEffect(() => {
-    if (!copied) {
-      return;
-    }
-    const timer = setTimeout(() => {
-      setCopied(false);
-    }, 1600);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [copied]);
-  return (
-    <Button
-      aria-label={copied ? labels.copied : labels.copy}
-      className="hover:bg-ghost hover:text-ink-2 grid size-7 place-items-center rounded-md transition-colors"
-      onClick={() => void copy()}
-    >
-      <Icon name={copied ? 'check' : 'copy'} size={14} />
     </Button>
   );
 }

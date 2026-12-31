@@ -14,6 +14,7 @@ export {
   dayOfYear,
   daysBetween,
   fullTime,
+  greeting,
   listDay,
   longDay,
   periodText,

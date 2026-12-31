@@ -67,6 +67,7 @@ export { DetailSkeleton, DocumentSkeleton, ListSkeleton } from './components/she
 export { TopBar } from './components/shell/top-bar';
 export { BrowserTab, useDocumentTitle, useTabMark, useTabTitle } from './components/shell/browser-tab';
 export type { TabMark } from './components/shell/browser-tab';
+export { Guest, Host } from './components/guest/guest';
 
 // Actions
 export {

@@ -1,0 +1,18 @@
+/*
+ * What brings Arbi's face to life (`ArbiFace` with `alive`): it breathes, blinks and looks around while the pointer
+ * rests on what holds it, a link, a button or an entry of a menu, or that has the focus, when it also lifts a little; and
+ * while its page is the one open. With reduced motion it stays still. Import it once, in the application's stylesheet.
+ */
+@import 'blobatar/motion.css';
+
+a[aria-current='page'] .arbi-face .mo-root {
+  --mo-amp: 1;
+}
+:is(a, button, [role='menuitem']):is(:hover, :focus-visible) .arbi-face .mo-root {
+  --mo-amp: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, [role='menuitem']):is(:hover, :focus-visible) .arbi-face .mo-root {
+    transform: translateY(-1.5px) scale(1.06);
+  }
+}

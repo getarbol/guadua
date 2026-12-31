@@ -1,41 +1,29 @@
 import { useEffect, useId, useState } from 'react';
 
+import { useGround } from '../../components/guest/ground';
 import { Skeleton } from '../../components/skeleton/skeleton';
-
-/** The words a diagram says on its own. */
-export interface ChatDiagramLabels {
-  /** While the diagram is drawn, for a screen reader. */
-  drawing: string;
-  /** Under the diagram's text, when it could not be drawn. */
-  failed: string;
-}
-
-const SPANISH: ChatDiagramLabels = {
-  drawing: 'Dibujando el diagrama…',
-  failed: 'No se pudo dibujar este diagrama: este es su texto.',
-};
+import { AnswerTool, AnswerTools } from '../answer-text/answer-tools';
+import { useChatSettings } from '../chat-context';
+import { saveFile } from '../save-file';
 
 /** The height a diagram holds while it is drawn, so the answer does not jump twice. */
 const DRAWING_HEIGHT = 180;
 
-/** What the page is now: Guadua's dark is `data-theme="dark"` on <html>. */
-function pageTheme(): 'light' | 'dark' {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-}
-
-/** The page's light or dark, followed as the person changes it. */
-function usePageTheme(): 'light' | 'dark' {
+/** Light or dark where the diagram is (`data-theme`, on <html> or on the guest it is in), followed as it changes. */
+function useTheme(ground: HTMLElement | null): 'light' | 'dark' {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   useEffect(() => {
-    setTheme(pageTheme());
-    const observer = new MutationObserver(() => {
-      setTheme(pageTheme());
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const root = ground ?? document.documentElement;
+    const read = () => {
+      setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [ground]);
   return theme;
 }
 
@@ -50,8 +38,8 @@ function token(style: CSSStyleDeclaration, name: string, fallback: string): stri
  * words in the product's face, ink-2 arrows, paper for a group. Nothing in colour: a diagram shows how things connect,
  * and its words say what each thing is.
  */
-function brandTheme() {
-  const style = getComputedStyle(document.documentElement);
+function brandTheme(ground: HTMLElement | null) {
+  const style = getComputedStyle(ground ?? document.documentElement);
   const ink = token(style, '--ink', '#121210');
   const ink2 = token(style, '--ink-2', '#3b3a36');
   const muted = token(style, '--muted', '#5f5e59');
@@ -93,7 +81,11 @@ function brandTheme() {
   };
 }
 
-type Drawn = { status: 'drawing' } | { status: 'drawn'; svg: string; css: string } | { status: 'failed' };
+type Drawn =
+  | { status: 'drawing' }
+  /** `file` is the drawing whole, as it is saved; the page shows its two parts apart. */
+  | { status: 'drawn'; file: string; svg: string; css: string }
+  | { status: 'failed' };
 
 /** Mermaid's `<style>` elements inside an SVG. */
 const STYLE_ELEMENT = /<style[^>]*>([\s\S]*?)<\/style>/gu;
@@ -126,31 +118,31 @@ function useDiagramStyles(css: string | undefined) {
 /** One drawing at a time: Mermaid keeps its settings in one place, so two diagrams drawn at once would share them. */
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Draws the source into an SVG with Arbol's look, or fails. */
-async function draw(id: string, source: string): Promise<Drawn> {
-  const { default: mermaid } = await import('mermaid');
-  mermaid.initialize({
-    startOnLoad: false,
-    // The source comes from a model: no HTML in its labels, no links, no scripts.
-    securityLevel: 'strict',
-    htmlLabels: false,
-    theme: 'base',
-    themeVariables: brandTheme(),
-    // A diagram keeps its drawn size and scrolls sideways on a phone: shrunk to fit, its words fall below 12 px.
-    flowchart: { curve: 'linear', useMaxWidth: false },
-    sequence: { useMaxWidth: false, actorFontSize: 14, messageFontSize: 14, noteFontSize: 13 },
-  });
+/** Draws the source into an SVG with Arbol's look, or fails: also when what draws it does not load. */
+async function draw(id: string, source: string, ground: HTMLElement | null): Promise<Drawn> {
   try {
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      // The source comes from a model: no HTML in its labels, no links, no scripts.
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: brandTheme(ground),
+      // A diagram keeps its drawn size and scrolls sideways on a phone: shrunk to fit, its words fall below 12 px.
+      flowchart: { curve: 'linear', useMaxWidth: false },
+      sequence: { useMaxWidth: false, actorFontSize: 14, messageFontSize: 14, noteFontSize: 13 },
+    });
     const { svg } = await mermaid.render(id, source);
-    return { status: 'drawn', ...splitStyles(svg) };
+    return { status: 'drawn', file: svg, ...splitStyles(svg) };
   } catch {
     return { status: 'failed' };
   }
 }
 
 /** Draws after the diagrams before it have been drawn. */
-async function drawInTurn(id: string, source: string): Promise<Drawn> {
-  const turn = queue.then(async () => await draw(id, source));
+async function drawInTurn(...drawing: Parameters<typeof draw>): Promise<Drawn> {
+  const turn = queue.then(async () => await draw(...drawing));
   // `draw` never rejects, so the next drawing always follows this one.
   queue = turn;
   return await turn;
@@ -159,8 +151,8 @@ async function drawInTurn(id: string, source: string): Promise<Drawn> {
 /**
  * A diagram an answer draws from Mermaid's text: a flow, a sequence, a state, a timeline. It wears Arbol's look (white
  * boxes edged by a hairline, ink words, ink-2 arrows) in light and dark, and is drawn once its text is whole, so a
- * diagram that is still arriving holds its room instead of flickering. Text that is not a diagram stays readable as
- * the text it is. `mermaid` loads with the first diagram, never with the chat: a product that draws one installs it
+ * diagram that is still arriving holds its room instead of flickering. It can be saved as a picture. Text that is not a
+ * diagram stays readable as the text it is. `mermaid` loads with the first diagram, never with the chat: a product that draws one installs it
  * (an optional peer). `AnswerText` draws one for every ```mermaid block.
  *
  * @example
@@ -169,18 +161,16 @@ async function drawInTurn(id: string, source: string): Promise<Drawn> {
 export function ChatDiagram({
   source,
   whole = true,
-  labels,
 }: {
   /** Mermaid's text. */
   source: string;
   /** The text is complete. While false, the diagram holds its room. Default true. */
   whole?: boolean;
-  /** The words it says on its own. Default Spanish (Colombia). */
-  labels?: Partial<ChatDiagramLabels>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const { labels } = useChatSettings();
   const id = `diagram-${useId().replaceAll(':', '')}`;
-  const theme = usePageTheme();
+  const ground = useGround();
+  const theme = useTheme(ground);
   const [drawn, setDrawn] = useState<Drawn>({ status: 'drawing' });
   useDiagramStyles(drawn.status === 'drawn' ? drawn.css : undefined);
 
@@ -192,7 +182,7 @@ export function ChatDiagram({
     let current = true;
     // A new theme draws it again, under a new id, with the page's colours of now.
     const show = async () => {
-      const result = await drawInTurn(`${id}-${theme}`, source);
+      const result = await drawInTurn(`${id}-${theme}`, source, ground);
       if (current) {
         setDrawn(result);
       }
@@ -201,7 +191,7 @@ export function ChatDiagram({
     return () => {
       current = false;
     };
-  }, [id, source, whole, theme]);
+  }, [id, source, whole, theme, ground]);
 
   if (drawn.status === 'failed') {
     return (
@@ -209,24 +199,35 @@ export function ChatDiagram({
         <pre className="bg-paper overflow-x-auto rounded-xl p-4 font-mono text-[13px] leading-[1.6]">
           {source}
         </pre>
-        <figcaption className="text-muted mt-2 text-[13px]">{words.failed}</figcaption>
+        <figcaption className="text-muted mt-2 text-[13px]">{labels.diagramFailed}</figcaption>
       </figure>
     );
   }
   if (drawn.status === 'drawing') {
     return (
-      <div role="status" aria-label={words.drawing} className="my-4">
+      <div role="status" aria-label={labels.diagramDrawing} className="my-4">
         <Skeleton height={DRAWING_HEIGHT} className="block rounded-xl" />
       </div>
     );
   }
   return (
-    <figure
-      className="border-hairline my-4 overflow-x-auto rounded-xl border bg-white p-4 [&_svg]:mx-auto [&_svg]:max-w-none"
-      // Mermaid's own output, drawn with `securityLevel: 'strict'`, which sanitizes it and keeps no HTML label,
-      // link or script from the model's text.
-      // oxlint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: drawn.svg }}
-    />
+    <figure className="my-4">
+      <div
+        className="border-hairline overflow-x-auto rounded-xl border bg-white p-4 [&_svg]:mx-auto [&_svg]:max-w-none"
+        // Mermaid's own output, drawn with `securityLevel: 'strict'`, which sanitizes it and keeps no HTML label,
+        // link or script from the model's text.
+        // oxlint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: drawn.svg }}
+      />
+      <AnswerTools>
+        <AnswerTool
+          icon="download"
+          label={labels.saveDiagram}
+          onClick={() => {
+            saveFile(new Blob([drawn.file], { type: 'image/svg+xml' }), `${labels.diagramFile}.svg`);
+          }}
+        />
+      </AnswerTools>
+    </figure>
   );
 }

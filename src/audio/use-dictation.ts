@@ -13,11 +13,20 @@ export interface DictationLabels {
   unsupported: string;
 }
 
-const SPANISH: DictationLabels = {
-  failed: 'No se pudo transcribir el audio',
-  silent: 'Sin audio',
-  denied: 'Sin permiso para el micrófono',
-  unsupported: 'El navegador no admite audio',
+/** The dictation's words in Spanish (Colombia), its default. */
+export const DICTATION_SPANISH: DictationLabels = {
+  failed: 'No se pudo transcribir el dictado',
+  silent: 'No se detectó voz',
+  denied: 'Sin permiso de micrófono',
+  unsupported: 'Este navegador no permite grabar audio',
+};
+
+/** The dictation's words in English. */
+export const DICTATION_ENGLISH: DictationLabels = {
+  failed: 'The dictation could not be transcribed',
+  silent: 'No speech detected',
+  denied: 'No microphone permission',
+  unsupported: 'This browser cannot record audio',
 };
 
 const MEDIA_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm'];
@@ -72,7 +81,7 @@ export function useDictation({
   /** The refusals' words. Default Spanish (Colombia). */
   labels?: Partial<DictationLabels>;
 }) {
-  const words = { ...SPANISH, ...labels };
+  const words = { ...DICTATION_SPANISH, ...labels };
   const listening = useRef<Listening | null>(null);
   const dropped = useRef(false);
   const transcriber = useRef(transcribe);

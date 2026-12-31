@@ -7,8 +7,9 @@ import { formatNumber } from '../../format/numbers';
 import { ChatChart, ChatCharts } from '../chart/chat-chart';
 import { useChatSettings } from '../chat-context';
 import type { ChatLabels } from '../labels';
+import { saveFile } from '../save-file';
 import type { ChatChartData } from '../types';
-import { compares, fileNameOf, reportCsv, reportRows, reportTotal, saveText, sumsUp } from './report-data';
+import { compares, fileNameOf, reportCsv, reportRows, reportTotal, sumsUp } from './report-data';
 
 /** A figure with its sign, so a gap reads as one: «+12», «−3». Never coloured: a rise is not good by itself. */
 function signed(value: number, locale: string): string {
@@ -29,13 +30,13 @@ function percent(value: number, locale: string, sign = false): string {
 
 /** Saves the charts' figures as one CSV named after the report. */
 function saveCsv(charts: readonly ChatChartData[], title: string, words: ChatLabels) {
-  const text = reportCsv(charts, {
+  const file = reportCsv(charts, {
     chart: words.reportChart,
     label: words.reportLabel,
     value: words.reportValue,
     versus: words.reportVersus,
   });
-  saveText(text, `${fileNameOf(title, 'informe')}.csv`, 'text/csv;charset=utf-8');
+  saveFile(file, `${fileNameOf(title, 'informe')}.csv`);
 }
 
 /**
@@ -101,9 +102,15 @@ function printReport(report: HTMLElement | null) {
   }
   renameIds(copy);
   fitPlots(copy);
-  document.body.append(copy);
+  // In a guest the look reaches only what is inside one, so the copy goes in one of its own.
+  const sheet = report.closest('[data-guadua-guest]') ? document.createElement('div') : copy;
+  if (sheet !== copy) {
+    sheet.dataset.guaduaGuest = '';
+    sheet.append(copy);
+  }
+  document.body.append(sheet);
   const printed = () => {
-    copy.remove();
+    sheet.remove();
     window.removeEventListener('afterprint', printed);
   };
   window.addEventListener('afterprint', printed);

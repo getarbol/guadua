@@ -1,5 +1,5 @@
 /* The frame around each live example on a component page (ExampleFrame.astro). The example itself is
-   drawn by the library inside it (`.ui-scope`, examples.css). */
+   drawn by the library inside it (a `Guest`), on its own white paper. */
 .ui-example {
   margin-block: 1rem 0;
   border: 1px solid var(--nb-border);

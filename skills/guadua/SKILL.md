@@ -37,6 +37,7 @@ Optional peers only when you import that entry:
 | `@arbol-ai/guadua/chat` + charts        | `recharts`                                                |
 | `@arbol-ai/guadua/chat` + diagrams      | `mermaid`                                                 |
 | `@arbol-ai/guadua/chat/eve`             | `eve`                                                     |
+| `@arbol-ai/guadua/chat/assistant`       | `eve`, `@tanstack/react-query`; `pdfjs-dist` to draw PDFs |
 | `@arbol-ai/guadua/pdf`                  | `pdfjs-dist`                                              |
 
 Also need `react` / `react-dom` 19 and `tailwindcss` 4.1+. Faces ship with the package (Fontsource, SIL OFL).
@@ -137,7 +138,9 @@ paper: a product's colour lives in its icon and small details, always beside its
   For an element Guadua does not draw (a router link, ui-sdk's `Menu`), take the look from a recipe: `button()`,
   `iconButton`, `chip`, `card`, `paperCard`, `field`, `menuSurface`, `menuItem`, `textLink`, `pendingPill`,
   `criticalPill`.
-- **Blocks** for list/record/settings pages, problem states, form dialogs; **chat** from `@arbol-ai/guadua/chat`.
+- **Blocks** for list/record/settings pages, problem states, form dialogs; **chat** from `@arbol-ai/guadua/chat`, and a
+  product's whole assistant (its page, its panel beside any page, or its chat alone) from
+  `@arbol-ai/guadua/chat/assistant`.
 - **Text** is one of 12, 13, 14, 15, 16, 18, 22, 28, 36, 44 or 54 px. Titles in the serif (`ui-title`, `title-serif`).
 - **Motion** is one of 100, 150, 250 or 400 ms on `ease-brand`; only what the person did moves.
 - **Icons** beside words say no size; alone they say one of 12, 14, 16, 18, 20, 22 and carry `aria-label`.

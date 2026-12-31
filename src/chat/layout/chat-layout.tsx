@@ -7,31 +7,11 @@ import { Icon } from '../../components/icon/icon';
 import { iconButton } from '../../components/recipes';
 import { Skeleton } from '../../components/skeleton/skeleton';
 import { useShortcut } from '../../hooks/use-shortcut';
+import { keepHere, readHere } from '../browser-keeps';
 import { useChatSettings } from '../chat-context';
 import type { ChatLabels } from '../labels';
+import { saveFile } from '../save-file';
 import { ALL_ANSWERS, ChatSideContext } from './chat-side';
-
-function readFolded(key: string | undefined): boolean {
-  if (!key) {
-    return false;
-  }
-  try {
-    return window.localStorage.getItem(key) === 'folded';
-  } catch {
-    return false;
-  }
-}
-
-function writeFolded(key: string | undefined, folded: boolean) {
-  if (!key) {
-    return;
-  }
-  try {
-    window.localStorage.setItem(key, folded ? 'folded' : 'open');
-  } catch {
-    // A browser that keeps nothing (a private window) folds it for this visit only.
-  }
-}
 
 /**
  * The assistant's own page: the history in a column that folds away (a drawer on a phone), the conversation in the
@@ -59,6 +39,7 @@ export function ChatLayout({
   conversationKey,
   onNew,
   onDownload,
+  lead,
   actions,
   foldKey,
   height = 'h-dvh',
@@ -75,6 +56,8 @@ export function ChatLayout({
   onNew?: (() => void) | undefined;
   /** Saves the conversation as a file (`downloadTranscript`); without it, the header offers none. */
   onDownload?: (() => void) | undefined;
+  /** What the product's frame puts first in the header where it draws none of its own: its menu on a phone, a way back. */
+  lead?: ReactNode;
   /** More buttons in the header, after the product's own. */
   actions?: ReactNode;
   /** Where the history's fold is remembered in the browser. Without it, it opens on every visit. */
@@ -88,7 +71,9 @@ export function ChatLayout({
 }) {
   const { labels: words } = useChatSettings(labels);
   const [drawer, setDrawer] = useState(false);
-  const [folded, setFolded] = useState(() => readFolded(foldKey));
+  const [folded, setFolded] = useState(
+    () => foldKey !== undefined && readHere('localStorage', foldKey) === 'folded'
+  );
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [panelFor, setPanelFor] = useState<string | null>(null);
   const [panelConversation, setPanelConversation] = useState(conversationKey);
@@ -113,7 +98,9 @@ export function ChatLayout({
   const toggleHistory = () => {
     const next = !folded;
     setFolded(next);
-    writeFolded(foldKey, next);
+    if (foldKey) {
+      keepHere('localStorage', foldKey, next ? 'folded' : 'open');
+    }
   };
   const historyLabel = folded ? words.showHistory : words.hideHistory;
   let heading: ReactNode = (
@@ -147,6 +134,7 @@ export function ChatLayout({
               panelOpen ? 'h-12 lg:px-5' : 'h-14 lg:h-16'
             }`}
           >
+            {lead}
             <Button
               className={`${iconButton} lg:hidden`}
               aria-label={words.history}
@@ -240,14 +228,7 @@ export function downloadTranscript(title: string, text: string, fallbackName = '
       .replaceAll(/[^\p{L}\p{N} _-]/gu, '')
       .trim()
       .slice(0, 80) || fallbackName;
-  const url = URL.createObjectURL(
-    new Blob([`# ${title}\n\n${text}\n`], { type: 'text/markdown;charset=utf-8' })
-  );
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${name}.md`;
-  link.click();
-  URL.revokeObjectURL(url);
+  saveFile(new Blob([`# ${title}\n\n${text}\n`], { type: 'text/markdown;charset=utf-8' }), `${name}.md`);
 }
 
 /**
