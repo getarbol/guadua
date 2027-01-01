@@ -1,3 +1,4 @@
+import { reportFailure } from '../../report';
 import type { ChatConversation, ChatDocument, ChatNote, ChatReminder } from '../types';
 
 /**
@@ -188,6 +189,13 @@ function listOf<T>(answer: unknown, name: string, read: (item: unknown) => T | n
 /** The conversation an answer holds. */
 const conversationIn = (answer: unknown) => conversationOf(isRecord(answer) ? answer.conversation : null);
 
+/** The refusal a server answered: with its own code, or `SERVICE_UNAVAILABLE` when it gives none. */
+export async function refusalOf(response: Response): Promise<ChatRequestError> {
+  const refusal: unknown = await response.json().catch(() => null);
+  const code = isRecord(refusal) && typeof refusal.code === 'string' ? refusal.code : 'SERVICE_UNAVAILABLE';
+  return new ChatRequestError(response.status, code);
+}
+
 /** A route the server has, or the refusal a server without it would answer. */
 function need<T>(path: T | undefined): T {
   if (path === undefined) {
@@ -221,14 +229,12 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
         cache: 'no-store',
         body: file || body === undefined ? (body ?? null) : JSON.stringify(body),
       });
-    } catch {
+    } catch (error) {
+      reportFailure('chat.request', error);
       throw new ChatRequestError(0, 'NETWORK_ERROR');
     }
     if (!response.ok) {
-      const refusal: unknown = await response.json().catch(() => null);
-      const code =
-        isRecord(refusal) && typeof refusal.code === 'string' ? refusal.code : 'SERVICE_UNAVAILABLE';
-      throw new ChatRequestError(response.status, code);
+      throw await refusalOf(response);
     }
     return response;
   }

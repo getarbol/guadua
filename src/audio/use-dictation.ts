@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
+import { reportFailure } from '../report';
+
 /** The words dictation says on its own when it cannot write what was said. */
 export interface DictationLabels {
   /** Transcribing failed. */
@@ -99,7 +101,10 @@ export function useDictation({
   };
 
   const write = async (audio: Blob) => {
-    const text = await transcriber.current(audio).catch(() => null);
+    const text = await transcriber.current(audio).catch((error: unknown) => {
+      reportFailure('dictation.transcribe', error);
+      return null;
+    });
     setState('idle');
     if (text === null) {
       setRefusal(words.failed);
@@ -126,7 +131,10 @@ export function useDictation({
     }
     const stream = await devices
       .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
-      .catch(() => null);
+      .catch((error: unknown) => {
+        reportFailure('dictation.microphone', error);
+        return null;
+      });
     if (!stream) {
       setRefusal(words.denied);
       return;

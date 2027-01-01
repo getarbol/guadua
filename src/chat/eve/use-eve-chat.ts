@@ -6,6 +6,7 @@ import { useEveAgent } from 'eve/react';
 import type { EveMessagePart } from 'eve/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { reportFailure } from '../../report';
 import type { ApprovalRequest } from '../approval-card/describe-approvals';
 import { CHAT_SPANISH } from '../labels';
 import type { ChatLabels } from '../labels';
@@ -332,15 +333,20 @@ function useAsk(chat: EveAgent, options: EveChatOptions) {
     setSent({ text, documents, after: asked, undelivered });
     const deliver = async () => {
       const { current } = latest;
-      await current.beforeSend?.().catch(() => undefined);
-      const context = current.clientContext?.();
-      const message = eveMessageOf(text, documents, current.documentUrl);
-      await chat.send(message, context === undefined ? {} : { clientContext: context });
-      current.onSent?.(text);
+      try {
+        await current.beforeSend?.().catch((error: unknown) => {
+          reportFailure('chat.beforeSend', error);
+        });
+        const context = current.clientContext?.();
+        const message = eveMessageOf(text, documents, current.documentUrl);
+        await chat.send(message, context === undefined ? {} : { clientContext: context });
+        current.onSent?.(text);
+      } catch (error) {
+        reportFailure('chat.ask', error);
+        setSent((question) => question && { ...question, refused: true });
+      }
     };
-    deliver().catch(() => {
-      setSent((question) => question && { ...question, refused: true });
-    });
+    void deliver();
   };
 
   // The first question is sent once, when the session is ready.

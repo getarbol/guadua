@@ -125,7 +125,7 @@ async function picture(screen, state, variant) {
   page.on('console', (/** @type {any} */ message) => {
     // A failed call is reported with its address by the response listener.
     if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) {
-      found.push(`console error: ${message.text().slice(0, 160)}`);
+      found.push(`console error: ${message.text()}`);
     }
   });
   page.on('response', (/** @type {any} */ response) => {
@@ -135,7 +135,7 @@ async function picture(screen, state, variant) {
     }
   });
   page.on('pageerror', (/** @type {Error} */ error) => {
-    found.push(`page error: ${error.message.slice(0, 160)}`);
+    found.push(`page error: ${error.message}`);
   });
   await page.addInitScript((/** @type {string} */ theme) => {
     try {
@@ -162,9 +162,7 @@ async function picture(screen, state, variant) {
       ...(await page.evaluate(audit, { sizes: SIZES, durations: DURATIONS, ignore: screen.ignore ?? [] }))
     );
   } catch (error) {
-    found.push(
-      `could not picture it: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}`
-    );
+    found.push(`could not picture it: ${error instanceof Error ? error.message : String(error)}`);
     await page.screenshot({ path: join(out, file), fullPage: true }).catch(() => undefined);
   }
   await context.close();
