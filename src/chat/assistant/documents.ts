@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query';
 
 import { drawPages } from '../../pdf/draw-pages';
 import { DOCUMENT_TYPES } from '../attachments/use-attachments';
-import { ChatRequestError } from '../eve/resources';
+import { ChatRequestError, refusalOf } from '../eve/resources';
 import type { ChatSentDocument } from '../eve/use-eve-chat';
 
 /** The documents a question carries. The assistant reads them back as the person, from where they are kept. */
@@ -104,7 +104,7 @@ export function createDocuments(
     const person = await headers();
     const response = await send(url, { ...init, headers: { ...person, ...more } });
     if (!response.ok) {
-      throw new ChatRequestError(response.status, 'SERVICE_UNAVAILABLE');
+      throw await refusalOf(response);
     }
     return response;
   };
@@ -136,9 +136,12 @@ export function createDocuments(
     });
     const answer: unknown = await response.json();
     const { uploadUrl } = fieldsOf(answer);
-    const left = typeof uploadUrl === 'string' && (await send(uploadUrl, { method: 'PUT', body: file }));
-    if (!left || !left.ok) {
-      throw new ChatRequestError(left ? left.status : 200, 'SERVICE_UNAVAILABLE');
+    if (typeof uploadUrl !== 'string') {
+      throw new ChatRequestError(200, 'INVALID_RESPONSE');
+    }
+    const left = await send(uploadUrl, { method: 'PUT', body: file });
+    if (!left.ok) {
+      throw new ChatRequestError(left.status, 'SERVICE_UNAVAILABLE');
     }
     return keptOf(answer);
   };

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { reportFailure } from '../report';
 import { microphoneProblem } from './microphone';
 import type { MicrophoneProblem } from './microphone';
 import { canShareTabAudio } from './recording-browser';
@@ -525,7 +526,8 @@ export function useAudioRecorder({
       };
       recorder.addEventListener(
         'error',
-        () => {
+        (event) => {
+          reportFailure('audio.record', 'error' in event ? event.error : event);
           end('recorder-error');
         },
         { once: true }
@@ -544,7 +546,10 @@ export function useAudioRecorder({
           end('lost');
           return;
         }
-        const next = await devices.getUserMedia(MICROPHONE).catch(() => null);
+        const next = await devices.getUserMedia(MICROPHONE).catch((error: unknown) => {
+          reportFailure('audio.replaceMicrophone', error);
+          return null;
+        });
         if (session.current !== current || current.ended) {
           stopTracks(next);
           return;

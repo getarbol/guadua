@@ -77,8 +77,8 @@ function isFetchFailure(error: unknown): boolean {
  * The kind of a failure, read wherever an API client or an SDK puts it: an HTTP `status` (or `statusCode`) on the
  * error, its `response` or its `cause`; a stable `code` (`UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, any `…_NOT_FOUND`
  * such as `PATIENT_NOT_FOUND`, `NETWORK_ERROR`); an OAuth `error` that asks to sign in again (`login_required`);
- * TanStack Router's `notFound()`; a `fetch` that never left. While the browser says it has no connection, any failure
- * is `offline`. Everything else is `server`. It takes a thrown error or an answer's problem (`{ status, code }`) alike.
+ * TanStack Router's `notFound()`; a `fetch` that never left. While the browser says it has no connection, a failure no
+ * server answered is `offline`. Everything else is `server`. It takes a thrown error or an answer's problem (`{ status, code }`) alike.
  *
  * @example
  * problemKindOf({ status: 404, code: 'PATIENT_NOT_FOUND' }); // 'notFound'
@@ -88,8 +88,10 @@ export function problemKindOf(error: unknown): ProblemKind {
   const status = statusOf(error, 0);
   const code = codeOf(error, 0);
   // Only a browser that says so is offline: a server, or a runtime without `navigator.onLine`, is not.
-  const browserOffline = !globalThis.navigator?.onLine;
-  if (browserOffline || code === 'NETWORK_ERROR' || isFetchFailure(error)) {
+  const browserOffline = !(globalThis.navigator?.onLine ?? true);
+  // A server that answered a status was reached, whatever the browser says by then.
+  const answered = status !== undefined && status > 0;
+  if ((browserOffline && !answered) || code === 'NETWORK_ERROR' || isFetchFailure(error)) {
     return 'offline';
   }
   if (status === 401 || code === 'UNAUTHORIZED' || (code !== undefined && SIGN_IN_REQUIRED.has(code))) {
@@ -168,14 +170,6 @@ export const PROBLEM_LABELS_EN: ProblemStateLabels = {
 };
 
 const SPANISH = PROBLEM_LABELS_ES;
-
-/**
- * Only a failure support can look into carries its code: a page the person may not open, a record that is not there or
- * a session that ended says all there is, and a code beside it («INTERNAL_ERROR» under «Sin acceso») only confuses.
- */
-function referenceFor(kind: ProblemKind, reference: string | undefined): string | undefined {
-  return kind === 'server' || kind === 'offline' ? reference : undefined;
-}
 
 const ICONS: Record<ProblemKind, IconName> = {
   notFound: 'search',
@@ -419,7 +413,7 @@ export function ProblemState({
           title={title ?? labels.titles[kind]}
           description={description ?? labels.descriptions[kind]}
           actions={actions}
-          reference={referenceFor(kind, reference)}
+          reference={reference}
           labels={labels}
         />
       </div>
@@ -435,7 +429,7 @@ export function ProblemState({
       actions={actions}
     >
       {description ?? labels.descriptions[kind]}
-      {referenceFor(kind, reference) !== undefined && (
+      {reference !== undefined && (
         <span className="text-muted mt-2 block text-[13px]">
           {labels.reference}: <code className="font-mono text-[13px] select-all">{reference}</code>
         </span>
