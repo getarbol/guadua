@@ -8,8 +8,8 @@ Every change users of `@arbol-ai/guadua` can see. A version gets its dated secti
   links to its address, https://amate.getarbol.com. No export, class or default changes.
 
 - A failure says its cause. Where a hook only said that something failed (a recording, a dictation, an attachment, a
-  question, a change of the history), the browser's console now has the step and the error's class, status and code,
-  never its message. An assistant's refused document keeps the server's own code instead of `SERVICE_UNAVAILABLE`.
+  question, a change of the history), the browser's console now has the step and the error itself, as an error. An
+  assistant's refused document keeps the server's own code instead of `SERVICE_UNAVAILABLE`.
 - `ProblemState` shows its `reference` on every kind, not only on `server` and `offline`.
 - `problemKindOf` no longer calls `offline` a failure that a server answered, nor any failure where there is no browser.
 

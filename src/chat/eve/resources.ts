@@ -1,4 +1,3 @@
-import { reportFailure } from '../../report';
 import type { ChatConversation, ChatDocument, ChatNote, ChatReminder } from '../types';
 
 /**
@@ -230,7 +229,7 @@ export function createChatResources({ origin, paths, headers, fetch: send = fetc
         body: file || body === undefined ? (body ?? null) : JSON.stringify(body),
       });
     } catch (error) {
-      reportFailure('chat.request', error);
+      console.error('[guadua] chat.request failed', error);
       throw new ChatRequestError(0, 'NETWORK_ERROR');
     }
     if (!response.ok) {

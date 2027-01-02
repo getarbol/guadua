@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { reportFailure } from '../report';
 import { microphoneProblem } from './microphone';
 import type { MicrophoneProblem } from './microphone';
 import { canShareTabAudio } from './recording-browser';
@@ -527,7 +526,7 @@ export function useAudioRecorder({
       recorder.addEventListener(
         'error',
         (event) => {
-          reportFailure('audio.record', 'error' in event ? event.error : event);
+          console.error('[guadua] audio.record failed', 'error' in event ? event.error : event);
           end('recorder-error');
         },
         { once: true }
@@ -547,7 +546,7 @@ export function useAudioRecorder({
           return;
         }
         const next = await devices.getUserMedia(MICROPHONE).catch((error: unknown) => {
-          reportFailure('audio.replaceMicrophone', error);
+          console.error('[guadua] audio.replaceMicrophone failed', error);
           return null;
         });
         if (session.current !== current || current.ended) {

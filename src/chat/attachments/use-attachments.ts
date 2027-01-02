@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { reportFailure } from '../../report';
-
 /** The words the attachments say on their own when a file is refused. */
 export interface AttachmentRefusals {
   /** More files than the field takes. */
@@ -115,7 +113,7 @@ export function useAttachments<Document extends KeptDocument>({
 
   const keep = async (file: File, key: string) => {
     const document = await upload(file).catch((error: unknown) => {
-      reportFailure('attachments.upload', error);
+      console.error('[guadua] attachments.upload failed', error);
       return null;
     });
     if (!document) {
