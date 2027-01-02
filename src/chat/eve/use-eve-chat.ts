@@ -6,7 +6,6 @@ import { useEveAgent } from 'eve/react';
 import type { EveMessagePart } from 'eve/react';
 import { useEffect, useRef, useState } from 'react';
 
-import { reportFailure } from '../../report';
 import type { ApprovalRequest } from '../approval-card/describe-approvals';
 import { CHAT_SPANISH } from '../labels';
 import type { ChatLabels } from '../labels';
@@ -335,14 +334,14 @@ function useAsk(chat: EveAgent, options: EveChatOptions) {
       const { current } = latest;
       try {
         await current.beforeSend?.().catch((error: unknown) => {
-          reportFailure('chat.beforeSend', error);
+          console.error('[guadua] chat.beforeSend failed', error);
         });
         const context = current.clientContext?.();
         const message = eveMessageOf(text, documents, current.documentUrl);
         await chat.send(message, context === undefined ? {} : { clientContext: context });
         current.onSent?.(text);
       } catch (error) {
-        reportFailure('chat.ask', error);
+        console.error('[guadua] chat.ask failed', error);
         setSent((question) => question && { ...question, refused: true });
       }
     };

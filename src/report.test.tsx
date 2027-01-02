@@ -1,8 +1,8 @@
 /// <reference types="bun" />
 
 /**
- * What a failure leaves for whoever looks for its cause, and what it never leaves. Every name, document and answer is
- * invented. A hook is drawn once on a server, which is enough to call what it returns.
+ * What a failure leaves for whoever looks for its cause. Every answer is invented. A hook is drawn once on a server,
+ * which is enough to call what it returns.
  */
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 
@@ -13,12 +13,10 @@ import { problemKindOf, ProblemState } from './blocks/problem-state/problem-stat
 import { createDocuments } from './chat/assistant/documents';
 import { useAttachments } from './chat/attachments/use-attachments';
 import { ChatRequestError, createChatResources, evePaths } from './chat/eve/resources';
-import { reportFailure } from './report';
 
-const PRIVATE = 'Ana Paz 1234567';
-let said: ReturnType<typeof spyOn<Console, 'warn'>>;
+let said: ReturnType<typeof spyOn<Console, 'error'>>;
 beforeEach(() => {
-  said = spyOn(console, 'warn').mockImplementation(() => undefined);
+  said = spyOn(console, 'error').mockImplementation(() => undefined);
 });
 afterEach(() => {
   said.mockRestore();
@@ -49,27 +47,13 @@ const answers = (body: string, status: number) => async () =>
 const documents = (send: () => Promise<Response>) =>
   createDocuments({}, 'https://assistant.example.com/files', async () => await Promise.resolve({}), send);
 
-describe('reportFailure', () => {
-  it('says the class, status and code, and never the message', () => {
-    reportFailure('step', new ChatRequestError(403, 'FORBIDDEN'));
-    reportFailure('step', Object.assign(new TypeError(PRIVATE), { code: PRIVATE }));
-    reportFailure('step', PRIVATE);
-    expect(said.mock.calls).toEqual([
-      ['[guadua] step failed', { name: 'ChatRequestError', status: 403, code: 'FORBIDDEN' }],
-      ['[guadua] step failed', { name: 'TypeError', status: undefined, code: undefined }],
-      ['[guadua] step failed', { name: 'string', status: undefined, code: undefined }],
-    ]);
-  });
-});
-
 describe('a hook that failed', () => {
   it('says why an attachment was not kept', async () => {
-    const { add } = drawn(() => useAttachments({ upload: refused(new ChatRequestError(413, 'TOO_LARGE')) }));
-    add([new File(['x'], `${PRIVATE}.pdf`, { type: 'application/pdf' })]);
+    const error = new ChatRequestError(413, 'TOO_LARGE');
+    const { add } = drawn(() => useAttachments({ upload: refused(error) }));
+    add([new File(['x'], 'a.pdf', { type: 'application/pdf' })]);
     await Bun.sleep(0);
-    expect(said.mock.calls).toEqual([
-      ['[guadua] attachments.upload failed', { name: 'ChatRequestError', status: 413, code: 'TOO_LARGE' }],
-    ]);
+    expect(said.mock.calls).toEqual([['[guadua] attachments.upload failed', error]]);
   });
 
   it('says why a dictation had no microphone', async () => {
@@ -77,7 +61,8 @@ describe('a hook that failed', () => {
       media: Object.getOwnPropertyDescriptor(navigator, 'mediaDevices'),
       recorder: Object.getOwnPropertyDescriptor(globalThis, 'MediaRecorder'),
     };
-    const getUserMedia = refused(new DOMException(PRIVATE, 'NotFoundError'));
+    const error = new DOMException('Requested device not found', 'NotFoundError');
+    const getUserMedia = refused(error);
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
     Object.defineProperty(globalThis, 'MediaRecorder', { configurable: true, value: Object });
     try {
@@ -97,9 +82,7 @@ describe('a hook that failed', () => {
         }
       }
     }
-    expect(said.mock.calls[0]?.[0]).toBe('[guadua] dictation.microphone failed');
-    expect(said.mock.calls[0]?.[1]).toMatchObject({ name: 'NotFoundError' });
-    expect(JSON.stringify(said.mock.calls)).not.toContain(PRIVATE);
+    expect(said.mock.calls).toEqual([['[guadua] dictation.microphone failed', error]]);
   });
 });
 
@@ -135,16 +118,15 @@ describe('a refused request', () => {
   });
 
   it('says why a request never left', async () => {
+    const error = new TypeError('Failed to fetch');
     const resources = createChatResources({
       origin: 'https://assistant.example.com',
       paths: evePaths('clinic'),
       headers: {},
-      fetch: refused(new TypeError(PRIVATE)),
+      fetch: refused(error),
     });
     await expect(resources.listConversations()).rejects.toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
-    expect(said.mock.calls).toEqual([
-      ['[guadua] chat.request failed', { name: 'TypeError', status: undefined, code: undefined }],
-    ]);
+    expect(said.mock.calls).toEqual([['[guadua] chat.request failed', error]]);
   });
 });
 

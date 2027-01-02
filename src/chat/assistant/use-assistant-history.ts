@@ -1,6 +1,5 @@
 import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { reportFailure } from '../../report';
 import type { ConversationDeletion } from '../conversation-list/conversation-list';
 import type { ChatConversation } from '../types';
 import { useAssistant } from './assistant-context';
@@ -79,7 +78,7 @@ export function useAssistantHistory() {
       client.setQueryData(queryKey, before?.map(now));
     }
     const answer = await work().catch((error: unknown) => {
-      reportFailure('assistant.changeHistory', error);
+      console.error('[guadua] assistant.changeHistory failed', error);
       return null;
     });
     if (answer === null) {
